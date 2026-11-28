@@ -40,7 +40,11 @@ export abstract class AstElement extends AstNode {
 	 * @param i position of the child node / 移除位置
 	 */
 	removeAt(i: number): AstNodes {
-		LSP: return setChildNodes(this as AstElement as Token, i, 1)[0]!;
+		LSP: {
+			const child = this.childNodes.at(i)!;
+			setChildNodes(this as AstElement as Token, i, 1);
+			return child;
+		}
 	}
 
 	/**
@@ -74,12 +78,10 @@ export abstract class AstElement extends AstNode {
 
 	/** @private */
 	safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
-		LSP: {
-			for (let i = this.length - 1; i >= 0; i--) {
-				this.removeAt(i);
-			}
-			this.safeAppend([...elements]);
+		for (let i = this.length - 1; i >= 0; i--) {
+			this.removeAt(i);
 		}
+		this.safeAppend([...elements]);
 	}
 
 	/**

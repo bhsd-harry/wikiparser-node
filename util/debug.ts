@@ -21,14 +21,11 @@ export const setChildNodes = (
 	position: number,
 	deleteCount: number,
 	inserted: AstNodes[] = [],
-): AstNodes[] => {
-	let nodes = parent.getChildNodes(),
-		removed: AstNodes[];
+): void => {
+	let nodes = parent.getChildNodes();
 	if (nodes.length === deleteCount) {
-		removed = nodes;
 		nodes = inserted;
 	} else {
-		removed = nodes.slice(position, position + deleteCount);
 		const delta = inserted.length - deleteCount,
 			{length} = nodes;
 		if (delta > 0) {
@@ -56,7 +53,6 @@ export const setChildNodes = (
 	if (nodes === inserted) {
 		parent.setAttribute('childNodes', nodes);
 	}
-	return removed;
 };
 
 /**

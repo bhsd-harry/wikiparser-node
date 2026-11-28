@@ -1,6 +1,6 @@
 {
 	"name": "wikiparser-template",
-	"version": "2.2.0",
+	"version": "2.2.1",
 	"description": "A light-weight template parser for MediaWiki markup",
 	"keywords": [
 		"mediawiki",
@@ -45,8 +45,8 @@
 	"devDependencies": {
 		"@bhsd/code-standard": "^5.2.0",
 		"@bhsd/common": "^4.2.0",
-		"@bhsd/nodejs": "^1.3.0",
-		"@bhsd/test-util": "^3.3.1",
+		"@bhsd/nodejs": "^1.4.0",
+		"@bhsd/test-util": "^3.4.0",
 		"diff2html-cli": "^5.2.15",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.16.0",

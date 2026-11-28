@@ -332,7 +332,7 @@ export abstract class TranscludeToken extends Token {
 				key,
 			),
 		];
-		return args[args.length - 1];
+		return args.at(-1);
 	}
 
 	/**
