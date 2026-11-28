@@ -256,6 +256,11 @@ limitations are documented.
 
 ### HTML conversion
 
+By default, the `src` attributes of file links use the [Special:Redirect/file](https://www.mediawiki.org/wiki/Help:Linking_to_files#Direct_links_from_external_sites)
+page. You can customize this behavior by specifying a different way to resolve
+the [`filepath`](https://www.mediawiki.org/wiki/Help:Magic_words#URL_data)
+parser function using [`Parser.setFunctionHook`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#setfunctionhook).
+
 <details>
 	<summary>Expand</summary>
 
