@@ -2,6 +2,7 @@
 if [[ $2 == 'npm' ]]
 then
 	npm publish --tag "${3-latest}"
+	git restore bundle/bundle-html.min.js
 else
 	npm run build && npm run lint && npm test && npm run test:perf && npm run test:real
 	if [[ $? -eq 0 ]]
