@@ -17,6 +17,7 @@ on:
       - main
       - lint
       - browser
+      - html
     paths:
       - '*.ts'
       - '**/*.ts'
