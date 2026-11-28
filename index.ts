@@ -51,7 +51,7 @@ declare interface Parser extends ParserBase {
 	/** @private */
 	lintConfig: LintConfiguration;
 
-	/** @private */
+	/** @since v1.9.0 */
 	viewOnly: boolean;
 
 	/* NOT FOR BROWSER ONLY */
