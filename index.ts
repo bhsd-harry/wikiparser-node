@@ -331,7 +331,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 
 			/* PRINT ONLY */
 
-			PRINT: if (maxStage > MAX_STAGE) {
+			LSP: if (maxStage > MAX_STAGE) {
 				token.buildLists();
 			}
 
@@ -380,7 +380,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 		site,
 		url = site,
 	) {
-		PRINT: return this.getConfig(await getConfigFromApi(
+		LSP: return this.getConfig(await getConfigFromApi(
 			minConfig as unknown as ConfigData,
 			await executeCodeMirrorInIframe(url),
 			url,

@@ -467,7 +467,7 @@ export class Token extends AstElement {
 	 * @param recursive 是否递归
 	 */
 	#buildLists(recursive?: boolean): void {
-		PRINT: for (let i = 0; i < this.length; i++) {
+		LSP: for (let i = 0; i < this.length; i++) {
 			const child = this.childNodes[i]!;
 			if (child.is('list') || child.is('dd')) {
 				child.getRange();
@@ -479,12 +479,12 @@ export class Token extends AstElement {
 
 	/** @private */
 	buildLists(): void {
-		PRINT: this.#buildLists(true);
+		LSP: this.#buildLists(true);
 	}
 
 	/** @private */
 	concatenate(elements: readonly AstNodes[]): void {
-		PRINT: {
+		LSP: {
 			if (elements.length === 0) {
 				return;
 			}

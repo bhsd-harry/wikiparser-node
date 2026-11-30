@@ -206,66 +206,68 @@ export abstract class AttributeToken extends Token {
 	#lint(): false
 		| 1
 		| 2 {
-		const {
-				lastChild,
-				type,
-				name,
-				tag,
-				parentNode,
-			} = this,
-			// eslint-disable-next-line unicorn/no-declarations-before-early-exit
-			simple = !lastChild.childNodes.some(({type: t}) => complexTypes.has(t)),
-			value = this.getValue(),
-			attrs = extAttrs[tag],
-			attrs2 = htmlAttrs[tag];
-		if (
-			!attrs?.has(name)
-			&& !attrs2?.has(name)
-			// 已知定义的扩展标签或不包含嵌入的HTML标签
-			&& (type === 'ext-attr' ? attrs || attrs2 : !/\{\{[^{]+\}\}/u.test(name))
-			&& (
-				// 不支持通用HTML属性的扩展标签
-				type === 'ext-attr' && !attrs2
-				// 或非通用HTML属性
-				|| !/^(?:xmlns:[\w:.-]+|data-(?!ooui|mw|parsoid)[^:_]*)$/u.test(name)
-				&& (tag === 'meta' || tag === 'link' || !commonHtmlAttrs.has(name))
-			)
-			|| itemAttrs.has(name) && !parentNode?.hasAttr('itemscope')
-		) {
-			/* PRINT ONLY */
+		LINT: {
+			const {
+					lastChild,
+					type,
+					name,
+					tag,
+					parentNode,
+				} = this,
+				// eslint-disable-next-line unicorn/no-declarations-before-early-exit
+				simple = !lastChild.childNodes.some(({type: t}) => complexTypes.has(t)),
+				value = this.getValue(),
+				attrs = extAttrs[tag],
+				attrs2 = htmlAttrs[tag];
+			if (
+				!attrs?.has(name)
+				&& !attrs2?.has(name)
+				// 已知定义的扩展标签或不包含嵌入的HTML标签
+				&& (type === 'ext-attr' ? attrs || attrs2 : !/\{\{[^{]+\}\}/u.test(name))
+				&& (
+					// 不支持通用HTML属性的扩展标签
+					type === 'ext-attr' && !attrs2
+					// 或非通用HTML属性
+					|| !/^(?:xmlns:[\w:.-]+|data-(?!ooui|mw|parsoid)[^:_]*)$/u.test(name)
+					&& (tag === 'meta' || tag === 'link' || !commonHtmlAttrs.has(name))
+				)
+				|| itemAttrs.has(name) && !parentNode?.hasAttr('itemscope')
+			) {
+				/* PRINT ONLY */
 
-			return 2;
-		} else if (name === 'style' && insecureStyle.test(value)) {
-			/* PRINT ONLY */
+				return 2;
+			} else if (name === 'style' && insecureStyle.test(value)) {
+				/* PRINT ONLY */
 
-			return 1;
-		} else if (name === 'tabindex' && value !== '0') {
-			/* PRINT ONLY */
+				return 1;
+			} else if (name === 'tabindex' && value !== '0') {
+				/* PRINT ONLY */
 
-			return 2;
-		}
-		let valueIssue = (/^xmlns:[\w:.-]+$/u.test(name) || urlAttrs.has(name)) && evil.test(value)
-			|| simple
-			// eslint-disable-next-line @stylistic/no-extra-parens
-			&& (
-				name === 'href'
-			)
-			&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
-				.test(value);
-		if (simple && !valueIssue && type !== 'ext-attr') {
-			const data = provideValues(tag, name),
-				v = value.toLowerCase();
-			if (data.length > 0 && data.every(n => n !== v)) {
-				valueIssue = true;
+				return 2;
 			}
-		}
-		// eslint-disable-next-line unicorn/prefer-ternary
-		if (valueIssue) {
-			/* PRINT ONLY */
+			let valueIssue = (/^xmlns:[\w:.-]+$/u.test(name) || urlAttrs.has(name)) && evil.test(value)
+				|| simple
+				// eslint-disable-next-line @stylistic/no-extra-parens
+				&& (
+					name === 'href'
+				)
+				&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
+					.test(value);
+			if (simple && !valueIssue && type !== 'ext-attr') {
+				const data = provideValues(tag, name),
+					v = value.toLowerCase();
+				if (data.length > 0 && data.every(n => n !== v)) {
+					valueIssue = true;
+				}
+			}
+			// eslint-disable-next-line unicorn/prefer-ternary
+			if (valueIssue) {
+				/* PRINT ONLY */
 
-			return 2;
+				return 2;
+			}
+			return false;
 		}
-		return false;
 	}
 
 	/**
