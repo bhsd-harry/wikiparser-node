@@ -42,7 +42,6 @@ declare interface TdSyntax {
 	/* NOT FOR BROWSER */
 
 	escape: boolean;
-	correction: boolean;
 }
 export interface TdSpanAttrs {
 	rowspan?: number;
@@ -56,6 +55,18 @@ declare type TdAttrSetter<T extends string> = T extends keyof TdSpanAttrs ? numb
 export type TdAttrs = Record<string, string> & TdSpanAttrs;
 
 /* NOT FOR BROWSER END */
+
+/**
+ * 根据单元格语法最后一个字符判断单元格类型
+ * @param syntax 单元格语法
+ */
+const parseSubtype = (syntax: string): TdSubtypes => {
+	const char = syntax.slice(-1);
+	if (char === '!') {
+		return 'th';
+	}
+	return char === '+' ? 'caption' : 'td';
+};
 
 /**
  * `<td>`, `<th>` or `<caption>`
@@ -162,7 +173,8 @@ export abstract class TdToken extends TableBaseToken {
 	/** 表格语法信息 */
 	@cached(false)
 	#getSyntax(): TdSyntax {
-		const syntax = this.firstChild.text(),
+		const {previousSibling} = this,
+			syntax = this.firstChild.text(),
 
 			/* NOT FOR BROWSER */
 
@@ -170,53 +182,31 @@ export abstract class TdToken extends TableBaseToken {
 
 			/* NOT FOR BROWSER END */
 
-			char = syntax.slice(-1);
-		let subtype: TdSubtypes = 'td';
-		if (char === '!') {
-			subtype = 'th';
-		} else if (char === '+') {
-			subtype = 'caption';
-		}
-		if (this.isIndependent()) {
+			subtype = parseSubtype(syntax);
+		if (
+			this.isIndependent()
+			|| !(previousSibling instanceof TdToken)
+		) {
 			return {
 				subtype,
 
 				/* NOT FOR BROWSER */
 
 				escape: esc,
-				correction: false,
 			};
 		}
-		const {previousSibling} = this;
-
-		/* NOT FOR BROWSER */
-
-		if (!(previousSibling instanceof TdToken)) {
-			return {subtype, escape: esc, correction: true};
-		}
-
-		/* NOT FOR BROWSER END */
-
 		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-		const result = {...(previousSibling as TdToken).#getSyntax()};
+		const result = (previousSibling as TdToken).#getSyntax();
+		return {
+			subtype:
+				subtype === 'th'
+					? subtype :
+					result.subtype,
 
-		/* NOT FOR BROWSER */
+			/* NOT FOR BROWSER */
 
-		const str = previousSibling.lastChild.toString();
-		result.escape ||= esc;
-		result.correction = str.includes('\n') && Shadow.run(() => {
-			const token = new Token(str, this.getAttribute('config'))
-				.parseOnce(0, this.getAttribute('include')).parseOnce().parseOnce();
-			return token.firstChild!.toString().includes('\n');
-		}, Parser);
-		if (subtype === 'th' && result.subtype !== 'th') {
-			result.subtype = 'th';
-			result.correction = true;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		return result;
+			escape: esc || result.escape,
+		};
 	}
 
 	/** @private */
@@ -390,13 +380,31 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** 修复\<td\>语法 */
 	#correct(): void {
-		if (this.childNodes[1].toString()) {
+		const {childNodes: [, attr], previousSibling} = this;
+		if (attr.toString()) {
 			this.#innerSyntax ||= '|';
 		}
-		const {subtype, escape, correction} = this.#getSyntax();
-		if (correction) {
-			this.setSyntax(subtype, escape);
+		if (this.isIndependent()) {
+			return;
 		}
+		if (
+			previousSibling instanceof TdToken
+			&& (parseSubtype(this.firstChild.text()) === 'td' || previousSibling.subtype === 'th')
+		) {
+			const str = previousSibling.lastChild.toString();
+			if (
+				!str.includes('\n')
+				|| Shadow.run(() => {
+					const token = new Token(str, this.getAttribute('config'))
+						.parseOnce(0, this.getAttribute('include')).parseOnce().parseOnce();
+					return !token.firstChild!.toString().includes('\n');
+				}, Parser)
+			) {
+				return;
+			}
+		}
+		const {subtype, escape} = this.#getSyntax();
+		this.setSyntax(subtype, escape);
 	}
 
 	/**

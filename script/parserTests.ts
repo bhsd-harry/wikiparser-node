@@ -8,6 +8,7 @@ import type {Test} from '../test/parserTests';
 
 prepare(Parser);
 Object.assign(Parser, {
+	viewOnly: false, // 用于检查`viewOnly=true`和`viewOnly=false`是否一致
 	internal: true,
 	lintConfig: {
 		fix: false,
