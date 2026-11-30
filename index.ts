@@ -359,9 +359,6 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 			token.pageName = page;
 			try {
 				token.parse(maxStage, include);
-				PRINT: if (maxStage > MAX_STAGE) {
-					token.buildLists();
-				}
 				return token;
 
 				/* NOT FOR BROWSER ONLY */

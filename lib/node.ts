@@ -280,14 +280,4 @@ export abstract class AstNode implements AstNodeBase {
 	getLines(): [string, number, number][] {
 		LINT: return splitLines(String(this));
 	}
-
-	/** @private */
-	removeInternal(): number | undefined {
-		PRINT: {
-			const {parentNode} = this,
-				i = parentNode?.childNodes.indexOf(this as AstNode as AstNodes);
-			parentNode?.removeAt(i!);
-			return i;
-		}
-	}
 }
