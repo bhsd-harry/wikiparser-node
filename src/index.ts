@@ -204,13 +204,15 @@ export class Token extends AstElement {
 	/** @private */
 	build(): void {
 		this.#stage = MAX_STAGE;
-		const {length, firstChild} = this,
-			str = firstChild?.toString();
-		if (length === 1 && firstChild!.type === 'text' && str!.includes('\0')) {
-			setChildNodes(this, 0, 1, this.buildFromStr(str!));
-			if (this.type === 'root') {
-				for (const token of this.#accum) {
-					token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+		const {length, firstChild} = this;
+		if (length === 1 && firstChild!.type === 'text') {
+			const {data} = firstChild!;
+			if (data.includes('\0')) {
+				setChildNodes(this, 0, 1, this.buildFromStr(data));
+				if (this.type === 'root') {
+					for (const token of this.#accum) {
+						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+					}
 				}
 			}
 		}
