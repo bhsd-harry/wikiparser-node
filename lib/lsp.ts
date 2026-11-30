@@ -1422,7 +1422,7 @@ export class LanguageService implements LanguageServiceBase {
 		}
 		const n = childNodes.length - 1,
 			candidates = info.signatures.filter(
-				params => (params.length >= n || params[params.length - 1]?.rest)
+				params => (params.length >= n || params.at(-1)?.rest)
 					&& params.every(({label, const: c}, i) => {
 						const p = c && i < n && childNodes[i + 1]?.text().trim();
 						return !p || label.toLowerCase().includes(p.toLowerCase());
@@ -1521,7 +1521,7 @@ export class LanguageService implements LanguageServiceBase {
 			selected = lines.join('\n');
 			range = {
 				start: {line: 0, character: 0},
-				end: {line: lines.length - 1, character: lines[lines.length - 1]!.length},
+				end: {line: lines.length - 1, character: lines.at(-1)!.length},
 			};
 		} else {
 			return [];
