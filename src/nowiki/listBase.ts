@@ -2,7 +2,11 @@ import {Shadow, setChildNodes} from '../../util/debug';
 import {AstText} from '../../lib/text';
 import {Token} from '../index';
 import {NowikiBaseToken} from './base';
-import type {DdToken, ListToken, AstNodes} from '../../internal';
+import type {
+	DdToken,
+	ListToken,
+	AstNodes,
+} from '../../internal';
 
 /* PRINT ONLY */
 
@@ -19,6 +23,8 @@ export interface ListRangeToken extends Token {
 /** `;:*#` */
 export abstract class ListBaseToken extends NowikiBaseToken {
 	abstract override get type(): 'dd' | 'list';
+
+	/* PRINT ONLY */
 
 	/** whether to contain `;` / 是否包含`;` */
 	get dt(): boolean {
