@@ -2,7 +2,11 @@ import {Shadow, setChildNodes} from '../../util/debug';
 import {AstText} from '../../lib/text';
 import {Token} from '../index';
 import {NowikiBaseToken} from './base';
-import type {DdToken, ListToken, AstNodes} from '../../internal';
+import type {
+	DdToken,
+	ListToken,
+	AstNodes,
+} from '../../internal';
 
 /* PRINT ONLY */
 
@@ -31,6 +35,8 @@ export interface ListRangeToken extends Token {
 export abstract class ListBaseToken extends NowikiBaseToken {
 	abstract override get type(): 'dd' | 'list';
 
+	/* PRINT ONLY */
+
 	/** whether to contain `;` / 是否包含`;` */
 	get dt(): boolean {
 		PRINT: return this.innerText.includes(';');
@@ -45,6 +51,8 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	get indent(): number {
 		PRINT: return this.innerText.split(':').length - 1;
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 
@@ -72,6 +80,8 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	}
 
 	/* NOT FOR BROWSER END */
+
+	/* PRINT ONLY */
 
 	/**
 	 * Get the range of the list
@@ -173,6 +183,8 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 			return json;
 		}
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 
