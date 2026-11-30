@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v2.2.2
+
+*2026-12-01*
+
+**Fixed**
+
+- [`AstNode#remove`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-(EN)#remove) to remove the first child node of the root token with a truthy argument
+
 ## v2.2.1
 
 *2026-11-28*

@@ -584,11 +584,18 @@ export abstract class AstNode implements AstNodeBase {
 			i = this.removeInternal();
 		if (
 			ownLine
-			&& parentNode?.getGaps(i! - 1) === 0
-			&& nextSibling?.type === 'text' && previousSibling?.type === 'text'
-			&& nextSibling.data.startsWith('\n') && previousSibling.data.endsWith('\n')
+			&& i !== undefined
+			&& nextSibling?.type === 'text'
+			&& nextSibling.data.startsWith('\n')
 		) {
-			nextSibling.deleteData(0, 1);
+			const isSol = i === 0
+				? parentNode!.type === 'root'
+				: previousSibling!.type === 'text'
+					&& parentNode!.getGaps(i - 1) === 0
+					&& previousSibling!.data.endsWith('\n');
+			if (isSol) {
+				nextSibling.deleteData(0, 1);
+			}
 		}
 	}
 
