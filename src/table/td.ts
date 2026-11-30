@@ -25,6 +25,18 @@ declare interface TdSyntax {
 }
 
 /**
+ * 根据单元格语法最后一个字符判断单元格类型
+ * @param syntax 单元格语法
+ */
+const parseSubtype = (syntax: string): TdSubtypes => {
+	const char = syntax.slice(-1);
+	if (char === '!') {
+		return 'th';
+	}
+	return char === '+' ? 'caption' : 'td';
+};
+
+/**
  * `<td>`, `<th>` or `<caption>`
  *
  * `<td>`、`<th>`或`<caption>`
@@ -87,22 +99,22 @@ export abstract class TdToken extends TableBaseToken {
 	/** 表格语法信息 */
 	@cached(false)
 	#getSyntax(): TdSyntax {
-		const syntax = this.firstChild.text(),
-			char = syntax.slice(-1);
-		let subtype: TdSubtypes = 'td';
-		if (char === '!') {
-			subtype = 'th';
-		} else if (char === '+') {
-			subtype = 'caption';
-		}
-		if (this.isIndependent()) {
+		const {previousSibling} = this,
+			syntax = this.firstChild.text(),
+			subtype = parseSubtype(syntax);
+		if (
+			this.isIndependent()
+			|| subtype === 'th' // eslint-disable-line unicorn/prefer-simple-condition-first
+		) {
 			return {
 				subtype,
 			};
 		}
-		const {previousSibling} = this;
-		const result = {...(previousSibling as TdToken).#getSyntax()};
-		return result;
+		const result = (previousSibling as TdToken).#getSyntax();
+		return {
+			subtype:
+				result.subtype,
+		};
 	}
 
 	/** @private */
