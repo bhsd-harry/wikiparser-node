@@ -13,6 +13,7 @@ dist/
 /wiki/
 /test/*.wiki
 /test/prof*.json
+/test/prof.*profile
 /build
 /config/github.json
 /diff.html
