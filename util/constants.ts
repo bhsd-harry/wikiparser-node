@@ -18,8 +18,6 @@ export const enum BuildMethod {
 
 export const galleryParams = new Set(['alt', 'link', 'lang', 'page', 'caption', 'class']);
 
-/* NOT FOR BROWSER ONLY END */
-
 /* NOT FOR BROWSER */
 
 export const states = new WeakMap<Token, State>();

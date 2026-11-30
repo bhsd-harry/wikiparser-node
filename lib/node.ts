@@ -145,6 +145,8 @@ export abstract class AstNode implements AstNodeBase {
 		return this.type === type;
 	}
 
+	/* PRINT ONLY */
+
 	/** @private */
 	removeInternal(): number | undefined {
 		PRINT: {
@@ -154,6 +156,8 @@ export abstract class AstNode implements AstNodeBase {
 			return i;
 		}
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 

@@ -181,8 +181,10 @@ export abstract class FileToken extends LinkBaseToken {
 	 * @param key parameter name / 参数名
 	 */
 	getArg(key: string): ImageParameterToken | undefined {
-		const args = this.getArgs(key);
-		return args[key === 'manualthumb' ? 0 : args.length - 1];
+		LINT: {
+			const args = this.getArgs(key);
+			return args[key === 'manualthumb' ? 0 : args.length - 1];
+		}
 	}
 
 	/**

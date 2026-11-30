@@ -333,6 +333,8 @@ export class Title {
 		}
 	}
 
+	/* NOT FOR BROWSER */
+
 	/**
 	 * Get the URL of the file
 	 *

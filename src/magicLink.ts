@@ -124,11 +124,13 @@ export abstract class MagicLinkToken extends Token {
 
 	/** 获取自由外链的 URL */
 	#getUrl(): URL {
-		let {link} = this;
-		if (link.startsWith('//')) {
-			link = `https:${link}`;
+		LINT: {
+			let {link} = this;
+			if (link.startsWith('//')) {
+				link = `https:${link}`;
+			}
+			return new URL(link);
 		}
-		return new URL(link);
 	}
 
 	/**

@@ -54,41 +54,43 @@ export interface AttributesParentBase {
  * @param i AttributesToken子节点的位置
  */
 export const attributesParent = (i = 0) => <T extends AstConstructor>(constructor: T): T => {
-	abstract class AttributesParent extends constructor implements AttributesParentBase {
-		/* NOT FOR BROWSER */
+	LINT: {
+		abstract class AttributesParent extends constructor implements AttributesParentBase {
+			/* NOT FOR BROWSER */
 
-		get classList(): ClassList {
-			return this.#getAttributesChild().classList;
+			get classList(): ClassList {
+				return this.#getAttributesChild().classList;
+			}
+
+			get id(): string {
+				return this.#getAttributesChild().id;
+			}
+
+			/* NOT FOR BROWSER END */
+
+			/** AttributesToken子节点 */
+			#getAttributesChild(): AttributesToken {
+				return this.childNodes[i] as AttributesToken;
+			}
+
+			hasAttr(key: string): boolean {
+				return this.#getAttributesChild().hasAttr(key);
+			}
+
+			getAttr(key: string): string | undefined {
+				return this.#getAttributesChild().getAttr(key);
+			}
+
+			/* NOT FOR BROWSER */
+
+			setAttr(
+				key: string,
+				value: string,
+			): void {
+				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+				this.#getAttributesChild().setAttr(key, value!);
+			}
 		}
-
-		get id(): string {
-			return this.#getAttributesChild().id;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		/** AttributesToken子节点 */
-		#getAttributesChild(): AttributesToken {
-			return this.childNodes[i] as AttributesToken;
-		}
-
-		hasAttr(key: string): boolean {
-			return this.#getAttributesChild().hasAttr(key);
-		}
-
-		getAttr(key: string): string | undefined {
-			return this.#getAttributesChild().getAttr(key);
-		}
-
-		/* NOT FOR BROWSER */
-
-		setAttr(
-			key: string,
-			value: string,
-		): void {
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-			this.#getAttributesChild().setAttr(key, value!);
-		}
+		return AttributesParent;
 	}
-	return AttributesParent;
 };

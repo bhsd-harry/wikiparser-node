@@ -460,6 +460,8 @@ export class Token extends AstElement {
 			);
 	}
 
+	/* PRINT ONLY */
+
 	/**
 	 * 构建列表
 	 * @param recursive 是否递归
@@ -498,6 +500,8 @@ export class Token extends AstElement {
 			this.setAttribute('childNodes', [...childNodes, ...elements]);
 		}
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 

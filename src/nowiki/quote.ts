@@ -55,8 +55,6 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		this.#closing = closing;
 	}
 
-	/* PRINT ONLY END */
-
 	/* NOT FOR BROWSER ONLY */
 
 	/** @private */

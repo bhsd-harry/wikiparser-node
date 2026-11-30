@@ -87,8 +87,10 @@ export abstract class ConverterFlagsToken extends Token {
 	 * 获取指定语言变体的转换标记
 	 */
 	getVariantFlags(): Set<string> {
-		const variants = new Set(toLowerCase(this.getAttribute('config').variants));
-		return new Set(toLowerCase(this.#flags!).filter(flag => variants.has(flag)));
+		LINT: {
+			const variants = new Set(toLowerCase(this.getAttribute('config').variants));
+			return new Set(toLowerCase(this.#flags!).filter(flag => variants.has(flag)));
+		}
 	}
 
 	/* NOT FOR BROWSER */

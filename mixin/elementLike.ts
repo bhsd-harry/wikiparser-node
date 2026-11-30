@@ -55,80 +55,82 @@ export interface ElementLike {
 
 /** @ignore */
 export const elementLike = <S extends ElementConstructor>(constructor: S): S => {
-	abstract class ElementLike extends constructor implements ElementLike {
-		/* NOT FOR BROWSER */
+	LINT: {
+		abstract class ElementLike extends constructor implements ElementLike {
+			/* NOT FOR BROWSER */
 
-		get children(): Token[] {
-			return this.childNodes.filter((child): child is Token => child.type !== 'text');
-		}
-
-		get childElementCount(): number {
-			return this.children.length;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		// eslint-disable-next-line @typescript-eslint/class-methods-use-this
-		#getCondition<T>(selector: string): TokenPredicate<T> {
-			return getCondition<T>(
-				selector,
-			);
-		}
-
-		closest(selector: string): Token | undefined {
-			const condition = this.#getCondition(selector);
-			let {parentNode} = this;
-			while (parentNode) {
-				if (condition(parentNode)) {
-					return parentNode;
-				}
-				({parentNode} = parentNode);
+			get children(): Token[] {
+				return this.childNodes.filter((child): child is Token => child.type !== 'text');
 			}
-			return undefined;
-		}
 
-		getElementBy<T>(condition: TokenPredicate<T>): T | undefined {
-			const stack = [...this.childNodes].reverse();
-			while (stack.length > 0) {
-				const child = stack.pop()!,
-					{type, childNodes} = child;
-				if (type === 'text') {
-					continue;
-				} else if (condition(child)) {
-					return child;
-				}
-				for (let i = childNodes.length - 1; i >= 0; i--) {
-					stack.push(childNodes[i]!);
-				}
+			get childElementCount(): number {
+				return this.children.length;
 			}
-			return undefined;
-		}
 
-		querySelector(selector: string): Token | undefined {
-			return this.getElementBy(this.#getCondition(selector));
-		}
+			/* NOT FOR BROWSER END */
 
-		getElementsBy<T>(condition: TokenPredicate<T>): T[] {
-			const stack = [...this.childNodes].reverse(),
-				descendants: T[] = [];
-			while (stack.length > 0) {
-				const child = stack.pop()!,
-					{type, childNodes} = child;
-				if (type === 'text') {
-					continue;
-				} else if (condition(child)) {
-					descendants.push(child);
-				}
-				for (let i = childNodes.length - 1; i >= 0; i--) {
-					stack.push(childNodes[i]!);
-				}
+			// eslint-disable-next-line @typescript-eslint/class-methods-use-this
+			#getCondition<T>(selector: string): TokenPredicate<T> {
+				return getCondition<T>(
+					selector,
+				);
 			}
-			return descendants;
-		}
 
-		querySelectorAll(selector: string): Token[] {
-			return this.getElementsBy(this.#getCondition(selector));
+			closest(selector: string): Token | undefined {
+				const condition = this.#getCondition(selector);
+				let {parentNode} = this;
+				while (parentNode) {
+					if (condition(parentNode)) {
+						return parentNode;
+					}
+					({parentNode} = parentNode);
+				}
+				return undefined;
+			}
+
+			getElementBy<T>(condition: TokenPredicate<T>): T | undefined {
+				const stack = [...this.childNodes].reverse();
+				while (stack.length > 0) {
+					const child = stack.pop()!,
+						{type, childNodes} = child;
+					if (type === 'text') {
+						continue;
+					} else if (condition(child)) {
+						return child;
+					}
+					for (let i = childNodes.length - 1; i >= 0; i--) {
+						stack.push(childNodes[i]!);
+					}
+				}
+				return undefined;
+			}
+
+			querySelector(selector: string): Token | undefined {
+				return this.getElementBy(this.#getCondition(selector));
+			}
+
+			getElementsBy<T>(condition: TokenPredicate<T>): T[] {
+				const stack = [...this.childNodes].reverse(),
+					descendants: T[] = [];
+				while (stack.length > 0) {
+					const child = stack.pop()!,
+						{type, childNodes} = child;
+					if (type === 'text') {
+						continue;
+					} else if (condition(child)) {
+						descendants.push(child);
+					}
+					for (let i = childNodes.length - 1; i >= 0; i--) {
+						stack.push(childNodes[i]!);
+					}
+				}
+				return descendants;
+			}
+
+			querySelectorAll(selector: string): Token[] {
+				return this.getElementsBy(this.#getCondition(selector));
+			}
 		}
+		return ElementLike;
 	}
-	return ElementLike;
 };

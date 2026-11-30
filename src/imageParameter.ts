@@ -137,32 +137,34 @@ export abstract class ImageParameterToken extends Token {
 	 * @since v1.29.0
 	 */
 	get thumb(): Title | undefined {
-		return this.name === 'manualthumb'
+		LINT: return this.name === 'manualthumb'
 			? this.normalizeTitle(`File:${super.text().trim()}`, 6, {page: ''})
 			: undefined;
 	}
 
 	/** image link / 图片链接 */
 	get link(): string | Title | undefined {
-		const {name, parentNode, childNodes} = this;
-		if (name !== 'link') {
-			return undefined;
-		}
-		const value = text(
-			childNodes.flatMap(child => child.is('link') ? child.lastChild.childNodes : child)
-				.filter(({type}) => type !== 'html'),
-		).trim();
-		return Shadow.run((): string | Title | undefined => {
-			const config = this.getAttribute('config'),
-				accum: Token[] = [],
-				token = new Token(value, config, accum);
-			token.parseOnce(0, this.getAttribute('include')).parseOnce();
-			if (/^\0\d+m\x7F/u.test(token.firstChild!.toString())) {
-				return value;
+		LINT: {
+			const {name, parentNode, childNodes} = this;
+			if (name !== 'link') {
+				return undefined;
 			}
-			const link = validate('link', value, config, parentNode?.type, undefined, accum);
-			return typeof link === 'boolean' ? undefined : link;
-		}, Parser);
+			const value = text(
+				childNodes.flatMap(child => child.is('link') ? child.lastChild.childNodes : child)
+					.filter(({type}) => type !== 'html'),
+			).trim();
+			return Shadow.run((): string | Title | undefined => {
+				const config = this.getAttribute('config'),
+					accum: Token[] = [],
+					token = new Token(value, config, accum);
+				token.parseOnce(0, this.getAttribute('include')).parseOnce();
+				if (/^\0\d+m\x7F/u.test(token.firstChild!.toString())) {
+					return value;
+				}
+				const link = validate('link', value, config, parentNode?.type, undefined, accum);
+				return typeof link === 'boolean' ? undefined : link;
+			}, Parser);
+		}
 	}
 
 	/* NOT FOR BROWSER */
@@ -274,7 +276,7 @@ export abstract class ImageParameterToken extends Token {
 
 	/** 是否是不可变参数 */
 	#isVoid(): '' | boolean {
-		return this.#syntax && !this.#syntax.includes('$1');
+		LINT: return this.#syntax && !this.#syntax.includes('$1');
 	}
 
 	/**
@@ -283,15 +285,17 @@ export abstract class ImageParameterToken extends Token {
 	 * 获取参数值
 	 */
 	getValue(): string | true {
-		const {name, childNodes} = this;
-		if (name === 'link') {
-			return text(childNodes.map(
-				child => child.is('ext') && child.name === 'nowiki' ? child.innerText ?? '' : child,
-			)).trim();
-		} else if (name === 'invalid') {
-			return '';
+		LINT: {
+			const {name, childNodes} = this;
+			if (name === 'link') {
+				return text(childNodes.map(
+					child => child.is('ext') && child.name === 'nowiki' ? child.innerText ?? '' : child,
+				)).trim();
+			} else if (name === 'invalid') {
+				return '';
+			}
+			return name === 'caption' ? super.text() : this.#isVoid() || super.text().trim();
 		}
-		return name === 'caption' ? super.text() : this.#isVoid() || super.text().trim();
 	}
 
 	/* NOT FOR BROWSER */
