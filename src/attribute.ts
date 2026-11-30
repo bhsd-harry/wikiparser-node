@@ -28,7 +28,6 @@ import type {
 	Config,
 	TokenTypes,
 } from '../base';
-import type {LintConfiguration} from '../lib/lintConfig';
 import type {AttributesToken} from '../internal';
 
 /* NOT FOR BROWSER ONLY */
@@ -214,41 +213,37 @@ export abstract class AttributeToken extends Token {
 		rect?: BoundingRect,
 	): LintError
 		| false {
-		const {
-				lastChild,
-				type,
-				name,
-				tag,
-				parentNode,
-				firstChild,
-			} = this,
-			simple = !lastChild.childNodes.some(({type: t}) => complexTypes.has(t)),
-			value = this.getValue(),
-			{length} = this.toString(),
-			attrs = extAttrs[tag],
-			attrs2 = htmlAttrs[tag];
-		let rule: LintError.Rule = 'illegal-attr',
-			lintConfig: LintConfiguration,
-			computeEditInfo: boolean | undefined;
 		LINT: {
-			({lintConfig} = Parser);
-			({computeEditInfo} = lintConfig);
-		}
-		if (
-			!attrs?.has(name)
-			&& !attrs2?.has(name)
-			// 已知定义的扩展标签或不包含嵌入的HTML标签
-			&& (type === 'ext-attr' ? attrs || attrs2 : !/\{\{[^{]+\}\}/u.test(name))
-			&& (
-				// 不支持通用HTML属性的扩展标签
-				type === 'ext-attr' && !attrs2
-				// 或非通用HTML属性
-				|| !/^(?:xmlns:[\w:.-]+|data-(?!ooui|mw|parsoid)[^:_]*)$/u.test(name)
-				&& (tag === 'meta' || tag === 'link' || !commonHtmlAttrs.has(name))
-			)
-			|| itemAttrs.has(name) && !parentNode?.hasAttr('itemscope')
-		) {
-			LINT: {
+			const {
+					lastChild,
+					type,
+					name,
+					tag,
+					parentNode,
+					firstChild,
+				} = this,
+				simple = !lastChild.childNodes.some(({type: t}) => complexTypes.has(t)),
+				value = this.getValue(),
+				{length} = this.toString(),
+				attrs = extAttrs[tag],
+				attrs2 = htmlAttrs[tag];
+			let rule: LintError.Rule = 'illegal-attr';
+			const {lintConfig} = Parser,
+				{computeEditInfo} = lintConfig;
+			if (
+				!attrs?.has(name)
+				&& !attrs2?.has(name)
+				// 已知定义的扩展标签或不包含嵌入的HTML标签
+				&& (type === 'ext-attr' ? attrs || attrs2 : !/\{\{[^{]+\}\}/u.test(name))
+				&& (
+					// 不支持通用HTML属性的扩展标签
+					type === 'ext-attr' && !attrs2
+					// 或非通用HTML属性
+					|| !/^(?:xmlns:[\w:.-]+|data-(?!ooui|mw|parsoid)[^:_]*)$/u.test(name)
+					&& (tag === 'meta' || tag === 'link' || !commonHtmlAttrs.has(name))
+				)
+				|| itemAttrs.has(name) && !parentNode?.hasAttr('itemscope')
+			) {
 				const s = lintConfig.getSeverity(rule, 'unknown');
 				if (s) {
 					const e = generateForChild(firstChild, rect!, rule, 'illegal-attribute-name', s);
@@ -257,15 +252,11 @@ export abstract class AttributeToken extends Token {
 					}
 					return e;
 				}
-			}
-		} else if (name === 'style' && insecureStyle.test(value)) {
-			LINT: {
+			} else if (name === 'style' && insecureStyle.test(value)) {
 				rule = 'insecure-style';
 				const s = lintConfig.getSeverity(rule);
 				return s && generateForChild(lastChild, rect!, rule, 'insecure-style', s);
-			}
-		} else if (name === 'tabindex' && value !== '0') {
-			LINT: {
+			} else if (name === 'tabindex' && value !== '0') {
 				const s = lintConfig.getSeverity(rule, 'tabindex');
 				if (s) {
 					const e = generateForChild(lastChild, rect!, rule, 'nonzero-tabindex', s);
@@ -277,31 +268,29 @@ export abstract class AttributeToken extends Token {
 					}
 					return e;
 				}
-			}
-		} else {
-			let valueIssue = (/^xmlns:[\w:.-]+$/u.test(name) || urlAttrs.has(name)) && evil.test(value)
-				|| simple
-				&& (
-					name === 'href'
-					|| type === 'ext-attr' && tag === 'img' && name === 'src'
-				)
-				&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
-					.test(value);
-			if (simple && !valueIssue && type !== 'ext-attr') {
-				const data = provideValues(tag, name),
-					v = value.toLowerCase();
-				if (data.length > 0 && data.every(n => n !== v)) {
-					valueIssue = true;
+			} else {
+				let valueIssue = (/^xmlns:[\w:.-]+$/u.test(name) || urlAttrs.has(name)) && evil.test(value)
+					|| simple
+					&& (
+						name === 'href'
+						|| type === 'ext-attr' && tag === 'img' && name === 'src'
+					)
+					&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
+						.test(value);
+				if (simple && !valueIssue && type !== 'ext-attr') {
+					const data = provideValues(tag, name),
+						v = value.toLowerCase();
+					if (data.length > 0 && data.every(n => n !== v)) {
+						valueIssue = true;
+					}
 				}
-			}
-			if (valueIssue) {
-				LINT: {
+				if (valueIssue) {
 					const s = lintConfig.getSeverity(rule, 'value');
 					return s && generateForChild(lastChild, rect!, rule, 'illegal-attribute-value', s);
 				}
 			}
+			return false;
 		}
-		return false;
 	}
 
 	/** @private */

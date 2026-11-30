@@ -103,17 +103,19 @@ export abstract class HtmlToken extends TagToken {
 
 	/** 是否是无效自封闭标签 */
 	#lint(): false | 0 | 1 | 2 {
-		const {name, closing, selfClosing} = this,
-			[, flexibleTags, voidTags] = this.getAttribute('config').html,
-			isVoid = voidTags.includes(name),
-			isFlexible = flexibleTags.includes(name),
-			isNormal = !isVoid && !isFlexible;
-		if (!(closing && (selfClosing || isVoid) || selfClosing && isNormal)) {
-			return false;
-		} else if (isVoid) {
-			return 2;
+		LINT: {
+			const {name, closing, selfClosing} = this,
+				[, flexibleTags, voidTags] = this.getAttribute('config').html,
+				isVoid = voidTags.includes(name),
+				isFlexible = flexibleTags.includes(name),
+				isNormal = !isVoid && !isFlexible;
+			if (!(closing && (selfClosing || isVoid) || selfClosing && isNormal)) {
+				return false;
+			} else if (isVoid) {
+				return 2;
+			}
+			return isFlexible ? 1 : 0;
 		}
-		return isFlexible ? 1 : 0;
 	}
 
 	/** @private */
