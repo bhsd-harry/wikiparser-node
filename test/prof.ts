@@ -23,11 +23,7 @@ const content = readFileSync('test/page.wiki', 'utf8'),
 
 			for (let i = 0; i < (Number(count) || 10); i++) {
 				const page: SimplePage = {content, ns: 0, pageid: 0, title: `Pass ${i}`};
-				if (
-					method !== 'lsp'
-				) {
-					await single(page, method);
-				}
+				await single(page, method);
 				console.log();
 			}
 
