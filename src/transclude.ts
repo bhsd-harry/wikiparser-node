@@ -366,16 +366,16 @@ export abstract class TranscludeToken extends Token {
 		if (this.modifier.includes('\0')) {
 			this.setAttribute('modifier', this.buildFromStr(this.modifier, BuildMethod.String));
 		}
+		const isTemplate = this.type === 'template';
+		if (isTemplate) {
+			this.#title = this.#getTitle();
+			this.setAttribute('name', this.#title.title);
+		}
 		super.afterBuild();
+
+		/* NOT FOR BROWSER */
+
 		if (this.isTemplate()) {
-			const isTemplate = this.type === 'template';
-			if (isTemplate) {
-				this.#title = this.#getTitle();
-				this.setAttribute('name', this.#title.title);
-			}
-
-			/* NOT FOR BROWSER */
-
 			/**
 			 * 当事件bubble到`parameter`时，将`oldKey`和`newKey`保存进AstEventData。
 			 * 当继续bubble到`template`时，处理并删除`oldKey`和`newKey`。

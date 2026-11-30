@@ -343,6 +343,7 @@ export class Token extends AstElement {
 			}
 		}
 		this.#built = true;
+		this.seal('name');
 	}
 
 	/** @private */

@@ -10,6 +10,7 @@ import type {ParamTagToken, FuncTagToken} from '../internal';
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants';
+import {Shadow} from '../util/debug';
 import {clone} from '../mixin/clone';
 
 /* NOT FOR BROWSER END */
@@ -212,13 +213,13 @@ export abstract class ParamLineToken extends Token {
 	setKey(key: string): void {
 		const {length, firstChild} = this;
 		if (length === 1) {
-			this.prepend(new AtomToken(
+			this.prepend(Shadow.run(() => new AtomToken(
 				key,
 				'param-line-key',
 				this.getAttribute('config'),
 				[],
 				firstChild.getAcceptable(),
-			));
+			)));
 			firstChild.type = 'param-line-value';
 		} else {
 			firstChild.replaceChildren(key);
@@ -235,13 +236,13 @@ export abstract class ParamLineToken extends Token {
 	setValue(value: string): void {
 		const {length, lastChild} = this;
 		if (length === 1) {
-			this.insertAt(new AtomToken(
+			this.insertAt(Shadow.run(() => new AtomToken(
 				value,
 				'param-line-value',
 				this.getAttribute('config'),
 				[],
 				lastChild.getAcceptable(),
-			));
+			)));
 		} else {
 			lastChild.replaceChildren(value);
 		}

@@ -114,11 +114,6 @@ export abstract class AstElement extends AstNode {
 		return this.querySelectorAll('template,magic-word#invoke');
 	}
 
-	constructor() {
-		super();
-		this.seal('name');
-	}
-
 	/* NOT FOR BROWSER END */
 
 	/** @private */
