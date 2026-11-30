@@ -190,7 +190,7 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const {childNodes} = this;
 			if (childNodes.length === 3) {
 				const [from, variant, to] = childNodes;

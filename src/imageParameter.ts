@@ -379,7 +379,7 @@ export abstract class ImageParameterToken extends Token {
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* PRINT ONLY */
 
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return (this.name === 'invalid') as TokenAttribute<T>;
 		}
 
@@ -505,7 +505,7 @@ export abstract class ImageParameterToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			return this.#syntax
 				? `<span class="wpb-image-parameter${this.name === 'invalid' ? ' wpb-invalid' : ''}">${
 					this.#syntax.replace(

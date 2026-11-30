@@ -135,7 +135,7 @@ export abstract class TagPairToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const [opening, closing] = this.#tags;
 			return super.print(
 				this.#selfClosing

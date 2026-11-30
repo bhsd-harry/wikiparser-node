@@ -39,7 +39,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 
 	/** whether to contain `;` / 是否包含`;` */
 	get dt(): boolean {
-		PRINT: return this.innerText.includes(';');
+		LSP: return this.innerText.includes(';');
 	}
 
 	/**
@@ -49,7 +49,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	 * @since v1.16.5
 	 */
 	get indent(): number {
-		PRINT: return this.innerText.split(':').length - 1;
+		LSP: return this.innerText.split(':').length - 1;
 	}
 
 	/* PRINT ONLY END */
@@ -90,7 +90,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	 * @throws `Error` if the token has no parent node
 	 */
 	getRange(): ListRangeToken {
-		PRINT: {
+		LSP: {
 			const {parentNode} = this;
 			if (!parentNode) {
 				throw new Error('There is no parent node!');

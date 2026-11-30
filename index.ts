@@ -593,7 +593,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 
 				/* PRINT ONLY */
 
-				PRINT: if (maxStage > MAX_STAGE) {
+				LSP: if (maxStage > MAX_STAGE) {
 					token.buildLists();
 				}
 
@@ -692,7 +692,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 	 * @todo Use an object parameter instead of multiple parameters
 	 */
 	print(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
-		PRINT: {
+		LSP: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
 			return Shadow.internal(
 				() => this.parse(wikitext, include, undefined, config, page).print(),

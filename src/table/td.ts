@@ -345,7 +345,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const [syntax, attr, inner] = this.childNodes;
 			return `<span class="wpb-td">${syntax.print()}${attr.print()}${this.#innerSyntax}${inner.print()}</span>`;
 		}

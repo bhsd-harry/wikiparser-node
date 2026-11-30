@@ -354,7 +354,7 @@ export abstract class LinkBaseToken extends Token {
 
 	/** @private */
 	override print(opt?: Pick<PrintOpt, 'class'>): string {
-		PRINT: return super.print(
+		LSP: return super.print(
 			this.#bracket
 				? {pre: '[[', post: ']]', sep: this.#delimiter}
 				: {sep: this.#delimiter, class: this.type + (opt?.class ? ` wpb-${opt.class}` : '')},

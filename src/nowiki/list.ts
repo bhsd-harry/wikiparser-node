@@ -38,7 +38,7 @@ export abstract class ListToken extends ListBaseToken {
 
 				/* PRINT ONLY */
 
-				PRINT: if (nextSibling?.is('list-range')) {
+				LSP: if (nextSibling?.is('list-range')) {
 					nextSibling = nextSibling.firstChild;
 				}
 

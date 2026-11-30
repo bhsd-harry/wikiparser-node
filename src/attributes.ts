@@ -458,7 +458,7 @@ export abstract class AttributesToken extends Token {
 
 		/* NOT FOR BROWSER END */
 
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;
 		}
 		return super.getAttribute(key);
@@ -466,7 +466,7 @@ export abstract class AttributesToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return this.toString()
+		LSP: return this.toString()
 			? `<span class="wpb-${this.type}${this.#lint() ? ' wpb-invalid' : ''}">${
 				this.childNodes.map(child => child.print(
 					child instanceof AtomToken ? {class: child.toString().trim() && 'attr-dirty'} : undefined,

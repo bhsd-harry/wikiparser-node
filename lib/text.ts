@@ -511,7 +511,7 @@ export class AstText extends AstNode {
 
 	/** @private */
 	print(): string {
-		PRINT: return escape(this.data);
+		LSP: return escape(this.data);
 	}
 
 	/* NOT FOR BROWSER */

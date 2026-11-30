@@ -132,12 +132,12 @@ export abstract class TranslateToken extends TagPairToken implements Omit<
 
 	/** 是否有nowrap属性 */
 	#isNowrap(): boolean {
-		PRINT: return this.firstChild.toString() === ' nowrap';
+		LSP: return this.firstChild.toString() === ' nowrap';
 	}
 
 	/** @private */
 	override print(): string {
-		PRINT: return `<span class="wpb-ext">&lt;translate${
+		LSP: return `<span class="wpb-ext">&lt;translate${
 			this.#isNowrap()
 				? '<span class="wpb-ext-attrs"> <span class="wpb-ext-attr">'
 				+ '<span class="wpb-attr-key">nowrap</span>'
