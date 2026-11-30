@@ -338,9 +338,12 @@ export class Token extends AstElement {
 	/** @private */
 	afterBuild(): void {
 		if (this.type === 'root') {
+			const {viewOnly} = Parser;
+			Parser.viewOnly = true;
 			for (const token of this.#accum) {
 				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
+			Parser.viewOnly = viewOnly;
 		}
 		this.#built = true;
 		this.seal('name');
