@@ -269,14 +269,12 @@ export abstract class TranscludeToken extends Token {
 		if (this.modifier.includes('\0')) {
 			this.setAttribute('modifier', this.buildFromStr(this.modifier, BuildMethod.String));
 		}
-		super.afterBuild();
-		if (this.isTemplate()) {
-			const isTemplate = this.type === 'template';
-			if (isTemplate) {
-				this.#title = this.#getTitle();
-				this.setAttribute('name', this.#title.title);
-			}
+		const isTemplate = this.type === 'template';
+		if (isTemplate) {
+			this.#title = this.#getTitle();
+			this.setAttribute('name', this.#title.title);
 		}
+		super.afterBuild();
 	}
 
 	/** @private */
