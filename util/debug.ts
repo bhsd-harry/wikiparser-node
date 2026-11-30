@@ -111,6 +111,7 @@ export const setChildNodes = (
 		const delta = inserted.length - deleteCount,
 			{length} = nodes;
 		if (delta > 0) {
+			nodes.length += delta;
 			for (let i = length - 1; i >= position + deleteCount; i--) {
 				nodes[i + delta] = nodes[i]!;
 			}
