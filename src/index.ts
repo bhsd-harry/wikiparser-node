@@ -253,7 +253,7 @@ export class Token extends AstElement {
 	/** 解析重定向 */
 	#parseRedirect(): boolean {
 		const {parseRedirect}: typeof RedirectParser = require('../parser/redirect');
-		const wikitext = this.firstChild!.toString(),
+		const wikitext = (this.firstChild as AstText).data,
 			parsed = parseRedirect(wikitext, this.#config, this.#accum);
 		if (parsed !== false) {
 			this.setText(parsed);
@@ -267,13 +267,14 @@ export class Token extends AstElement {
 	 */
 	#parseCommentAndExt(includeOnly: boolean): void {
 		const {parseCommentAndExt}: typeof CommentAndExtParser = require('../parser/commentAndExt');
-		this.setText(parseCommentAndExt(this.firstChild!.toString(), this.#config, this.#accum, includeOnly));
+		this.setText(parseCommentAndExt((this.firstChild as AstText).data, this.#config, this.#accum, includeOnly));
 	}
 
 	/** 解析花括号 */
 	#parseBraces(): void {
 		const {parseBraces}: typeof BracesParser = require('../parser/braces');
-		const str = this.type === 'root' ? this.firstChild!.toString() : `\0${this.firstChild!.toString()}`,
+		const {data} = this.firstChild as AstText,
+			str = this.type === 'root' ? data : `\0${data}`,
 			parsed = parseBraces(str, this.#config, this.#accum);
 		this.setText(this.type === 'root' ? parsed : parsed.slice(1));
 	}
@@ -284,7 +285,7 @@ export class Token extends AstElement {
 			return;
 		}
 		const {parseHtml}: typeof HtmlParser = require('../parser/html');
-		this.setText(parseHtml(this.firstChild!.toString(), this.#config, this.#accum));
+		this.setText(parseHtml((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
 	/** 解析表格 */
@@ -312,7 +313,7 @@ export class Token extends AstElement {
 	 */
 	#parseLinks(tidy?: boolean): void {
 		const {parseLinks}: typeof LinksParser = require('../parser/links');
-		this.setText(parseLinks(this.firstChild!.toString(), this.#config, this.#accum, this.pageName, tidy));
+		this.setText(parseLinks((this.firstChild as AstText).data, this.#config, this.#accum, this.pageName, tidy));
 	}
 
 	/**
@@ -321,7 +322,7 @@ export class Token extends AstElement {
 	 */
 	#parseQuotes(tidy?: boolean): void {
 		const {parseQuotes}: typeof QuotesParser = require('../parser/quotes');
-		const lines = this.firstChild!.toString().split('\n');
+		const lines = (this.firstChild as AstText).data.split('\n');
 		for (let i = 0; i < lines.length; i++) {
 			lines[i] = parseQuotes(lines[i]!, this.#config, this.#accum, tidy);
 		}
@@ -331,13 +332,13 @@ export class Token extends AstElement {
 	/** 解析外部链接 */
 	#parseExternalLinks(): void {
 		const {parseExternalLinks}: typeof ExternalLinksParser = require('../parser/externalLinks');
-		this.setText(parseExternalLinks(this.firstChild!.toString(), this.#config, this.#accum));
+		this.setText(parseExternalLinks((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
 	/** 解析自由外链 */
 	#parseMagicLinks(): void {
 		const {parseMagicLinks}: typeof MagicLinksParser = require('../parser/magicLinks');
-		this.setText(parseMagicLinks(this.firstChild!.toString(), this.#config, this.#accum));
+		this.setText(parseMagicLinks((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
 	/** 解析列表 */
@@ -347,7 +348,7 @@ export class Token extends AstElement {
 		}
 		const {parseList}: typeof ListParser = require('../parser/list');
 		const {firstChild, type, name} = this,
-			lines = firstChild!.toString().split('\n'),
+			lines = (firstChild as AstText).data.split('\n'),
 			state = {lastPrefix: ''};
 		let i = type === 'root' || type === 'ext-inner' && isIsolated(name) ? 0 : 1;
 		for (; i < lines.length; i++) {
@@ -360,7 +361,7 @@ export class Token extends AstElement {
 	#parseConverter(): void {
 		if (this.#config.variants.length > 0) {
 			const {parseConverter}: typeof ConverterParser = require('../parser/converter');
-			this.setText(parseConverter(this.firstChild!.toString(), this.#config, this.#accum));
+			this.setText(parseConverter((this.firstChild as AstText).data, this.#config, this.#accum));
 		}
 	}
 
