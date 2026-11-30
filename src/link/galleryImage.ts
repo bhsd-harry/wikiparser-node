@@ -100,7 +100,7 @@ export abstract class GalleryImageToken extends FileToken {
 
 	/** @private */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;
 		}
 		return super.getAttribute(key);

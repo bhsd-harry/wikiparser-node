@@ -118,7 +118,7 @@ export abstract class ArgToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({pre: '{{{', post: '}}}', sep: '|'});
+		LSP: return super.print({pre: '{{{', post: '}}}', sep: '|'});
 	}
 
 	/** @private */

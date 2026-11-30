@@ -135,6 +135,6 @@ export abstract class ConverterFlagsToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({sep: ';'});
+		LSP: return super.print({sep: ';'});
 	}
 }

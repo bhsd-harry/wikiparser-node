@@ -122,7 +122,7 @@ export abstract class ImagemapLinkToken extends SingleLineToken {
 
 	/** @private */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return !this.#getShape() as TokenAttribute<T>;
 		}
 		return super.getAttribute(key);

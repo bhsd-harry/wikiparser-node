@@ -81,7 +81,7 @@ export abstract class HeadingToken extends Token {
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* PRINT ONLY */
 
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return Boolean(this.#lint()) as TokenAttribute<T>;
 		}
 
@@ -219,7 +219,7 @@ export abstract class HeadingToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const equals = this.#getEquals();
 			return super.print({pre: equals, sep: equals});
 		}

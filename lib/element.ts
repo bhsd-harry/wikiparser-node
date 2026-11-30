@@ -215,7 +215,7 @@ export abstract class AstElement extends AstNode {
 
 	/** @private */
 	print(opt: PrintOpt = {}): string {
-		PRINT: {
+		LSP: {
 			const cl = opt.class;
 			return this.toString()
 				? (
