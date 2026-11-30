@@ -86,7 +86,7 @@ export abstract class ExtLinkToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print(
+		LSP: return super.print(
 			this.length === 1 ? {pre: '[', post: `${this.#space}]`} : {pre: '[', sep: this.#space, post: ']'},
 		);
 	}

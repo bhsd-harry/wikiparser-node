@@ -252,7 +252,7 @@ export abstract class AttributeToken extends Token {
 		) {
 			/* PRINT ONLY */
 
-			PRINT: if (start === undefined) {
+			LSP: if (start === undefined) {
 				return 2;
 			}
 
@@ -271,7 +271,7 @@ export abstract class AttributeToken extends Token {
 		} else if (name === 'style' && insecureStyle.test(value)) {
 			/* PRINT ONLY */
 
-			PRINT: if (start === undefined) {
+			LSP: if (start === undefined) {
 				return 1;
 			}
 
@@ -285,7 +285,7 @@ export abstract class AttributeToken extends Token {
 		} else if (name === 'tabindex' && value !== '0') {
 			/* PRINT ONLY */
 
-			PRINT: if (start === undefined) {
+			LSP: if (start === undefined) {
 				return 2;
 			}
 
@@ -323,7 +323,7 @@ export abstract class AttributeToken extends Token {
 			if (valueIssue) {
 				/* PRINT ONLY */
 
-				PRINT: if (start === undefined) {
+				LSP: if (start === undefined) {
 					return 2;
 				}
 
@@ -389,7 +389,7 @@ export abstract class AttributeToken extends Token {
 
 	/** @private */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		PRINT: if (key === 'invalid') {
+		LSP: if (key === 'invalid') {
 			return Boolean(this.#lint()) as TokenAttribute<T>;
 		}
 		return super.getAttribute(key);
@@ -397,7 +397,7 @@ export abstract class AttributeToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const [quoteStart = '', quoteEnd = ''] = this.#quotes;
 			return this.#equal ? super.print({sep: escape(this.#equal) + quoteStart, post: quoteEnd}) : super.print();
 		}

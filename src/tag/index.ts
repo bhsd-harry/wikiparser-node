@@ -171,7 +171,7 @@ export abstract class TagToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({
+		LSP: return super.print({
 			pre: `&lt;${this.#closing ? '/' : ''}${this.#tag}`,
 			post: `${this.selfClosing ? '/' : ''}&gt;`,
 		});

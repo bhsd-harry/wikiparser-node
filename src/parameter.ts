@@ -174,7 +174,7 @@ export abstract class ParameterToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({sep: this.anon ? '' : '='});
+		LSP: return super.print({sep: this.anon ? '' : '='});
 	}
 
 	/** @private */

@@ -280,7 +280,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 
 			/* PRINT ONLY */
 
-			PRINT: if (maxStage > MAX_STAGE) {
+			LSP: if (maxStage > MAX_STAGE) {
 				token.buildLists();
 			}
 
@@ -314,7 +314,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 
 	/** @implements */
 	print(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
-		PRINT: {
+		LSP: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
 			return Shadow.internal(
 				() => this.parse(wikitext, include, undefined, config, page).print(),
@@ -328,7 +328,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 		site,
 		url = site,
 	) {
-		PRINT: return this.getConfig(await getConfigFromApi(
+		LSP: return this.getConfig(await getConfigFromApi(
 			minConfig,
 			await executeCodeMirrorInIframe(url),
 			url,

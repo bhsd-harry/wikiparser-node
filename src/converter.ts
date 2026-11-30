@@ -74,7 +74,7 @@ export abstract class ConverterToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: {
+		LSP: {
 			const [flags, ...rules] = this.childNodes;
 			return `<span class="wpb-converter">-{${flags.print()}${
 				flags.length > 0 ? '|' : ''

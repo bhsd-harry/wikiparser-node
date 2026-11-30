@@ -48,6 +48,6 @@ export abstract class MultiLineToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({sep: '\n'});
+		LSP: return super.print({sep: '\n'});
 	}
 }

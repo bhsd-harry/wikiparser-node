@@ -297,7 +297,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @private */
 	removeInternal(): number | undefined {
-		PRINT: {
+		LSP: {
 			const {parentNode} = this,
 				i = parentNode?.childNodes.indexOf(this as AstNode as AstNodes);
 			parentNode?.removeAt(i!);

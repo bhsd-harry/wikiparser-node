@@ -80,6 +80,6 @@ export abstract class RedirectToken extends Token {
 
 	/** @private */
 	override print(): string {
-		PRINT: return super.print({pre: this.#pre, post: this.#post});
+		LSP: return super.print({pre: this.#pre, post: this.#post});
 	}
 }
