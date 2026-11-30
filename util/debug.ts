@@ -106,27 +106,9 @@ export const setChildNodes = (
 	if (nodes.length === deleteCount) {
 		removed = nodes;
 		nodes = inserted;
-	} else if (inserted.length < 8190) {
-		removed =
-			nodes.splice(position, deleteCount, ...inserted);
 	} else {
-		removed = nodes.slice(position, position + deleteCount);
-		const delta = inserted.length - deleteCount,
-			{length} = nodes;
-		if (delta > 0) {
-			nodes.length += delta;
-			for (let i = length - 1; i >= position + deleteCount; i--) {
-				nodes[i + delta] = nodes[i]!;
-			}
-		} else if (delta < 0) {
-			for (let i = position + deleteCount; i < length; i++) {
-				nodes[i + delta] = nodes[i]!;
-			}
-			nodes.length += delta;
-		}
-		for (let i = 0; i < inserted.length; i++) {
-			nodes[position + i] = inserted[i]!;
-		}
+		removed =
+			nodes.splice(position, deleteCount, ...inserted); // 不会发生stack overflow
 	}
 	for (let i = 0; i < inserted.length; i++) {
 		const node = inserted[i]!;
