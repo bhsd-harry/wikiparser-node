@@ -639,7 +639,7 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 				proc = 'parsing';
 			if (restored === wikitext) {
 				const entities = {lt: '<', gt: '>', amp: '&'};
-				restored = root.print().replace(
+				restored = root.print().replaceAll(
 					/<[^<]+?>|&([lg]t|amp);/gu,
 					(_, s?: keyof typeof entities) => s ? entities[s] : '',
 				);

@@ -123,8 +123,8 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 		return this.childNodes.map(
 			child => child.type === 'text'
 				? child.data
-				: child.innerText!.replace(/[\t\r ]/gu, c => entities[c as '\t' | '\r' | ' ']),
-		).join('').trim().replace(/\n+/gu, ' ');
+				: child.innerText!.replaceAll(/[\t\r ]/gu, c => entities[c as '\t' | '\r' | ' ']),
+		).join('').trim().replaceAll(/\n+/gu, ' ');
 	}
 
 	/* NOT FOR BROWSER ONLY END */

@@ -100,9 +100,9 @@ export const setChildNodes = (
 	position: number,
 	deleteCount: number,
 	inserted: AstNodes[] = [],
-): AstNodes[] => {
-	let nodes = parent.getChildNodes(),
-		removed: AstNodes[];
+): void => {
+	let nodes = parent.getChildNodes();
+	let removed: AstNodes[];
 	if (nodes.length === deleteCount) {
 		removed = nodes;
 		nodes = inserted;
@@ -142,10 +142,6 @@ export const setChildNodes = (
 			node.setAttribute('parentNode', undefined);
 		}
 	}
-
-	/* NOT FOR BROWSER END */
-
-	return removed;
 };
 
 /**

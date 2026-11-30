@@ -143,7 +143,7 @@ export class Title {
 					fragment = rawurldecode(fragment);
 				} catch /* c8 ignore next */ {}
 			}
-			this.#fragment = decodeHtml(fragment).replace(/[_ ]+/gu, ' ').trimEnd()
+			this.#fragment = decodeHtml(fragment).replaceAll(/[_ ]+/gu, ' ').trimEnd()
 				.replaceAll(' ', '_');
 		}
 	}
@@ -535,7 +535,7 @@ export class Title {
 	/** @private */
 	getTitleAttr(): string {
 		return this.title.replace(/^Media:/u, '')
-			.replace(/["_]/gu, p => p === '"' ? '&quot;' : ' ');
+			.replaceAll(/["_]/gu, p => p === '"' ? '&quot;' : ' ');
 	}
 }
 

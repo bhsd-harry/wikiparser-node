@@ -206,7 +206,7 @@ export const normalizeSpace = (token: AstNodes | undefined): void => {
 	if (token) {
 		for (const child of token.childNodes) {
 			if (child.type === 'text' && child.data.includes('\n')) {
-				child.replaceData(child.data.replace(/\n+/gu, ' '));
+				child.replaceData(child.data.replaceAll(/\n+/gu, ' '));
 			}
 		}
 	}
@@ -224,7 +224,7 @@ const replaceAttrEntities = replaceEntities(/[<>"]/gu);
  */
 export const sanitizeAttr = (attr: string, id?: boolean): string =>
 	// eslint-disable-next-line unicorn/no-unsafe-string-replacement
-	replaceAttrEntities(attr.replace(/\s+|&#10;/gu, id ? '_' : ' '));
+	replaceAttrEntities(attr.replaceAll(/\s+|&#10;/gu, id ? '_' : ' '));
 
 /** escape HTML entities in heading id */
 export const sanitizeId = replaceEntities(/["<>&]/gu);
@@ -235,7 +235,7 @@ export const sanitizeId = replaceEntities(/["<>&]/gu);
  */
 export const sanitizeAlt = (str: string | undefined): string | undefined =>
 	str && safePatternReplace(str, /<\/?[a-z]/gu, '>', () => '').trim()
-		.replace(/\s+|"/gu, m => m === '"' ? '&quot;' : ' ');
+		.replaceAll(/\s+|"/gu, m => m === '"' ? '&quot;' : ' ');
 
 /** escape newline */
 export const newline = factory(/\n/gu, '&#10;');
