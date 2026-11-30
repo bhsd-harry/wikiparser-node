@@ -210,11 +210,11 @@ void describe('Performance test', () => {
 	});
 	it('simple list', () => {
 		const content = '*\n'.repeat(N);
-		basic(content, 'list', N * 3);
+		basic(content, 'list', N * 2);
 	});
 	it('definition list', () => {
 		const content = ';a:b\n'.repeat(N);
-		basic(content, 'list', N * 5);
+		basic(content, 'list', N * 4);
 	});
 	it('language conversion', () => {
 		const content = '-{}-'.repeat(N);
