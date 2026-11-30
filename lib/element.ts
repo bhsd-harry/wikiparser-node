@@ -51,7 +51,11 @@ export abstract class AstElement extends AstNode {
 	 */
 	@readOnly()
 	removeAt(i: number): AstNodes {
-		LSP: return setChildNodes(this as AstElement as Token, i, 1)[0]!;
+		LSP: {
+			const child = this.childNodes.at(i)!;
+			setChildNodes(this as AstElement as Token, i, 1);
+			return child;
+		}
 	}
 
 	/**

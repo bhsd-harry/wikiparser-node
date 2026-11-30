@@ -124,7 +124,6 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 		}
 	}
 
-
 	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */

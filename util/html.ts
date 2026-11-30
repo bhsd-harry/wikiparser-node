@@ -189,7 +189,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt: Htm
 export const getId = (tokens: Token | string): string => {
 	const content = typeof tokens === 'string' ? tokens : tokens.toHtmlInternal({nocc: true}),
 		id = decodeHtml(sanitizeAlt(content.replaceAll('_', ' '))!)
-			.replace(/[\s_]+/gu, '_');
+			.replaceAll(/[\s_]+/gu, '_');
 	return id.endsWith('_') ? id.slice(0, -1) : id;
 };
 

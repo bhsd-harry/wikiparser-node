@@ -339,7 +339,6 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 
 			return token;
 		});
-
 		return root;
 	},
 
