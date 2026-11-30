@@ -277,9 +277,15 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 			token.type = 'root';
 			token.pageName = page;
 			token.parse(maxStage, include);
+
+			/* PRINT ONLY */
+
 			PRINT: if (maxStage > MAX_STAGE) {
 				token.buildLists();
 			}
+
+			/* PRINT ONLY END */
+
 			return token;
 		});
 		return root;

@@ -23,9 +23,15 @@ export abstract class ListToken extends ListBaseToken {
 				{innerText} = this;
 			if (s && innerText === '#') {
 				let {nextSibling} = this;
+
+				/* PRINT ONLY */
+
 				PRINT: if (nextSibling?.is('list-range')) {
 					nextSibling = nextSibling.firstChild;
 				}
+
+				/* PRINT ONLY END */
+
 				if (nextSibling?.type === 'text' && linkTypes.has(nextSibling.nextSibling?.type)) {
 					// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 					/^redirect[^\S\n]*(?::[^\S\n]*)?$/iu;

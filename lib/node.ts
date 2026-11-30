@@ -293,6 +293,8 @@ export abstract class AstNode implements AstNodeBase {
 		LINT: return splitLines(String(this));
 	}
 
+	/* PRINT ONLY */
+
 	/** @private */
 	removeInternal(): number | undefined {
 		PRINT: {
@@ -302,8 +304,6 @@ export abstract class AstNode implements AstNodeBase {
 			return i;
 		}
 	}
-
-	/* PRINT ONLY */
 
 	/** @private */
 	seal(key: string, permanent?: boolean): void {

@@ -591,6 +591,8 @@ export class Token extends AstElement {
 			);
 	}
 
+	/* PRINT ONLY */
+
 	/**
 	 * 构建列表
 	 * @param recursive 是否递归
