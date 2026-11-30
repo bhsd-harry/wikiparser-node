@@ -104,6 +104,8 @@ export const setChildNodes = (
 	let nodes = parent.getChildNodes();
 	if (nodes.length === deleteCount) {
 		nodes = inserted;
+	} else if (inserted.length < 8190) {
+		nodes.splice(position, deleteCount, ...inserted);
 	} else {
 		const delta = inserted.length - deleteCount,
 			{length} = nodes;
