@@ -164,13 +164,14 @@ export class Token extends AstElement {
 	 */
 	#parseCommentAndExt(includeOnly: boolean): void {
 		const {parseCommentAndExt}: typeof CommentAndExtParser = require('../parser/commentAndExt');
-		this.setText(parseCommentAndExt(this.firstChild!.toString(), this.#config, this.#accum, includeOnly));
+		this.setText(parseCommentAndExt((this.firstChild as AstText).data, this.#config, this.#accum, includeOnly));
 	}
 
 	/** 解析花括号 */
 	#parseBraces(): void {
 		const {parseBraces}: typeof BracesParser = require('../parser/braces');
-		const str = this.type === 'root' ? this.firstChild!.toString() : `\0${this.firstChild!.toString()}`,
+		const {data} = this.firstChild as AstText,
+			str = this.type === 'root' ? data : `\0${data}`,
 			parsed = parseBraces(str, this.#config, this.#accum);
 		this.setText(this.type === 'root' ? parsed : parsed.slice(1));
 	}
