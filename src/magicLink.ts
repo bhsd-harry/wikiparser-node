@@ -80,19 +80,21 @@ export abstract class MagicLinkToken extends Token {
 
 	/** 判定无效的ISBN */
 	#lint(): boolean {
-		if (this.type === 'magic-link') {
-			const {link} = this;
-			if (link.startsWith('ISBN')) {
-				const digits = [...link.slice(5)].map(s => s === 'X' ? 10 : Number(s));
-				return digits.length === 10
-					? digits.reduce((sum, d, i) => sum + d * (10 - i), 0) % 11 !== 0
-					: digits.length === 13 && (
-						digits[12] === 10
-						|| digits.reduce((sum, d, i) => sum + d * (i % 2 ? 3 : 1), 0) % 10 !== 0
-					);
+		LINT: {
+			if (this.type === 'magic-link') {
+				const {link} = this;
+				if (link.startsWith('ISBN')) {
+					const digits = [...link.slice(5)].map(s => s === 'X' ? 10 : Number(s));
+					return digits.length === 10
+						? digits.reduce((sum, d, i) => sum + d * (10 - i), 0) % 11 !== 0
+						: digits.length === 13 && (
+							digits[12] === 10
+							|| digits.reduce((sum, d, i) => sum + d * (i % 2 ? 3 : 1), 0) % 10 !== 0
+						);
+				}
 			}
+			return false;
 		}
-		return false;
 	}
 
 	/** @private */

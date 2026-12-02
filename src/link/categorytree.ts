@@ -59,9 +59,11 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 
 	/** 无效的分类名 */
 	#lint(): boolean {
-		const {link} = this;
-		return !link.valid
-			|| link.ns !== 14;
+		LINT: {
+			const {link} = this;
+			return !link.valid
+				|| link.ns !== 14;
+		}
 	}
 
 	/** @private */

@@ -317,9 +317,9 @@ export abstract class TranscludeToken extends Token {
 			case 'padding':
 				return this.modifier.length + 2 as TokenAttribute<T>;
 			case 'title':
-				return this.#title as TokenAttribute<T>;
+				LSP: return this.#title as TokenAttribute<T>;
 			case 'colon':
-				return this.#colon as TokenAttribute<T>;
+				LSP: return this.#colon as TokenAttribute<T>;
 
 				/* PRINT ONLY */
 
@@ -493,55 +493,59 @@ export abstract class TranscludeToken extends Token {
 	 * @throws `Error` if not a supported magic word
 	 */
 	getPossibleValues(): Token[] {
-		const {type, name, childNodes, length: l} = this;
-		if (type === 'template') {
-			throw new Error('TranscludeToken.getPossibleValues method is only for specific magic words!');
-		}
-		let start: number | undefined,
-			queue: Token[] | undefined;
-		switch (name) {
-			case 'if':
-			case 'ifexist':
-			case 'ifexpr':
-				start = 2;
-				break;
-			case 'ifeq':
-				start = 3;
-				break;
-			case 'iferror':
-				start = l > 3 ? 2 : 1;
-				break;
-			case 'switch': {
-				const parameters = childNodes.slice(2) as ParameterToken[],
-					last = parameters[parameters.length - 1];
-				queue = [
-					...parameters.filter(({anon}) => !anon),
-					...last?.anon ? [last] : [],
-				].map(({lastChild}) => lastChild);
-				break;
-			}
-			default:
+		LINT: {
+			const {type, name, childNodes, length: l} = this;
+			if (type === 'template') {
 				throw new Error('TranscludeToken.getPossibleValues method is only for specific magic words!');
-		}
-		queue ??= (childNodes.slice(start, start! + 2) as ParameterToken[]).map(({lastChild}) => lastChild);
-		for (let i = 0; i < queue.length;) {
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-			const {length, 0: first} = queue[i]!.childNodes.filter(child => child.text().trim()) as AstNodes[];
-			if (length === 0) {
-				queue.splice(i, 1);
-			} else if (length > 1 || !first!.is('magic-word')) {
-				i++;
-			} else {
-				try {
-					const possibleValues = first.getPossibleValues();
-					queue = [...queue.slice(0, i), ...possibleValues, ...queue.slice(i + 1)];
-					i += possibleValues.length;
-				} catch {
+			}
+			let start: number | undefined,
+				queue: Token[] | undefined;
+			switch (name) {
+				case 'if':
+				case 'ifexist':
+				case 'ifexpr':
+					start = 2;
+					break;
+				case 'ifeq':
+					start = 3;
+					break;
+				case 'iferror':
+					start = l > 3 ? 2 : 1;
+					break;
+				case 'switch': {
+					const parameters = childNodes.slice(2) as ParameterToken[],
+						last = parameters[parameters.length - 1];
+					queue = [
+						...parameters.filter(({anon}) => !anon),
+						...last?.anon ? [last] : [],
+					].map(({lastChild}) => lastChild);
+					break;
+				}
+				default:
+					throw new Error(
+						'TranscludeToken.getPossibleValues method is only for specific magic words!',
+					);
+			}
+			queue ??= (childNodes.slice(start, start! + 2) as ParameterToken[]).map(({lastChild}) => lastChild);
+			for (let i = 0; i < queue.length;) {
+				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+				const {length, 0: first} = queue[i]!.childNodes.filter(child => child.text().trim()) as AstNodes[];
+				if (length === 0) {
+					queue.splice(i, 1);
+				} else if (length > 1 || !first!.is('magic-word')) {
 					i++;
+				} else {
+					try {
+						const possibleValues = first.getPossibleValues();
+						queue = [...queue.slice(0, i), ...possibleValues, ...queue.slice(i + 1)];
+						i += possibleValues.length;
+					} catch {
+						i++;
+					}
 				}
 			}
+			return queue;
 		}
-		return queue;
 	}
 
 	/** @private */
