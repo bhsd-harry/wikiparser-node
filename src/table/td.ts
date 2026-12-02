@@ -82,7 +82,6 @@ export abstract class TdToken extends TableBaseToken {
 			attr = '';
 		}
 		super(
-			/^(?:\n[^\S\n]*(?:[|!]|\|\+|\{\{\s*!\s*\}\}\+?)|(?:\||\{\{\s*!\s*\}\}){2}|!!|\{\{\s*!!\s*\}\})$/u,
 			syntax,
 			'td',
 			attr,
