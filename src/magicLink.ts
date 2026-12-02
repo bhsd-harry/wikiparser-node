@@ -183,7 +183,6 @@ export abstract class MagicLinkToken extends Token {
 						: `https://www.ncbi.nlm.nih.gov/pubmed/${link.slice(5)}?dopt=Abstract`,
 				);
 		}
-		this.lspError('MagicLinkToken.getUrl');
 	}
 
 	/* PRINT ONLY */

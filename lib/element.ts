@@ -56,7 +56,6 @@ export abstract class AstElement extends AstNode {
 			setChildNodes(this as AstElement as Token, i, 1);
 			return child;
 		}
-		this.lspError('AstElement.removeAt');
 	}
 
 	/**
@@ -174,7 +173,6 @@ export abstract class AstElement extends AstNode {
 			}
 			return {offsetNode: self as AstText, offset: index - start};
 		}
-		this.lspError('AstElement.caretPositionFromIndex');
 	}
 
 	/**
@@ -188,7 +186,6 @@ export abstract class AstElement extends AstNode {
 			const node = this.caretPositionFromIndex(index)?.offsetNode;
 			return node?.type === 'text' ? node.parentNode : node;
 		}
-		this.lspError('AstElement.elementFromIndex');
 	}
 
 	/**
@@ -200,7 +197,6 @@ export abstract class AstElement extends AstNode {
 	 */
 	elementFromPoint(x: number, y: number): Token | undefined {
 		LSP: return this.elementFromIndex(this.indexFromPos(y, x));
-		this.lspError('AstElement.elementFromPoint');
 	}
 
 	/** @private */

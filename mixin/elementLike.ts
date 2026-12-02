@@ -8,8 +8,6 @@ import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 declare type ElementConstructor = abstract new (...args: any[]) => {
 	readonly parentNode: Token | undefined;
 	readonly childNodes: readonly AstNodes[];
-
-	lspError(method: string): never;
 };
 
 export interface ElementLike {

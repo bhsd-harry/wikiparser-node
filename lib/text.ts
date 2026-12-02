@@ -377,7 +377,6 @@ export class AstText extends AstNode {
 			this.setAttribute('data', data.slice(0, offset));
 			return newText;
 		}
-		this.lspError('AstText.splitText');
 	}
 
 	/**

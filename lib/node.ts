@@ -266,7 +266,6 @@ export abstract class AstNode implements AstNodeBase {
 			...this.getDimension(),
 			...this.getRootNode().posFromIndex(this.getAbsoluteIndex())!,
 		};
-		this.lspError('AstNode.getBoundingClientRect');
 	}
 
 	/**
@@ -321,14 +320,5 @@ export abstract class AstNode implements AstNodeBase {
 				});
 			}
 		}
-	}
-
-	/* PRINT ONLY END */
-
-	/* BROWSER ONLY */
-
-	/** @private */
-	lspError(method: string): never { // eslint-disable-line @typescript-eslint/class-methods-use-this
-		throw new Error(`${method} method is only available in the LSP version!`);
 	}
 }

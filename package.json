@@ -52,7 +52,7 @@
 		"test": "npm run test:unit && npm run test:parser && npm run test:json && npm run test:es10",
 		"test:end": "pkill -x http-server",
 		"test:real": "node --enable-source-maps dist/test/real.js",
-		"size": "echo \"\n$(( $(gzip -c bundle/bundle-lsp.min.js | wc -c) / 1024 )) kB\""
+		"size": "mySize bundle/bundle-lsp.min.js && mySize bundle/bundle.min.js"
 	},
 	"c8": {
 		"excludeAfterRemap": true,
