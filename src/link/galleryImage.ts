@@ -73,9 +73,11 @@ export abstract class GalleryImageToken extends FileToken {
 
 	/** 判定无效的图片 */
 	#lint(): boolean {
-		const title = this.getAttribute('title');
-		return title.ns !== 6
-		;
+		LINT: {
+			const title = this.getAttribute('title');
+			return title.ns !== 6
+			;
+		}
 	}
 
 	/** @private */

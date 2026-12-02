@@ -50,7 +50,6 @@ export abstract class TableToken extends TrBaseToken {
 	 */
 	constructor(syntax?: string, attr?: string, config?: Config, accum?: Token[]) {
 		super(
-			/^(?:\{\||\{\{\{\s*!\s*\}\}|\{\{\s*\(!\s*\}\})$/u,
 			syntax,
 			'table',
 			attr,

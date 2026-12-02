@@ -33,10 +33,6 @@ export class AtomToken extends Token {
 		return this.#type;
 	}
 
-	override set type(value) {
-		this.#type = value;
-	}
-
 	/** @class */
 	constructor(
 		wikitext: string | undefined,
