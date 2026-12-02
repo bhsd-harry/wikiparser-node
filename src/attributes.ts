@@ -294,8 +294,10 @@ export abstract class AttributesToken extends Token {
 
 	/** 是否位于闭合标签内 */
 	#lint(): boolean {
-		const {parentNode} = this;
-		return parentNode?.type === 'html' && parentNode.closing && this.text().trim() !== '';
+		LINT: {
+			const {parentNode} = this;
+			return parentNode?.type === 'html' && parentNode.closing && this.text().trim() !== '';
+		}
 	}
 
 	/** @private */

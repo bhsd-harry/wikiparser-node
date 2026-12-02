@@ -75,8 +75,10 @@ export abstract class NowikiToken extends NowikiBaseToken {
 
 	/** 扩展标签内的无效内容 */
 	#lint(): boolean {
-		const {name, firstChild: {data}} = this;
-		return voidExt.has(name) && Boolean(data);
+		LINT: {
+			const {name, firstChild: {data}} = this;
+			return voidExt.has(name) && Boolean(data);
+		}
 	}
 
 	/** @private */

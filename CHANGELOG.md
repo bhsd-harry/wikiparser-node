@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## v2.2.2
 
-*2026-12-01*
+*2026-12-05*
 
 **Fixed**
 

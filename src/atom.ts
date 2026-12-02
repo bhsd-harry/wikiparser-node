@@ -39,18 +39,17 @@ export class AtomToken extends Token {
 		return this.#type;
 	}
 
-	override set type(value) {
-		/* NOT FOR BROWSER */
+	/* NOT FOR BROWSER */
 
+	override set type(value) {
 		/* c8 ignore next 3 */
 		if (!atomTypes.includes(value)) {
 			throw new RangeError(`${JSON.stringify(value)} is not a valid type for AtomToken!`);
 		}
-
-		/* NOT FOR BROWSER END */
-
 		this.#type = value;
 	}
+
+	/* NOT FOR BROWSER END */
 
 	/** @class */
 	constructor(

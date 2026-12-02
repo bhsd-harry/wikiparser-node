@@ -161,9 +161,11 @@ export abstract class HeadingToken extends Token {
 
 	/** 是否包含未成对的`=` */
 	#lint(): boolean | 1 {
-		const innerStr = this.firstChild.toString(),
-			unbalancedStart = innerStr.startsWith('=');
-		return unbalancedStart ? 1 : innerStr.endsWith('=');
+		LINT: {
+			const innerStr = this.firstChild.toString(),
+				unbalancedStart = innerStr.startsWith('=');
+			return unbalancedStart ? 1 : innerStr.endsWith('=');
+		}
 	}
 
 	/** @private */
