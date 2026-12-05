@@ -108,7 +108,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 						id
 					}"><span class="tocnumber">${tocNumbers.join('.')}</span> <span class="toctext">${
 						formalize(text, false).replaceAll(
-							/<(\/?)([a-z]\w*)\b.*?>/gu,
+							/<(\/?)([a-z]\w*)\b[^<>]*>/gu,
 							(_, slash: string, tag: string) => allowed.has(tag) ? `<${slash}${tag}>` : '',
 						).trim()
 					}</span></a>`;
