@@ -409,20 +409,28 @@ const append = (parent: HTMLElement, text: string | HTMLElement): void => {
 /**
  * 将span元素拆分为多个span元素，每个span元素都不包含换行符
  * @param html span元素
+ * @param isContentEditable 是否为`contenteditable`元素
  */
-const splitNewLine = (html: HTMLElement): HTMLElement[] => {
+const splitNewLine = (html: HTMLElement, isContentEditable = html.isContentEditable): HTMLElement[] => {
 	let cur = html.cloneNode() as HTMLElement;
 	cur.style.padding = '';
-	const result = [cur];
-	for (const child of html.childNodes) {
-		const {textContent} = child as HTMLElement | Text;
+	const result = [cur],
+		{childNodes} = html;
+	for (let i = 0; i < childNodes.length; i++) {
+		const child = childNodes[i] as HTMLElement | Text;
+		let {textContent} = child,
+			hasSentinel = false;
+		if (isContentEditable && i === childNodes.length - 1 && textContent.endsWith('\n\n')) {
+			hasSentinel = true;
+			textContent = textContent.slice(0, -1);
+		}
 		if (!textContent.includes('\n')) {
 			cur.append(child.cloneNode(true));
 			continue;
 		}
 		const lines = child.nodeType === Node.TEXT_NODE
 			? textContent.split('\n')
-			: splitNewLine(child as HTMLElement);
+			: splitNewLine(child as HTMLElement, hasSentinel);
 		append(cur, lines[0]!);
 		for (const text of lines.slice(1)) {
 			cur = html.cloneNode() as HTMLElement;

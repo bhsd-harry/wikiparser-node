@@ -24,7 +24,7 @@ const codejar = (async () => {
             root.focus();
         });
         const id = wikiparse.id++;
-        const highlight = async (e) => (await wikiparse.print(e.textContent, jar.include, undefined, id)).map(([, , printed]) => printed)
+        const highlight = async ({ textContent }) => (await wikiparse.print(textContent, jar.include, undefined, id)).map(([, , printed]) => printed)
             .join('');
         const jar = {
             ...CodeJar(root, highlight, {

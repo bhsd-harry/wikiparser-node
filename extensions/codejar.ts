@@ -35,8 +35,8 @@ const codejar = (async (): Promise<f> => {
 
 		const id = wikiparse.id++;
 		/** @implements */
-		const highlight = async (e: HTMLElement): Promise<string> =>
-			(await wikiparse.print(e.textContent, jar.include, undefined, id)).map(([,, printed]) => printed)
+		const highlight = async ({textContent}: HTMLElement): Promise<string> =>
+			(await wikiparse.print(textContent, jar.include, undefined, id)).map(([,, printed]) => printed)
 				.join('');
 		const jar = {
 			...CodeJar(root, highlight, { // eslint-disable-line new-cap

@@ -261,19 +261,24 @@ const append = (parent, text) => {
         parent.append(text);
     }
 };
-const splitNewLine = (html) => {
+const splitNewLine = (html, isContentEditable = html.isContentEditable) => {
     let cur = html.cloneNode();
     cur.style.padding = '';
-    const result = [cur];
-    for (const child of html.childNodes) {
-        const { textContent } = child;
+    const result = [cur], { childNodes } = html;
+    for (let i = 0; i < childNodes.length; i++) {
+        const child = childNodes[i];
+        let { textContent } = child, hasSentinel = false;
+        if (isContentEditable && i === childNodes.length - 1 && textContent.endsWith('\n\n')) {
+            hasSentinel = true;
+            textContent = textContent.slice(0, -1);
+        }
         if (!textContent.includes('\n')) {
             cur.append(child.cloneNode(true));
             continue;
         }
         const lines = child.nodeType === Node.TEXT_NODE
             ? textContent.split('\n')
-            : splitNewLine(child);
+            : splitNewLine(child, hasSentinel);
         append(cur, lines[0]);
         for (const text of lines.slice(1)) {
             cur = html.cloneNode();
