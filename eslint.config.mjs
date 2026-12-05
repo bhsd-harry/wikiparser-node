@@ -2,6 +2,7 @@ import {
 	jsDoc,
 	node,
 	browser,
+	reDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -20,6 +21,7 @@ options.require = {
 const config = extend(
 	jsDoc,
 	...node,
+	...reDoS,
 	{
 		ignores: [
 			'coverage/',
