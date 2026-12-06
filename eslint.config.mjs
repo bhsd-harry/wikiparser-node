@@ -1,7 +1,6 @@
 import {
 	jsDoc,
 	node,
-	reDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -23,7 +22,6 @@ node.at(-1).settings.n.allowModules = [
 const config = extend(
 	jsDoc,
 	...node,
-	...reDoS,
 	{
 		ignores: [
 			'coverage/',
