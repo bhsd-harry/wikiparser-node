@@ -1,7 +1,6 @@
 import {
 	jsDoc,
 	node,
-	reDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -30,7 +29,6 @@ options.checkSetters = false;
 const config = extend(
 	jsDoc,
 	...node,
-	...reDoS,
 	{
 		ignores: [
 			'coverage/',
@@ -228,7 +226,6 @@ const config = extend(
 					version: '^26.0.0',
 				},
 			],
-			'redos/no-vulnerable': 0,
 			'@typescript-eslint/no-unused-vars': 0,
 		},
 	},
