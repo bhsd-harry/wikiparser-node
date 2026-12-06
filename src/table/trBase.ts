@@ -1,9 +1,6 @@
 import {generateForChild, isFostered} from '../../util/lint';
 import Parser from '../../index';
 import {TableBaseToken} from './base';
-import {
-	TdToken,
-} from './td';
 import type {LintError} from '../../base';
 
 export interface TableCoords {
@@ -51,7 +48,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 	 */
 	getRowCount(): number {
 		LINT: return Number(this.childNodes.some(
-			child => child instanceof TdToken
+			child => child.is('td')
 				&& child.isIndependent()
 				&& !child.firstChild.text().endsWith('+'),
 		));
