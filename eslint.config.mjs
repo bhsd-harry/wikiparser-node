@@ -2,6 +2,7 @@ import {
 	jsDoc,
 	node,
 	browser,
+	dummyReDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -19,6 +20,7 @@ options.require = {
 
 const config = extend(
 	jsDoc,
+	dummyReDoS,
 	...node,
 	{
 		ignores: [
