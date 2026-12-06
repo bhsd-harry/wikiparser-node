@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-redeclare */
 import {
 	Shadow,
 } from './util/debug';
@@ -17,10 +18,10 @@ import type {
 	Parser as ParserBase,
 } from './base';
 import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title} from './lib/title';
+import type {TitleOptions, Title as _Title} from './lib/title';
 import type * as Src from './src/index';
 import type {
-	Token,
+	Token as _Token,
 } from './internal';
 
 declare interface Parser extends ParserBase {
@@ -34,7 +35,7 @@ declare interface Parser extends ParserBase {
 	 * @param defaultNs default namespace number / 命名空间
 	 * @param include whether to be transcluded / 是否嵌入
 	 */
-	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): Title;
+	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): _Title;
 	/** @private */
 	normalizeTitle(
 		title: string,
@@ -42,14 +43,14 @@ declare interface Parser extends ParserBase {
 		include?: boolean,
 		config?: ConfigData,
 		opt?: TitleOptions,
-		accum?: Token[], // eslint-disable-line @typescript-eslint/unified-signatures
-	): Title;
+		accum?: _Token[], // eslint-disable-line @typescript-eslint/unified-signatures
+	): _Title;
 
-	parse(wikitext: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData, page?: string): Token;
-	parse(wikitext: string, page: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData): Token;
+	parse(wikitext: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData, page?: string): _Token;
+	parse(wikitext: string, page: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData): _Token;
 }
 
-const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
+const Parser = {
 	/** @implements */
 	getConfig(config?: ConfigData) {
 		const parserConfig = config ?? this.config as ConfigData;
@@ -70,11 +71,11 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 		include?: boolean,
 		configData?: ConfigData,
 		opt?: TitleOptions,
-		accum: Token[] = [],
+		accum: _Token[] = [],
 	) {
 		const {Title: TitleObj}: typeof LibTitle = require('./lib/title');
 		const config = this.getConfig(configData);
-		let titleObj: Title;
+		let titleObj: _Title;
 		if (opt?.halfParsed) {
 			titleObj = new TitleObj(title, defaultNs, config, opt, accum);
 		} else {
