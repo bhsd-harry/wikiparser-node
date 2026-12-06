@@ -185,7 +185,7 @@ export abstract class TdToken extends TableBaseToken {
 			subtype = parseSubtype(syntax);
 		if (
 			this.isIndependent()
-			|| !(previousSibling instanceof TdToken)
+			|| !previousSibling?.is('td')
 		) {
 			return {
 				subtype,
@@ -388,7 +388,7 @@ export abstract class TdToken extends TableBaseToken {
 			return;
 		}
 		if (
-			previousSibling instanceof TdToken
+			previousSibling?.is('td')
 			&& (parseSubtype(this.firstChild.text()) === 'td' || previousSibling.subtype === 'th')
 		) {
 			const str = previousSibling.lastChild.toString();

@@ -6,9 +6,9 @@ import {classes} from '../util/constants';
 import {Token} from '../src/index';
 import {TrToken} from '../src/table/tr';
 import {TableToken, Layout} from '../src/table/index';
-import {TdToken, createTd} from '../src/table/td';
+import {createTd} from '../src/table/td';
 import {TrBaseToken} from '../src/table/trBase';
-import type {SyntaxToken} from '../internal';
+import type {SyntaxToken, TdToken} from '../internal';
 import type {TableCoords} from '../src/table/trBase';
 import type {TableRenderedCoords} from '../src/table/index';
 import type {TdAttrs, TdSpanAttrs, TdSubtypes} from '../src/table/td';
@@ -95,7 +95,7 @@ const format = (cells: Map<TdToken, boolean>, attr: TdAttrs | TdSubtypes = {}, m
  */
 const fill = (y: number, rowToken: TrBaseToken, layout: Layout, maxCol: number, token: Token): void => {
 	const rowLayout = layout[y]!,
-		index = rowToken.childNodes.findLastIndex(child => child instanceof TdToken && child.subtype !== 'caption'),
+		index = rowToken.childNodes.findLastIndex(child => child.is('td') && child.subtype !== 'caption'),
 		pos = index > 0 ? index + 1 : undefined;
 	Shadow.run(() => {
 		for (let i = 0; i < maxCol; i++) {

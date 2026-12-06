@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v2.3.0
+
+*2026-12-07*
+
+**Fixed**
+
+- Compatibility with TypeScript 7
+
 ## v2.2.2
 
 *2026-12-05*

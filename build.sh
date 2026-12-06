@@ -11,9 +11,22 @@ then
 	grep -rl --include='*.d.ts' '/util/' dist/ | xargs bash sed.sh -i -E '/^import .+\/util\//d'
 	bash sed.sh -i -E 's/abstract (lint|print|text)\b/\1/' dist/lib/node.d.ts
 	bash sed.sh -i '/export declare const /,$d' dist/mixin/*.d.ts
-	echo 'declare global { type WikiParserAcceptable = Record<string, any>; }' >> dist/index.d.ts
-	bash sed.sh -i '/export = Parser/i \
-// @ts-expect-error mixed export styles' dist/index.d.ts
+
+	# Fix the type export in dist/index.d.ts to be compatible with TypeScript 7
+	{
+		echo 'import type * as Internal from "./internal";'
+		bash sed.sh -nE \
+			-e 's/^export type ([A-Za-z0-9_$]+) = .*/export type \1 = Internal.\1;/p' \
+			-e 's/^export type \{([A-Za-z0-9_$]+)\} from .*/export declare const \1: typeof Internal.\1;\nexport type \1 = Internal.\1;/p' \
+			internal.ts
+		echo 'declare global { type WikiParserAcceptable = Record<string, any>; }'
+	} >> dist/index.d.ts
+	bash sed.sh -i \
+		-e "/^export type \* from '\.\/internal';$/d" \
+		-e '/^export declare const \(ListRangeToken\|AstNodes\): .*/d' \
+		-e '/export = Parser/i // @ts-expect-error mixed export styles' \
+		dist/index.d.ts
+
 	npm run build:define
 	cp dist/base.d.ts dist/base.d.mts
 	mkdir -p dist/extensions

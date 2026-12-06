@@ -71,7 +71,7 @@ export abstract class TrToken extends TrBaseToken {
 		const {childNodes} = parentNode,
 			index = childNodes.indexOf(this);
 		for (const child of subset(childNodes, index)) {
-			if (child instanceof TrToken && child.getRowCount()) {
+			if (child.is('tr') && child.getRowCount()) {
 				return child;
 			}
 		}

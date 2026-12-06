@@ -1,13 +1,6 @@
 import {generateForChild, isFostered} from '../../util/lint';
 import Parser from '../../index';
 import {TableBaseToken} from './base';
-import {
-	TdToken,
-
-	/* NOT FOR BROWSER */
-
-	createTd,
-} from './td';
 import type {LintError} from '../../base';
 
 /* NOT FOR BROWSER */
@@ -19,8 +12,9 @@ import {
 import {classes} from '../../util/constants';
 import {cached} from '../../mixin/cached';
 import {Token} from '../index';
+import {createTd} from './td';
 import type {TdAttrs, TdSubtypes} from './td';
-import type {AstNodes, SyntaxToken, TrToken} from '../../internal';
+import type {AstNodes, SyntaxToken, TrToken, TdToken} from '../../internal';
 
 /* NOT FOR BROWSER END */
 
@@ -69,7 +63,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 	 */
 	getRowCount(): number {
 		LINT: return Number(this.childNodes.some(
-			child => child instanceof TdToken
+			child => child.is('td')
 				&& child.isIndependent()
 				&& !child.firstChild.text().endsWith('+'),
 		));
@@ -96,7 +90,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 		}
 		let last = 0;
 		for (const child of this.childNodes.slice(2)) {
-			if (child instanceof TdToken) {
+			if (child.is('td')) {
 				if (child.isIndependent()) {
 					last = Number(child.subtype !== 'caption');
 				}
@@ -140,7 +134,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 	override removeAt(i: number): AstNodes {
 		i += i < 0 ? this.length : 0;
 		const child = this.childNodes[i];
-		if (child instanceof TdToken && child.isIndependent()) {
+		if (child?.is('td') && child.isIndependent()) {
 			const {nextSibling} = child;
 			if (nextSibling?.is('td')) {
 				nextSibling.independence();
@@ -166,7 +160,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 		}
 		i += i < 0 ? this.length : 0;
 		const child = this.childNodes[i];
-		if (token instanceof TdToken && token.isIndependent() && child instanceof TdToken) {
+		if (token.is('td') && token.isIndependent() && child?.is('td')) {
 			child.independence();
 		}
 		return super.insertAt(token, i);
@@ -181,7 +175,7 @@ export abstract class TrBaseToken extends TableBaseToken {
 		let count = 0,
 			last = 0;
 		for (const child of this.childNodes) {
-			if (child instanceof TdToken) {
+			if (child.is('td')) {
 				last = child.isIndependent() ? Number(child.subtype !== 'caption') : last;
 				count += last;
 			}
