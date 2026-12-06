@@ -1,6 +1,7 @@
 import {
 	jsDoc,
 	node,
+	dummyReDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -28,6 +29,7 @@ options.checkSetters = false;
 
 const config = extend(
 	jsDoc,
+	dummyReDoS,
 	...node,
 	{
 		ignores: [
