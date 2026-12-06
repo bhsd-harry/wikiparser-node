@@ -230,6 +230,7 @@ const parseUrl = ({server = '', articlePath = ''}: Config): [URL, number] => {
 		return a === b || Boolean(a && b) && Number(a) === Number(b);
 	},
 	isError = (s: string): boolean =>
+		// eslint-disable-next-line redos/no-vulnerable
 		/<(?:strong|span|p|div)\s+(?:(?:(?!<(?:strong|span|p|div))[^\s>])+\s+)*?class="\s*(?:[^"\s>]+\s+)*?error(?:\s[^">]*)?"/u
 			.test(s),
 	splitArg = (arg: string): [string, string] | false => {

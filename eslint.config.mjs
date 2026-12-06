@@ -1,6 +1,7 @@
 import {
 	jsDoc,
 	node,
+	dummyReDoS,
 	extend,
 } from '@bhsd/code-standard';
 
@@ -31,6 +32,7 @@ node.at(-1).settings.n.allowModules = [
 
 const config = extend(
 	jsDoc,
+	dummyReDoS,
 	...node,
 	{
 		ignores: [
