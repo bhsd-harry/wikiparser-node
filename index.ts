@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-redeclare */
 import {getBCP47Variants} from '@bhsd/cm-util';
 import {
 	Shadow,
@@ -25,10 +26,10 @@ import type {
 	RenderOpt,
 } from './base';
 import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title} from './lib/title';
+import type {TitleOptions, Title as _Title} from './lib/title';
 import type * as Src from './src/index';
 import type {
-	Token,
+	Token as _Token,
 } from './internal';
 
 /* NOT FOR BROWSER */
@@ -71,7 +72,7 @@ declare interface Parser extends ParserBase {
 	 * @param defaultNs default namespace number / 命名空间
 	 * @param include whether to be transcluded / 是否嵌入
 	 */
-	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): Title;
+	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): _Title;
 	/** @private */
 	normalizeTitle(
 		title: string,
@@ -79,14 +80,14 @@ declare interface Parser extends ParserBase {
 		include?: boolean,
 		config?: ConfigData,
 		opt?: TitleOptions,
-		accum?: Token[], // eslint-disable-line @typescript-eslint/unified-signatures
-	): Title;
+		accum?: _Token[], // eslint-disable-line @typescript-eslint/unified-signatures
+	): _Title;
 
-	parse(wikitext: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData, page?: string): Token;
-	parse(wikitext: string, page: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData): Token;
+	parse(wikitext: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData, page?: string): _Token;
+	parse(wikitext: string, page: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData): _Token;
 
 	/** @private */
-	parseWithRef(wikitext: string, ref: Token, maxStage?: number, include?: boolean): Token;
+	parseWithRef(wikitext: string, ref: _Token, maxStage?: number, include?: boolean): _Token;
 
 	/* NOT FOR BROWSER */
 
@@ -144,7 +145,7 @@ const getParams = (
 		pageOrConfig as string | undefined,
 	];
 
-const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
+const Parser = {
 	config:
 		minConfig as unknown as ConfigData,
 
@@ -258,11 +259,11 @@ const Parser = { // eslint-disable-line @typescript-eslint/no-redeclare
 		include?: boolean,
 		configData?: ConfigData,
 		opt?: TitleOptions,
-		accum: Token[] = [],
+		accum: _Token[] = [],
 	) {
 		const {Title: TitleObj}: typeof LibTitle = require('./lib/title');
 		const config = this.getConfig(configData);
-		let titleObj: Title;
+		let titleObj: _Title;
 		if (opt?.halfParsed) {
 			titleObj = new TitleObj(title, defaultNs, config, opt, accum);
 		} else {
@@ -407,10 +408,11 @@ for (const key in Parser) {
 Object.defineProperties(Parser, def);
 
 export default Parser;
+export type Title = _Title;
+export declare const Title: typeof _Title;
 export type {
 	Config,
 	ConfigData,
 	TokenTypes,
-	Title,
 };
 export type * from './internal';
