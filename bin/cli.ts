@@ -16,7 +16,6 @@ declare interface Cache {
 
 const man = `
 Available options:
---                                      End of options
 -c, --config <path or preset config>    Choose parser's configuration
 --cache                                 Enable caching
 --cache-file <path>                     Specify cache file
@@ -35,6 +34,7 @@ Available options:
 -s, --strict                            Exit when there is an error or warning
                                         Override -q or --quiet
 -v, --version                           Print package version
+--                                      End of options
 `,
 	root = path.join(__dirname, '..', '..'),
 	configPath = path.join(root, 'config'),
@@ -408,25 +408,42 @@ if (printLintConfig) {
 }
 
 let exiting = false,
+	footer = '',
 	nErr = 0,
 	nWarn = 0,
 	nFixableErr = 0,
 	nFixableWarn = 0;
+
+/**
+ * log file error in the footer and set exit code to 1
+ * @param file file path
+ * @param message error message
+ */
+const logFileError = (file: string, message: string): void => {
+	footer += `"${file}" ${message}\n`;
+	exiting = true;
+};
+
 for (const file of new Set(files.map(f => path.resolve(f)))) {
 	if (!fs.existsSync(file)) {
 		continue;
 	}
 	const stat = fs.statSync(file);
 	if (stat.isDirectory()) {
-		console.error(`"${file}" is a directory. Please use -r or --recursive to lint directories.`);
-		exiting = true;
+		logFileError(file, 'is a directory. Please use -r or --recursive to lint directories.');
 		continue;
 	} else if (ignorePatterns.some(ignore => path.matchesGlob(file, ignore))) {
 		continue;
 	}
+	let wikitext: string;
+	try {
+		wikitext = fs.readFileSync(file, 'utf8');
+	} catch {
+		logFileError(file, 'cannot be read.');
+		continue;
+	}
 	const fileCache = obj?.[file];
-	let wikitext = fs.readFileSync(file, 'utf8'),
-		fileMtimeMs = stat.mtimeMs,
+	let fileMtimeMs = stat.mtimeMs,
 		problems: LintError[] & {output?: string} | undefined,
 		update = false,
 		lintConfig: FullLintConfig | undefined;
@@ -467,9 +484,14 @@ for (const file of new Set(files.map(f => path.resolve(f)))) {
 	}
 	if (problems.length > 0) {
 		console.error('\n%s', styleText('underline', file));
-		const maxLineChars = String(Math.max(...problems.map(({startLine}) => startLine))).length,
-			maxColChars = String(Math.max(...problems.map(({startCol}) => startCol))).length,
-			maxMessageChars = Math.max(...problems.map(({message: {length}}) => length));
+		let maxLineChars = 0,
+			maxColChars = 0,
+			maxMessageChars = 0;
+		for (const {message, startLine, startCol} of problems) {
+			maxLineChars = Math.max(maxLineChars, String(startLine).length);
+			maxColChars = Math.max(maxColChars, String(startCol).length);
+			maxMessageChars = Math.max(maxMessageChars, message.length);
+		}
 		for (const {rule, message, severity, startLine, startCol} of problems) {
 			console.error(
 				`  ${styleText('dim', '%s:%s')}  %s  %s  %s`,
@@ -501,6 +523,10 @@ if (nErr || nWarn) {
 		);
 	}
 	console.error();
+}
+
+if (footer) {
+	console.error(footer);
 }
 
 if (caching) {
