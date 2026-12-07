@@ -1,14 +1,14 @@
-import {parseCommentAndExt} from '../parser/commentAndExt';
-import {parseBraces} from '../parser/braces';
-import {Token} from './index';
+import {parseCommentAndExt} from '../parser/commentAndExt.js';
+import {parseBraces} from '../parser/braces.js';
+import {Token} from './index.js';
 /* eslint-disable @typescript-eslint/consistent-type-imports */
-import {ExtToken} from './tagPair/ext';
-import {NoincludeToken} from './nowiki/noinclude';
+import {ExtToken} from './tagPair/ext.js';
+import {NoincludeToken} from './nowiki/noinclude.js';
 /* eslint-enable @typescript-eslint/consistent-type-imports */
 import type {
 	Config,
-} from '../base';
-import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeToken} from '../internal';
+} from '../base.js';
+import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeToken} from '../internal.js';
 
 declare type Child = ExtToken | NoincludeToken | CommentToken | IncludeToken | ArgToken | TranscludeToken;
 

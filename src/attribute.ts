@@ -1,12 +1,12 @@
 import {
 	trimLc,
-} from '../util/string';
-import {Token} from './index';
+} from '../util/string.js';
+import {Token} from './index.js';
 import type {
 	Config,
-} from '../base';
-import type {AstText as AtomToken} from '../lib/text';
-import type {AttributesToken} from '../internal';
+} from '../base.js';
+import type {AstText as AtomToken} from '../lib/text.js';
+import type {AttributesToken} from '../internal.js';
 
 export type AttributeTypes = 'ext-attr'
 ;

@@ -1,15 +1,15 @@
 import {
 	text,
-} from '../util/string';
-import {setChildNodes} from '../util/debug';
-import {AstNode} from './node';
-import {elementLike} from '../mixin/elementLike';
-import type {ElementLike} from '../mixin/elementLike';
+} from '../util/string.js';
+import {setChildNodes} from '../util/debug.js';
+import {AstNode} from './node.js';
+import {elementLike} from '../mixin/elementLike.js';
+import type {ElementLike} from '../mixin/elementLike.js';
 import type {
 	AstNodes,
 	AstText,
 	Token,
-} from '../internal';
+} from '../internal.js';
 
 export interface AstElement extends AstNode, ElementLike {}
 

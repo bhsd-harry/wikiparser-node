@@ -1,5 +1,5 @@
-import {hiddenToken} from '../mixin/hidden';
-import {Token} from './index';
+import {hiddenToken} from '../mixin/hidden.js';
+import {Token} from './index.js';
 
 /**
  * invisible token in triple braces

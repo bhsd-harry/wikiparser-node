@@ -1,20 +1,20 @@
 import {
 	removeComment,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	getMagicWordInfo,
-} from '../util/debug';
+} from '../util/debug.js';
 import {
 	BuildMethod,
-} from '../util/constants';
-import {Token} from './index';
-import {ParameterToken} from './parameter';
-import {AtomToken} from './atom';
-import {format} from '../addon/transclude';
+} from '../util/constants.js';
+import {Token} from './index.js';
+import {ParameterToken} from './parameter.js';
+import {AtomToken} from './atom.js';
+import {format} from '../addon/transclude.js';
 import type {
 	Config,
-} from '../base';
-import type {Title} from '../lib/title';
+} from '../base.js';
+import type {Title} from '../lib/title.js';
 
 export const invalidTemplateMsg = 'Invalid template name';
 

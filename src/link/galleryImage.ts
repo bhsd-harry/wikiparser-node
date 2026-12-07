@@ -1,11 +1,11 @@
 import {
 	MAX_STAGE,
-} from '../../util/constants';
-import {Token} from '../index';
-import {FileToken} from './file';
+} from '../../util/constants.js';
+import {Token} from '../index.js';
+import {FileToken} from './file.js';
 import type {
 	Config,
-} from '../../base';
+} from '../../base.js';
 
 declare type GalleryTypes = 'gallery'
 	| 'imagemap';

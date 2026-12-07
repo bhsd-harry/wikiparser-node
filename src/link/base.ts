@@ -1,11 +1,11 @@
 import {
 	text,
-} from '../../util/string';
-import Parser from '../../index';
-import {Token} from '../index';
+} from '../../util/string.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
 import type {
 	AstText as AtomToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /**
  * internal link

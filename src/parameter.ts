@@ -1,14 +1,14 @@
 import {
 	removeCommentLine,
-} from '../util/string';
-import {Token} from './index';
+} from '../util/string.js';
+import {Token} from './index.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 import type {
 	AtomToken,
 	TranscludeToken,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * template or magic word parameter

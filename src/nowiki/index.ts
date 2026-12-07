@@ -1,9 +1,9 @@
-import {NowikiBaseToken} from './base';
+import {NowikiBaseToken} from './base.js';
 import type {
 	AttributesToken,
 	ExtToken,
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /**
  * text-only token inside an extension tag

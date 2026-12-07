@@ -1,4 +1,4 @@
-import {Token} from './index';
+import {Token} from './index.js';
 
 /**
  * `<onlyinclude>` during transclusion

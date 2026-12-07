@@ -1,4 +1,4 @@
-import type {TokenTypes} from './base';
+import type {TokenTypes} from './base.js';
 import type {
 	OnlyincludeToken,
 	IncludeToken,
@@ -13,7 +13,7 @@ import type {
 	HeadingToken,
 	ImageParameterToken,
 	HiddenToken,
-} from './internal';
+} from './internal.js';
 
 export interface TokenTypeMap {
 	onlyinclude: OnlyincludeToken;

@@ -1,5 +1,5 @@
-import {Token} from '../index';
-import type {AttributesToken, ExtToken} from '../../internal';
+import {Token} from '../index.js';
+import type {AttributesToken, ExtToken} from '../../internal.js';
 
 /**
  * extension tag that is parsed line by line

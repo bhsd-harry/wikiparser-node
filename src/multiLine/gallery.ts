@@ -1,13 +1,13 @@
-import {removeComment} from '../../util/string';
-import {MultiLineToken} from './index';
-import {GalleryImageToken} from '../link/galleryImage';
+import {removeComment} from '../../util/string.js';
+import {MultiLineToken} from './index.js';
+import {GalleryImageToken} from '../link/galleryImage.js';
 import type {
 	Config,
-} from '../../base';
+} from '../../base.js';
 import type {
 	AstText,
 	Token,
-} from '../../internal';
+} from '../../internal.js';
 
 declare type Child = GalleryImageToken
 	;

@@ -1,8 +1,8 @@
-import {Token} from './index';
+import {Token} from './index.js';
 import type {
 	AtomToken,
 	FileToken,
-} from '../internal';
+} from '../internal.js';
 
 export type GalleryImageTypes = 'gallery-image' | 'imagemap-image';
 

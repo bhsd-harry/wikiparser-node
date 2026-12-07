@@ -1,11 +1,11 @@
-import {Token} from './index';
-import {AtomToken as SyntaxToken} from './atom';
+import {Token} from './index.js';
+import {AtomToken as SyntaxToken} from './atom.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 import type {
 	AstText,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * section heading

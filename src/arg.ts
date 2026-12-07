@@ -1,9 +1,9 @@
-import {Token} from './index';
-import {AtomToken} from './atom';
-import {HiddenToken} from './hidden';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import {HiddenToken} from './hidden.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 
 /**
  * argument wrapped in `{{{}}}`

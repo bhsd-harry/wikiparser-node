@@ -1,9 +1,9 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {TagPairToken} from './index';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {TagPairToken} from './index.js';
 import type {
 	Config,
-} from '../../base';
-import type {AstText, Token} from '../../internal';
+} from '../../base.js';
+import type {AstText, Token} from '../../internal.js';
 
 /**
  * `<includeonly>`, `<noinclude>` or `<onlyinclude>`

@@ -1,9 +1,9 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {NowikiBaseToken} from './base';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	Config,
-} from '../../base';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /**
  * invisible HTML comment

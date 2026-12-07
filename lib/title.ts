@@ -2,11 +2,11 @@ import {rawurldecode} from '@bhsd/common';
 import {
 	decodeHtml,
 	trimLc,
-} from '../util/string';
-import type {Config} from '../base';
+} from '../util/string.js';
+import type {Config} from '../base.js';
 import type {
 	Token,
-} from '../internal';
+} from '../internal.js';
 
 export interface TitleOptions {
 	temporary?: boolean | undefined;

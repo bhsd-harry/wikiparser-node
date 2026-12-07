@@ -1,16 +1,16 @@
 import {
 	removeComment,
-} from '../util/string';
-import {Token} from './index';
-import {AttributeToken} from './attribute';
+} from '../util/string.js';
+import {Token} from './index.js';
+import {AttributeToken} from './attribute.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 import type {
 	ExtToken,
 	AstText as AtomToken,
-} from '../internal';
-import type {AttributeTypes} from './attribute';
+} from '../internal.js';
+import type {AttributeTypes} from './attribute.js';
 
 declare type AttributesTypes = `${AttributeTypes}s`;
 declare type Child = AtomToken | AttributeToken;

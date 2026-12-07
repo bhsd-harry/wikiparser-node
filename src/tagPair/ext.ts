@@ -1,13 +1,13 @@
-import Parser from '../../index';
-import {Token} from '../index';
-import {TagPairToken} from './index';
-import {AttributesToken} from '../attributes';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {TagPairToken} from './index.js';
+import {AttributesToken} from '../attributes.js';
 import type {
 	Config,
-} from '../../base';
-import type * as Nested from '../nested';
-import type * as Gallery from '../multiLine/gallery';
-import type * as Nowiki from '../nowiki/index';
+} from '../../base.js';
+import type * as Nested from '../nested.js';
+import type * as Gallery from '../multiLine/gallery.js';
+import type * as Nowiki from '../nowiki/index.js';
 
 /**
  * extension tag

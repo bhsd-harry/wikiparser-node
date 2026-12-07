@@ -1,5 +1,5 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {NowikiBaseToken} from './base';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {NowikiBaseToken} from './base.js';
 
 /**
  * `<noinclude>` or `</noinclude>` that allows no modification

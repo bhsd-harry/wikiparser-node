@@ -1,25 +1,25 @@
 import {
 	text,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	setChildNodes,
-} from '../util/debug';
-import Parser from '../index';
-import {AstElement} from '../lib/element';
-import {AstText} from '../lib/text';
+} from '../util/debug.js';
+import Parser from '../index.js';
+import {AstElement} from '../lib/element.js';
+import {AstText} from '../lib/text.js';
 import type {
 	TokenTypes,
-} from '../base';
-import type {Title, TitleOptions} from '../lib/title';
-import type * as CommentAndExtParser from '../parser/commentAndExt';
-import type * as BracesParser from '../parser/braces';
+} from '../base.js';
+import type {Title, TitleOptions} from '../lib/title.js';
+import type * as CommentAndExtParser from '../parser/commentAndExt.js';
+import type * as BracesParser from '../parser/braces.js';
 import type {
 	AstNodes,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * base class for all tokens

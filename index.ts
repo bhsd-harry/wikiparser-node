@@ -1,28 +1,28 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import {
 	Shadow,
-} from './util/debug';
+} from './util/debug.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
 	minConfig,
-} from './util/constants';
+} from './util/constants.js';
 import {
 	tidy,
-} from './util/string';
+} from './util/string.js';
 import type {
 	MaxStage,
 	Config,
 	ConfigData,
 	TokenTypes,
 	Parser as ParserBase,
-} from './base';
-import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title as _Title} from './lib/title';
-import type * as Src from './src/index';
+} from './base.js';
+import type * as LibTitle from './lib/title.js';
+import type {TitleOptions, Title as _Title} from './lib/title.js';
+import type * as Src from './src/index.js';
 import type {
 	Token as _Token,
-} from './internal';
+} from './internal.js';
 
 declare interface Parser extends ParserBase {
 	default: this;
@@ -137,4 +137,4 @@ export type {
 	ConfigData,
 	TokenTypes,
 };
-export type * from './internal';
+export type * from './internal.js';

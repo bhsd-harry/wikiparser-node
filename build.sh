@@ -6,7 +6,7 @@ esbuild index.ts --charset=utf8 --bundle --format=cjs --outfile=build/bundle-tem
 esbuild index.ts --charset=utf8 --bundle --minify --target=es2019 --format=cjs --outfile=bundle/bundle.min.js
 if [[ $? -eq 0 ]]
 then
-	rm dist/[ptu]*/*.d.ts
+	rm dist/[abprtuv]*/*.d.ts
 	grep -rl --include='*.d.ts' '@private' dist/ | xargs bash sed.sh -i -E '/^\s+\/\*\* @private/,+1d'
 	grep -rl --include='*.d.ts' '/util/' dist/ | xargs bash sed.sh -i -E '/^import .+\/util\//d'
 	bash sed.sh -i -E 's/abstract (lint|print|text)\b/\1/' dist/lib/node.d.ts
