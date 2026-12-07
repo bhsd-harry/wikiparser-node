@@ -74,24 +74,34 @@ WikiParser-HTML. If you need to parse Wikitext with these extension tags, you
 should use WikiParser-Node in the backend and serve the rendered HTML to the frontend.
 
 <!-- markdownlint-disable table-column-style -->
-| Extension Tag			| WikiParser-Node	| WikiParser-HTML						|
-|:-:					|:-:				|:-:									|
-| `<ce>`				| ✓					| ✕										|
-| `<charinsert>`		| ✓					| ✕										|
-| `<chem>`				| ✓					| ✕										|
-| `<gallery>`			| ✓					| ✓										|
-| `<indicator>`			| ✓					| ✕										|
-| `<langconvert>`		| ✓					| ✓										|
-| `<math>`				| ✓					| ✕										|
-| `<nowiki>`			| ✓					| ✓										|
-| `<poem>`				| ✓					| ✓										|
-| `<pre>`				| ✓					| ✓										|
-| `<ref>`				| ✓					| ✓										|
-| `<references>`		| ✓					| ✓										|
-| `<source>`			| ✓					| ✓<sup><a href="#ref1">\[1\]</a></sup>	|
-| `<syntaxhighlight>`	| ✓					| ✓<sup><a href="#ref1">\[1\]</a></sup>	|
-| `<templatedata>`		| ✓					| ✕										|
-| `<translate>`			| ✓					| ✕										|
-| `<tvar>`				| ✓					| ✕										|
+| Extension Tag			  | WikiParser-Node	| WikiParser-HTML				            		|
+|:-:					        |:-:			      	|:-:									            			|
+| `<ce>`				      | ✓					      | ✕										            			|
+| `<charinsert>`	  	| ✓					      | ✕										            			|
+| `<chem>`				    | ✓				      	| ✕							                  			|
+| `<gallery>`			    | ✓					      | ✓							                  			|
+| `<indicator>`		   	| ✓				      	| ✕							                  			|
+| `<langconvert>`	  	| ✓				      	| ✓							                  			|
+| `<math>`				    | ✓				      	| ✕								                  		|
+| `<nowiki>`		    	| ✓				      	| ✓								                  		|
+| `<poem>`			    	| ✓				      	| ✓								                  		|
+| `<pre>`			      	| ✓					      | ✓									                  	|
+| `<ref>`			      	| ✓					      | ✓								                  		|
+| `<references>`		  | ✓					      | ✓								                  		|
+| `<source>`		    	| ✓					      | ✓<sup><a href="#ref1">\[1\]</a></sup>	|
+| `<syntaxhighlight>`	| ✓					      | ✓<sup><a href="#ref1">\[1\]</a></sup>	|
+| `<templatedata>`		| ✓					      | ✕									            				|
+| `<translate>`			  | ✓					      | ✕									            				|
+| `<tvar>`			    	| ✓					      | ✕										            			|
 
 <sup id="ref1">1</sup> Rendered as plain text without syntax highlighting.
+
+## Related packages
+
+|Package|Platform|Description|
+|:-:|:-:|-|
+|[wikiparser-node](https://www.npmjs.com/package/wikiparser-node)|Node.js<br>browser (excluding renderer)|Full-featured Wikitext parser, language service and renderer|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|Wikitext linter|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|Lightweight template parser|
+|wikiparser-html|browser|Wikitext renderer|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|Wikitext Language Server Protocol implementation|

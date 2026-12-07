@@ -2,8 +2,11 @@
 	"extends": "@bhsd/code-standard/markdownlint",
 	"no-inline-html": {
 		"allowed_elements": [
+			"a",
+			"br",
 			"div",
-			"img"
+			"img",
+			"sup"
 		]
 	}
 }
