@@ -188,3 +188,13 @@ param_1.remove();
 
 WikiParser-Template is written in ECMAScript 2019 and is compatible with modern
 browsers. You may need to use a transpiler and/or polyfills for older browsers.
+
+## Related packages
+
+|Package|Platform|Description|
+|:-:|:-:|-|
+|[wikiparser-node](https://www.npmjs.com/package/wikiparser-node)|Node.js<br>browser (excluding renderer)|Full-featured Wikitext parser, language service and renderer|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|Wikitext linter|
+|wikiparser-template|Node.js<br>browser|Lightweight template parser|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|Wikitext renderer|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|Wikitext Language Server Protocol implementation|

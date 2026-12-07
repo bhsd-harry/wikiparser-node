@@ -46,8 +46,8 @@
 		"size": "echo \"\n$(( $(gzip -c bundle/bundle.min.js | wc -c) / 1024 )) kB\""
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.1",
-		"@bhsd/common": "^4.2.0",
+		"@bhsd/code-standard": "^5.3.0",
+		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.4.1",
 		"@bhsd/test-util": "^3.4.0",
 		"diff2html-cli": "^5.2.15",
