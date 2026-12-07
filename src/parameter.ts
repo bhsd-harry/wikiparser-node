@@ -2,20 +2,20 @@ import {
 	extUrlChar,
 	extUrlCharFirst,
 	removeCommentLine,
-} from '../util/string';
-import {generateForChild, fixByEscape} from '../util/lint';
-import Parser from '../index';
-import {Token} from './index';
+} from '../util/string.js';
+import {generateForChild, fixByEscape} from '../util/lint.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../base';
+} from '../base.js';
 import type {
 	AtomToken,
 	TranscludeToken,
 	SyntaxToken,
-} from '../internal';
+} from '../internal.js';
 
 const linkRegex = /* #__PURE__ */ (() =>
 	new RegExp(`^https?://${extUrlCharFirst}${extUrlChar}$`, 'u'))();

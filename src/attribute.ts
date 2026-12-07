@@ -4,33 +4,33 @@ import {
 	fixBy,
 	fixByClose,
 	fixByRemove,
-} from '../util/lint';
+} from '../util/lint.js';
 import {
 	removeComment,
 	trimLc,
 	escape,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	commonHtmlAttrs,
 	extAttrs,
 	htmlAttrs,
 	obsoleteAttrs,
-} from '../util/sharable';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
+} from '../util/sharable.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	LintError,
 	Config,
 	TokenTypes,
 	AST,
-} from '../base';
-import type {AttributesToken} from '../internal';
+} from '../base.js';
+import type {AttributesToken} from '../internal.js';
 
 export type AttributeTypes = 'ext-attr'
 	| 'html-attr'

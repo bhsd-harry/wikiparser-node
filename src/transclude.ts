@@ -3,29 +3,29 @@ import {
 	decodeHtml,
 	print,
 	escape,
-} from '../util/string';
-import {generateForChild, generateForSelf, fixByRemove} from '../util/lint';
+} from '../util/string.js';
+import {generateForChild, generateForSelf, fixByRemove} from '../util/lint.js';
 import {
 	getMagicWordInfo,
 	Shadow,
-} from '../util/debug';
+} from '../util/debug.js';
 import {
 	BuildMethod,
-} from '../util/constants';
-import {BoundingRect} from '../lib/rect';
-import {gapped} from '../mixin/gapped';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {ParameterToken} from './parameter';
-import {AtomToken} from './atom';
-import {SyntaxToken} from './syntax';
+} from '../util/constants.js';
+import {BoundingRect} from '../lib/rect.js';
+import {gapped} from '../mixin/gapped.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {ParameterToken} from './parameter.js';
+import {AtomToken} from './atom.js';
+import {SyntaxToken} from './syntax.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
-import type {Title} from '../lib/title';
-import type {AstText, AstNodes} from '../internal';
+} from '../base.js';
+import type {Title} from '../lib/title.js';
+import type {AstText, AstNodes} from '../internal.js';
 
 export const invalidTemplateMsg = 'Invalid template name';
 

@@ -1,27 +1,27 @@
-import {generateForSelf} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {attributesParent} from '../../mixin/attributesParent';
-import {Token} from '../index';
-import {TagPairToken} from './index';
-import {AttributesToken} from '../attributes';
+import {generateForSelf} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {attributesParent} from '../../mixin/attributesParent.js';
+import {Token} from '../index.js';
+import {TagPairToken} from './index.js';
+import {AttributesToken} from '../attributes.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
-import type * as Nested from '../nested';
-import type * as Gallery from '../multiLine/gallery';
-import type * as Nowiki from '../nowiki/index';
-import type * as Pre from '../pre';
-import type * as MultiLine from '../multiLine/index';
-import type * as ParamTag from '../multiLine/paramTag';
-import type * as Inputbox from '../multiLine/inputbox';
-import type * as Imagemap from '../multiLine/imagemap';
-import type * as Commented from '../commented';
-import type * as Categorytree from '../link/categorytree';
-import type * as FuncTag from '../funcTag';
-import type * as Charinsert from '../multiLine/charinsert';
+} from '../../base.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
+import type * as Nested from '../nested.js';
+import type * as Gallery from '../multiLine/gallery.js';
+import type * as Nowiki from '../nowiki/index.js';
+import type * as Pre from '../pre.js';
+import type * as MultiLine from '../multiLine/index.js';
+import type * as ParamTag from '../multiLine/paramTag.js';
+import type * as Inputbox from '../multiLine/inputbox.js';
+import type * as Imagemap from '../multiLine/imagemap.js';
+import type * as Commented from '../commented.js';
+import type * as Categorytree from '../link/categorytree.js';
+import type * as FuncTag from '../funcTag.js';
+import type * as Charinsert from '../multiLine/charinsert.js';
 
 export interface ExtToken extends AttributesParentBase {}
 

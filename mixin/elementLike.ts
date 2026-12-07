@@ -1,9 +1,9 @@
-import {getCondition} from '../util/selector';
+import {getCondition} from '../util/selector.js';
 import type {
 	AstNodes,
 	Token,
-} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 declare type ElementConstructor = abstract new (...args: any[]) => {
 	readonly parentNode: Token | undefined;

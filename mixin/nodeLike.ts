@@ -1,5 +1,5 @@
-import type {Dimension} from '../lib/node';
-import type {AstNodes} from '../internal';
+import type {Dimension} from '../lib/node.js';
+import type {AstNodes} from '../internal.js';
 
 declare type NodeConstructor = abstract new (...args: any[]) => {
 	readonly childNodes: readonly AstNodes[];

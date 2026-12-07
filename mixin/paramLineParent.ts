@@ -1,10 +1,10 @@
-import {generateForChild, fixByRemove} from '../util/lint';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
+import {generateForChild, fixByRemove} from '../util/lint.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
 // eslint-disable-next-line @typescript-eslint/consistent-type-imports
-import {ParamLineToken} from '../src/paramLine';
-import type {LintError} from '../base';
-import type {Token} from '../internal';
+import {ParamLineToken} from '../src/paramLine.js';
+import type {LintError} from '../base.js';
+import type {Token} from '../internal.js';
 
 export interface ParamLineParentBase {
 

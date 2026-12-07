@@ -1,14 +1,14 @@
-import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
+import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	LintError,
 	Config,
 	AST,
-} from '../../base';
-import type {Font} from '../../lib/node';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Font} from '../../lib/node.js';
+import type {Token} from '../../internal.js';
 
 /**
  * `''` and `'''`

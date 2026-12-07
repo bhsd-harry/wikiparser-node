@@ -1,11 +1,11 @@
-import {generateForSelf, fixByRemove} from '../util/lint';
-import {extParams} from '../util/sharable';
-import {gapped} from '../mixin/gapped';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import type {Config, LintError, TokenTypes} from '../base';
-import type {ParamTagToken, FuncTagToken} from '../internal';
+import {generateForSelf, fixByRemove} from '../util/lint.js';
+import {extParams} from '../util/sharable.js';
+import {gapped} from '../mixin/gapped.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import type {Config, LintError, TokenTypes} from '../base.js';
+import type {ParamTagToken, FuncTagToken} from '../internal.js';
 
 const skipTypes = new Set<TokenTypes | 'text'>(['comment', 'include', 'noinclude']);
 

@@ -1,4 +1,4 @@
-import type {LintError} from '../base';
+import type {LintError} from '../base.js';
 
 /**
  * 解析后不可见的类

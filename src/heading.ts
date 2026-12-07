@@ -1,21 +1,21 @@
 import {numLeadingSpaces} from '@bhsd/common';
-import {generateForChild, generateForSelf, fixBy, fixByRemove, fixByClose} from '../util/lint';
+import {generateForChild, generateForSelf, fixBy, fixByRemove, fixByClose} from '../util/lint.js';
 import {
 	isToken,
-} from '../util/debug';
-import {BoundingRect} from '../lib/rect';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
+} from '../util/debug.js';
+import {BoundingRect} from '../lib/rect.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../base';
+} from '../base.js';
 import type {
 	AstText,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * section heading

@@ -1,4 +1,4 @@
-import type {AstNodes, Position} from './node';
+import type {AstNodes, Position} from './node.js';
 
 /** 节点位置 */
 export class BoundingRect {

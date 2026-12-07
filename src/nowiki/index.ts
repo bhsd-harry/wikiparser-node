@@ -1,14 +1,14 @@
 import {getRegex, lintJSON, lintJSONC} from '@bhsd/common';
-import {jsonTags} from '../../util/constants';
-import {generateForSelf, fixByRemove} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
-import type {LintError} from '../../base';
+import {jsonTags} from '../../util/constants.js';
+import {generateForSelf, fixByRemove} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
+import type {LintError} from '../../base.js';
 import type {
 	AttributesToken,
 	ExtToken,
-} from '../../internal';
+} from '../../internal.js';
 
 const getLintRegex = /* #__PURE__ */ getRegex(
 	name => new RegExp(String.raw`<\s*(?:/\s*)${name === 'nowiki' ? '' : '?'}(${name})\b`, 'giu'),

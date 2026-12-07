@@ -1,8 +1,8 @@
-import {gapped} from '../../mixin/gapped';
-import Parser from '../../index';
-import {Token} from '../index';
-import {SingleLineToken} from '../singleLine/index';
-import type {AttributesToken, ExtToken} from '../../internal';
+import {gapped} from '../../mixin/gapped.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {SingleLineToken} from '../singleLine/index.js';
+import type {AttributesToken, ExtToken} from '../../internal.js';
 
 /**
  * extension tag that is parsed line by line

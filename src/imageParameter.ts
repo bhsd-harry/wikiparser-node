@@ -5,23 +5,23 @@ import {
 	removeComment,
 	text,
 	print,
-} from '../util/string';
-import {generateForSelf, fixByRemove, fixByDecode, fixBySpace} from '../util/lint';
+} from '../util/string.js';
+import {generateForSelf, fixByRemove, fixByDecode, fixBySpace} from '../util/lint.js';
 import {
 	MAX_STAGE,
 	galleryParams,
 	extensions,
-} from '../util/constants';
-import {Shadow} from '../util/debug';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import type {LintError, Config, TokenTypes} from '../base';
-import type {Title} from '../lib/title';
+} from '../util/constants.js';
+import {Shadow} from '../util/debug.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import type {LintError, Config, TokenTypes} from '../base.js';
+import type {Title} from '../lib/title.js';
 import type {
 	AtomToken,
 	FileToken,
-} from '../internal';
+} from '../internal.js';
 
 export type GalleryImageTypes = 'gallery-image' | 'imagemap-image';
 

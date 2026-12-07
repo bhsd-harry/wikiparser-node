@@ -1,21 +1,21 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import {getBCP47Variants} from '@bhsd/cm-util';
-import {rules, stages} from './base';
+import {rules, stages} from './base.js';
 import {
 	Shadow,
-} from './util/debug';
+} from './util/debug.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
 	enMsg,
 	minConfig,
-} from './util/constants';
+} from './util/constants.js';
 import {
 	tidy,
-} from './util/string';
-import executeCodeMirrorInIframe from './util/iframe';
-import getConfigFromApi from './util/config';
-import {LintConfiguration} from './lib/lintConfig';
+} from './util/string.js';
+import executeCodeMirrorInIframe from './util/iframe.js';
+import getConfigFromApi from './util/config.js';
+import {LintConfiguration} from './lib/lintConfig.js';
 import type {
 	MaxStage,
 	Config,
@@ -25,15 +25,15 @@ import type {
 	TokenTypes,
 	Parser as ParserBase,
 	AST,
-} from './base';
-import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title as _Title} from './lib/title';
-import type * as LSP from './lib/lsp';
-import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp';
-import type * as Src from './src/index';
+} from './base.js';
+import type * as LibTitle from './lib/title.js';
+import type {TitleOptions, Title as _Title} from './lib/title.js';
+import type * as LSP from './lib/lsp.js';
+import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp.js';
+import type * as Src from './src/index.js';
 import type {
 	Token as _Token,
-} from './internal';
+} from './internal.js';
 
 declare interface Parser extends ParserBase {
 	/** @since v1.5.1 */

@@ -7,16 +7,16 @@ import {
 	Destroyed,
 } from '@bhsd/common';
 import {isUnderscore} from '@bhsd/cm-util';
-import {rules} from '../base';
-import {htmlAttrs, extAttrs, commonHtmlAttrs, extParams} from '../util/sharable';
-import {getEndPos, provideValues} from '../util/lint';
-import {tidy} from '../util/string';
-import {Shadow} from '../util/debug';
+import {rules} from '../base.js';
+import {htmlAttrs, extAttrs, commonHtmlAttrs, extParams} from '../util/sharable.js';
+import {getEndPos, provideValues} from '../util/lint.js';
+import {tidy} from '../util/string.js';
+import {Shadow} from '../util/debug.js';
 import {
 	MAX_STAGE,
-} from '../util/constants';
-import Parser from '../index';
-import {Token} from '../src/index';
+} from '../util/constants.js';
+import Parser from '../index.js';
+import {Token} from '../src/index.js';
 import type {
 	Range,
 	Position,
@@ -46,8 +46,8 @@ import type {
 	SignatureData,
 	SignatureInfo,
 	LintError,
-} from '../base';
-import type {CaretPosition} from '../lib/element';
+} from '../base.js';
+import type {CaretPosition} from '../lib/element.js';
 import type {
 	AstText,
 	AttributeToken,
@@ -61,8 +61,8 @@ import type {
 	CategoryToken,
 	RedirectTargetToken,
 	TranscludeToken,
-} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 declare interface CompletionConfig {
 	re: RegExp;

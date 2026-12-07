@@ -1,4 +1,4 @@
-import type {AttributesToken} from '../internal';
+import type {AttributesToken} from '../internal.js';
 
 export interface AttributesParentBase {
 

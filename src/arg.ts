@@ -1,17 +1,17 @@
-import {generateForSelf, fixBy} from '../util/lint';
-import {BoundingRect} from '../lib/rect';
-import {padded} from '../mixin/padded';
-import {gapped} from '../mixin/gapped';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import {HiddenToken} from './hidden';
+import {generateForSelf, fixBy} from '../util/lint.js';
+import {BoundingRect} from '../lib/rect.js';
+import {padded} from '../mixin/padded.js';
+import {gapped} from '../mixin/gapped.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import {HiddenToken} from './hidden.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../base';
+} from '../base.js';
 
 /**
  * argument wrapped in `{{{}}}`

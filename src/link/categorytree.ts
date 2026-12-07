@@ -1,15 +1,15 @@
-import {generateForSelf} from '../../util/lint';
-import {padded} from '../../mixin/padded';
-import Parser from '../../index';
-import {LinkBaseToken} from './base';
-import type {Config, LintError} from '../../base';
-import type {Title} from '../../lib/title';
+import {generateForSelf} from '../../util/lint.js';
+import {padded} from '../../mixin/padded.js';
+import Parser from '../../index.js';
+import {LinkBaseToken} from './base.js';
+import type {Config, LintError} from '../../base.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	Token,
 	AtomToken,
 	AttributesToken,
 	ExtToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /**
  * `<categorytree>`

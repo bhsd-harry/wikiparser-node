@@ -2,17 +2,17 @@ import {
 	zs,
 	removeComment,
 	escape,
-} from '../util/string';
-import {getEndPos, fixByUpper, fixBySpace, fixByEscape, fixByInsert} from '../util/lint';
+} from '../util/string.js';
+import {getEndPos, fixByUpper, fixBySpace, fixByEscape, fixByInsert} from '../util/lint.js';
 import {
 	setChildNodes,
 	Shadow,
-} from '../util/debug';
-import Parser from '../index';
-import {AstNode} from './node';
-import type {LintError, TokenTypes, FullLintConfigValue} from '../base';
-import type * as Transclude from '../src/transclude';
-import type {AttributeToken, TranscludeToken} from '../internal';
+} from '../util/debug.js';
+import Parser from '../index.js';
+import {AstNode} from './node.js';
+import type {LintError, TokenTypes, FullLintConfigValue} from '../base.js';
+import type * as Transclude from '../src/transclude.js';
+import type {AttributeToken, TranscludeToken} from '../internal.js';
 
 const sp = /* #__PURE__ */ (() => String.raw`[${zs}\t]*`)(),
 	source = /* #__PURE__ */ (
