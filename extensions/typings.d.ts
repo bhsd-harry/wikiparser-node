@@ -9,8 +9,9 @@ import type {
 	CodeAction,
 } from 'vscode-languageserver-types';
 // 必须写在一行内
-import type {Config, ConfigData, LintConfig, LintError, AST, LanguageService, SignatureData, TokenTypes} from '../base';
-import type {} from './modules';
+// eslint-disable-next-line @stylistic/max-len
+import type {Config, ConfigData, LintConfig, LintError, AST, LanguageService, SignatureData, TokenTypes} from '../base.js';
+import type {} from './modules.js';
 
 declare interface Test {
 	desc: string;

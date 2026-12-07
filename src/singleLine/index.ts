@@ -1,5 +1,5 @@
-import {Token} from '../index';
-import type {MultiLineToken} from '../multiLine/index';
+import {Token} from '../index.js';
+import type {MultiLineToken} from '../multiLine/index.js';
 
 /**
  * single-line token inside specific extension tags, such as `<charinsert>` and `<imagemap>`

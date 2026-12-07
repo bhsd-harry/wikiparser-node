@@ -1,13 +1,13 @@
-import {generateForSelf, generateForChild, fixByRemove, fixByClose} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import {hiddenToken} from '../../mixin/hidden';
-import Parser from '../../index';
-import {TagPairToken} from './index';
+import {generateForSelf, generateForChild, fixByRemove, fixByClose} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {hiddenToken} from '../../mixin/hidden.js';
+import Parser from '../../index.js';
+import {TagPairToken} from './index.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {AstText, Token} from '../../internal';
+} from '../../base.js';
+import type {AstText, Token} from '../../internal.js';
 
 /**
  * `<includeonly>`, `<noinclude>` or `<onlyinclude>`

@@ -1,8 +1,8 @@
-import {NoincludeToken} from './noinclude';
+import {NoincludeToken} from './noinclude.js';
 import type {
 	GalleryToken,
 	ImagemapToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /**
  * ignored line in certain extension tags

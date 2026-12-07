@@ -1,4 +1,4 @@
-import {rules} from '../base';
+import {rules} from '../base.js';
 import type {
 	LintError,
 	SeverityLevel,
@@ -9,7 +9,7 @@ import type {
 	LintConfig,
 	FullLintConfig,
 	LintConfiguration as LintConfigurationBase,
-} from '../base';
+} from '../base.js';
 
 const dict = new Map<SeverityLevel | undefined, LintError.Severity | false>([
 	[0, false],

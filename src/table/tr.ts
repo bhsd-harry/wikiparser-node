@@ -1,6 +1,6 @@
-import {TrBaseToken} from './trBase';
-import type {Config} from '../../base';
-import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../../internal';
+import {TrBaseToken} from './trBase.js';
+import type {Config} from '../../base.js';
+import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../../internal.js';
 
 /**
  * table row that contains the newline at the beginning but not at the end

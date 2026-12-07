@@ -1,19 +1,19 @@
-import {cache} from '../../util/lint';
-import {Shadow} from '../../util/debug';
-import {Token} from '../index';
+import {cache} from '../../util/lint.js';
+import {Shadow} from '../../util/debug.js';
+import {Token} from '../index.js';
 import type {
 	Config,
 	AST,
-} from '../../base';
+} from '../../base.js';
 import type {
 	AttributesToken,
 	SyntaxToken,
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /* PRINT ONLY */
 
-import Parser from '../../index';
+import Parser from '../../index.js';
 
 /* PRINT ONLY END */
 

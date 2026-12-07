@@ -1,12 +1,12 @@
-import {hiddenToken} from '../mixin/hidden';
-import {noEscape} from '../mixin/noEscape';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
-import {RedirectTargetToken} from './link/redirectTarget';
+import {hiddenToken} from '../mixin/hidden.js';
+import {noEscape} from '../mixin/noEscape.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
+import {RedirectTargetToken} from './link/redirectTarget.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 
 /**
  * redirect

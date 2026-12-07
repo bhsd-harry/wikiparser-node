@@ -14,7 +14,7 @@ then
 
 	# Fix the type export in dist/index.d.ts to be compatible with TypeScript 7
 	{
-		echo 'import type * as Internal from "./internal";'
+		echo 'import type * as Internal from "./internal.js";'
 		bash sed.sh -nE \
 			-e 's/^export type ([A-Za-z0-9_$]+) = .*/export type \1 = Internal.\1;/p' \
 			-e 's/^export type \{([A-Za-z0-9_$]+)\} from .*/export declare const \1: typeof Internal.\1;\nexport type \1 = Internal.\1;/p' \
@@ -22,7 +22,7 @@ then
 		echo 'declare global { type WikiParserAcceptable = Record<string, any>; }'
 	} >> dist/index.d.ts
 	bash sed.sh -i \
-		-e "/^export type \* from '\.\/internal';$/d" \
+		-e "/^export type \* from '\.\/internal.js';$/d" \
 		-e '/^export declare const \(ListRangeToken\|AstNodes\): .*/d' \
 		-e '/export = Parser/i // @ts-expect-error mixed export styles' \
 		dist/index.d.ts

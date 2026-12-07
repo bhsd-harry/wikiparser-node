@@ -1,5 +1,5 @@
-import {Token} from './index';
-import type {Config} from '../base';
+import {Token} from './index.js';
+import type {Config} from '../base.js';
 
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
 const atomTypes = [

@@ -1,16 +1,16 @@
-import {generateForChild, fixByRemove, fixByUpper} from '../util/lint';
-import {toLowerCase} from '../util/string';
-import {BoundingRect} from '../lib/rect';
-import {gapped} from '../mixin/gapped';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
+import {generateForChild, fixByRemove, fixByUpper} from '../util/lint.js';
+import {toLowerCase} from '../util/string.js';
+import {BoundingRect} from '../lib/rect.js';
+import {gapped} from '../mixin/gapped.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
-import type {ConverterToken, ConverterRuleToken} from '../internal';
+} from '../base.js';
+import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 
 const definedFlags = new Set(['A', 'T', 'R', 'D', '-', 'H', 'N']);
 

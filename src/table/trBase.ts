@@ -1,7 +1,7 @@
-import {generateForChild, isFostered} from '../../util/lint';
-import Parser from '../../index';
-import {TableBaseToken} from './base';
-import type {LintError} from '../../base';
+import {generateForChild, isFostered} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {TableBaseToken} from './base.js';
+import type {LintError} from '../../base.js';
 
 export interface TableCoords {
 	readonly row: number;
