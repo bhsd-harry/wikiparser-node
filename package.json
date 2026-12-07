@@ -130,11 +130,12 @@
 	},
 	"dependencies": {
 		"@bhsd/cm-util": "^2.4.3",
-		"@bhsd/common": "^4.2.0",
+		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.4.1",
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
 		"entities": "^9.0.0",
+		"jsonc-linter": "^0.1.0",
 		"parse5": "^8.1.1",
 		"vscode-languageserver-types": "^3.18.6"
 	},

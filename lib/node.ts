@@ -1,11 +1,5 @@
 /* eslint-disable @typescript-eslint/no-base-to-string */
-import {
-	splitLines,
-
-	/* NOT FOR BROWSER */
-
-	Destroyed,
-} from '@bhsd/common';
+import {splitLines} from 'jsonc-linter';
 import findIndex from '../vendor/search.js';
 import {cache} from '../util/lint.js';
 import {Shadow} from '../util/debug.js';
@@ -30,6 +24,7 @@ import Parser from '../index.js';
 
 import assert from 'assert/strict';
 import {EventEmitter} from 'events';
+import {Destroyed} from '@bhsd/common';
 import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
