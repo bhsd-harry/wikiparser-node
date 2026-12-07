@@ -1,15 +1,15 @@
 import {numLeadingSpaces} from '@bhsd/common';
-import {generateForChild, fixByRemove} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {MultiLineToken} from './index';
-import {CharinsertLineToken} from '../singleLine/charinsertLine';
-import type {Config, LintError} from '../../base';
-import type {Token} from '../../internal';
+import {generateForChild, fixByRemove} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {MultiLineToken} from './index.js';
+import {CharinsertLineToken} from '../singleLine/charinsertLine.js';
+import type {Config, LintError} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {text} from '../../util/string';
+import {text} from '../../util/string.js';
 
 /* NOT FOR BROWSER ONLY END */
 

@@ -1,27 +1,27 @@
-import {generateForChild, fixByRemove, fixByDecode, fixByPipe} from '../../util/lint';
+import {generateForChild, fixByRemove, fixByDecode, fixByPipe} from '../../util/lint.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../../util/constants';
+} from '../../util/constants.js';
 import {
 	isLink,
-} from '../../util/debug';
+} from '../../util/debug.js';
 import {
 	text,
-} from '../../util/string';
-import {BoundingRect} from '../../lib/rect';
-import {padded} from '../../mixin/padded';
-import {noEscape} from '../../mixin/noEscape';
-import Parser from '../../index';
-import {Token} from '../index';
-import {AtomToken} from '../atom';
+} from '../../util/string.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {padded} from '../../mixin/padded.js';
+import {noEscape} from '../../mixin/noEscape.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {AtomToken} from '../atom.js';
 import type {
 	LintError,
-} from '../../base';
-import type {Title} from '../../lib/title';
+} from '../../base.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	AstText,
-} from '../../internal';
+} from '../../internal.js';
 
 /**
  * internal link

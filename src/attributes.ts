@@ -1,24 +1,24 @@
-import {generateForSelf, generateForChild, fixByRemove, fixByOpen} from '../util/lint';
+import {generateForSelf, generateForChild, fixByRemove, fixByOpen} from '../util/lint.js';
 import {
 	removeComment,
 	trimLc,
-} from '../util/string';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import {AttributeToken} from './attribute';
+} from '../util/string.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import {AttributeToken} from './attribute.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 import type {
 	ExtToken,
 	HtmlToken,
 	SyntaxToken,
-} from '../internal';
-import type {AttributeTypes} from './attribute';
-import type {TableTokens} from './table/index';
+} from '../internal.js';
+import type {AttributeTypes} from './attribute.js';
+import type {TableTokens} from './table/index.js';
 
 declare type AttributesTypes = `${AttributeTypes}s`;
 declare type AttributeDirty = `${AttributeTypes}-dirty`;

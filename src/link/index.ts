@@ -1,10 +1,10 @@
 import {rawurldecode} from '@bhsd/common';
-import {generateForSelf, fixBy} from '../../util/lint';
-import Parser from '../../index';
-import {LinkBaseToken} from './base';
-import type {LintError} from '../../base';
-import type {Title} from '../../lib/title';
-import type {Token, AtomToken} from '../../internal';
+import {generateForSelf, fixBy} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {LinkBaseToken} from './base.js';
+import type {LintError} from '../../base.js';
+import type {Title} from '../../lib/title.js';
+import type {Token, AtomToken} from '../../internal.js';
 
 /**
  * internal link

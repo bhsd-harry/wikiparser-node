@@ -1,21 +1,21 @@
-import {generateForChild, generateForSelf, fixByRemove, fixByInsert} from '../../util/lint';
+import {generateForChild, generateForSelf, fixByRemove, fixByInsert} from '../../util/lint.js';
 import {
 	extensions,
-} from '../../util/constants';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {LinkBaseToken} from './base';
-import {ImageParameterToken} from '../imageParameter';
+} from '../../util/constants.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {LinkBaseToken} from './base.js';
+import {ImageParameterToken} from '../imageParameter.js';
 import type {
 	TokenTypes,
 	Config,
 	LintError,
-} from '../../base';
-import type {GalleryImageTypes} from '../imageParameter';
+} from '../../base.js';
+import type {GalleryImageTypes} from '../imageParameter.js';
 import type {
 	Token,
 	AtomToken,
-} from '../../internal';
+} from '../../internal.js';
 
 declare type SeverityPredicate = boolean | ((arg: ImageParameterToken) => boolean);
 

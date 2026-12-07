@@ -1,19 +1,19 @@
-import {generateForChild, fixBy, fixByPipe} from '../../util/lint';
+import {generateForChild, fixBy, fixByPipe} from '../../util/lint.js';
 import {
 	BuildMethod,
-} from '../../util/constants';
-import {BoundingRect} from '../../lib/rect';
-import {cached} from '../../mixin/cached';
-import Parser from '../../index';
-import {Token} from '../index';
+} from '../../util/constants.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {cached} from '../../mixin/cached.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
 import {
 	TableBaseToken,
-} from './base';
+} from './base.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal';
+} from '../../base.js';
+import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal.js';
 
 export type TdSubtypes = 'td' | 'th' | 'caption';
 declare interface TdSyntax {

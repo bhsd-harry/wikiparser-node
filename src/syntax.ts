@@ -1,8 +1,8 @@
-import {Token} from './index';
+import {Token} from './index.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 
 declare type SyntaxTypes = 'heading-trail'
 	| 'magic-word-name'

@@ -1,44 +1,44 @@
 import {
 	text,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	generateForSelf,
 	cache,
 	fixByRemove,
-} from '../util/lint';
+} from '../util/lint.js';
 import {
 	setChildNodes,
 	isIsolated,
-} from '../util/debug';
-import Parser from '../index';
-import {AstElement} from '../lib/element';
-import {AstText} from '../lib/text';
+} from '../util/debug.js';
+import Parser from '../index.js';
+import {AstElement} from '../lib/element.js';
+import {AstText} from '../lib/text.js';
 import type {
 	TokenTypes,
 	LintError,
-} from '../base';
-import type {Title, TitleOptions} from '../lib/title';
-import type * as CommentAndExtParser from '../parser/commentAndExt';
-import type * as BracesParser from '../parser/braces';
-import type * as RedirectParser from '../parser/redirect';
-import type * as HtmlParser from '../parser/html';
-import type * as TableParser from '../parser/table';
-import type * as HrAndDoubleUnderscoreParser from '../parser/hrAndDoubleUnderscore';
-import type * as LinksParser from '../parser/links';
-import type * as QuotesParser from '../parser/quotes';
-import type * as ExternalLinksParser from '../parser/externalLinks';
-import type * as MagicLinksParser from '../parser/magicLinks';
-import type * as ListParser from '../parser/list';
-import type * as ConverterParser from '../parser/converter';
+} from '../base.js';
+import type {Title, TitleOptions} from '../lib/title.js';
+import type * as CommentAndExtParser from '../parser/commentAndExt.js';
+import type * as BracesParser from '../parser/braces.js';
+import type * as RedirectParser from '../parser/redirect.js';
+import type * as HtmlParser from '../parser/html.js';
+import type * as TableParser from '../parser/table.js';
+import type * as HrAndDoubleUnderscoreParser from '../parser/hrAndDoubleUnderscore.js';
+import type * as LinksParser from '../parser/links.js';
+import type * as QuotesParser from '../parser/quotes.js';
+import type * as ExternalLinksParser from '../parser/externalLinks.js';
+import type * as MagicLinksParser from '../parser/magicLinks.js';
+import type * as ListParser from '../parser/list.js';
+import type * as ConverterParser from '../parser/converter.js';
 import type {
 	AstNodes,
 	AttributeToken,
 	ExtToken,
-} from '../internal';
+} from '../internal.js';
 
 declare interface LintIgnore {
 	line: number | undefined;

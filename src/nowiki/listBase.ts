@@ -1,10 +1,10 @@
-import {NowikiBaseToken} from './base';
+import {NowikiBaseToken} from './base.js';
 import type {
 	DdToken,
 	ListToken,
 	AstText,
 	Token,
-} from '../../internal';
+} from '../../internal.js';
 
 export interface ListRangeToken extends Token {
 	readonly type: 'list-range';

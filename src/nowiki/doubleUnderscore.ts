@@ -1,8 +1,8 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {padded} from '../../mixin/padded';
-import {NowikiBaseToken} from './base';
-import type {Config} from '../../base';
-import type {Token} from '../../internal';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {padded} from '../../mixin/padded.js';
+import {NowikiBaseToken} from './base.js';
+import type {Config} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /**
  * behavior switch

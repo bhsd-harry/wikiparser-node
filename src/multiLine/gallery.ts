@@ -1,19 +1,19 @@
-import {fixByRemove, fixByComment} from '../../util/lint';
-import {removeComment} from '../../util/string';
-import {safeStringReplace} from '../../util/replace';
-import Parser from '../../index';
-import {MultiLineToken} from './index';
-import {GalleryImageToken} from '../link/galleryImage';
-import {CommentLineToken} from '../nowiki/commentLine';
-import {CommentToken} from '../nowiki/comment';
+import {fixByRemove, fixByComment} from '../../util/lint.js';
+import {removeComment} from '../../util/string.js';
+import {safeStringReplace} from '../../util/replace.js';
+import Parser from '../../index.js';
+import {MultiLineToken} from './index.js';
+import {GalleryImageToken} from '../link/galleryImage.js';
+import {CommentLineToken} from '../nowiki/commentLine.js';
+import {CommentToken} from '../nowiki/comment.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
+} from '../../base.js';
 import type {
 	AstText,
 	Token,
-} from '../../internal';
+} from '../../internal.js';
 
 declare type Child = GalleryImageToken
 	| CommentLineToken;

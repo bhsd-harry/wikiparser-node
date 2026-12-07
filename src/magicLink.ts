@@ -1,16 +1,16 @@
-import {generateForChild, generateForSelf, fixBySpace} from '../util/lint';
-import {zs, text, decodeNumber} from '../util/string';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import type {LintError} from '../base';
+import {generateForChild, generateForSelf, fixBySpace} from '../util/lint.js';
+import {zs, text, decodeNumber} from '../util/string.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import type {LintError} from '../base.js';
 import type {
 	AstText,
 	CommentToken,
 	IncludeToken,
 	NoincludeToken,
 	TranscludeToken,
-} from '../internal';
+} from '../internal.js';
 
 declare type ExtLinkTypes = 'free-ext-link' | 'ext-link-url' | 'magic-link';
 declare type Child = CommentToken | IncludeToken | NoincludeToken | TranscludeToken;

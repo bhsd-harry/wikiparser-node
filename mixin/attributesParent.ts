@@ -1,8 +1,8 @@
-import type {AttributesToken} from '../internal';
+import type {AttributesToken} from '../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {mixin} from '../util/debug';
+import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 

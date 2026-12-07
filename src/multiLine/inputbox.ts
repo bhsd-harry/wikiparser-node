@@ -1,8 +1,8 @@
-import {parseCommentAndExt} from '../../parser/commentAndExt';
-import {parseBraces} from '../../parser/braces';
-import {ParamTagToken} from './paramTag';
-import type {Config} from '../../base';
-import type {Token} from '../../internal';
+import {parseCommentAndExt} from '../../parser/commentAndExt.js';
+import {parseBraces} from '../../parser/braces.js';
+import {ParamTagToken} from './paramTag.js';
+import type {Config} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /** `<inputbox>` */
 export abstract class InputboxToken extends ParamTagToken {

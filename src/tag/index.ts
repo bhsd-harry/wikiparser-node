@@ -1,14 +1,14 @@
-import {cache} from '../../util/lint';
-import {Shadow} from '../../util/debug';
-import {Token} from '../index';
+import {cache} from '../../util/lint.js';
+import {Shadow} from '../../util/debug.js';
+import {Token} from '../index.js';
 import type {
 	Config,
-} from '../../base';
+} from '../../base.js';
 import type {
 	AttributesToken,
 	SyntaxToken,
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 declare type Child = AttributesToken | SyntaxToken;
 

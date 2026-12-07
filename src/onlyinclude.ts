@@ -1,6 +1,6 @@
-import {padded} from '../mixin/padded';
-import {noEscape} from '../mixin/noEscape';
-import {Token} from './index';
+import {padded} from '../mixin/padded.js';
+import {noEscape} from '../mixin/noEscape.js';
+import {Token} from './index.js';
 
 /**
  * `<onlyinclude>` during transclusion

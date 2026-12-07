@@ -1,18 +1,18 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import {getBCP47Variants} from '@bhsd/cm-util';
-import {rules, stages} from './base';
+import {rules, stages} from './base.js';
 import {
 	Shadow,
-} from './util/debug';
+} from './util/debug.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
 	enMsg,
-} from './util/constants';
+} from './util/constants.js';
 import {
 	tidy,
-} from './util/string';
-import {LintConfiguration} from './lib/lintConfig';
+} from './util/string.js';
+import {LintConfiguration} from './lib/lintConfig.js';
 import type {
 	MaxStage,
 	Config,
@@ -21,15 +21,15 @@ import type {
 	LintConfig,
 	TokenTypes,
 	Parser as ParserBase,
-} from './base';
-import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title as _Title} from './lib/title';
-import type * as LSP from './lib/lsp';
-import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp';
-import type * as Src from './src/index';
+} from './base.js';
+import type * as LibTitle from './lib/title.js';
+import type {TitleOptions, Title as _Title} from './lib/title.js';
+import type * as LSP from './lib/lsp.js';
+import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp.js';
+import type * as Src from './src/index.js';
 import type {
 	Token as _Token,
-} from './internal';
+} from './internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
@@ -38,8 +38,8 @@ import path from 'path';
 import {wmf} from '@bhsd/common';
 import {
 	error,
-} from './util/diff';
-import type * as Bin from './bin/config';
+} from './util/diff.js';
+import type * as Bin from './bin/config.js';
 
 /* NOT FOR BROWSER ONLY END */
 
@@ -473,4 +473,4 @@ export type {
 	TokenTypes,
 	QuickFixData,
 };
-export type * from './internal';
+export type * from './internal.js';

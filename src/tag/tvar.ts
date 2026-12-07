@@ -1,9 +1,9 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {noEscape} from '../../mixin/noEscape';
-import {TagToken} from './index';
-import {SyntaxToken} from '../syntax';
-import type {Config} from '../../base';
-import type {Token} from '../../internal';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {noEscape} from '../../mixin/noEscape.js';
+import {TagToken} from './index.js';
+import {SyntaxToken} from '../syntax.js';
+import type {Config} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /**
  * `<tvar>`

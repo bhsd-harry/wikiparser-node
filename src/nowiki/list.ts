@@ -1,7 +1,7 @@
-import {generateForSelf} from '../../util/lint';
-import Parser from '../../index';
-import {ListBaseToken} from './listBase';
-import type {LintError, TokenTypes} from '../../base';
+import {generateForSelf} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {ListBaseToken} from './listBase.js';
+import type {LintError, TokenTypes} from '../../base.js';
 
 const linkTypes = new Set<TokenTypes | 'text' | undefined>(['link', 'category', 'file']);
 

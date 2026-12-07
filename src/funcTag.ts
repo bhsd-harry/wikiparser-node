@@ -1,10 +1,10 @@
-import {paramLineParent} from '../mixin/paramLineParent';
-import {Token} from './index';
-import {ParamLineToken} from './paramLine';
-import {gapped} from '../mixin/gapped';
-import type {Config} from '../base';
-import type {AttributesToken, ExtToken} from '../internal';
-import type {ParamLineParentBase} from '../mixin/paramLineParent';
+import {paramLineParent} from '../mixin/paramLineParent.js';
+import {Token} from './index.js';
+import {ParamLineToken} from './paramLine.js';
+import {gapped} from '../mixin/gapped.js';
+import type {Config} from '../base.js';
+import type {AttributesToken, ExtToken} from '../internal.js';
+import type {ParamLineParentBase} from '../mixin/paramLineParent.js';
 
 export interface FuncTagToken extends ParamLineParentBase {}
 

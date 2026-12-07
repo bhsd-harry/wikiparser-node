@@ -1,10 +1,10 @@
-import {gapped} from '../../mixin/gapped';
-import {noEscape} from '../../mixin/noEscape';
-import {Token} from '../index';
+import {gapped} from '../../mixin/gapped.js';
+import {noEscape} from '../../mixin/noEscape.js';
+import {Token} from '../index.js';
 import type {
 	Config,
-} from '../../base';
-import type {AstNodes} from '../../internal';
+} from '../../base.js';
+import type {AstNodes} from '../../internal.js';
 
 /**
  * Paired tags

@@ -1,10 +1,10 @@
-import {generateForSelf, fixByRemove} from '../../util/lint';
-import {hiddenToken} from '../../mixin/hidden';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
+import {generateForSelf, fixByRemove} from '../../util/lint.js';
+import {hiddenToken} from '../../mixin/hidden.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	LintError,
-} from '../../base';
+} from '../../base.js';
 
 /**
  * `<noinclude>` or `</noinclude>` that allows no modification

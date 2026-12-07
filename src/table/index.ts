@@ -1,20 +1,20 @@
-import {generateForChild} from '../../util/lint';
+import {generateForChild} from '../../util/lint.js';
 import {
 	Shadow,
 	isRowEnd,
 	emptyArray,
-} from '../../util/debug';
-import {BoundingRect} from '../../lib/rect';
-import {cached} from '../../mixin/cached';
-import Parser from '../../index';
-import {TrBaseToken} from './trBase';
-import {SyntaxToken} from '../syntax';
+} from '../../util/debug.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {cached} from '../../mixin/cached.js';
+import Parser from '../../index.js';
+import {TrBaseToken} from './trBase.js';
+import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal';
-import type {TableCoords} from './trBase';
+} from '../../base.js';
+import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
+import type {TableCoords} from './trBase.js';
 
 export type TableTokens = TableToken | TrToken | TdToken;
 

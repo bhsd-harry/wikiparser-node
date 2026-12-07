@@ -1,11 +1,11 @@
-import {generateForSelf, fixByRemove, fixByEscape} from '../util/lint';
-import {hiddenToken} from '../mixin/hidden';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
+import {generateForSelf, fixByRemove, fixByEscape} from '../util/lint.js';
+import {hiddenToken} from '../mixin/hidden.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
 import type {
 	LintError,
-} from '../base';
+} from '../base.js';
 
 /**
  * invisible token in triple braces

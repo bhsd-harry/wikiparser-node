@@ -1,14 +1,14 @@
-import {generateForSelf, fixByRemove, fixByClose, fixByOpen} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import {attributesParent} from '../../mixin/attributesParent';
-import Parser from '../../index';
-import {TagToken} from './index';
+import {generateForSelf, fixByRemove, fixByClose, fixByOpen} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {attributesParent} from '../../mixin/attributesParent.js';
+import Parser from '../../index.js';
+import {TagToken} from './index.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
-import type {Token, AttributesToken} from '../../internal';
+} from '../../base.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
+import type {Token, AttributesToken} from '../../internal.js';
 
 export interface HtmlToken extends AttributesParentBase {}
 
