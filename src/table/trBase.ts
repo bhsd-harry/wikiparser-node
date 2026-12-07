@@ -1,20 +1,20 @@
-import {generateForChild, isFostered} from '../../util/lint';
-import Parser from '../../index';
-import {TableBaseToken} from './base';
-import type {LintError} from '../../base';
+import {generateForChild, isFostered} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {TableBaseToken} from './base.js';
+import type {LintError} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	isToken,
 	Shadow,
-} from '../../util/debug';
-import {classes} from '../../util/constants';
-import {cached} from '../../mixin/cached';
-import {Token} from '../index';
-import {createTd} from './td';
-import type {TdAttrs, TdSubtypes} from './td';
-import type {AstNodes, SyntaxToken, TrToken, TdToken} from '../../internal';
+} from '../../util/debug.js';
+import {classes} from '../../util/constants.js';
+import {cached} from '../../mixin/cached.js';
+import {Token} from '../index.js';
+import {createTd} from './td.js';
+import type {TdAttrs, TdSubtypes} from './td.js';
+import type {AstNodes, SyntaxToken, TrToken, TdToken} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
 

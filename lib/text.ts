@@ -6,23 +6,23 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitize,
-} from '../util/string';
-import {getEndPos, fixByUpper, fixBySpace, fixByEscape, fixByInsert} from '../util/lint';
+} from '../util/string.js';
+import {getEndPos, fixByUpper, fixBySpace, fixByEscape, fixByInsert} from '../util/lint.js';
 import {
 	setChildNodes,
 	Shadow,
-} from '../util/debug';
-import Parser from '../index';
-import {AstNode} from './node';
-import type {LintError, TokenTypes, FullLintConfigValue} from '../base';
-import type * as Transclude from '../src/transclude';
-import type {AttributeToken, TranscludeToken} from '../internal';
+} from '../util/debug.js';
+import Parser from '../index.js';
+import {AstNode} from './node.js';
+import type {LintError, TokenTypes, FullLintConfigValue} from '../base.js';
+import type * as Transclude from '../src/transclude.js';
+import type {AttributeToken, TranscludeToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {readOnly} from '../mixin/readOnly';
-import {cached} from '../mixin/cached';
+import {classes} from '../util/constants.js';
+import {readOnly} from '../mixin/readOnly.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

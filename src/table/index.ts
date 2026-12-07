@@ -1,4 +1,4 @@
-import {generateForChild} from '../../util/lint';
+import {generateForChild} from '../../util/lint.js';
 import {
 	Shadow,
 	isRowEnd,
@@ -7,29 +7,29 @@ import {
 	/* NOT FOR BROWSER */
 
 	isToken,
-} from '../../util/debug';
-import {BoundingRect} from '../../lib/rect';
-import {cached} from '../../mixin/cached';
-import Parser from '../../index';
-import {TrBaseToken} from './trBase';
-import {SyntaxToken} from '../syntax';
+} from '../../util/debug.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {cached} from '../../mixin/cached.js';
+import Parser from '../../index.js';
+import {TrBaseToken} from './trBase.js';
+import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../../base';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal';
-import type {TableCoords} from './trBase';
+} from '../../base.js';
+import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
+import type {TableCoords} from './trBase.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	html,
 	plainText,
-} from '../../util/html';
-import {classes} from '../../util/constants';
-import {noWrap} from '../../util/string';
-import type {TdAttrs, TdSubtypes} from './td';
+} from '../../util/html.js';
+import {classes} from '../../util/constants.js';
+import {noWrap} from '../../util/string.js';
+import type {TdAttrs, TdSubtypes} from './td.js';
 
 export interface TableRenderedCoords {
 	readonly row?: undefined;

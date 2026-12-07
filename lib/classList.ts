@@ -1,8 +1,8 @@
-import {classes} from '../util/constants';
+import {classes} from '../util/constants.js';
 import type {
 	AttributesToken,
 	FileToken,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * Class attribute in Set

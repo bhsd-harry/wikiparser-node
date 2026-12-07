@@ -1,15 +1,15 @@
-import {Token} from '../index';
-import {TagPairToken} from './index';
-import {SyntaxToken} from '../syntax';
-import {TvarToken} from '../tag/tvar';
-import type {Config} from '../../base';
+import {Token} from '../index.js';
+import {TagPairToken} from './index.js';
+import {SyntaxToken} from '../syntax.js';
+import {TvarToken} from '../tag/tvar.js';
+import type {Config} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {classes} from '../../util/constants';
-import {trimLc} from '../../util/string';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
+import {Shadow} from '../../util/debug.js';
+import {classes} from '../../util/constants.js';
+import {trimLc} from '../../util/string.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,10 +1,10 @@
-import {Token} from './index';
-import type {Config} from '../base';
+import {Token} from './index.js';
+import type {Config} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

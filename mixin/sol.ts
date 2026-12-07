@@ -1,6 +1,6 @@
-import {mixin, isIsolated} from '../util/debug';
-import {mixins} from '../util/constants';
-import type {Token} from '../internal';
+import {mixin, isIsolated} from '../util/debug.js';
+import {mixins} from '../util/constants.js';
+import type {Token} from '../internal.js';
 
 /**
  * 只能位于行首的类

@@ -4,22 +4,22 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../util/constants';
-import {generateForSelf} from '../util/lint';
-import {padded} from '../mixin/padded';
-import Parser from '../index';
-import {Token} from './index';
-import {MagicLinkToken} from './magicLink';
+} from '../util/constants.js';
+import {generateForSelf} from '../util/lint.js';
+import {padded} from '../mixin/padded.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {MagicLinkToken} from './magicLink.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {normalizeSpace} from '../util/string';
-import {Shadow} from '../util/debug';
-import {cached} from '../mixin/cached';
+import {normalizeSpace} from '../util/string.js';
+import {Shadow} from '../util/debug.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,15 +1,15 @@
-import {Token} from './index';
+import {Token} from './index.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
-import {syntax} from '../mixin/syntax';
-import type {SyntaxBase} from '../mixin/syntax';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
+import {syntax} from '../mixin/syntax.js';
+import type {SyntaxBase} from '../mixin/syntax.js';
 
 export interface SyntaxToken extends SyntaxBase {}
 

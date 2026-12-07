@@ -1,4 +1,4 @@
-import type {TokenTypes} from './base';
+import type {TokenTypes} from './base.js';
 import type {
 	RedirectToken,
 	RedirectTargetToken,
@@ -40,7 +40,7 @@ import type {
 	ImagemapLinkToken,
 	CharinsertLineToken,
 	ListRangeToken,
-} from './internal';
+} from './internal.js';
 
 export interface TokenTypeMap {
 	redirect: RedirectToken;

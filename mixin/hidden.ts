@@ -1,15 +1,15 @@
-import type {LintError} from '../base';
+import type {LintError} from '../base.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {mixin} from '../util/debug';
+import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
-import {cached} from './cached';
+import {mixins} from '../util/constants.js';
+import {cached} from './cached.js';
 
 /* NOT FOR BROWSER END */
 

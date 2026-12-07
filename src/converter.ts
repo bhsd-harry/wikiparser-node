@@ -2,18 +2,18 @@ import {
 	text,
 	removeComment,
 	print,
-} from '../util/string';
-import {padded} from '../mixin/padded';
-import {noEscape} from '../mixin/noEscape';
-import {Token} from './index';
-import {ConverterFlagsToken} from './converterFlags';
-import {ConverterRuleToken} from './converterRule';
-import type {Config} from '../base';
+} from '../util/string.js';
+import {padded} from '../mixin/padded.js';
+import {noEscape} from '../mixin/noEscape.js';
+import {Token} from './index.js';
+import {ConverterFlagsToken} from './converterFlags.js';
+import {ConverterRuleToken} from './converterRule.js';
+import type {Config} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {classes} from '../util/constants';
+import {Shadow} from '../util/debug.js';
+import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

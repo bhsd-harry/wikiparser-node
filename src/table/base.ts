@@ -1,15 +1,15 @@
-import {Shadow} from '../../util/debug';
-import {attributesParent} from '../../mixin/attributesParent';
-import Parser from '../../index';
-import {Token} from '../index';
-import {SyntaxToken} from '../syntax';
-import {AttributesToken} from '../attributes';
-import type {Config} from '../../base';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
+import {Shadow} from '../../util/debug.js';
+import {attributesParent} from '../../mixin/attributesParent.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {SyntaxToken} from '../syntax.js';
+import {AttributesToken} from '../attributes.js';
+import type {Config} from '../../base.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
+import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

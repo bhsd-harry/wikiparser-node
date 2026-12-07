@@ -1,17 +1,17 @@
-import {generateForSelf, fixByRemove} from '../util/lint';
-import {extParams} from '../util/sharable';
-import {gapped} from '../mixin/gapped';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import type {Config, LintError, TokenTypes} from '../base';
-import type {ParamTagToken, FuncTagToken} from '../internal';
+import {generateForSelf, fixByRemove} from '../util/lint.js';
+import {extParams} from '../util/sharable.js';
+import {gapped} from '../mixin/gapped.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import type {Config, LintError, TokenTypes} from '../base.js';
+import type {ParamTagToken, FuncTagToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {Shadow} from '../util/debug';
-import {clone} from '../mixin/clone';
+import {classes} from '../util/constants.js';
+import {Shadow} from '../util/debug.js';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

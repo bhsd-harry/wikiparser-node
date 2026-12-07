@@ -1,6 +1,6 @@
-import {Shadow} from '../util/debug';
-import {mixins} from '../util/constants';
-import type {Token} from '../internal';
+import {Shadow} from '../util/debug.js';
+import {mixins} from '../util/constants.js';
+import type {Token} from '../internal.js';
 
 /**
  * 深拷贝节点

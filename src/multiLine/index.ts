@@ -1,13 +1,13 @@
-import {gapped} from '../../mixin/gapped';
-import Parser from '../../index';
-import {Token} from '../index';
-import {SingleLineToken} from '../singleLine/index';
-import type {AttributesToken, ExtToken} from '../../internal';
+import {gapped} from '../../mixin/gapped.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {SingleLineToken} from '../singleLine/index.js';
+import type {AttributesToken, ExtToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {clone} from '../../mixin/clone';
+import {classes} from '../../util/constants.js';
+import {clone} from '../../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,17 +1,17 @@
-import {generateForSelf} from '../../util/lint';
-import {safeStringReplace} from '../../util/replace';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {SingleLineToken} from './index';
-import {ExtToken} from '../tagPair/ext';
-import type {Config, LintError} from '../../base';
-import type {Token, CharinsertToken, AstText} from '../../internal';
+import {generateForSelf} from '../../util/lint.js';
+import {safeStringReplace} from '../../util/replace.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {SingleLineToken} from './index.js';
+import {ExtToken} from '../tagPair/ext.js';
+import type {Config, LintError} from '../../base.js';
+import type {Token, CharinsertToken, AstText} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {decodeHtml} from '../../util/string';
-import {cached} from '../../mixin/cached';
+import {classes} from '../../util/constants.js';
+import {decodeHtml} from '../../util/string.js';
+import {cached} from '../../mixin/cached.js';
 
 /** @ignore */
 const getInsertAttribute = (text: string): string =>

@@ -1,13 +1,13 @@
-import {NoincludeToken} from './noinclude';
+import {NoincludeToken} from './noinclude.js';
 import type {
 	GalleryToken,
 	ImagemapToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {singleLine} from '../../mixin/singleLine';
+import {classes} from '../../util/constants.js';
+import {singleLine} from '../../mixin/singleLine.js';
 
 /* NOT FOR BROWSER END */
 

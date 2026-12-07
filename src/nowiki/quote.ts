@@ -1,23 +1,23 @@
-import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
+import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	LintError,
 	Config,
 	AST,
-} from '../../base';
-import type {Font} from '../../lib/node';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Font} from '../../lib/node.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {Shadow} from '../../util/debug';
-import {syntax} from '../../mixin/syntax';
-import {cached} from '../../mixin/cached';
-import type {AstRange} from '../../lib/range';
-import type {SyntaxBase} from '../../mixin/syntax';
+import {classes} from '../../util/constants.js';
+import {Shadow} from '../../util/debug.js';
+import {syntax} from '../../mixin/syntax.js';
+import {cached} from '../../mixin/cached.js';
+import type {AstRange} from '../../lib/range.js';
+import type {SyntaxBase} from '../../mixin/syntax.js';
 
 export interface QuoteToken extends SyntaxBase {}
 

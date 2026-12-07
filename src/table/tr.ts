@@ -1,10 +1,10 @@
-import {TrBaseToken} from './trBase';
-import type {Config} from '../../base';
-import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../../internal';
+import {TrBaseToken} from './trBase.js';
+import type {Config} from '../../base.js';
+import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
+import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

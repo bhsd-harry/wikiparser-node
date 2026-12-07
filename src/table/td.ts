@@ -1,37 +1,37 @@
-import {generateForChild, fixBy, fixByPipe} from '../../util/lint';
+import {generateForChild, fixBy, fixByPipe} from '../../util/lint.js';
 import {
 	BuildMethod,
 
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../../util/constants';
-import {BoundingRect} from '../../lib/rect';
-import {cached} from '../../mixin/cached';
-import Parser from '../../index';
-import {Token} from '../index';
+} from '../../util/constants.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {cached} from '../../mixin/cached.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
 import {
 	TableBaseToken,
 
 	/* NOT FOR BROWSER */
 
 	escapeTable,
-} from './base';
+} from './base.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../../base';
-import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal';
+} from '../../base.js';
+import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
+import {Shadow} from '../../util/debug.js';
 import {
 	newline,
 	trimLc,
-} from '../../util/string';
-import {fixedToken} from '../../mixin/fixed';
+} from '../../util/string.js';
+import {fixedToken} from '../../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
 

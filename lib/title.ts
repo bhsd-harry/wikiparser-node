@@ -7,17 +7,17 @@ import {
 
 	escapeRegExp,
 	isInterwiki,
-} from '../util/string';
-import type {Config} from '../base';
+} from '../util/string.js';
+import type {Config} from '../base.js';
 import type {
 	Token,
 	ExtToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import type * as MagicWords from '../render/magicWords';
+import {classes} from '../util/constants.js';
+import type * as MagicWords from '../render/magicWords.js';
 
 /* NOT FOR BROWSER END */
 

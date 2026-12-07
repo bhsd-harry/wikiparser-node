@@ -1,15 +1,15 @@
-import type {AttributesToken} from '../internal';
+import type {AttributesToken} from '../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {mixin} from '../util/debug';
+import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
-import type {ClassList} from '../lib/classList';
+import {mixins} from '../util/constants.js';
+import type {ClassList} from '../lib/classList.js';
 
 /* NOT FOR BROWSER END */
 

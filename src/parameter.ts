@@ -2,26 +2,26 @@ import {
 	extUrlChar,
 	extUrlCharFirst,
 	removeCommentLine,
-} from '../util/string';
-import {generateForChild, fixByEscape} from '../util/lint';
-import Parser from '../index';
-import {Token} from './index';
+} from '../util/string.js';
+import {generateForChild, fixByEscape} from '../util/lint.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../base';
+} from '../base.js';
 import type {
 	AtomToken,
 	TranscludeToken,
 	SyntaxToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {classes} from '../util/constants';
-import {fixedToken} from '../mixin/fixed';
+import {Shadow} from '../util/debug.js';
+import {classes} from '../util/constants.js';
+import {fixedToken} from '../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
 

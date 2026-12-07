@@ -1,11 +1,11 @@
 import {Destroyed} from '@bhsd/common';
-import {classes} from '../util/constants';
-import {nodeLike} from '../mixin/nodeLike';
-import {elementLike} from '../mixin/elementLike';
-import type {NodeLike} from '../mixin/nodeLike';
-import type {ElementLike} from '../mixin/elementLike';
-import type {AstNodes, Token} from '../internal';
-import type {Dimension, Position} from './node';
+import {classes} from '../util/constants.js';
+import {nodeLike} from '../mixin/nodeLike.js';
+import {elementLike} from '../mixin/elementLike.js';
+import type {NodeLike} from '../mixin/nodeLike.js';
+import type {ElementLike} from '../mixin/elementLike.js';
+import type {AstNodes, Token} from '../internal.js';
+import type {Dimension, Position} from './node.js';
 
 export interface AstRange extends NodeLike, ElementLike {}
 

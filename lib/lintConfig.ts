@@ -1,4 +1,4 @@
-import {rules} from '../base';
+import {rules} from '../base.js';
 import type {
 	LintError,
 	SeverityLevel,
@@ -9,11 +9,11 @@ import type {
 	LintConfig,
 	FullLintConfig,
 	LintConfiguration as LintConfigurationBase,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
+import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

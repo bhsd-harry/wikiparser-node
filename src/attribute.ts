@@ -4,7 +4,7 @@ import {
 	fixBy,
 	fixByClose,
 	fixByRemove,
-} from '../util/lint';
+} from '../util/lint.js';
 import {
 	removeComment,
 	trimLc,
@@ -13,7 +13,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitizeAttr,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
@@ -21,36 +21,36 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	commonHtmlAttrs,
 	extAttrs,
 	htmlAttrs,
 	obsoleteAttrs,
-} from '../util/sharable';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
+} from '../util/sharable.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	LintError,
 	Config,
 	TokenTypes,
 	AST,
-} from '../base';
-import type {AttributesToken} from '../internal';
+} from '../base.js';
+import type {AttributesToken} from '../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document';
+import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {fixedToken} from '../mixin/fixed';
-import {cached} from '../mixin/cached';
+import {Shadow} from '../util/debug.js';
+import {fixedToken} from '../mixin/fixed.js';
+import {cached} from '../mixin/cached.js';
 
 export const stages = {'ext-attr': 0, 'html-attr': 2, 'table-attr': 3};
 const ariaAttrs = new Set(['aria-describedby', 'aria-flowto', 'aria-labelledby', 'aria-owns']);

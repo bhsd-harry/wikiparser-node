@@ -6,23 +6,23 @@ import {
 
 	Destroyed,
 } from '@bhsd/common';
-import findIndex from '../vendor/search';
-import {cache} from '../util/lint';
-import {Shadow} from '../util/debug';
-import {cached} from '../mixin/cached';
-import {nodeLike} from '../mixin/nodeLike';
+import findIndex from '../vendor/search.js';
+import {cache} from '../util/lint.js';
+import {Shadow} from '../util/debug.js';
+import {cached} from '../mixin/cached.js';
+import {nodeLike} from '../mixin/nodeLike.js';
 import type {
 	AstNode as AstNodeBase,
 	TokenTypes,
 	LintError,
-} from '../base';
-import type {NodeLike} from '../mixin/nodeLike';
-import type {AstText, Token} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../base.js';
+import type {NodeLike} from '../mixin/nodeLike.js';
+import type {AstText, Token} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 /* PRINT ONLY */
 
-import Parser from '../index';
+import Parser from '../index.js';
 
 /* PRINT ONLY END */
 
@@ -30,7 +30,7 @@ import Parser from '../index';
 
 import assert from 'assert/strict';
 import {EventEmitter} from 'events';
-import {classes} from '../util/constants';
+import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

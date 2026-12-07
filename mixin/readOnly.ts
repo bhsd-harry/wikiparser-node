@@ -1,6 +1,6 @@
-import {Shadow} from '../util/debug';
-import {mixins} from '../util/constants';
-import Parser from '../index';
+import {Shadow} from '../util/debug.js';
+import {mixins} from '../util/constants.js';
+import Parser from '../index.js';
 
 /**
  * 只读或可写的方法

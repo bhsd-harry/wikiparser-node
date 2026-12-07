@@ -1,5 +1,5 @@
-import {classes} from '../util/constants';
-import type ParserBase from '../index';
+import {classes} from '../util/constants.js';
+import type ParserBase from '../index.js';
 
 /**
  * 快速规范化页面标题

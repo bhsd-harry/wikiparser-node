@@ -5,7 +5,7 @@ import {
 
 	isInterwiki,
 	decodeHtml,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
@@ -14,7 +14,7 @@ import {
 
 	aliases,
 	classes,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	generateForSelf,
 	cache,
@@ -23,7 +23,7 @@ import {
 	/* PRINT ONLY */
 
 	isFostered,
-} from '../util/lint';
+} from '../util/lint.js';
 import {
 	setChildNodes,
 	isIsolated,
@@ -31,10 +31,10 @@ import {
 	/* NOT FOR BROWSER */
 
 	Shadow,
-} from '../util/debug';
-import Parser from '../index';
-import {AstElement} from '../lib/element';
-import {AstText} from '../lib/text';
+} from '../util/debug.js';
+import Parser from '../index.js';
+import {AstElement} from '../lib/element.js';
+import {AstText} from '../lib/text.js';
 import type {
 	TokenTypes,
 	LintError,
@@ -42,20 +42,20 @@ import type {
 	/* NOT FOR BROWSER */
 
 	RenderOpt,
-} from '../base';
-import type {Title, TitleOptions} from '../lib/title';
-import type * as CommentAndExtParser from '../parser/commentAndExt';
-import type * as BracesParser from '../parser/braces';
-import type * as RedirectParser from '../parser/redirect';
-import type * as HtmlParser from '../parser/html';
-import type * as TableParser from '../parser/table';
-import type * as HrAndDoubleUnderscoreParser from '../parser/hrAndDoubleUnderscore';
-import type * as LinksParser from '../parser/links';
-import type * as QuotesParser from '../parser/quotes';
-import type * as ExternalLinksParser from '../parser/externalLinks';
-import type * as MagicLinksParser from '../parser/magicLinks';
-import type * as ListParser from '../parser/list';
-import type * as ConverterParser from '../parser/converter';
+} from '../base.js';
+import type {Title, TitleOptions} from '../lib/title.js';
+import type * as CommentAndExtParser from '../parser/commentAndExt.js';
+import type * as BracesParser from '../parser/braces.js';
+import type * as RedirectParser from '../parser/redirect.js';
+import type * as HtmlParser from '../parser/html.js';
+import type * as TableParser from '../parser/table.js';
+import type * as HrAndDoubleUnderscoreParser from '../parser/hrAndDoubleUnderscore.js';
+import type * as LinksParser from '../parser/links.js';
+import type * as QuotesParser from '../parser/quotes.js';
+import type * as ExternalLinksParser from '../parser/externalLinks.js';
+import type * as MagicLinksParser from '../parser/magicLinks.js';
+import type * as ListParser from '../parser/list.js';
+import type * as ConverterParser from '../parser/converter.js';
 import type {
 	AstNodes,
 	AttributeToken,
@@ -66,7 +66,7 @@ import type {
 	IncludeToken,
 	HtmlToken,
 	CommentToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
@@ -74,14 +74,14 @@ import assert from 'assert/strict';
 import {
 	html,
 	plainText,
-} from '../util/html';
-import {Ranges} from '../lib/ranges';
-import {readOnly} from '../mixin/readOnly';
-import {cached} from '../mixin/cached';
-import type {Range} from '../lib/ranges';
-import type * as LibRange from '../lib/range';
-import type * as Expand from '../render/expand';
-import type * as RenderHtml from '../render/html';
+} from '../util/html.js';
+import {Ranges} from '../lib/ranges.js';
+import {readOnly} from '../mixin/readOnly.js';
+import {cached} from '../mixin/cached.js';
+import type {Range} from '../lib/ranges.js';
+import type * as LibRange from '../lib/range.js';
+import type * as Expand from '../render/expand.js';
+import type * as RenderHtml from '../render/html.js';
 
 /* NOT FOR BROWSER END */
 

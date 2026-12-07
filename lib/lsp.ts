@@ -10,11 +10,11 @@ import {
 	sanitizeInlineStyle,
 } from '@bhsd/common';
 import {isUnderscore} from '@bhsd/cm-util';
-import {rules} from '../base';
-import {htmlAttrs, extAttrs, commonHtmlAttrs, extParams} from '../util/sharable';
-import {getEndPos, provideValues} from '../util/lint';
-import {tidy} from '../util/string';
-import {Shadow} from '../util/debug';
+import {rules} from '../base.js';
+import {htmlAttrs, extAttrs, commonHtmlAttrs, extParams} from '../util/sharable.js';
+import {getEndPos, provideValues} from '../util/lint.js';
+import {tidy} from '../util/string.js';
+import {Shadow} from '../util/debug.js';
 import {
 	MAX_STAGE,
 
@@ -27,9 +27,9 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../util/constants';
-import Parser from '../index';
-import {Token} from '../src/index';
+} from '../util/constants.js';
+import Parser from '../index.js';
+import {Token} from '../src/index.js';
 import type {
 	Range,
 	Position,
@@ -68,8 +68,8 @@ import type {
 
 	ConfigData,
 	LintConfigValue,
-} from '../base';
-import type {CaretPosition} from '../lib/element';
+} from '../base.js';
+import type {CaretPosition} from '../lib/element.js';
 import type {
 	AstText,
 	AttributeToken,
@@ -83,8 +83,8 @@ import type {
 	CategoryToken,
 	RedirectTargetToken,
 	TranscludeToken,
-} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 /* NOT FOR BROWSER ONLY */
 
@@ -94,8 +94,8 @@ import util from 'util';
 import {execFile} from 'child_process';
 import {createHash} from 'crypto';
 import {colorsNamed, rgba as rgbaCulori} from '@bhsd/common/color';
-import findIndex from '../vendor/search';
-import {jsonTags} from '../util/constants';
+import findIndex from '../vendor/search.js';
+import {jsonTags} from '../util/constants.js';
 import {
 	EmbeddedJSONDocument,
 	EmbeddedCSSDocument,
@@ -103,9 +103,9 @@ import {
 	loadCssLSP,
 	loadHtmlData,
 	loadStylelint,
-} from './document';
+} from './document.js';
 import type {ExecException} from 'child_process';
-import type {Dimension, Position as NodePosition} from './node';
+import type {Dimension, Position as NodePosition} from './node.js';
 
 declare interface LilyPondError {
 	line: number;

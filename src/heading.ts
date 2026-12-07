@@ -1,25 +1,25 @@
 import {numLeadingSpaces} from '@bhsd/common';
-import {generateForChild, generateForSelf, fixBy, fixByRemove, fixByClose} from '../util/lint';
+import {generateForChild, generateForSelf, fixBy, fixByRemove, fixByClose} from '../util/lint.js';
 import {
 	isToken,
 
 	/* NOT FOR BROWSER */
 
 	Shadow,
-} from '../util/debug';
-import {BoundingRect} from '../lib/rect';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
+} from '../util/debug.js';
+import {BoundingRect} from '../lib/rect.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
 import type {
 	Config,
 	LintError,
 	AST,
-} from '../base';
+} from '../base.js';
 import type {
 	AstText,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
@@ -27,13 +27,13 @@ import {
 	states,
 	classes,
 	MAX_STAGE,
-} from '../util/constants';
-import {sanitizeId} from '../util/string';
-import {getId, getTocData} from '../util/html';
-import {fixedToken} from '../mixin/fixed';
-import {sol} from '../mixin/sol';
-import {cached} from '../mixin/cached';
-import type {AstRange} from '../lib/range';
+} from '../util/constants.js';
+import {sanitizeId} from '../util/string.js';
+import {getId, getTocData} from '../util/html.js';
+import {fixedToken} from '../mixin/fixed.js';
+import {sol} from '../mixin/sol.js';
+import {cached} from '../mixin/cached.js';
+import type {AstRange} from '../lib/range.js';
 
 /* NOT FOR BROWSER END */
 

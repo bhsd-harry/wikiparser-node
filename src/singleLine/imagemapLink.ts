@@ -1,18 +1,18 @@
-import {generateForChild} from '../../util/lint';
-import Parser from '../../index';
-import {SingleLineToken} from './index';
-import {NoincludeToken} from '../nowiki/noinclude';
-import {LinkToken} from '../link/index';
-import {ExtLinkToken} from '../extLink';
-import type {Config, LintError} from '../../base';
-import type {AstText, ImagemapToken, GalleryImageToken, Token} from '../../internal';
+import {generateForChild} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {SingleLineToken} from './index.js';
+import {NoincludeToken} from '../nowiki/noinclude.js';
+import {LinkToken} from '../link/index.js';
+import {ExtLinkToken} from '../extLink.js';
+import type {Config, LintError} from '../../base.js';
+import type {AstText, ImagemapToken, GalleryImageToken, Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {Shadow} from '../../util/debug';
-import {fixedToken} from '../../mixin/fixed';
-import type {Title} from '../../lib/title';
+import {classes} from '../../util/constants.js';
+import {Shadow} from '../../util/debug.js';
+import {fixedToken} from '../../mixin/fixed.js';
+import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER END */
 

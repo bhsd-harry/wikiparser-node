@@ -1,9 +1,9 @@
-import {cache} from '../util/lint';
-import type {Token} from '../internal';
+import {cache} from '../util/lint.js';
+import type {Token} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
+import {mixins} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

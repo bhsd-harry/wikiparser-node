@@ -1,13 +1,13 @@
-import {safeStringReplace} from '../util/replace';
-import {Token} from './index';
-import {CommentToken} from './nowiki/comment';
-import type {Config, LintError} from '../base';
-import type {AstText, AttributesToken, ExtToken} from '../internal';
+import {safeStringReplace} from '../util/replace.js';
+import {Token} from './index.js';
+import {CommentToken} from './nowiki/comment.js';
+import type {Config, LintError} from '../base.js';
+import type {AstText, AttributesToken, ExtToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

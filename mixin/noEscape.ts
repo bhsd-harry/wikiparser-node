@@ -1,12 +1,12 @@
 /* NOT FOR BROWSER ONLY */
 
-import {mixin} from '../util/debug';
+import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
+import {mixins} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

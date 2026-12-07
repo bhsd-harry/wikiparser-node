@@ -1,20 +1,20 @@
-import {generateForSelf, fixByRemove, fixByEscape} from '../util/lint';
-import {hiddenToken} from '../mixin/hidden';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
+import {generateForSelf, fixByRemove, fixByEscape} from '../util/lint.js';
+import {hiddenToken} from '../mixin/hidden.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
 import type {
 	LintError,
 
 	/* NOT FOR BROWSER */
 
 	Config,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

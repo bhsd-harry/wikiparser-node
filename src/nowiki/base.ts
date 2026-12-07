@@ -1,13 +1,13 @@
-import {noEscape} from '../../mixin/noEscape';
-import {Token} from '../index';
-import type {Config} from '../../base';
-import type {AstText} from '../../internal';
+import {noEscape} from '../../mixin/noEscape.js';
+import {Token} from '../index.js';
+import type {Config} from '../../base.js';
+import type {AstText} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {classes} from '../../util/constants';
-import {fixedToken} from '../../mixin/fixed';
+import {Shadow} from '../../util/debug.js';
+import {classes} from '../../util/constants.js';
+import {fixedToken} from '../../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
 

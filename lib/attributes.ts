@@ -1,7 +1,7 @@
-import {classes} from '../util/constants';
-import type {TokenTypes} from '../base';
-import type {Title} from '../lib/title';
-import type {Token} from '../internal';
+import {classes} from '../util/constants.js';
+import type {TokenTypes} from '../base.js';
+import type {Title} from '../lib/title.js';
+import type {Token} from '../internal.js';
 
 declare type Target = Token & {link?: string | Title};
 

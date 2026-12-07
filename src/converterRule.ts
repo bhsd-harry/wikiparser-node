@@ -4,23 +4,23 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../util/constants';
-import {noEscape} from '../mixin/noEscape';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
+} from '../util/constants.js';
+import {noEscape} from '../mixin/noEscape.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	Config,
 	AST,
-} from '../base';
-import type {ConverterToken, ConverterFlagsToken} from '../internal';
+} from '../base.js';
+import type {ConverterToken, ConverterFlagsToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	Shadow,
 	undo,
-} from '../util/debug';
+} from '../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

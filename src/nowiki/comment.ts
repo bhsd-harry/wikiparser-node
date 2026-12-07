@@ -1,18 +1,18 @@
-import {generateForSelf, fixByClose} from '../../util/lint';
-import {hiddenToken} from '../../mixin/hidden';
-import {padded} from '../../mixin/padded';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
+import {generateForSelf, fixByClose} from '../../util/lint.js';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {padded} from '../../mixin/padded.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {classes} from '../../util/constants';
+import {Shadow} from '../../util/debug.js';
+import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

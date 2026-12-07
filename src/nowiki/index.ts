@@ -1,10 +1,10 @@
 import {getRegex, lintJSON, lintJSONC} from '@bhsd/common';
-import {jsonTags} from '../../util/constants';
-import {generateForSelf, fixByRemove} from '../../util/lint';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {NowikiBaseToken} from './base';
-import type {LintError} from '../../base';
+import {jsonTags} from '../../util/constants.js';
+import {generateForSelf, fixByRemove} from '../../util/lint.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {NowikiBaseToken} from './base.js';
+import type {LintError} from '../../base.js';
 import type {
 	AttributesToken,
 	ExtToken,
@@ -12,7 +12,7 @@ import type {
 	/* NOT FOR BROWSER */
 
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
@@ -22,9 +22,9 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../../util/constants';
-import {loadTexvcjs} from '../../lib/document';
-import type {TexvcLocation, TexvcReport} from '../../lib/document';
+} from '../../util/constants.js';
+import {loadTexvcjs} from '../../lib/document.js';
+import type {TexvcLocation, TexvcReport} from '../../lib/document.js';
 
 /** @ignore */
 const updateLocation = (

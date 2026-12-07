@@ -1,17 +1,17 @@
 import path from 'path';
 import {sanitizeInlineStyle} from '@bhsd/common';
-import {jsonTags} from '../util/constants';
+import {jsonTags} from '../util/constants.js';
 import type {Position} from 'vscode-languageserver-types';
 import type {TextDocument, Range} from 'vscode-languageserver-textdocument';
 import type * as JsonLanguageService from 'vscode-json-languageservice';
 import type * as CssLanguageService from 'vscode-css-languageservice';
 import type * as HtmlLanguageService from 'vscode-html-languageservice';
 import type {PublicApi, Warning} from 'stylelint';
-import type {Token, AttributeToken} from '../internal';
+import type {Token, AttributeToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
+import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

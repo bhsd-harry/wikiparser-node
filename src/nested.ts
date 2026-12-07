@@ -1,23 +1,23 @@
-import {generateForChild, fixByRemove, fixByComment} from '../util/lint';
-import {BoundingRect} from '../lib/rect';
-import {parseCommentAndExt} from '../parser/commentAndExt';
-import {parseBraces} from '../parser/braces';
-import Parser from '../index';
-import {Token} from './index';
-import {ExtToken} from './tagPair/ext';
-import {NoincludeToken} from './nowiki/noinclude';
+import {generateForChild, fixByRemove, fixByComment} from '../util/lint.js';
+import {BoundingRect} from '../lib/rect.js';
+import {parseCommentAndExt} from '../parser/commentAndExt.js';
+import {parseBraces} from '../parser/braces.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {ExtToken} from './tagPair/ext.js';
+import {NoincludeToken} from './nowiki/noinclude.js';
 import type {
 	Config,
 	LintError,
 	TokenTypes,
-} from '../base';
-import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeToken} from '../internal';
+} from '../base.js';
+import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
+import {Shadow} from '../util/debug.js';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

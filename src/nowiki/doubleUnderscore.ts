@@ -1,16 +1,16 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {padded} from '../../mixin/padded';
-import {NowikiBaseToken} from './base';
-import type {Config} from '../../base';
-import type {Token} from '../../internal';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {padded} from '../../mixin/padded.js';
+import {NowikiBaseToken} from './base.js';
+import type {Config} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {classes} from '../../util/constants';
-import {getTocData} from '../../util/html';
-import {syntax} from '../../mixin/syntax';
-import type {SyntaxBase} from '../../mixin/syntax';
+import {Shadow} from '../../util/debug.js';
+import {classes} from '../../util/constants.js';
+import {getTocData} from '../../util/html.js';
+import {syntax} from '../../mixin/syntax.js';
+import type {SyntaxBase} from '../../mixin/syntax.js';
 
 export interface DoubleUnderscoreToken extends SyntaxBase {}
 

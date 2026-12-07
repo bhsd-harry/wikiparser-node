@@ -1,9 +1,9 @@
-import {generateForChild, generateForSelf, fixBySpace} from '../util/lint';
-import {zs, text, decodeNumber} from '../util/string';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import type {LintError} from '../base';
+import {generateForChild, generateForSelf, fixBySpace} from '../util/lint.js';
+import {zs, text, decodeNumber} from '../util/string.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import type {LintError} from '../base.js';
 import type {
 	AstText,
 	CommentToken,
@@ -14,17 +14,17 @@ import type {
 	/* NOT FOR BROWSER */
 
 	AstNodes,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
-import {Shadow} from '../util/debug';
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
-import {syntax} from '../mixin/syntax';
-import {cached} from '../mixin/cached';
-import type {SyntaxBase} from '../mixin/syntax';
+import {Shadow} from '../util/debug.js';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
+import {syntax} from '../mixin/syntax.js';
+import {cached} from '../mixin/cached.js';
+import type {SyntaxBase} from '../mixin/syntax.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,14 +1,14 @@
-import {generateForSelf} from '../../util/lint';
-import Parser from '../../index';
-import {ListBaseToken} from './listBase';
-import type {LintError, TokenTypes} from '../../base';
+import {generateForSelf} from '../../util/lint.js';
+import Parser from '../../index.js';
+import {ListBaseToken} from './listBase.js';
+import type {LintError, TokenTypes} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {sol} from '../../mixin/sol';
-import {syntax} from '../../mixin/syntax';
-import type {SyntaxBase} from '../../mixin/syntax';
+import {classes} from '../../util/constants.js';
+import {sol} from '../../mixin/sol.js';
+import {syntax} from '../../mixin/syntax.js';
+import type {SyntaxBase} from '../../mixin/syntax.js';
 
 export interface ListToken extends SyntaxBase {}
 

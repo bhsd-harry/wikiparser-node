@@ -1,9 +1,9 @@
-import {generateForChild, fixByRemove} from '../util/lint';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {ParamLineToken} from '../src/paramLine';
-import type {LintError} from '../base';
-import type {Token} from '../internal';
+import {generateForChild, fixByRemove} from '../util/lint.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {ParamLineToken} from '../src/paramLine.js';
+import type {LintError} from '../base.js';
+import type {Token} from '../internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
@@ -13,13 +13,13 @@ import {
 	/* NOT FOR BROWSER */
 
 	Shadow,
-} from '../util/debug';
+} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
+import {mixins} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

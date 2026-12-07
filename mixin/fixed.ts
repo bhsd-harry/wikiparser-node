@@ -1,6 +1,6 @@
-import {Shadow, mixin} from '../util/debug';
-import {mixins} from '../util/constants';
-import type {AstNodes, AstText} from '../internal';
+import {Shadow, mixin} from '../util/debug.js';
+import {mixins} from '../util/constants.js';
+import type {AstNodes, AstText} from '../internal.js';
 
 /**
  * 不可增删子节点的类

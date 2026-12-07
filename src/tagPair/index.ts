@@ -1,18 +1,18 @@
-import {gapped} from '../../mixin/gapped';
-import {noEscape} from '../../mixin/noEscape';
-import {Token} from '../index';
+import {gapped} from '../../mixin/gapped.js';
+import {noEscape} from '../../mixin/noEscape.js';
+import {Token} from '../index.js';
 import type {
 	Config,
 	AST,
-} from '../../base';
-import type {AstNodes} from '../../internal';
+} from '../../base.js';
+import type {AstNodes} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {undo} from '../../util/debug';
-import {fixedToken} from '../../mixin/fixed';
-import Parser from '../../index';
+import {classes} from '../../util/constants.js';
+import {undo} from '../../util/debug.js';
+import {fixedToken} from '../../mixin/fixed.js';
+import Parser from '../../index.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,11 +1,11 @@
-import {Token} from '../index';
-import type {MultiLineToken} from '../multiLine/index';
+import {Token} from '../index.js';
+import type {MultiLineToken} from '../multiLine/index.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {singleLine} from '../../mixin/singleLine';
-import {clone} from '../../mixin/clone';
+import {classes} from '../../util/constants.js';
+import {singleLine} from '../../mixin/singleLine.js';
+import {clone} from '../../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

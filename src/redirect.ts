@@ -1,19 +1,19 @@
-import {hiddenToken} from '../mixin/hidden';
-import {noEscape} from '../mixin/noEscape';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
-import {RedirectTargetToken} from './link/redirectTarget';
+import {hiddenToken} from '../mixin/hidden.js';
+import {noEscape} from '../mixin/noEscape.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
+import {RedirectTargetToken} from './link/redirectTarget.js';
 import type {
 	Config,
 	LintError,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
-import {classes} from '../util/constants';
-import {Shadow} from '../util/debug';
-import {fixedToken} from '../mixin/fixed';
+import {classes} from '../util/constants.js';
+import {Shadow} from '../util/debug.js';
+import {fixedToken} from '../mixin/fixed.js';
 
 /^(?:#redirect|#重定向)\s*(?::\s*)?$/iu; // eslint-disable-line @typescript-eslint/no-unused-expressions
 const getPattern = getRegex<string[]>(

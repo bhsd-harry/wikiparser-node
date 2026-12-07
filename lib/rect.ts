@@ -1,8 +1,8 @@
-import type {AstNodes, Position} from './node';
+import type {AstNodes, Position} from './node.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
+import {classes} from '../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

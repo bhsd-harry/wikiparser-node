@@ -1,12 +1,12 @@
-import {generateForSelf, generateForChild, fixBy, fixByRemove} from '../../util/lint';
-import {isToken} from '../../util/debug';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {MultiLineToken} from './index';
-import {CommentLineToken} from '../nowiki/commentLine';
-import {GalleryImageToken} from '../link/galleryImage';
-import {ImagemapLinkToken} from '../singleLine/imagemapLink';
-import type {LintError} from '../../base';
+import {generateForSelf, generateForChild, fixBy, fixByRemove} from '../../util/lint.js';
+import {isToken} from '../../util/debug.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {MultiLineToken} from './index.js';
+import {CommentLineToken} from '../nowiki/commentLine.js';
+import {GalleryImageToken} from '../link/galleryImage.js';
+import {ImagemapLinkToken} from '../singleLine/imagemapLink.js';
+import type {LintError} from '../../base.js';
 import type {
 	AstText,
 	Token,
@@ -14,11 +14,11 @@ import type {
 	/* NOT FOR BROWSER */
 
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
+import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

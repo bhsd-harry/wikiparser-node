@@ -1,4 +1,4 @@
-import {generateForChild, fixByRemove, fixByDecode, fixByPipe} from '../../util/lint';
+import {generateForChild, fixByRemove, fixByDecode, fixByPipe} from '../../util/lint.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
@@ -6,7 +6,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
-} from '../../util/constants';
+} from '../../util/constants.js';
 import {
 	isLink,
 
@@ -14,20 +14,20 @@ import {
 
 	undo,
 	Shadow,
-} from '../../util/debug';
+} from '../../util/debug.js';
 import {
 	text,
 
 	/* NOT FOR BROWSER */
 
 	sanitize,
-} from '../../util/string';
-import {BoundingRect} from '../../lib/rect';
-import {padded} from '../../mixin/padded';
-import {noEscape} from '../../mixin/noEscape';
-import Parser from '../../index';
-import {Token} from '../index';
-import {AtomToken} from '../atom';
+} from '../../util/string.js';
+import {BoundingRect} from '../../lib/rect.js';
+import {padded} from '../../mixin/padded.js';
+import {noEscape} from '../../mixin/noEscape.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {AtomToken} from '../atom.js';
 import type {
 	LintError,
 	AST,
@@ -35,19 +35,19 @@ import type {
 	/* NOT FOR BROWSER */
 
 	TokenTypes,
-} from '../../base';
-import type {Title} from '../../lib/title';
+} from '../../base.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	AstText,
 
 	/* NOT FOR BROWSER */
 
 	CategorytreeToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {cached} from '../../mixin/cached';
+import {cached} from '../../mixin/cached.js';
 
 const fileTypes = new Set<TokenTypes>(['file', 'gallery-image', 'imagemap-image']);
 

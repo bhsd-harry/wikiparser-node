@@ -1,12 +1,12 @@
-import {padded} from '../mixin/padded';
-import {noEscape} from '../mixin/noEscape';
-import {Token} from './index';
+import {padded} from '../mixin/padded.js';
+import {noEscape} from '../mixin/noEscape.js';
+import {Token} from './index.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants';
-import {clone} from '../mixin/clone';
-import Parser from '../index';
+import {classes} from '../util/constants.js';
+import {clone} from '../mixin/clone.js';
+import Parser from '../index.js';
 
 /* NOT FOR BROWSER END */
 

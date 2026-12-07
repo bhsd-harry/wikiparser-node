@@ -1,5 +1,5 @@
-import {mixin} from '../util/debug';
-import {mixins} from '../util/constants';
+import {mixin} from '../util/debug.js';
+import {mixins} from '../util/constants.js';
 
 /**
  * 不可包含换行符的类

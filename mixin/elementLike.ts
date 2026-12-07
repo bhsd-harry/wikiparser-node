@@ -1,23 +1,23 @@
-import {getCondition} from '../util/selector';
+import {getCondition} from '../util/selector.js';
 import type {
 	AstNodes,
 	Token,
 	HtmlToken,
 	ExtToken,
-} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 /* NOT FOR BROWSER ONLY */
 
-import {mixin} from '../util/debug';
+import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants';
-import type {ClassList} from '../lib/classList';
-import type {AstElement} from '../lib/element';
+import {mixins} from '../util/constants.js';
+import type {ClassList} from '../lib/classList.js';
+import type {AstElement} from '../lib/element.js';
 
 /* NOT FOR BROWSER END */
 

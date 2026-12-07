@@ -1,16 +1,16 @@
 import {
 	text,
 	print,
-} from '../util/string';
-import {setChildNodes} from '../util/debug';
-import {AstNode} from './node';
-import {elementLike} from '../mixin/elementLike';
+} from '../util/string.js';
+import {setChildNodes} from '../util/debug.js';
+import {AstNode} from './node.js';
+import {elementLike} from '../mixin/elementLike.js';
 import type {
 	TokenTypes,
 	LintError,
 	AST,
-} from '../base';
-import type {ElementLike} from '../mixin/elementLike';
+} from '../base.js';
+import type {ElementLike} from '../mixin/elementLike.js';
 import type {
 	AstNodes,
 	AstText,
@@ -25,16 +25,16 @@ import type {
 	MagicLinkToken,
 	ImageParameterToken,
 	TranscludeToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
 import fs from 'fs';
 import path from 'path';
-import {classes} from '../util/constants';
-import {getCondition} from '../util/selector';
-import {readOnly} from '../mixin/readOnly';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+import {classes} from '../util/constants.js';
+import {getCondition} from '../util/selector.js';
+import {readOnly} from '../mixin/readOnly.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 declare type LinkTokens = LinkToken | RedirectTargetToken | ExtLinkToken | MagicLinkToken | ImageParameterToken;
 

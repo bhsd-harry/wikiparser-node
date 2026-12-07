@@ -1,4 +1,4 @@
-import {generateForSelf, generateForChild, fixByRemove, fixByOpen} from '../util/lint';
+import {generateForSelf, generateForChild, fixByRemove, fixByOpen} from '../util/lint.js';
 import {
 	removeComment,
 	trimLc,
@@ -6,12 +6,12 @@ import {
 	/* NOT FOR BROWSER */
 
 	text,
-} from '../util/string';
-import {BoundingRect} from '../lib/rect';
-import Parser from '../index';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import {AttributeToken} from './attribute';
+} from '../util/string.js';
+import {BoundingRect} from '../lib/rect.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import {AttributeToken} from './attribute.js';
 import type {
 	Config,
 	LintError,
@@ -19,23 +19,23 @@ import type {
 	/* NOT FOR BROWSER */
 
 	RenderOpt,
-} from '../base';
+} from '../base.js';
 import type {
 	ExtToken,
 	HtmlToken,
 	SyntaxToken,
-} from '../internal';
-import type {AttributeTypes} from './attribute';
-import type {TableTokens} from './table/index';
+} from '../internal.js';
+import type {AttributeTypes} from './attribute.js';
+import type {TableTokens} from './table/index.js';
 
 /* NOT FOR BROWSER */
 
-import {html} from '../util/html';
-import {Shadow} from '../util/debug';
-import {classes} from '../util/constants';
-import {ClassList} from '../lib/classList';
-import {clone} from '../mixin/clone';
-import {cached} from '../mixin/cached';
+import {html} from '../util/html.js';
+import {Shadow} from '../util/debug.js';
+import {classes} from '../util/constants.js';
+import {ClassList} from '../lib/classList.js';
+import {clone} from '../mixin/clone.js';
+import {cached} from '../mixin/cached.js';
 
 const stages = {'ext-attrs': 0, 'html-attrs': 2, 'table-attrs': 3};
 

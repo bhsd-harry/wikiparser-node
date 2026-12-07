@@ -1,4 +1,4 @@
-import {generateForChild, generateForSelf, fixByRemove, fixByInsert} from '../../util/lint';
+import {generateForChild, generateForSelf, fixByRemove, fixByInsert} from '../../util/lint.js';
 import {
 	extensions,
 
@@ -6,18 +6,18 @@ import {
 
 	classes,
 	MAX_STAGE,
-} from '../../util/constants';
-import {BoundingRect} from '../../lib/rect';
-import Parser from '../../index';
-import {LinkBaseToken} from './base';
-import {ImageParameterToken} from '../imageParameter';
+} from '../../util/constants.js';
+import {BoundingRect} from '../../lib/rect.js';
+import Parser from '../../index.js';
+import {LinkBaseToken} from './base.js';
+import {ImageParameterToken} from '../imageParameter.js';
 import type {
 	TokenTypes,
 	Config,
 	LintError,
 	AST,
-} from '../../base';
-import type {GalleryImageTypes} from '../imageParameter';
+} from '../../base.js';
+import type {GalleryImageTypes} from '../imageParameter.js';
 import type {
 	Token,
 	AtomToken,
@@ -26,16 +26,16 @@ import type {
 
 	GalleryToken,
 	ExtToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {sanitizeAlt, sanitizeId} from '../../util/string';
-import {Shadow} from '../../util/debug';
-import {Title} from '../../lib/title';
-import {ClassList} from '../../lib/classList';
-import {cached} from '../../mixin/cached';
-import {packedModes} from '../../render/extension';
+import {sanitizeAlt, sanitizeId} from '../../util/string.js';
+import {Shadow} from '../../util/debug.js';
+import {Title} from '../../lib/title.js';
+import {ClassList} from '../../lib/classList.js';
+import {cached} from '../../mixin/cached.js';
+import {packedModes} from '../../render/extension.js';
 
 /* NOT FOR BROWSER END */
 

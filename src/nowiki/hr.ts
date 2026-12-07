@@ -1,11 +1,11 @@
-import {NowikiBaseToken} from './base';
+import {NowikiBaseToken} from './base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {sol} from '../../mixin/sol';
-import {syntax} from '../../mixin/syntax';
-import type {SyntaxBase} from '../../mixin/syntax';
+import {classes} from '../../util/constants.js';
+import {sol} from '../../mixin/sol.js';
+import {syntax} from '../../mixin/syntax.js';
+import type {SyntaxBase} from '../../mixin/syntax.js';
 
 export interface HrToken extends SyntaxBase {}
 

@@ -1,13 +1,13 @@
 /* eslint-disable @typescript-eslint/no-redeclare */
 import {getBCP47Variants} from '@bhsd/cm-util';
-import {rules, stages} from './base';
+import {rules, stages} from './base.js';
 import {
 	Shadow,
 
 	/* NOT FOR BROWSER */
 
 	getCanonicalName,
-} from './util/debug';
+} from './util/debug.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
@@ -18,15 +18,15 @@ import {
 	classes,
 	functionHooks,
 	tagHooks,
-} from './util/constants';
+} from './util/constants.js';
 import {
 	tidy,
 
 	/* NOT FOR BROWSER */
 
 	isInterwiki,
-} from './util/string';
-import {LintConfiguration} from './lib/lintConfig';
+} from './util/string.js';
+import {LintConfiguration} from './lib/lintConfig.js';
 import type {
 	MaxStage,
 	Config,
@@ -40,20 +40,20 @@ import type {
 	/* NOT FOR BROWSER */
 
 	RenderOpt,
-} from './base';
-import type * as LibTitle from './lib/title';
-import type {TitleOptions, Title as _Title} from './lib/title';
-import type * as LSP from './lib/lsp';
-import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp';
-import type * as Src from './src/index';
+} from './base.js';
+import type * as LibTitle from './lib/title.js';
+import type {TitleOptions, Title as _Title} from './lib/title.js';
+import type * as LSP from './lib/lsp.js';
+import type {LanguageService as _LanguageService, QuickFixData} from './lib/lsp.js';
+import type * as Src from './src/index.js';
 import type {
 	Token as _Token,
 
 	/* NOT FOR BROWSER */
 
-	FunctionHook,
-	TagHook,
-} from './internal';
+	FunctionHook as _FunctionHook,
+	TagHook as _TagHook,
+} from './internal.js';
 
 /* NOT FOR BROWSER ONLY */
 
@@ -68,17 +68,17 @@ import {
 	cmd,
 	info,
 	diff,
-} from './util/diff';
-import type * as Bin from './bin/config';
+} from './util/diff.js';
+import type * as Bin from './bin/config.js';
 
 /* NOT FOR BROWSER ONLY END */
 
 /* NOT FOR BROWSER */
 
 import {yellow, blue} from '@bhsd/nodejs';
-import {RedirectMap} from './lib/redirectMap';
-import type {AstRange as _AstRange} from './lib/range';
-import type * as MagicWords from './render/magicWords';
+import {RedirectMap} from './lib/redirectMap.js';
+import type {AstRange as _AstRange} from './lib/range.js';
+import type * as MagicWords from './render/magicWords.js';
 
 /* NOT FOR BROWSER END */
 
@@ -216,7 +216,7 @@ declare interface Parser extends ParserBase {
 	 * @param hook handler function / 处理函数
 	 * @since v1.22.0
 	 */
-	setFunctionHook(name: string, hook: FunctionHook): void;
+	setFunctionHook(name: string, hook: _FunctionHook): void;
 
 	/**
 	 * Define how to convert an extension tag to HTML
@@ -226,7 +226,7 @@ declare interface Parser extends ParserBase {
 	 * @param hook handler function / 处理函数
 	 * @since v1.22.0
 	 */
-	setHook(name: string, hook: TagHook): void;
+	setHook(name: string, hook: _TagHook): void;
 
 	/**
 	 * Call a parser function
@@ -969,7 +969,7 @@ export type {
 	QuickFixData,
 	AST,
 };
-export type * from './internal';
+export type * from './internal.js';
 
 /* NOT FOR BROWSER */
 

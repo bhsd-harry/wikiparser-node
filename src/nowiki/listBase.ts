@@ -1,22 +1,22 @@
-import {Shadow, setChildNodes} from '../../util/debug';
-import {AstText} from '../../lib/text';
-import {Token} from '../index';
-import {NowikiBaseToken} from './base';
+import {Shadow, setChildNodes} from '../../util/debug.js';
+import {AstText} from '../../lib/text.js';
+import {Token} from '../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	DdToken,
 	ListToken,
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /* PRINT ONLY */
 
-import type {AST} from '../../base';
+import type {AST} from '../../base.js';
 
 /* PRINT ONLY END */
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
+import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 

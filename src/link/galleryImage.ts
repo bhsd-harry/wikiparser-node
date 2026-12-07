@@ -1,4 +1,4 @@
-import {generateForSelf, fixByInsert} from '../../util/lint';
+import {generateForSelf, fixByInsert} from '../../util/lint.js';
 import {
 	MAX_STAGE,
 
@@ -6,22 +6,22 @@ import {
 
 	classes,
 	galleryParams,
-} from '../../util/constants';
-import {padded} from '../../mixin/padded';
-import Parser from '../../index';
-import {Token} from '../index';
-import {FileToken} from './file';
-import type {Title} from '../../lib/title';
+} from '../../util/constants.js';
+import {padded} from '../../mixin/padded.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {FileToken} from './file.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	Config,
 	LintError,
-} from '../../base';
+} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {singleLine} from '../../mixin/singleLine';
-import type {AtomToken, ImageParameterToken} from '../../internal';
+import {Shadow} from '../../util/debug.js';
+import {singleLine} from '../../mixin/singleLine.js';
+import type {AtomToken, ImageParameterToken} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
 

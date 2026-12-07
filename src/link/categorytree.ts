@@ -1,9 +1,9 @@
-import {generateForSelf} from '../../util/lint';
-import {padded} from '../../mixin/padded';
-import Parser from '../../index';
-import {LinkBaseToken} from './base';
-import type {Config, LintError} from '../../base';
-import type {Title} from '../../lib/title';
+import {generateForSelf} from '../../util/lint.js';
+import {padded} from '../../mixin/padded.js';
+import Parser from '../../index.js';
+import {LinkBaseToken} from './base.js';
+import type {Config, LintError} from '../../base.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	Token,
 	AtomToken,
@@ -13,12 +13,12 @@ import type {
 	/* NOT FOR BROWSER */
 
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants';
-import {fixedToken} from '../../mixin/fixed';
+import {classes} from '../../util/constants.js';
+import {fixedToken} from '../../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
 
