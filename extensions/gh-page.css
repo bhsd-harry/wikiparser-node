@@ -198,55 +198,55 @@ textarea {
 	overflow: auto;
 	padding: 0 .5rem;
 }
-dt {
+#ast dt {
 	color: #2b91af;
 	cursor: pointer;
 	white-space: nowrap;
 }
-dt:hover {
+#ast dt:hover {
 	color: #1b43d4;
 	text-decoration: underline;
 }
-dt::before {
+#ast dt::before {
 	content: "-";
 	font-family: monospace;
 	display: inline-block;
 	width: 1em;
 }
-dt.inactive::before {
+#ast dt.inactive::before {
 	content: "+";
 }
-dd {
+#ast dd {
 	margin-left: 1em;
 	color: #d00;
 	white-space: nowrap;
 }
-dt.inactive ~ *,
-dt:not(.inactive) > :nth-child(n+2) {
+#ast dt.inactive ~ *,
+#ast dt:not(.inactive) > :nth-child(n+2) {
 	display: none;
 }
-dl > span, dt > span { /* stylelint-disable-line no-descending-specificity */
+#ast dl > span, dt > span { /* stylelint-disable-line no-descending-specificity */
 	color: initial;
 }
-dt > :nth-child(2) {
+#ast dt > :nth-child(2) {
 	color: #080;
 }
-.string {
+#ast .string {
 	color: #a31515;
 	display: inline-flex;
 	white-space: pre-wrap;
 }
-.number {
+#ast .number {
 	color: #098658;
 }
-.boolean {
+#ast .boolean {
 	color: #00f;
+}
+#ast dl.hover {
+	background-color: rgb(108, 108, 108, .1);
 }
 span.hover {
 	background-color: rgb(108, 108, 108, .2);
-}
-dl.hover {
-	background-color: rgb(108, 108, 108, .1);
 }
 
 #monaco-container {

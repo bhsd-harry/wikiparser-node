@@ -336,6 +336,8 @@ const keys = new Set(['type', 'childNodes', 'range']),
 		}
 	};
 
+	const template = document.createElement('template');
+
 	/**
 	 * 切换tab
 	 * @param e 事件
@@ -380,9 +382,21 @@ const keys = new Set(['type', 'childNodes', 'range']),
 			// no default
 		}
 		switch (value) {
-			case 'renderer':
-				frame.innerHTML = Parser.toHtml(jar.toString());
+			case 'renderer': {
+				const start = performance.now(),
+					html = Parser.toHtml(jar.toString());
+				console.log(`Wikitext rendered to HTML in ${performance.now() - start}ms.`);
+				template.innerHTML = html;
+				for (const img of template.content.querySelectorAll('img')) {
+					const src = img.getAttribute('src');
+					if (src?.startsWith('/wiki/')) {
+						img.dataset['src'] = src;
+						img.setAttribute('src', '');
+					}
+				}
+				frame.replaceChildren(template.content);
 				// fall through
+			}
 			case 'lsp':
 				field.style.display = 'none';
 				break;

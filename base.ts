@@ -16,7 +16,7 @@ import type {
 	InlayHint,
 	CodeAction,
 } from 'vscode-languageserver-types';
-import type {QuickFix} from '@bhsd/common';
+import type {QuickFix} from 'jsonc-linter';
 
 export interface Config {
 	ext: string[];

@@ -28,7 +28,7 @@ import type {
 } from 'vscode-languageserver-types';
 // 必须写在一行内
 // eslint-disable-next-line @stylistic/max-len
-import type {Config, ConfigData, LintConfig, LintError, AST, LanguageService, SignatureData, TokenTypes, CompletionItem, Parser} from '../base.js';
+import type {Config, ConfigData, LintConfig, LintError, AST, LanguageService, SignatureData, TokenTypes, CompletionItem, Parser} from '../base';
 import type {} from './modules.js';
 
 /* NOT EXPORTED */

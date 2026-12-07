@@ -228,6 +228,7 @@ const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highl
             model.setValue(newText);
         }
     };
+    const template = document.createElement('template');
     const switchTab = function (e) {
         e.preventDefault();
         const active = document.querySelector('.active'), { value } = this;
@@ -260,8 +261,19 @@ const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highl
                 wikiparse.print = print;
         }
         switch (value) {
-            case 'renderer':
-                frame.innerHTML = Parser.toHtml(jar.toString());
+            case 'renderer': {
+                const start = performance.now(), html = Parser.toHtml(jar.toString());
+                console.log(`Wikitext rendered to HTML in ${performance.now() - start}ms.`);
+                template.innerHTML = html;
+                for (const img of template.content.querySelectorAll('img')) {
+                    const src = img.getAttribute('src');
+                    if (src === null || src === void 0 ? void 0 : src.startsWith('/wiki/')) {
+                        img.dataset['src'] = src;
+                        img.setAttribute('src', '');
+                    }
+                }
+                frame.replaceChildren(template.content);
+            }
             case 'lsp':
                 field.style.display = 'none';
                 break;

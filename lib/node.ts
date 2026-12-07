@@ -1,7 +1,5 @@
 /* eslint-disable @typescript-eslint/no-base-to-string */
-import {
-	splitLines,
-} from '@bhsd/common';
+import {splitLines} from 'jsonc-linter';
 import findIndex from '../vendor/search.js';
 import {cache} from '../util/lint.js';
 import {Shadow} from '../util/debug.js';
