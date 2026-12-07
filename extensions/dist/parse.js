@@ -24,7 +24,8 @@ class ExtendedASTClass {
         return typeof this.data === 'string' ? this.data.length : this.childNodes.length;
     }
     constructor(ast, parent) {
-        var _a, _b;
+        var _a;
+        var _b;
         Object.assign(this, ast);
         this.parentNode = parent;
         this.childNodes = (_b = (_a = ast.childNodes) === null || _a === void 0 ? void 0 : _a.map(child => new ExtendedASTClass(child, this))) !== null && _b !== void 0 ? _b : [];

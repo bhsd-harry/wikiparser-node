@@ -1,6 +1,6 @@
 import {CodeMirror6} from '/codemirror-mediawiki/dist/demo.min.js';
 import {CodeJar} from '/codejar-async/dist/codejar.js';
-import Renderer from '/wikiparser-node/bundle/bundle-html.min.js';
+import Parser from '/wikiparser-node/bundle/bundle-html.min.js';
 import type {ConfigData, AST} from './typings';
 
 declare global {
@@ -44,26 +44,13 @@ const keys = new Set(['type', 'childNodes', 'range']),
 	 */
 	const syncConfig = (config: ConfigData): void => {
 		Parser.config = config;
-		Renderer.config = config;
 		wikiparse.setConfig(config);
 	};
 
 	// Parser初始化
 	const config: ConfigData = await (await fetch('./config/default.json')).json();
-	Parser.internal = true;
 	syncConfig(config);
 
-	/**
-	 * 不通过worker立即执行print方法
-	 * @param wikitext wikitext
-	 * @param include 是否嵌入
-	 * @param stage 解析层级
-	 */
-	const immediatePrint = (wikitext: string, include?: boolean, stage?: number): Promise<[number, string, string][]> =>
-		Promise.resolve(
-			Parser.parse(wikitext, include, stage).childNodes
-				.map(child => [stage ?? Infinity, String(child), child.print()]),
-		);
 	const jar = (await wikiparse.codejar!)(textbox, input.checked, true),
 		Linter = new wikiparse.Linter!(input.checked),
 		{print} = wikiparse,
@@ -394,7 +381,7 @@ const keys = new Set(['type', 'childNodes', 'range']),
 		}
 		switch (value) {
 			case 'renderer':
-				frame.innerHTML = Renderer.toHtml(jar.toString());
+				frame.innerHTML = Parser.toHtml(jar.toString());
 				// fall through
 			case 'lsp':
 				field.style.display = 'none';
@@ -402,7 +389,6 @@ const keys = new Set(['type', 'childNodes', 'range']),
 			case 'highlighter':
 				// 进入highlighter时，将editor的文本同步到highlighter
 				(async () => {
-					wikiparse.print = immediatePrint;
 					for (let i = 0; i < pres.length; i++) {
 						const pre = pres[i]!;
 						pre.classList.remove('wikiparser');
@@ -428,5 +414,5 @@ const keys = new Set(['type', 'childNodes', 'range']),
 	hashchange();
 	addEventListener('hashchange', hashchange);
 
-	Object.assign(globalThis, {jar, cm, model, Renderer});
+	Object.assign(globalThis, {jar, cm, model, Parser});
 })();

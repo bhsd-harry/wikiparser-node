@@ -10,6 +10,7 @@ declare module '/wikiparser-node/extensions/*' {
 declare module '/wikiparser-node/bundle/*' {
 	const Parser: {
 		config?: import('./typings').ConfigData;
+		fetchConfig(url: string): Promise<unknown>;
 		toHtml(wikitext: string): string;
 	};
 	export default Parser;

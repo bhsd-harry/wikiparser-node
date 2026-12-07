@@ -1,6 +1,6 @@
 import { CodeMirror6 } from '/codemirror-mediawiki/dist/demo.min.js';
 import { CodeJar } from '/codejar-async/dist/codejar.js';
-import Renderer from '/wikiparser-node/bundle/bundle-html.min.js';
+import Parser from '/wikiparser-node/bundle/bundle-html.min.js';
 const transform = (type) => type && type.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('');
 const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highlighter', 'renderer']);
 (async () => {
@@ -9,14 +9,10 @@ const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highl
     const textbox = document.querySelector('#wpTextbox1'), textbox2 = document.querySelector('#wpTextbox2'), monacoContainer = document.getElementById('monaco-container'), input = document.querySelector('#wpInclude'), field = input.closest('.fieldLayout'), input2 = document.querySelector('#wpHighlight'), api = document.querySelector('#wpAPI'), fetchBtn = document.querySelector('#wpFetch'), h2 = document.querySelector('h2'), buttons = [...document.querySelectorAll('.tab > button')], tabcontents = document.querySelectorAll('.tabcontent'), astContainer = document.getElementById('ast'), highlighters = document.getElementById('highlighter').children, pres = [...document.getElementsByClassName('highlight')], frame = document.querySelector('.frame');
     const syncConfig = (config) => {
         Parser.config = config;
-        Renderer.config = config;
         wikiparse.setConfig(config);
     };
     const config = await (await fetch('./config/default.json')).json();
-    Parser.internal = true;
     syncConfig(config);
-    const immediatePrint = (wikitext, include, stage) => Promise.resolve(Parser.parse(wikitext, include, stage).childNodes
-        .map(child => [stage !== null && stage !== void 0 ? stage : Infinity, String(child), child.print()]));
     const jar = (await wikiparse.codejar)(textbox, input.checked, true), Linter = new wikiparse.Linter(input.checked), { print } = wikiparse, qid = wikiparse.id++;
     highlighters[1 - Number(input.checked)].style.display = 'none';
     const cm = new CodeMirror6(textbox2), mwConfig = CodeMirror6.getMwConfig(config);
@@ -265,13 +261,12 @@ const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highl
         }
         switch (value) {
             case 'renderer':
-                frame.innerHTML = Renderer.toHtml(jar.toString());
+                frame.innerHTML = Parser.toHtml(jar.toString());
             case 'lsp':
                 field.style.display = 'none';
                 break;
             case 'highlighter':
                 (async () => {
-                    wikiparse.print = immediatePrint;
                     for (let i = 0; i < pres.length; i++) {
                         const pre = pres[i];
                         pre.classList.remove('wikiparser');
@@ -291,5 +286,5 @@ const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highl
     };
     hashchange();
     addEventListener('hashchange', hashchange);
-    Object.assign(globalThis, { jar, cm, model, Renderer });
+    Object.assign(globalThis, { jar, cm, model, Parser });
 })();
