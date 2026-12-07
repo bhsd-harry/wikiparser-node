@@ -20,6 +20,7 @@ import type {
 
 	DocumentSymbol,
 } from 'vscode-languageserver-types';
+import type {QuickFix} from '@bhsd/common';
 
 export interface Config {
 	ext: string[];
@@ -243,11 +244,7 @@ export namespace LintError {
 
 	export type Rule = typeof rules[number];
 
-	export interface Fix {
-		readonly range: [number, number];
-		text: string;
-		desc: string;
-	}
+	export type Fix = QuickFix;
 }
 
 export interface LintError {
