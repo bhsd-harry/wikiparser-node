@@ -1,9 +1,9 @@
-import {Token} from './index';
-import type {Config} from '../base';
+import {Token} from './index.js';
+import type {Config} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {clone} from '../mixin/clone';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

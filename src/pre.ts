@@ -1,17 +1,17 @@
 import {
 	MAX_STAGE,
-} from '../util/constants';
-import {safeStringReplace} from '../util/replace';
-import {Token} from './index';
-import {NoincludeToken} from './nowiki/noinclude';
+} from '../util/constants.js';
+import {safeStringReplace} from '../util/replace.js';
+import {Token} from './index.js';
+import {NoincludeToken} from './nowiki/noinclude.js';
 import type {
 	Config,
-} from '../base';
-import type {AstText, AttributesToken, ExtToken, ConverterToken} from '../internal';
+} from '../base.js';
+import type {AstText, AttributesToken, ExtToken, ConverterToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {clone} from '../mixin/clone';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

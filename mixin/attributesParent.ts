@@ -1,8 +1,8 @@
-import type {AttributesToken} from '../internal';
+import type {AttributesToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import type {ClassList} from '../lib/classList';
+import type {ClassList} from '../lib/classList.js';
 
 /* NOT FOR BROWSER END */
 

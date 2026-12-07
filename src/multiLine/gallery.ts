@@ -1,22 +1,22 @@
-import {removeComment} from '../../util/string';
-import {safeStringReplace} from '../../util/replace';
-import {MultiLineToken} from './index';
-import {GalleryImageToken} from '../link/galleryImage';
-import {CommentLineToken} from '../nowiki/commentLine';
-import {CommentToken} from '../nowiki/comment';
+import {removeComment} from '../../util/string.js';
+import {safeStringReplace} from '../../util/replace.js';
+import {MultiLineToken} from './index.js';
+import {GalleryImageToken} from '../link/galleryImage.js';
+import {CommentLineToken} from '../nowiki/commentLine.js';
+import {CommentToken} from '../nowiki/comment.js';
 import type {
 	Config,
-} from '../../base';
+} from '../../base.js';
 import type {
 	AstText,
 	Token,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	isToken,
-} from '../../util/debug';
+} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

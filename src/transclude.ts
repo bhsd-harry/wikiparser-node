@@ -4,27 +4,27 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitizeId,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	getMagicWordInfo,
 	Shadow,
-} from '../util/debug';
+} from '../util/debug.js';
 import {
 	BuildMethod,
-} from '../util/constants';
-import {gapped} from '../mixin/gapped';
-import {Token} from './index';
-import {ParameterToken} from './parameter';
-import {AtomToken} from './atom';
-import {SyntaxToken} from './syntax';
+} from '../util/constants.js';
+import {gapped} from '../mixin/gapped.js';
+import {Token} from './index.js';
+import {ParameterToken} from './parameter.js';
+import {AtomToken} from './atom.js';
+import {SyntaxToken} from './syntax.js';
 import type {
 	Config,
-} from '../base';
-import type {Title} from '../lib/title';
+} from '../base.js';
+import type {Title} from '../lib/title.js';
 
 /* NOT FOR BROWSER */
 
-import {cached} from '../mixin/cached';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

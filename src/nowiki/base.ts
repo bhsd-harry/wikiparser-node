@@ -1,10 +1,10 @@
-import {Token} from '../index';
-import type {Config} from '../../base';
-import type {AstText} from '../../internal';
+import {Token} from '../index.js';
+import type {Config} from '../../base.js';
+import type {AstText} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
+import {Shadow} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

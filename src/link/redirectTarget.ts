@@ -1,10 +1,10 @@
-import {LinkBaseToken} from './base';
-import {NoincludeToken} from '../nowiki/noinclude';
+import {LinkBaseToken} from './base.js';
+import {NoincludeToken} from '../nowiki/noinclude.js';
 import type {
 	Config,
-} from '../../base';
-import type {Title} from '../../lib/title';
-import type {Token, AtomToken} from '../../internal';
+} from '../../base.js';
+import type {Title} from '../../lib/title.js';
+import type {Token, AtomToken} from '../../internal.js';
 
 /**
  * target of a redirect

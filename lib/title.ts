@@ -6,16 +6,16 @@ import {
 	/* NOT FOR BROWSER */
 
 	escapeRegExp,
-} from '../util/string';
-import type {Config} from '../base';
+} from '../util/string.js';
+import type {Config} from '../base.js';
 import type {
 	Token,
 	ExtToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import type * as MagicWords from '../render/magicWords';
+import type * as MagicWords from '../render/magicWords.js';
 
 /* NOT FOR BROWSER END */
 

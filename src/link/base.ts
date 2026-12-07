@@ -1,28 +1,28 @@
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../../util/constants';
+} from '../../util/constants.js';
 import {
 
 	/* NOT FOR BROWSER */
 
 	Shadow,
-} from '../../util/debug';
+} from '../../util/debug.js';
 import {
 	text,
 
 	/* NOT FOR BROWSER */
 
 	sanitize,
-} from '../../util/string';
-import Parser from '../../index';
-import {Token} from '../index';
-import {AtomToken} from '../atom';
-import type {Title} from '../../lib/title';
+} from '../../util/string.js';
+import Parser from '../../index.js';
+import {Token} from '../index.js';
+import {AtomToken} from '../atom.js';
+import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER */
 
-import {cached} from '../../mixin/cached';
+import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

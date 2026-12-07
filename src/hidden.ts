@@ -1,9 +1,9 @@
-import {hiddenToken} from '../mixin/hidden';
-import {Token} from './index';
+import {hiddenToken} from '../mixin/hidden.js';
+import {Token} from './index.js';
 
 /* NOT FOR BROWSER */
 
-import {clone} from '../mixin/clone';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,6 +1,6 @@
 /* NOT FOR BROWSER */
 
-import {cached} from './cached';
+import {cached} from './cached.js';
 
 /* NOT FOR BROWSER END */
 

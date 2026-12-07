@@ -1,13 +1,13 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {NowikiBaseToken} from './base';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	Config,
-} from '../../base';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
+import {Shadow} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

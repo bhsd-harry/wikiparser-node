@@ -1,22 +1,22 @@
-import Parser from '../../index';
-import {attributesParent} from '../../mixin/attributesParent';
-import {Token} from '../index';
-import {TagPairToken} from './index';
-import {AttributesToken} from '../attributes';
+import Parser from '../../index.js';
+import {attributesParent} from '../../mixin/attributesParent.js';
+import {Token} from '../index.js';
+import {TagPairToken} from './index.js';
+import {AttributesToken} from '../attributes.js';
 import type {
 	Config,
-} from '../../base';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
-import type * as Nested from '../nested';
-import type * as Gallery from '../multiLine/gallery';
-import type * as Nowiki from '../nowiki/index';
-import type * as Pre from '../pre';
+} from '../../base.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
+import type * as Nested from '../nested.js';
+import type * as Gallery from '../multiLine/gallery.js';
+import type * as Nowiki from '../nowiki/index.js';
+import type * as Pre from '../pre.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {cached} from '../../mixin/cached';
-import type * as Extension from '../../render/extension';
+import {Shadow} from '../../util/debug.js';
+import {cached} from '../../mixin/cached.js';
+import type * as Extension from '../../render/extension.js';
 
 /* NOT FOR BROWSER END */
 

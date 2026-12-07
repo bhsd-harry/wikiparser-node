@@ -1,11 +1,11 @@
-import {TableBaseToken} from './base';
+import {TableBaseToken} from './base.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	isToken,
-} from '../../util/debug';
-import {cached} from '../../mixin/cached';
+} from '../../util/debug.js';
+import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

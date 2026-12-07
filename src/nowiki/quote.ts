@@ -1,14 +1,14 @@
-import {NowikiBaseToken} from './base';
+import {NowikiBaseToken} from './base.js';
 import type {
 	Config,
-} from '../../base';
-import type {Font} from '../../lib/node';
-import type {Token} from '../../internal';
+} from '../../base.js';
+import type {Font} from '../../lib/node.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {cached} from '../../mixin/cached';
+import {Shadow} from '../../util/debug.js';
+import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

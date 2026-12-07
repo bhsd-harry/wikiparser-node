@@ -1,10 +1,10 @@
-import {gapped} from '../../mixin/gapped';
-import {Token} from '../index';
-import type {AttributesToken, ExtToken} from '../../internal';
+import {gapped} from '../../mixin/gapped.js';
+import {Token} from '../index.js';
+import type {AttributesToken, ExtToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {clone} from '../../mixin/clone';
+import {clone} from '../../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

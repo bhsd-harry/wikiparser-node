@@ -1,16 +1,16 @@
 import {
 	MAX_STAGE,
-} from '../util/constants';
-import {Token} from './index';
-import {MagicLinkToken} from './magicLink';
+} from '../util/constants.js';
+import {Token} from './index.js';
+import {MagicLinkToken} from './magicLink.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {cached} from '../mixin/cached';
+import {Shadow} from '../util/debug.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

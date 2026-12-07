@@ -1,4 +1,4 @@
-import {ListBaseToken} from './listBase';
+import {ListBaseToken} from './listBase.js';
 
 /**
  * `;:*#` at the start of a line

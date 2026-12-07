@@ -1,9 +1,9 @@
-import {LinkBaseToken} from './base';
-import {ImageParameterToken} from '../imageParameter';
+import {LinkBaseToken} from './base.js';
+import {ImageParameterToken} from '../imageParameter.js';
 import type {
 	Config,
-} from '../../base';
-import type {GalleryImageTypes} from '../imageParameter';
+} from '../../base.js';
+import type {GalleryImageTypes} from '../imageParameter.js';
 import type {
 	Token,
 	AtomToken,
@@ -12,14 +12,14 @@ import type {
 
 	GalleryToken,
 	ExtToken,
-} from '../../internal';
+} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {sanitizeAlt, sanitizeId} from '../../util/string';
-import {Title} from '../../lib/title';
-import {cached} from '../../mixin/cached';
-import {packedModes} from '../../render/extension';
+import {sanitizeAlt, sanitizeId} from '../../util/string.js';
+import {Title} from '../../lib/title.js';
+import {cached} from '../../mixin/cached.js';
+import {packedModes} from '../../render/extension.js';
 
 /* NOT FOR BROWSER END */
 

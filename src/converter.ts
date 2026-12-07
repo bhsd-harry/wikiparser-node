@@ -1,15 +1,15 @@
 import {
 	text,
 	removeComment,
-} from '../util/string';
-import {Token} from './index';
-import {ConverterFlagsToken} from './converterFlags';
-import {ConverterRuleToken} from './converterRule';
-import type {Config} from '../base';
+} from '../util/string.js';
+import {Token} from './index.js';
+import {ConverterFlagsToken} from './converterFlags.js';
+import {ConverterRuleToken} from './converterRule.js';
+import type {Config} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
+import {Shadow} from '../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

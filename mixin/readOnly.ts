@@ -1,5 +1,5 @@
-import {Shadow} from '../util/debug';
-import Parser from '../index';
+import {Shadow} from '../util/debug.js';
+import Parser from '../index.js';
 
 /**
  * 只读或可写的方法

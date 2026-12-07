@@ -4,18 +4,18 @@ import {
 	/* NOT FOR BROWSER */
 
 	galleryParams,
-} from '../../util/constants';
-import {Token} from '../index';
-import {FileToken} from './file';
-import type {Title} from '../../lib/title';
+} from '../../util/constants.js';
+import {Token} from '../index.js';
+import {FileToken} from './file.js';
+import type {Title} from '../../lib/title.js';
 import type {
 	Config,
-} from '../../base';
+} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import type {AtomToken, ImageParameterToken} from '../../internal';
+import {Shadow} from '../../util/debug.js';
+import type {AtomToken, ImageParameterToken} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
 

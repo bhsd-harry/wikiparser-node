@@ -1,19 +1,19 @@
 import {
 	removeCommentLine,
-} from '../util/string';
-import {Token} from './index';
+} from '../util/string.js';
+import {Token} from './index.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 import type {
 	AtomToken,
 	TranscludeToken,
 	SyntaxToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
+import {Shadow} from '../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

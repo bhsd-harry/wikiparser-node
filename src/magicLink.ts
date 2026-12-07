@@ -1,21 +1,21 @@
-import {zs, text, decodeNumber} from '../util/string';
-import Parser from '../index';
-import {Token} from './index';
+import {zs, text, decodeNumber} from '../util/string.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
 import type {
 	AstText,
 	CommentToken,
 	IncludeToken,
 	NoincludeToken,
 	TranscludeToken,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
-import {clone} from '../mixin/clone';
-import {syntax} from '../mixin/syntax';
-import {cached} from '../mixin/cached';
-import type {SyntaxBase} from '../mixin/syntax';
+import {clone} from '../mixin/clone.js';
+import {syntax} from '../mixin/syntax.js';
+import {cached} from '../mixin/cached.js';
+import type {SyntaxBase} from '../mixin/syntax.js';
 
 /* NOT FOR BROWSER END */
 

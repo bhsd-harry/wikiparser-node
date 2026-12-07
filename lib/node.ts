@@ -1,12 +1,12 @@
-import {cache} from '../util/lint';
-import {nodeLike} from '../mixin/nodeLike';
+import {cache} from '../util/lint.js';
+import {nodeLike} from '../mixin/nodeLike.js';
 import type {
 	AstNode as AstNodeBase,
 	TokenTypes,
-} from '../base';
-import type {NodeLike} from '../mixin/nodeLike';
-import type {AstText, Token} from '../internal';
-import type {TokenTypeMap, SelectedTokenTypes} from '../map';
+} from '../base.js';
+import type {NodeLike} from '../mixin/nodeLike.js';
+import type {AstText, Token} from '../internal.js';
+import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 
 export type AstNodes = AstText | Token;
 export interface Font {

@@ -1,22 +1,22 @@
 import {
 	text,
-} from '../util/string';
-import {setChildNodes} from '../util/debug';
-import {AstNode} from './node';
-import {elementLike} from '../mixin/elementLike';
+} from '../util/string.js';
+import {setChildNodes} from '../util/debug.js';
+import {AstNode} from './node.js';
+import {elementLike} from '../mixin/elementLike.js';
 import type {
 	TokenTypes,
-} from '../base';
-import type {ElementLike} from '../mixin/elementLike';
+} from '../base.js';
+import type {ElementLike} from '../mixin/elementLike.js';
 import type {
 	AstNodes,
 	AstText,
 	Token,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {readOnly} from '../mixin/readOnly';
+import {readOnly} from '../mixin/readOnly.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,21 +1,21 @@
 import {
 	BuildMethod,
-} from '../../util/constants';
-import {cached} from '../../mixin/cached';
-import {Token} from '../index';
+} from '../../util/constants.js';
+import {cached} from '../../mixin/cached.js';
+import {Token} from '../index.js';
 import {
 	TableBaseToken,
-} from './base';
+} from './base.js';
 import type {
 	Config,
-} from '../../base';
-import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal';
+} from '../../base.js';
+import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	newline,
-} from '../../util/string';
+} from '../../util/string.js';
 
 /* NOT FOR BROWSER END */
 

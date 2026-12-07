@@ -4,13 +4,13 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitize,
-} from '../util/string';
-import {AstNode} from './node';
+} from '../util/string.js';
+import {AstNode} from './node.js';
 
 /* NOT FOR BROWSER */
 
-import {readOnly} from '../mixin/readOnly';
-import {cached} from '../mixin/cached';
+import {readOnly} from '../mixin/readOnly.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

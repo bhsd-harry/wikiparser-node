@@ -1,12 +1,12 @@
-import {Shadow, setChildNodes} from '../../util/debug';
-import {AstText} from '../../lib/text';
-import {Token} from '../index';
-import {NowikiBaseToken} from './base';
+import {Shadow, setChildNodes} from '../../util/debug.js';
+import {AstText} from '../../lib/text.js';
+import {Token} from '../index.js';
+import {NowikiBaseToken} from './base.js';
 import type {
 	DdToken,
 	ListToken,
 	AstNodes,
-} from '../../internal';
+} from '../../internal.js';
 
 export interface ListRangeToken extends Token {
 	readonly type: 'list-range';

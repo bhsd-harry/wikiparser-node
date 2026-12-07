@@ -4,20 +4,20 @@ import {
 	/* NOT FOR BROWSER */
 
 	isToken,
-} from '../../util/debug';
-import {cached} from '../../mixin/cached';
-import {TrBaseToken} from './trBase';
-import {SyntaxToken} from '../syntax';
+} from '../../util/debug.js';
+import {cached} from '../../mixin/cached.js';
+import {TrBaseToken} from './trBase.js';
+import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
-} from '../../base';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal';
+} from '../../base.js';
+import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	html,
-} from '../../util/html';
+} from '../../util/html.js';
 
 /* NOT FOR BROWSER END */
 

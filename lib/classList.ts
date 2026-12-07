@@ -1,6 +1,6 @@
 import type {
 	AttributesToken,
-} from '../internal';
+} from '../internal.js';
 
 /**
  * Class attribute in Set

@@ -1,4 +1,4 @@
-import {NowikiBaseToken} from './base';
+import {NowikiBaseToken} from './base.js';
 
 /** `<hr>` */
 export abstract class HrToken extends NowikiBaseToken {

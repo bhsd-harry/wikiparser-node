@@ -4,20 +4,20 @@ import {
 	extUrlCharFirst,
 	removeComment,
 	text,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	galleryParams,
-} from '../util/constants';
-import {Shadow} from '../util/debug';
-import Parser from '../index';
-import {Token} from './index';
-import type {Config, TokenTypes} from '../base';
-import type {Title} from '../lib/title';
+} from '../util/constants.js';
+import {Shadow} from '../util/debug.js';
+import Parser from '../index.js';
+import {Token} from './index.js';
+import type {Config, TokenTypes} from '../base.js';
+import type {Title} from '../lib/title.js';
 import type {
 	AtomToken,
 	FileToken,
-} from '../internal';
+} from '../internal.js';
 
 export type GalleryImageTypes = 'gallery-image';
 

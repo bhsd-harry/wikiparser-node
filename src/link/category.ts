@@ -1,6 +1,6 @@
-import {LinkBaseToken} from './base';
-import type {Title} from '../../lib/title';
-import type {Token, AtomToken} from '../../internal';
+import {LinkBaseToken} from './base.js';
+import type {Title} from '../../lib/title.js';
+import type {Token, AtomToken} from '../../internal.js';
 
 /**
  * category

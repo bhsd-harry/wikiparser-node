@@ -1,12 +1,12 @@
-import {hiddenToken} from '../../mixin/hidden';
-import {TagToken} from './index';
-import {SyntaxToken} from '../syntax';
-import type {Config} from '../../base';
-import type {Token} from '../../internal';
+import {hiddenToken} from '../../mixin/hidden.js';
+import {TagToken} from './index.js';
+import {SyntaxToken} from '../syntax.js';
+import type {Config} from '../../base.js';
+import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
+import {Shadow} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 

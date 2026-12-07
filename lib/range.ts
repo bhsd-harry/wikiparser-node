@@ -1,8 +1,8 @@
-import {nodeLike} from '../mixin/nodeLike';
-import {elementLike} from '../mixin/elementLike';
-import type {NodeLike} from '../mixin/nodeLike';
-import type {ElementLike} from '../mixin/elementLike';
-import type {AstNodes, Token} from '../internal';
+import {nodeLike} from '../mixin/nodeLike.js';
+import {elementLike} from '../mixin/elementLike.js';
+import type {NodeLike} from '../mixin/nodeLike.js';
+import type {ElementLike} from '../mixin/elementLike.js';
+import type {AstNodes, Token} from '../internal.js';
 
 export interface AstRange extends NodeLike, ElementLike {}
 

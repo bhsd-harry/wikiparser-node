@@ -3,24 +3,24 @@ import {
 	/* NOT FOR BROWSER */
 
 	Shadow,
-} from '../util/debug';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
+} from '../util/debug.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 import type {
 	AstText,
-} from '../internal';
+} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
 import {
 	states,
-} from '../util/constants';
-import {sanitizeId} from '../util/string';
-import {getId, getTocData} from '../util/html';
-import {cached} from '../mixin/cached';
+} from '../util/constants.js';
+import {sanitizeId} from '../util/string.js';
+import {getId, getTocData} from '../util/html.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

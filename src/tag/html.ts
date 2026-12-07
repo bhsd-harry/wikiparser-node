@@ -1,16 +1,16 @@
-import {attributesParent} from '../../mixin/attributesParent';
-import {TagToken} from './index';
+import {attributesParent} from '../../mixin/attributesParent.js';
+import {TagToken} from './index.js';
 import type {
 	Config,
-} from '../../base';
-import type {AttributesParentBase} from '../../mixin/attributesParent';
-import type {Token, AttributesToken} from '../../internal';
+} from '../../base.js';
+import type {AttributesParentBase} from '../../mixin/attributesParent.js';
+import type {Token, AttributesToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../../util/debug';
-import {getId, html, getTocData} from '../../util/html';
-import {cached} from '../../mixin/cached';
+import {Shadow} from '../../util/debug.js';
+import {getId, html, getTocData} from '../../util/html.js';
+import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,10 +1,10 @@
-import {hiddenToken} from '../mixin/hidden';
-import {Token} from './index';
-import {SyntaxToken} from './syntax';
-import {RedirectTargetToken} from './link/redirectTarget';
+import {hiddenToken} from '../mixin/hidden.js';
+import {Token} from './index.js';
+import {SyntaxToken} from './syntax.js';
+import {RedirectTargetToken} from './link/redirectTarget.js';
 import type {
 	Config,
-} from '../base';
+} from '../base.js';
 
 /**
  * redirect

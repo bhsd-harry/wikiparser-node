@@ -1,15 +1,15 @@
-import {toLowerCase} from '../util/string';
-import {gapped} from '../mixin/gapped';
-import {Token} from './index';
-import {AtomToken} from './atom';
+import {toLowerCase} from '../util/string.js';
+import {gapped} from '../mixin/gapped.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	Config,
-} from '../base';
-import type {ConverterToken, ConverterRuleToken} from '../internal';
+} from '../base.js';
+import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {clone} from '../mixin/clone';
+import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 

@@ -1,6 +1,6 @@
 import {
 	provideValues,
-} from '../util/lint';
+} from '../util/lint.js';
 import {
 	removeComment,
 	trimLc,
@@ -8,28 +8,28 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitizeAttr,
-} from '../util/string';
+} from '../util/string.js';
 import {
 	MAX_STAGE,
 	BuildMethod,
-} from '../util/constants';
+} from '../util/constants.js';
 import {
 	commonHtmlAttrs,
 	extAttrs,
 	htmlAttrs,
-} from '../util/sharable';
-import {Token} from './index';
-import {AtomToken} from './atom';
+} from '../util/sharable.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	Config,
 	TokenTypes,
-} from '../base';
-import type {AttributesToken} from '../internal';
+} from '../base.js';
+import type {AttributesToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {Shadow} from '../util/debug';
-import {cached} from '../mixin/cached';
+import {Shadow} from '../util/debug.js';
+import {cached} from '../mixin/cached.js';
 
 export const stages = {'ext-attr': 0, 'html-attr': 2, 'table-attr': 3};
 const ariaAttrs = new Set(['aria-describedby', 'aria-flowto', 'aria-labelledby', 'aria-owns']);

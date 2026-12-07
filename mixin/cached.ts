@@ -1,5 +1,5 @@
-import {cache} from '../util/lint';
-import type {Token} from '../internal';
+import {cache} from '../util/lint.js';
+import type {Token} from '../internal.js';
 
 /**
  * 缓存计算结果

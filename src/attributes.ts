@@ -5,32 +5,32 @@ import {
 	/* NOT FOR BROWSER */
 
 	text,
-} from '../util/string';
-import {Token} from './index';
-import {AtomToken} from './atom';
-import {AttributeToken} from './attribute';
+} from '../util/string.js';
+import {Token} from './index.js';
+import {AtomToken} from './atom.js';
+import {AttributeToken} from './attribute.js';
 import type {
 	Config,
 
 	/* NOT FOR BROWSER */
 
 	RenderOpt,
-} from '../base';
+} from '../base.js';
 import type {
 	ExtToken,
 	HtmlToken,
 	SyntaxToken,
-} from '../internal';
-import type {AttributeTypes} from './attribute';
-import type {TableTokens} from './table/index';
+} from '../internal.js';
+import type {AttributeTypes} from './attribute.js';
+import type {TableTokens} from './table/index.js';
 
 /* NOT FOR BROWSER */
 
-import {html} from '../util/html';
-import {Shadow} from '../util/debug';
-import {ClassList} from '../lib/classList';
-import {clone} from '../mixin/clone';
-import {cached} from '../mixin/cached';
+import {html} from '../util/html.js';
+import {Shadow} from '../util/debug.js';
+import {ClassList} from '../lib/classList.js';
+import {clone} from '../mixin/clone.js';
+import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
 
