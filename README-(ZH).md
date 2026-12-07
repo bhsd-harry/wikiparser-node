@@ -184,3 +184,13 @@ WikiParser-Node 优先考虑语法准确性和规范性，而不是追求合成�
 ## 可靠性与限制
 
 请参阅[英语版本](./README.md#reliability-and-limitations)。
+
+## 相关软件包
+
+|软件包|平台|描述|
+|:-:|:-:|-|
+|wikiparser-node|Node.js<br>浏览器（除渲染功能）|功能齐全的维基文本解析器、语言服务和渲染器|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|维基文本语法检查器|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|轻量级模板解析器|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|维基文本渲染器|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|维基文本语言服务器协议实现|

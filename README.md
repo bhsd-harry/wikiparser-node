@@ -326,3 +326,13 @@ parser function using [`Parser.setFunctionHook`](https://github.com/bhsd-harry/w
 1. Illegal HTML entities ([Example](https://bhsd-harry.github.io/wikiparser-node/tests.html#Illegal%20character%20references%20(T106578%2C%20T113194))).
 
 </details>
+
+## Related packages
+
+|Package|Platform|Description|
+|:-:|:-:|-|
+|wikiparser-node|Node.js<br>browser (excluding renderer)|Full-featured Wikitext parser, language service and renderer|
+|[wikilint](https://www.npmjs.com/package/wikilint)|Node.js|Wikitext linter|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|Lightweight template parser|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|Wikitext renderer|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|Wikitext Language Server Protocol implementation|
