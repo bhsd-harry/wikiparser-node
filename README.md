@@ -100,3 +100,13 @@ repos:
         additional_dependencies: ["wikilint@3.2.2"]
         files: \.(mediawiki|wiki|wikitext)$
 ```
+
+## Related packages
+
+|Package|Platform|Description|
+|:-:|:-:|-|
+|[wikiparser-node](https://www.npmjs.com/package/wikiparser-node)|Node.js<br>browser (excluding renderer)|Full-featured Wikitext parser, language service and renderer|
+|wikilint|Node.js|Wikitext linter|
+|[wikiparser-template](https://www.npmjs.com/package/wikiparser-template)|Node.js<br>browser|Lightweight template parser|
+|[wikiparser-html](https://www.npmjs.com/package/wikiparser-html)|browser|Wikitext renderer|
+|[wikitext-lsp](https://www.npmjs.com/package/wikitext-lsp)|Node.js|Wikitext Language Server Protocol implementation|
