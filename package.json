@@ -63,10 +63,11 @@
 		"test:unit": "testUtil dist/test/test.js",
 		"test:math": "testUtil dist/test/math.js",
 		"test:json": "testUtil dist/test/json.js",
+		"test:expr": "testUtil dist/test/expr.js",
 		"test:clonenode": "CLONENODE=1 testUtil --require=./dist/test/env.js dist/test/test.js",
 		"test:parser": "LC_ALL=en.UTF-8 testUtil dist/test/parserTests.js",
 		"test:perf": "testUtil --test-reporter=spec dist/test/perf.js",
-		"test": "npm run test:unit && npm run test:clonenode && npm run test:parser && npm run test:json",
+		"test": "npm run test:unit && npm run test:clonenode && npm run test:parser && npm run test:json && npm run test:expr",
 		"test:parseronly": "LSP=0 npm run test:parser",
 		"test:ci": "LSP=0 npm test",
 		"test:end": "pkill -x http-server",
@@ -140,7 +141,7 @@
 		"vscode-languageserver-types": "^3.18.6"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.2.1",
+		"@bhsd/code-standard": "^5.3.0",
 		"@bhsd/test-util": "^3.4.0",
 		"@codemirror/lint": "^6.9.7",
 		"@eslint/markdown": "^9.0.0",

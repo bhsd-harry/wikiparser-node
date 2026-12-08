@@ -6,6 +6,7 @@
 **Fixed**
 
 - Compatibility with TypeScript 7
+- Evaluation of parser functions `#expr` and `#ifexpr` associated with `NAN` in PHP
 
 ## v2.2.2
 
