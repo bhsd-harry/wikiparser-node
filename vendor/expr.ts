@@ -70,24 +70,8 @@ const WORD_OPERATORS = new Set<Op>([
 	'fmod',
 	'and',
 	'or',
-	'not',
 	'round',
 	'div',
-	'e',
-	'sin',
-	'cos',
-	'tan',
-	'asin',
-	'acos',
-	'atan',
-	'exp',
-	'ln',
-	'abs',
-	'trunc',
-	'floor',
-	'ceil',
-	'pi',
-	'sqrt',
 ]);
 
 const PREFIX_OPERATORS = new Set<Op>([
@@ -108,6 +92,39 @@ const PREFIX_OPERATORS = new Set<Op>([
 	'ceil',
 	'sqrt',
 ]);
+
+const COMPARE_OPERATORS = new Set<Op>([
+	'<=',
+	'>=',
+	'<>',
+	'!=',
+]);
+
+const ARITHMETIC_OPERATORS = new Set<Op>([
+	'+',
+	'-',
+	'*',
+	'/',
+	'^',
+	'=',
+	'<',
+	'>',
+]);
+
+const BINARY_OPERATORS = new Set<Op>([
+	'mod',
+	'fmod',
+	'and',
+	'or',
+	'round',
+	'div',
+	'e',
+]);
+
+const WHITE = new Set([' ', '\t', '\r', '\n']);
+
+const isNumberChar = (ch: string): boolean => ch === '.' || ch >= '0' && ch <= '9',
+	isAlpha = (ch: string): boolean => ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z';
 
 const expression = Symbol('expression'),
 	operator = Symbol('operator');
@@ -145,56 +162,7 @@ const tokenize = (exp: string): Token[] => {
 		};
 	while (i < input.length) {
 		const ch = input[i]!;
-		if (/[ \t\r\n]/u.test(ch)) {
-			i++;
-			continue;
-		} else if (/[\d.]/u.test(ch)) {
-			throwNumber();
-			let value = '';
-			for (let c: string | undefined = ch; i < input.length && /[\d.]/u.test(c!); c = input[++i]) {
-				value += c;
-			}
-			tokens.push({type: 'number', value});
-			expecting = operator;
-			continue;
-		} else if (/[a-z]/iu.test(ch)) {
-			let word = '';
-			for (let c: string | undefined = ch; i < input.length && /[a-z]/iu.test(c!); c = input[++i]) {
-				word += c;
-			}
-			const value = word.toLowerCase();
-			if (!WORD_OPERATORS.has(value as Op)) {
-				throw new SyntaxError(`Unrecognized word "${word}".`);
-			} else if (value === 'e') {
-				expecting = expecting === operator ? expression : operator;
-			} else if (value === 'pi') {
-				throwNumber();
-				expecting = operator;
-			} else if (PREFIX_OPERATORS.has(value as Op)) {
-				throwOperator(value, operator);
-			} else {
-				throwOperator(value, expression);
-				expecting = expression;
-			}
-			tokens.push({type: 'word', value});
-			continue;
-		}
-		const value = input.slice(i, i + 2);
-		if (['<=', '>=', '<>', '!='].includes(value)) {
-			throwOperator(value, expression);
-			tokens.push({type: 'op', value});
-			i += 2;
-			expecting = expression;
-			continue;
-		} else if ('+-*/^=<>'.includes(ch)) {
-			if (ch !== '+' && ch !== '-') {
-				throwOperator(ch, expression);
-			}
-			tokens.push({type: 'op', value: ch});
-			i++;
-			expecting = expression;
-			continue;
-		} else if (ch === '(') {
+		if (ch === '(') {
 			throwOperator(ch, operator);
 			tokens.push({type: 'paren', value: ch});
 			i++;
@@ -208,8 +176,60 @@ const tokenize = (exp: string): Token[] => {
 			i++;
 			expecting = operator;
 			continue;
+		} else if (WHITE.has(ch)) {
+			i++;
+			continue;
+		} else if (isNumberChar(ch)) {
+			throwNumber();
+			const from = i;
+			for (; i < input.length && isNumberChar(input[i]!); i++) {
+				//
+			}
+			tokens.push({type: 'number', value: input.slice(from, i)});
+			expecting = operator;
+			continue;
+		} else if (isAlpha(ch)) {
+			const from = i;
+			for (; i < input.length && isAlpha(input[i]!); i++) {
+				//
+			}
+			const word = input.slice(from, i),
+				value = word.toLowerCase();
+			if (value === 'pi') {
+				throwNumber();
+				expecting = operator;
+			} else if (value === 'e') {
+				expecting = expecting === operator ? expression : operator;
+			} else if (PREFIX_OPERATORS.has(value as Op)) {
+				throwOperator(value, operator);
+			} else if (WORD_OPERATORS.has(value as Op)) {
+				throwOperator(value, expression);
+				expecting = expression;
+			} else {
+				throw new SyntaxError(`Unrecognized word "${word}".`);
+			}
+			tokens.push({type: 'word', value});
+			continue;
 		}
-		throw new SyntaxError(`Unrecognized punctuation character "${ch}".`);
+		const value = input.slice(i, i + 2);
+		if (COMPARE_OPERATORS.has(value as Op)) {
+			throwOperator(value, expression);
+			tokens.push({type: 'op', value});
+			i += 2;
+			expecting = expression;
+			continue;
+		} else if (ARITHMETIC_OPERATORS.has(ch as Op)) {
+			if (ch !== '+' && ch !== '-') {
+				throwOperator(ch, expression);
+			}
+			tokens.push({type: 'op', value: ch});
+			i++;
+			expecting = expression;
+			continue;
+		}
+		throw new SyntaxError(
+			`Unrecognized punctuation character "${String.fromCodePoint(input.codePointAt(i)!)}".`,
+		);
 	}
 	if (parens) {
 		throwUnclosed();
@@ -241,8 +261,8 @@ class ExprParser {
 
 	getBinaryOp(): Op | null {
 		const {type, value} = this.current();
-		return type === 'op' && Object.hasOwn(PRECEDENCE, value)
-			|| type === 'word' && ['mod', 'fmod', 'and', 'or', 'round', 'div', 'e'].includes(value)
+		return type === 'word' && BINARY_OPERATORS.has(value as Op)
+			|| type === 'op' && Object.hasOwn(PRECEDENCE, value)
 			? value as Op
 			: null;
 	}
@@ -271,19 +291,7 @@ class ExprParser {
 
 	parsePrefix(operand?: string): ExprNode {
 		const {type, value} = this.current();
-		if (type === 'eof' && operand) {
-			throw new SyntaxError(
-				`Missing operand for ${operand === '+u' || operand === '-u' ? operand[0] : operand}.`,
-			);
-		} else if (type === 'op' && (value === '+' || value === '-')) {
-			this.pos++;
-			const op = `${value}u`;
-			return {
-				type: 'unary',
-				op,
-				arg: this.parseExpression(PRECEDENCE[op as Op]),
-			};
-		} else if (type === 'word') {
+		if (type === 'word') {
 			const name = value;
 			if (name === 'pi' || name === 'e') {
 				this.pos++;
@@ -301,10 +309,15 @@ class ExprParser {
 			}
 		} else if (type === 'number') {
 			this.pos++;
+			const num = parseFloat(value);
 			return {
 				type: 'number',
-				value: parseFloat((value.startsWith('.') ? '0' : '') + value),
+				value: Number.isNaN(num) ? 0 : num,
 			};
+		} else if (type === 'eof' && operand) {
+			throw new SyntaxError(
+				`Missing operand for ${operand === '+u' || operand === '-u' ? operand[0] : operand}.`,
+			);
 		} else if (type === 'paren' && value === '(') {
 			this.pos++;
 			const inner = this.parseExpression(0),
@@ -314,6 +327,14 @@ class ExprParser {
 			}
 			this.pos++;
 			return inner;
+		} else if (type === 'op' && (value === '+' || value === '-')) {
+			this.pos++;
+			const op = `${value}u`;
+			return {
+				type: 'unary',
+				op,
+				arg: this.parseExpression(PRECEDENCE[op as Op]),
+			};
 		}
 		return throwUnknown(value);
 	}
