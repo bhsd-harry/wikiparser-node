@@ -1,5 +1,5 @@
 /* eslint-disable jsdoc/require-jsdoc */
-import {expr} from '../vendor/expr';
+import {expr, phpString} from '../vendor/expr';
 import {escape, replaceEntities, sanitizeId, decodeHtml} from '../util/string';
 import {getId} from '../util/html';
 import {Shadow} from '../util/debug';
@@ -710,7 +710,7 @@ export const expandMagicWord = (
 			return args[n === 1 || n === -1 ? 1 : 2] ?? '';
 		}
 		case 'expr':
-			return arg0 && isKnown(arg0) && String(expr(arg0));
+			return arg0 && isKnown(arg0) && phpString(expr(arg0));
 		case 'ifexpr': {
 			if (!isKnown(arg0)) {
 				return false;
@@ -719,7 +719,7 @@ export const expandMagicWord = (
 			if (evaluated && typeof evaluated === 'string') {
 				return evaluated;
 			}
-			return evaluated ? args[1] ?? '' : args[2] ?? '';
+			return (evaluated === '' || evaluated === 0 ? args[2] : args[1]) ?? '';
 		}
 		case '!':
 			return '|';

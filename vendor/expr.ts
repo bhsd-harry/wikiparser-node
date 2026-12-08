@@ -123,6 +123,9 @@ const BINARY_OPERATORS = new Set<Op>([
 
 const WHITE = new Set([' ', '\t', '\r', '\n']);
 
+const PHP_INT_MAX = 2 ** 63,
+	PHP_INT_MIN = -(2 ** 63);
+
 const isNumberChar = (ch: string): boolean => ch === '.' || ch >= '0' && ch <= '9',
 	isAlpha = (ch: string): boolean => ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z';
 
@@ -139,6 +142,9 @@ const throwUnclosed = (): never => {
 		if (right === 0) {
 			throw new Error('Division by zero.');
 		}
+	},
+	throwMissing = (op: Op): never => {
+		throw new SyntaxError(`Missing operand for ${op === '+u' || op === '-u' ? op[0] : op}.`);
 	};
 
 const tokenize = (exp: string): Token[] => {
@@ -267,7 +273,7 @@ class ExprParser {
 			: null;
 	}
 
-	parseExpression(minPrec: number, operand?: string): ExprNode {
+	parseExpression(minPrec: number, operand?: Op): ExprNode {
 		let left = this.parsePrefix(operand);
 		while (true) {
 			const op = this.getBinaryOp();
@@ -289,7 +295,7 @@ class ExprParser {
 		return left;
 	}
 
-	parsePrefix(operand?: string): ExprNode {
+	parsePrefix(operand?: Op): ExprNode {
 		const {type, value} = this.current();
 		if (type === 'word') {
 			const name = value;
@@ -304,7 +310,7 @@ class ExprParser {
 				return {
 					type: 'unary',
 					op: name,
-					arg: this.parseExpression(PRECEDENCE[name as Op]),
+					arg: this.parseExpression(PRECEDENCE[name as Op], name as Op),
 				};
 			}
 		} else if (type === 'number') {
@@ -314,12 +320,14 @@ class ExprParser {
 				type: 'number',
 				value: Number.isNaN(num) ? 0 : num,
 			};
-		} else if (type === 'eof' && operand) {
-			throw new SyntaxError(
-				`Missing operand for ${operand === '+u' || operand === '-u' ? operand[0] : operand}.`,
-			);
+		} else if (operand && type === 'eof') {
+			throwMissing(operand);
 		} else if (type === 'paren' && value === '(') {
 			this.pos++;
+			const cur = this.current();
+			if (operand && cur.type === 'paren' && cur.value === ')') {
+				throwMissing(operand);
+			}
 			const inner = this.parseExpression(0),
 				close = this.current();
 			if (close.type !== 'paren' || close.value !== ')') {
@@ -333,7 +341,7 @@ class ExprParser {
 			return {
 				type: 'unary',
 				op,
-				arg: this.parseExpression(PRECEDENCE[op as Op]),
+				arg: this.parseExpression(PRECEDENCE[op as Op], op as Op),
 			};
 		}
 		return throwUnknown(value);
@@ -353,7 +361,7 @@ const emit = (node: ExprNode): number => {
 			case '-u':
 				return -arg;
 			case 'not':
-				return arg ? 0 : 1;
+				return arg === 0 ? 1 : 0;
 			case 'asin':
 			case 'acos':
 				if (Math.abs(arg) > 1) {
@@ -401,7 +409,10 @@ const emit = (node: ExprNode): number => {
 			case 'mod': {
 				const b = Math.trunc(right);
 				throwDevision(b);
-				return Math.trunc(left) % b;
+				if (Number.isNaN(b)) {
+					return NaN;
+				}
+				return left >= PHP_INT_MAX || left < PHP_INT_MIN ? left : Math.trunc(left) % b;
 			}
 			case 'fmod':
 				throwDevision(right);
@@ -409,7 +420,7 @@ const emit = (node: ExprNode): number => {
 			case 'round': {
 				const digits = Math.trunc(right);
 				if (digits >= 0) {
-					return Number(left.toFixed(digits));
+					return Number(left.toFixed(Math.min(digits, 100)));
 				}
 				const factor = 10 ** digits;
 				return factor === 0 ? 0 : Math.round(left * factor) / factor;
@@ -428,12 +439,13 @@ const emit = (node: ExprNode): number => {
 			case '>=':
 				return left >= right ? 1 : 0;
 			case 'and':
-				return left && right ? 1 : 0;
+				return left === 0 || right === 0 ? 0 : 1;
 			case 'or':
-				return left || right ? 1 : 0;
+				return left === 0 && right === 0 ? 0 : 1;
 			case 'e': {
-				if (!Number.isFinite(left) || !Number.isFinite(right) || !Number.isSafeInteger(right)) {
-					return left * 10 ** right;
+				const pow = 10 ** right;
+				if (!Number.isFinite(left) || !Number.isFinite(pow) || !Number.isSafeInteger(right)) {
+					return left * pow;
 				}
 				const [coefficient, exponent = 0] = String(left).split('e', 2),
 					result = Number(`${coefficient}e${Number(exponent) + right}`);
@@ -457,4 +469,13 @@ export const expr = (exp: string): string | number => {
 			e instanceof SyntaxError ? 'Expression error: ' : ''
 		}${(e as Error).message}</strong>`;
 	}
+};
+
+export const phpString = (s: string | number): string => {
+	if (s === Infinity) {
+		return 'INF';
+	} else if (s === -Infinity) {
+		return '-INF';
+	}
+	return Number.isNaN(s) ? 'NAN' : String(s);
 };

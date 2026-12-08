@@ -46,9 +46,10 @@
 		"lint": "npm run lint:redos && npm run lint:md",
 		"prof": "node dist/test/prof.js",
 		"coverage": "c8 npm test && node dist/script/coverage.js && open coverage/index.html",
+		"test:expr": "testUtil dist/test/expr.js",
 		"test:parser": "LC_ALL=en.UTF-8 testUtil dist/test/parserTests.js",
 		"test:perf": "testUtil --test-reporter=spec dist/test/perf.js",
-		"test": "npm run test:parser",
+		"test": "npm run test:parser && npm run test:expr",
 		"test:end": "pkill -x http-server",
 		"test:real": "node dist/test/real.js",
 		"size": "mySize bundle/bundle-html.min.js"
@@ -67,7 +68,7 @@
 	"devDependencies": {
 		"@bhsd/browser": "^2.4.0",
 		"@bhsd/cm-util": "^2.4.3",
-		"@bhsd/code-standard": "^5.2.1",
+		"@bhsd/code-standard": "^5.3.0",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.4.1",
 		"@bhsd/test-util": "^3.4.0",
