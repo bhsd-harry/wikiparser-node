@@ -69,6 +69,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 						column,
 						endColumn = column,
 						severity,
+						suggestions = [],
 					}): LintError | false => {
 						s = severity === 'warning' ? sDuplicate : sSyntax;
 						if (!s) {
@@ -85,6 +86,10 @@ export abstract class NowikiToken extends NowikiBaseToken {
 							endLine: rect.top + endLine - 1,
 							startCol: (line > 1 ? 0 : rect.left) + column - 1,
 							endCol: (endLine > 1 ? 0 : rect.left) + endColumn - 1,
+							suggestions: suggestions.map(({range, ...rest}) => ({
+								...rest,
+								range: [start + range[0], start + range[1]],
+							})),
 						};
 					}).filter((e): e is LintError => e !== false);
 				}
