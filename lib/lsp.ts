@@ -997,18 +997,18 @@ export class LanguageService implements LanguageServiceBase {
 		const root = await this.#queue(text),
 			{length} = root.getLines(),
 			levels = Array.from<number | undefined>({length: 6}),
-			tokens = root.querySelectorAll('heading-title,table,template,magic-word');
+			tokens = root.querySelectorAll('heading-title,table,template,magic-word,ext');
 		// eslint-disable-next-line prefer-const
 		let ranges: FoldingRange[] = [];
 		for (let i = tokens.length - 1; i >= 0; i--) { // 提高 getBoundingClientRect 的性能
 			tokens[i]!.getRelativeIndex();
 		}
 		for (const token of tokens) {
-			const {offsetHeight} = token;
-			if (token.type === 'heading-title' || offsetHeight > 2) {
+			const {offsetHeight, type, parentNode} = token;
+			if (type === 'heading-title' || offsetHeight > 2 && (type !== 'ext' || !(token as ExtToken).selfClosing)) {
 				const {top} = root.posFromIndex(token.getAbsoluteIndex())!;
-				if (token.type === 'heading-title') {
-					const {level} = token.parentNode as HeadingToken;
+				if (type === 'heading-title') {
+					const {level} = parentNode as HeadingToken;
 					for (let i = level - 1; i < 6; i++) {
 						const startLine = levels[i];
 						if (startLine !== undefined && startLine < top - 1) {
@@ -1271,13 +1271,13 @@ export class LanguageService implements LanguageServiceBase {
 		if (!node) {
 			return undefined;
 		}
-		const {type} = node,
+		const {type, parentNode} = node,
 			refName = getRefName(node),
 			refGroup = getRefGroup(node);
 		return !refName && !refGroup && (
 			!renameTypes.has(type)
-			|| type === 'parameter-key' && /^[1-9]\d*$/u.test(node.parentNode!.name!)
-			|| type === 'link-target' && !['link', 'redirect-target'].includes(node.parentNode!.type)
+			|| type === 'parameter-key' && /^[1-9]\d*$/u.test(parentNode!.name!)
+			|| type === 'link-target' && !['link', 'redirect-target'].includes(parentNode!.type)
 		)
 			? undefined
 			: createNodeRange(node);
@@ -1296,9 +1296,9 @@ export class LanguageService implements LanguageServiceBase {
 		if (!node) {
 			return undefined;
 		}
-		const {type} = node,
+		const {type, parentNode} = node,
 			refName = getRefName(node),
-			refNameGroup = refName && (node.parentNode!.parentNode as AttributesToken).getAttr('group'),
+			refNameGroup = refName && (parentNode!.parentNode as AttributesToken).getAttr('group'),
 			refGroup = getRefGroup(node),
 			name = getName(node),
 			refs = root.querySelectorAll(type).filter(token => {
@@ -1342,13 +1342,13 @@ export class LanguageService implements LanguageServiceBase {
 			offset += offsetNode.getRelativeIndex();
 			offsetNode = offsetNode.parentNode!;
 		}
-		const {type, parentNode, length, name} = offsetNode;
+		const {type, parentNode, length, name, firstChild} = offsetNode;
 		let info: SignatureData['parserFunctions'][0] | undefined,
 			f: string | undefined,
 			colon: string | undefined,
 			range: Range | undefined;
 		if (offsetNode.is('double-underscore') && offset > 0) {
-			info = LanguageService.#getBehaviorSwitch(offsetNode.name);
+			info = LanguageService.#getBehaviorSwitch(name!);
 		} else if (type === 'magic-word-name') {
 			info = LanguageService.#getParserFunction(parentNode!.name!);
 			f = offsetNode.text().trim();
@@ -1358,7 +1358,7 @@ export class LanguageService implements LanguageServiceBase {
 			&& (offset > 0 || root.posFromIndex(offsetNode.getAbsoluteIndex())!.left === position.character)
 		) {
 			info = LanguageService.#getParserFunction(name!);
-			f = offsetNode.firstChild.text().trim();
+			f = firstChild!.text().trim();
 			colon = offsetNode.getAttribute('colon');
 		} else if (
 			(offsetNode.is('magic-word') || offsetNode.is('template'))
