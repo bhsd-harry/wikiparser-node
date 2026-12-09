@@ -6,6 +6,7 @@
 **Added**
 
 - [`LanguageService#provideFoldingRanges`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providefoldingranges) now also supports folding of multiline extension tags
+- The [invalid-json](https://github.com/bhsd-harry/wikiparser-node/wiki/invalid-json) rule now provides quick-fix suggestions from [jsonc-linter](https://www.npmjs.com/package/jsonc-linter)
 
 **Fixed**
 
