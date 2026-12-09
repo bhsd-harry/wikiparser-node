@@ -1,7 +1,11 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## v2.3.0
 
-*2026-12-07*
+*2026-12-09*
+
+**Added**
+
+- [`LanguageService#provideFoldingRanges`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providefoldingranges) now also supports folding of multiline extension tags
 
 **Fixed**
 
