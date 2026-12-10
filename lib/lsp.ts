@@ -477,7 +477,12 @@ const partialParse = async (
 const colors = Object.keys(colorsNamed),
 	sources: Partial<Record<LintError.Rule, string>> = {'invalid-css': 'css', 'invalid-math': 'texvc'},
 	jsonSelector = jsonTags.map(s => `ext#${s}`).join(),
-	scores = new Map<string, LilyPondError[] | undefined>();
+	scores = new Map<string, LilyPondError[] | undefined>(),
+	dataDir = path.join('..', '..', 'data'),
+	extDir = path.join(dataDir, 'ext');
+const signatureData = require(path.join('..', '..', 'data', 'signatures.json')),
+	lilypondData = require(path.join(extDir, 'score.json')),
+	mathData = require(path.join(extDir, 'math.json'));
 
 /**
  * Correct the position of an error.
@@ -607,7 +612,7 @@ export class LanguageService implements LanguageServiceBase {
 	#mathData: string[];
 
 	static {
-		this.data = require(path.join('..', '..', 'data', 'signatures.json'));
+		this.data = signatureData;
 	}
 
 	/* NOT FOR BROWSER ONLY END */
@@ -638,10 +643,8 @@ export class LanguageService implements LanguageServiceBase {
 
 		/* NOT FOR BROWSER ONLY */
 
-		const dataDir = path.join('..', '..', 'data'),
-			extDir = path.join(dataDir, 'ext');
-		this.#lilypondData = require(path.join(extDir, 'score.json'));
-		this.#mathData = require(path.join(extDir, 'math.json'));
+		this.#lilypondData = lilypondData;
+		this.#mathData = mathData;
 	}
 
 	/** @implements */
@@ -1087,7 +1090,7 @@ export class LanguageService implements LanguageServiceBase {
 				comment = before.lastIndexOf('%');
 			if (
 				comment !== -1
-				&& (before[comment + 1] === '{' || !before.slice(comment).includes('\n'))
+				&& (before[comment + 1] === '{' || !before.includes('\n', comment + 1))
 			) {
 				return undefined;
 			}
@@ -1137,8 +1140,8 @@ export class LanguageService implements LanguageServiceBase {
 		}
 		this.config ??= Parser.getConfig();
 		const {kind} = item,
-			Constant: typeof CompletionItemKind['Constant'] = 21,
-			Function: typeof CompletionItemKind['Function'] = 3;
+			Constant: typeof CompletionItemKind.Constant = 21,
+			Function: typeof CompletionItemKind.Function = 3;
 		let {label} = item,
 			doc: SignatureInfo | undefined;
 		if (kind === 'Constant' || kind === Constant) {

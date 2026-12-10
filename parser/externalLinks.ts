@@ -13,6 +13,10 @@ import type {Token} from '../internal';
  * @param inFile 是否在图链中
  */
 export const parseExternalLinks = (wikitext: string, config: Config, accum: Token[], inFile?: boolean): string => {
+	const firstLbrack = wikitext.indexOf('[');
+	if (firstLbrack === -1 || !wikitext.includes(']', firstLbrack + 1)) {
+		return wikitext;
+	}
 	config.regexExternalLinks ??= new RegExp(
 		String.raw`\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:${config.protocol}|//)${extUrlCharFirst}|\0\d+m\x7F)${
 			extUrlChar
@@ -25,7 +29,7 @@ export const parseExternalLinks = (wikitext: string, config: Config, accum: Toke
 			return false;
 		}
 		const {length} = accum,
-			i = url!.search(/&[lg]t;/u);
+			i = url!.includes('t;') ? url!.search(/&[lg]t;/u) : -1;
 		if (i !== -1) {
 			text = url!.slice(i) + space + text;
 			space = '';

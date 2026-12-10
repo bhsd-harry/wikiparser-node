@@ -37,8 +37,8 @@ export abstract class ImagemapToken extends MultiLineToken {
 		if (!inner) {
 			return;
 		}
-		const lines = inner.split('\n'),
-			protocols = new Set(config.protocol.split('|'));
+		config.protocols ??= new Set(config.protocol.split('|'));
+		const lines = inner.split('\n');
 		let first = true,
 			error = false;
 		for (const line of lines) {
@@ -66,50 +66,55 @@ export abstract class ImagemapToken extends MultiLineToken {
 				} else {
 					error = true;
 				}
-			} else if (line.trim().split(/[\t ]/u, 1)[0] === 'desc') {
+			} else if (
+				trimmed.startsWith('desc')
+				&& (trimmed.length === 4 || trimmed[4] === ' ' || trimmed[4] === '\t')
+			) {
 				super.insertAt(line);
 				continue;
-			} else if (line.includes('[')) {
-				const i = line.indexOf('['),
-					substr = line.slice(i),
-					trimmedSubstr = substr.trim(),
-					mtIn = /^\[\[([^|]+)(?:\|([^\]]*))?\]\]\w*$/u
-						.exec(trimmedSubstr) as [string, string, string | undefined] | null;
-				if (mtIn) {
-					if (
-						this.normalizeTitle(
-							mtIn[1],
-							0,
-							{halfParsed: true, temporary: true, selfLink: true, page: ''},
-						).valid
+			} else {
+				const i = line.indexOf('[');
+				if (i !== -1) {
+					const substr = line.slice(i),
+						trimmedSubstr = substr.trim(),
+						mtIn = /^\[\[([^|]+)(?:\|([^\]]*))?\]\]\w*$/u
+							.exec(trimmedSubstr) as [string, string, string | undefined] | null;
+					if (mtIn) {
+						if (
+							this.normalizeTitle(
+								mtIn[1],
+								0,
+								{halfParsed: true, temporary: true, selfLink: true, page: ''},
+							).valid
+						) {
+							// @ts-expect-error abstract class
+							super.insertAt(new ImagemapLinkToken(
+								line.slice(0, i),
+								mtIn.slice(1) as [string, string | undefined],
+								substr.slice(substr.indexOf(']]') + 2),
+								config,
+								accum,
+							) as ImagemapLinkToken);
+							continue;
+						}
+					} else if (
+						substr.startsWith('[//')
+						|| config.protocols.has(substr.slice(1, substr.indexOf(':') + 1))
+						|| config.protocols.has(substr.slice(1, substr.indexOf('//') + 2))
 					) {
-						// @ts-expect-error abstract class
-						super.insertAt(new ImagemapLinkToken(
-							line.slice(0, i),
-							mtIn.slice(1) as [string, string | undefined],
-							substr.slice(substr.indexOf(']]') + 2),
-							config,
-							accum,
-						) as ImagemapLinkToken);
-						continue;
-					}
-				} else if (
-					substr.startsWith('[//')
-					|| protocols.has(substr.slice(1, substr.indexOf(':') + 1))
-					|| protocols.has(substr.slice(1, substr.indexOf('//') + 2))
-				) {
-					const mtEx = /^\[([^\]\s]+)(?:(\s+(?!\s))([^\]]*))?\]\w*$/u
-						.exec(trimmedSubstr) as [string, string, string | undefined, string | undefined] | null;
-					if (mtEx) {
-						// @ts-expect-error abstract class
-						super.insertAt(new ImagemapLinkToken(
-							line.slice(0, i),
-							mtEx.slice(1) as [string, string | undefined, string | undefined],
-							substr.slice(substr.indexOf(']') + 1),
-							config,
-							accum,
-						) as ImagemapLinkToken);
-						continue;
+						const mtEx = /^\[([^\]\s]+)(?:(\s+(?!\s))([^\]]*))?\]\w*$/u
+							.exec(trimmedSubstr) as [string, string, string | undefined, string | undefined] | null;
+						if (mtEx) {
+							// @ts-expect-error abstract class
+							super.insertAt(new ImagemapLinkToken(
+								line.slice(0, i),
+								mtEx.slice(1) as [string, string | undefined, string | undefined],
+								substr.slice(substr.indexOf(']') + 1),
+								config,
+								accum,
+							) as ImagemapLinkToken);
+							continue;
+						}
 					}
 				}
 			}
