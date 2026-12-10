@@ -19,6 +19,10 @@ import {parsers} from '../util/constants';
  * @param inFile 是否在图链中
  */
 export const parseExternalLinks = (wikitext: string, config: Config, accum: Token[], inFile?: boolean): string => {
+	const firstLbrack = wikitext.indexOf('[');
+	if (firstLbrack === -1 || !wikitext.includes(']', firstLbrack + 1)) {
+		return wikitext;
+	}
 	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 	/\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:ftp:\/\/|\/\/)(?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])|\0\d+m\x7F)[^[\]<>"\t\n\p{Zs}]*(?=[[\]<>"\t\p{Zs}]|\0\d)))(\p{Zs}*(?!\p{Zs}))/giu;
 	config.regexExternalLinks ??= new RegExp(
@@ -33,7 +37,7 @@ export const parseExternalLinks = (wikitext: string, config: Config, accum: Toke
 			return false;
 		}
 		const {length} = accum,
-			i = url!.search(/&[lg]t;/u);
+			i = url!.includes('t;') ? url!.search(/&[lg]t;/u) : -1;
 		if (i !== -1) {
 			text = url!.slice(i) + space + text;
 			space = '';

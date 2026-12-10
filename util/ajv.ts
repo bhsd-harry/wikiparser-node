@@ -2,6 +2,8 @@ import fs from 'fs';
 import type * as AjvLib from 'ajv';
 import type AjvErrors from 'ajv-errors';
 
+let ajvErrors: typeof AjvErrors | undefined;
+
 /**
  * 验证JSON数据并返回错误信息
  * @param schemaPath JSON Schema文件路径
@@ -10,8 +12,8 @@ import type AjvErrors from 'ajv-errors';
 export default (schemaPath: string, dataVar = '#'): (data: unknown) => string => {
 	const schema: AjvLib.SchemaObject = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
 	const Ajv: typeof AjvLib.default =
-		require(schema.$schema?.includes('draft-07') ? 'ajv' : 'ajv/dist/2020'),
-		ajvErrors: typeof AjvErrors = require('ajv-errors');
+		require(schema.$schema?.includes('draft-07') ? 'ajv' : 'ajv/dist/2020');
+	ajvErrors ??= require('ajv-errors') as typeof AjvErrors;
 	const ajv = new Ajv({allErrors: true});
 	ajvErrors(ajv, {singleError: true});
 	ajv.addKeyword('markdownDescription');

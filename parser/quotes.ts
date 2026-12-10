@@ -16,11 +16,11 @@ import {parsers} from '../util/constants';
  * @param tidy 是否整理
  */
 export const parseQuotes = (wikitext: string, config: Config, accum: Token[], tidy?: boolean): string => {
-	const arr = wikitext.split(/('{2,})/u),
-		{length} = arr;
-	if (length === 1) {
+	if (!wikitext.includes(`''`)) {
 		return wikitext;
 	}
+	const arr = wikitext.split(/('{2,})/u),
+		{length} = arr;
 	let nBold = 0,
 		nItalic = 0,
 		firstSingle: number | undefined,
@@ -36,20 +36,22 @@ export const parseQuotes = (wikitext: string, config: Config, accum: Token[], ti
 				arr[i - 1] += `'`;
 				arr[i] = `'''`;
 				// fall through
-			case 3:
+			case 3: {
 				nBold++;
+				const prev = arr[i - 1]!;
 				if (firstSingle !== undefined) {
 					break;
-				} else if (arr[i - 1]!.endsWith(' ')) {
+				} else if (prev.endsWith(' ')) {
 					if (firstMulti === undefined && firstSpace === undefined) {
 						firstSpace = i;
 					}
-				} else if (arr[i - 1]!.slice(-2, -1) === ' ') {
+				} else if (prev[prev.length - 2] === ' ') {
 					firstSingle = i;
 				} else {
 					firstMulti ??= i;
 				}
 				break;
+			}
 			default:
 				arr[i - 1] += `'`.repeat(len - 5);
 				arr[i] = `'''''`;

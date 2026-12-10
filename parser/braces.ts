@@ -30,6 +30,9 @@ const closes: Record<string, string> = {
 	newline = String.raw`\n(?![=\0])`,
 	openBraces = String.raw`|\{{2,}`,
 	marks = new Map([['!', '!'], ['!!', '+'], ['(!', '{'], ['!)', '}'], ['!-', '-'], ['=', '~'], ['server', 'm']]),
+	reHeading = /^(={1,6})(.+)\1((?:\s|\0\d+[cn]\x7F)*)$/u,
+	sourceWithoutHeading = String.raw`\[\[|-\{(?!\{)`,
+	sourceWithHeading = String.raw`^((?:\0\d+[cno]\x7F)*)={1,6}|${sourceWithoutHeading}`,
 	getExecRegex = getRegex(s => new RegExp(s, 'gmu'));
 let reReplace: RegExp;
 
@@ -83,12 +86,15 @@ const getSymbol = (s: string): string => {
  * @throws `RangeError` if maximum iteration exceeded
  */
 export const parseBraces = (wikitext: string, config: Config, accum: Token[]): string => {
-	const source = String.raw`${
-			config.excludes.includes('heading') ? '' : String.raw`^((?:\0\d+[cno]\x7F)*)={1,6}|`
-		}\[\[|-\{(?!\{)`,
-		[,,, subst] = config.parserFunction,
-		stack: BraceExecArrayOrEmpty[] = [],
-		linkStack: string[] = [];
+	const excludeHeading = config.excludes.includes('heading'),
+		firstLbrace = wikitext.indexOf('{{');
+	if (
+		(excludeHeading || !wikitext.includes('='))
+		&& (firstLbrace === -1 || !wikitext.includes('}}', firstLbrace + 2))
+	) {
+		return wikitext;
+	}
+	const linkStack: string[] = [];
 
 	/**
 	 * 填入模板内容
@@ -134,7 +140,10 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 		});
 	} while (replaced !== wikitext);
 	wikitext = replaced;
-	const lastBraces = wikitext.lastIndexOf('}}') - wikitext.length;
+	const source = excludeHeading ? sourceWithoutHeading : sourceWithHeading,
+		[,,, subst] = config.parserFunction,
+		stack: BraceExecArrayOrEmpty[] = [],
+		lastBraces = wikitext.lastIndexOf('}}') - wikitext.length;
 	let moreBraces = lastBraces + wikitext.length !== -1;
 	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 	/^((?:\0\d+[cno]\x7F)*)={1,6}|\[\[|-\{(?!\{)|\{{2,}|\n(?!(?:[^\S\n]|\0\d+[cn]\x7F)*\n)|[|=]|\}{2,}|\}-|\]\]/gmu;
@@ -167,10 +176,10 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 			lastIndex = curIndex + 2;
 		} else if (syntax === '\n') { // 情形2：闭合标题或文末
 			lastIndex = curIndex + 1;
-			const {pos, findEqual} = stack[stack.length - 1] ?? {};
-			if (pos === undefined || findEqual || removeComment(wikitext.slice(pos, index)) !== '') {
-				const rmt = /^(={1,6})(.+)\1((?:\s|\0\d+[cn]\x7F)*)$/u
-					.exec(wikitext.slice(index, curIndex)) as [string, string, string, string] | null;
+			const last = stack[stack.length - 1],
+				pos = last?.pos;
+			if (pos === undefined || last?.findEqual || removeComment(wikitext.slice(pos, index)) !== '') {
+				const rmt = reHeading.exec(wikitext.slice(index, curIndex)) as [string, string, string, string] | null;
 				if (rmt) {
 					rmt[2] = restore(rmt[2], linkStack);
 					if (!rmt[2].includes('\n')) {
@@ -244,7 +253,10 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 				mt!.pos = lastIndex;
 				mt!.parts = [[]];
 			}
-			stack.push(...'0' in top ? [top] : [], mt!);
+			if ('0' in top) {
+				stack.push(top);
+			}
+			stack.push(mt!);
 		}
 		let curTop = stack[stack.length - 1];
 		if (moreBraces && lastBraces + wikitext.length < lastIndex) {

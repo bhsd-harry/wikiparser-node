@@ -1,12 +1,14 @@
 import {classes} from '../util/constants.js';
 import type ParserBase from '../index.js';
 
+let Parser: typeof ParserBase | undefined;
+
 /**
  * 快速规范化页面标题
  * @param title 标题
  */
 const normalizeTitle = (title: string): string => {
-	const Parser: typeof ParserBase = require('../index');
+	Parser ??= require('../index') as typeof ParserBase;
 	return String(Parser.normalizeTitle(
 		title,
 		0,

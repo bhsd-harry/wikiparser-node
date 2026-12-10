@@ -21,6 +21,9 @@ const space = String.raw`[${zs}\t]|&nbsp;|&#0*160;|&#x0*a0;`,
  * @param accum
  */
 export const parseMagicLinks = (wikitext: string, config: Config, accum: Token[]): string => {
+	if (!/:|ISBN|RFC|PMID/u.test(wikitext)) {
+		return wikitext;
+	}
 	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
 	/(^|[^\p{L}\p{N}_])(?:(?:ftp:\/\/|http:\/\/)((?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])[^[\]<>"\0\t\n\p{Zs}]*)|(?:rfc|pmid)[\p{Zs}\t]+\d+\b|isbn[\p{Zs}\t]+(?:97[89][\p{Zs}\t-]?)?(?:\d[\p{Zs}\t-]?){9}[\dx]\b)/giu;
 	config.regexMagicLinks ??= new RegExp(
@@ -33,7 +36,9 @@ export const parseMagicLinks = (wikitext: string, config: Config, accum: Token[]
 		let url = lead ? m.slice(lead.length) : m;
 		if (p1) {
 			let trail = '';
-			const index = url.search(/&(?:[lg]t|nbsp|#x0*(?:3[ce]|a0)|#0*(?:6[02]|160));/iu);
+			const index = url.includes('&')
+				? url.search(/&(?:[lg]t|nbsp|#x0*(?:3[ce]|a0)|#0*(?:6[02]|160));/iu)
+				: -1;
 			if (index !== -1) {
 				trail = url.slice(index);
 				url = url.slice(0, index);
@@ -42,6 +47,7 @@ export const parseMagicLinks = (wikitext: string, config: Config, accum: Token[]
 				sepChars = sep.exec(url);
 			if (sepChars) {
 				const correction = sepChars[0][1] === ';'
+					&& url.includes('&')
 					&& /&(?:[a-z]+|#x[\da-f]+|#\d+)$/iu.test(url.slice(0, sepChars.index))
 					? 2
 					: 1;

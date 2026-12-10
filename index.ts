@@ -299,13 +299,19 @@ const rootRequire = (file: string, dir: string): unknown => jsonRequire(
 		: path.join('..', file.includes('/') ? '' : dir, file),
 );
 
+let fetchConfig: typeof Bin.default | undefined;
+
 /* NOT FOR BROWSER ONLY END */
 
 let viewOnly =
 	false;
+let TitleObj: typeof LibTitle.Title | undefined,
+	Token: typeof Src.Token | undefined;
+let LSPModule: typeof LSP | undefined;
 
 /* NOT FOR BROWSER */
 
+let expandMagicWord: typeof MagicWords.expandMagicWord | undefined;
 const promises = [Promise.resolve()];
 let redirectMap = new RedirectMap(),
 	now: Date | undefined;
@@ -515,19 +521,19 @@ const Parser = {
 		opt?: TitleOptions,
 		accum: _Token[] = [],
 	) {
-		const {Title: TitleObj}: typeof LibTitle = require('./lib/title');
+		TitleObj ??= (require('./lib/title') as typeof LibTitle).Title;
 		const config = this.getConfig(configData);
 		let titleObj: _Title;
 		if (opt?.halfParsed) {
 			titleObj = new TitleObj(title, defaultNs, config, opt, accum);
 		} else {
-			const {Token}: typeof Src = require('./src/index');
+			Token ??= (require('./src/index') as typeof Src).Token;
 			titleObj = Shadow.run(() => {
-				const root = new Token(title, config, accum);
+				const root = new Token!(title, config, accum);
 				root.type = 'root';
 				root.pageName = opt?.page;
 				root.parseOnce(0, include).parseOnce();
-				const t = new TitleObj(root.firstChild!.toString(), defaultNs, config, opt, accum);
+				const t = new TitleObj!(root.firstChild!.toString(), defaultNs, config, opt, accum);
 				root.build();
 				const keys = [
 					'main',
@@ -584,9 +590,9 @@ const Parser = {
 			const types = Array.isArray(maxStage) ? maxStage : [maxStage];
 			maxStage = Math.max(...types.map(t => stages[t] || MAX_STAGE + 1));
 		}
-		const {Token}: typeof Src = require('./src/index');
+		Token ??= (require('./src/index') as typeof Src).Token;
 		const root = Shadow.run(() => {
-			const token = new Token(wikitext, config);
+			const token = new Token!(wikitext, config);
 			token.type = 'root';
 			token.pageName = page;
 			try {
@@ -671,7 +677,8 @@ const Parser = {
 	/** @implements */
 	createLanguageService(uri = {}) {
 		LSP: {
-			const {LanguageService: LS, tasks}: typeof LSP = require('./lib/lsp');
+			LSPModule ??= require('./lib/lsp') as typeof LSP;
+			const {LanguageService: LS, tasks} = LSPModule;
 			this.viewOnly = true;
 			return tasks.get(uri) ?? new LS(uri);
 		}
@@ -722,7 +729,7 @@ const Parser = {
 		url,
 		user,
 	) {
-		const {default: fetchConfig}: typeof Bin = require('./bin/config');
+		fetchConfig ??= (require('./bin/config') as typeof Bin).default;
 		return this.getConfig(await fetchConfig(site, url, user, false, true));
 	},
 	/* c8 ignore stop */
@@ -807,7 +814,7 @@ const Parser = {
 			);
 			result = length === 1 && firstChild!.is('magic-word') && functionHooks.get(lcName)!(firstChild);
 		} else {
-			const {expandMagicWord}: typeof MagicWords = require('./render/magicWords');
+			expandMagicWord ??= (require('./render/magicWords') as typeof MagicWords).expandMagicWord;
 			result = expandMagicWord(lcName, args);
 		}
 		/* c8 ignore next 3 */
@@ -886,7 +893,7 @@ const Parser = {
 		if (!main) {
 			throw new RangeError(`找不到对应时间戳的错误记录：${date}`);
 		}
-		const {Token}: typeof Src = require('./src/index');
+		Token ??= (require('./src/index') as typeof Src).Token;
 		const file = path.join(dir, main),
 			wikitext = fs.readFileSync(file, 'utf8'),
 			{stage = MAX_STAGE, include, config, page}: ParsingError = (() => {
@@ -898,7 +905,7 @@ const Parser = {
 			})();
 		Shadow.run(() => {
 			const halfParsed = stage < MAX_STAGE,
-				token = new Token(halfParsed ? wikitext : tidy(wikitext), config);
+				token = new Token!(halfParsed ? wikitext : tidy(wikitext), config);
 			token.type = 'root';
 			token.pageName = page;
 			if (halfParsed) {

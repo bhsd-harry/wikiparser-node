@@ -20,6 +20,8 @@ import {parsers} from '../util/constants';
 
 /* NOT FOR BROWSER END */
 
+export const getCloseExtRegex = getRegex(tag => new RegExp(String.raw`</(${tag}\s*)>`, 'giu'));
+
 const onlyincludeLeft = '<onlyinclude>',
 	onlyincludeRight = '</onlyinclude>',
 	getExtRegex = [false, true].map(includeOnly => {
@@ -34,6 +36,7 @@ const onlyincludeLeft = '<onlyinclude>',
 			'gisu',
 		));
 	}) as [RegexGetter, RegexGetter];
+let TranslateToken: typeof Translate.TranslateToken | undefined;
 
 /**
  * 解析HTML注释和扩展标签
@@ -43,9 +46,11 @@ const onlyincludeLeft = '<onlyinclude>',
  * @param includeOnly 是否嵌入
  */
 export const parseCommentAndExt = (wikitext: string, config: Config, accum: Token[], includeOnly: boolean): string => {
-	if (includeOnly) {
+	if (!wikitext.includes('<')) {
+		return wikitext;
+	} else if (includeOnly) {
 		const i = wikitext.indexOf(onlyincludeLeft);
-		if (i !== -1 && wikitext.includes(onlyincludeRight, i)) { // `<onlyinclude>`拥有最高优先级
+		if (i !== -1 && wikitext.includes(onlyincludeRight, i + 13)) { // `<onlyinclude>`拥有最高优先级
 			return safeStringReplace(
 				wikitext,
 				onlyincludeLeft,
@@ -71,43 +76,45 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 	let newExt = ext,
 		newConfig = config;
 	if (ext.includes('translate')) {
-		const {TranslateToken}: typeof Translate = require('../src/tagPair/translate');
+		TranslateToken ??= (require('../src/tagPair/translate') as typeof Translate).TranslateToken;
 		const stack: string[] = [];
 		newExt = ext.filter(e => e !== 'translate' && e !== 'tvar');
 		newConfig = {...config, ext: newExt};
 
-		// 隐藏`<nowiki>`标签
-		const text = safeStringReplace(
-			wikitext,
-			'<nowiki>',
-			'</nowiki>',
-			true,
-			(inner, open, close) => {
-				stack.push(open + inner + close);
-				return `\0${stack.length - 1}\x7F`;
-			},
-		);
+		if (wikitext.includes('</translate>')) {
+			// 隐藏`<nowiki>`标签
+			const text = safeStringReplace(
+				wikitext,
+				'<nowiki>',
+				'</nowiki>',
+				true,
+				(inner, open, close) => {
+					stack.push(open + inner + close);
+					return `\0${stack.length - 1}\x7F`;
+				},
+			);
 
-		// 解析`<translate>`标签
-		wikitext = safePatternReplace(
-			text,
-			/<translate( nowrap)?>/gu,
-			'</translate>',
-			(inner, [, p1]) => {
-				const l = accum.length;
-				// @ts-expect-error abstract class
-				new TranslateToken(p1, inner && restore(inner, stack), newConfig, accum);
-				return `\0${l}g\x7F`;
-			},
-		);
-		wikitext = restore(wikitext, stack);
+			// 解析`<translate>`标签
+			wikitext = safePatternReplace(
+				text,
+				/<translate( nowrap)?>/gu,
+				'</translate>',
+				(inner, [, p1]) => {
+					const l = accum.length;
+					// @ts-expect-error abstract class
+					new TranslateToken(p1, inner && restore(inner, stack), newConfig, accum);
+					return `\0${l}g\x7F`;
+				},
+			);
+			wikitext = restore(wikitext, stack);
+		}
 	}
-	const re = getExtRegex[includeOnly ? 1 : 0](newExt.join('|')),
-		noMoreTags = new Set<string>();
+	const re = getExtRegex[includeOnly ? 1 : 0](newExt.join('|'));
 	re.lastIndex = 0;
 	let lastIndex = 0,
 		text = '',
-		noMoreGt = false;
+		noMoreGt = false,
+		noMoreTags: Set<string> | undefined;
 	for (let mt = re.exec(wikitext); mt; mt = re.exec(wikitext)) {
 		const [substr, name, include] = mt,
 			tag = name || include,
@@ -142,23 +149,25 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 				attr = wikitext.slice(lastIndex, i - 1);
 				lastIndex = i + 1;
 				re.lastIndex = lastIndex;
-			} else if (noMoreTags.has(tag.toLowerCase())) {
+			} else if (noMoreTags?.has(tag.toLowerCase())) {
 				matched = false;
 			} else {
 				attr = wikitext.slice(lastIndex, i);
-				const after = wikitext.slice(i + 1),
-					m = new RegExp(String.raw`</(${tag}\s*)>`, 'iu').exec(after);
+				const reClose = getCloseExtRegex(tag);
+				reClose.lastIndex = i + 1;
+				const m = reClose.exec(wikitext);
 				if (m) {
-					inner = after.slice(0, m.index);
+					inner = wikitext.slice(i + 1, m.index);
 					[, closing] = m;
-					lastIndex = i + 1 + m.index + m[0].length;
+					({lastIndex} = reClose);
 					re.lastIndex = lastIndex;
 				} else if (include) {
-					inner = after;
+					inner = wikitext.slice(i + 1);
 					lastIndex = wikitext.length;
 					re.lastIndex = lastIndex;
 				} else {
 					matched = false;
+					noMoreTags ??= new Set();
 					noMoreTags.add(tag.toLowerCase());
 				}
 			}

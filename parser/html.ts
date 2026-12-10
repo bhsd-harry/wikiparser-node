@@ -18,11 +18,21 @@ const regex = /^(\/?)([a-z][^\s/>]*)((?:\s|\/(?!>))[^>]*?)?(\/?>)([^<]*)$/iu;
  * @param accum
  */
 export const parseHtml = (wikitext: string, config: Config, accum: Token[]): string => {
+	let i = wikitext.indexOf('<');
+	if (i === -1 || !wikitext.includes('>', i + 1)) {
+		return wikitext;
+	}
 	const {html} = config;
 	config.htmlElements ??= new Set([...html[0], ...html[1], ...html[2]]);
-	const bits = wikitext.split('<');
-	let text = bits.shift()!;
-	for (const x of bits) {
+	let text = wikitext.slice(0, i);
+	while (i !== -1) {
+		const next = wikitext.indexOf('<', i + 1),
+			x = next === -1 ? wikitext.slice(i + 1) : wikitext.slice(i + 1, next);
+		i = next;
+		if (!x.includes('>')) {
+			text += `<${x}`;
+			continue;
+		}
 		const mt = regex.exec(x) as [string, string, string, string | undefined, string, string] | null,
 			t = mt?.[2],
 			name = t?.toLowerCase();

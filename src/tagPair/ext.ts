@@ -34,7 +34,22 @@ import type * as Extension from '../../render/extension.js';
 
 export interface ExtToken extends AttributesParentBase {}
 
-const nonVoidExt = new Set(['dynamicpagelist', 'templatedata', 'rss']);
+const nonVoidExt = new Set(['dynamicpagelist', 'templatedata', 'rss']),
+	reChoose = /<(option|choicetemplate)(?=\s|\/?>)/gu,
+	reCombobox = /<(combooption)(?=\s|\/?>)/gu;
+let GalleryToken: typeof Gallery.GalleryToken | undefined,
+	PreToken: typeof Pre.PreToken | undefined,
+	NowikiToken: typeof Nowiki.NowikiToken | undefined,
+	NestedToken: typeof Nested.NestedToken | undefined;
+let MultiLineToken: typeof MultiLine.MultiLineToken | undefined,
+	ParamTagToken: typeof ParamTag.ParamTagToken | undefined,
+	InputboxToken: typeof Inputbox.InputboxToken | undefined,
+	ImagemapToken: typeof Imagemap.ImagemapToken | undefined,
+	CommentedToken: typeof Commented.CommentedToken | undefined,
+	CategorytreeToken: typeof Categorytree.CategorytreeToken | undefined,
+	FuncTagToken: typeof FuncTag.FuncTagToken | undefined,
+	CharinsertToken: typeof Charinsert.CharinsertToken | undefined;
+let renderExtension: typeof Extension | undefined;
 
 /**
  * extension tag
@@ -96,7 +111,7 @@ export abstract class ExtToken extends TagPairToken {
 		switch (lcName) {
 			case 'pre':
 				if (attrToken.getAttr('format') !== 'wikitext') {
-					const {PreToken}: typeof Pre = require('../pre');
+					PreToken ??= (require('../pre') as typeof Pre).PreToken;
 					// @ts-expect-error abstract class
 					innerToken = new PreToken(inner, newConfig, accum);
 					break;
@@ -128,94 +143,82 @@ export abstract class ExtToken extends TagPairToken {
 				}
 				innerToken = new Token(inner, newConfig, accum);
 				break;
-			case 'poll': {
-				const {MultiLineToken}: typeof MultiLine = require('../multiLine/index');
+			case 'poll':
+				MultiLineToken ??= (require('../multiLine/index') as typeof MultiLine).MultiLineToken;
 				// @ts-expect-error abstract class
 				innerToken = new MultiLineToken(inner, newConfig, accum);
 				break;
-			}
-			case 'dynamicpagelist': {
-				const {ParamTagToken}: typeof ParamTag = require('../multiLine/paramTag');
+			case 'dynamicpagelist':
+				ParamTagToken ??= (require('../multiLine/paramTag') as typeof ParamTag).ParamTagToken;
 				// @ts-expect-error abstract class
 				innerToken = new ParamTagToken(lcName, include, inner, newConfig, accum);
 				break;
-			}
-			case 'inputbox': {
-				const {InputboxToken}: typeof Inputbox = require('../multiLine/inputbox');
+			case 'inputbox':
+				InputboxToken ??= (require('../multiLine/inputbox') as typeof Inputbox).InputboxToken;
 				// @ts-expect-error abstract class
 				innerToken = new InputboxToken(lcName, include, inner, newConfig, accum);
 				break;
-			}
-			case 'references': {
+			case 'references':
 				// NestedToken 依赖 ExtToken
-				const {NestedToken}: typeof Nested = require('../nested');
+				NestedToken ??= (require('../nested') as typeof Nested).NestedToken;
 				newConfig.excludes.push('heading');
 				// @ts-expect-error abstract class
 				innerToken = new NestedToken(inner, include, ['ref'], newConfig, accum);
 				break;
-			}
-			case 'choose': {
+			case 'choose':
 				// NestedToken 依赖 ExtToken
-				const {NestedToken}: typeof Nested = require('../nested');
+				NestedToken ??= (require('../nested') as typeof Nested).NestedToken;
 				// @ts-expect-error abstract class
 				innerToken = new NestedToken(
 					inner,
-					/<(option|choicetemplate)(?=\s|\/?>)/gu,
+					reChoose,
 					['option', 'choicetemplate'],
 					newConfig,
 					accum,
 				);
 				break;
-			}
-			case 'combobox': {
+			case 'combobox':
 				// NestedToken 依赖 ExtToken
-				const {NestedToken}: typeof Nested = require('../nested');
+				NestedToken ??= (require('../nested') as typeof Nested).NestedToken;
 				// @ts-expect-error abstract class
 				innerToken = new NestedToken(
 					inner,
-					/<(combooption)(?=\s|\/?>)/gu,
+					reCombobox,
 					['combooption'],
 					newConfig,
 					accum,
 				);
 				break;
-			}
-			case 'gallery': {
-				const {GalleryToken}: typeof Gallery = require('../multiLine/gallery');
+			case 'gallery':
+				GalleryToken ??= (require('../multiLine/gallery') as typeof Gallery).GalleryToken;
 				// @ts-expect-error abstract class
 				innerToken = new GalleryToken(inner, newConfig, accum);
 				break;
-			}
-			case 'imagemap': {
-				const {ImagemapToken}: typeof Imagemap = require('../multiLine/imagemap');
+			case 'imagemap':
+				ImagemapToken ??= (require('../multiLine/imagemap') as typeof Imagemap).ImagemapToken;
 				// @ts-expect-error abstract class
 				innerToken = new ImagemapToken(inner, newConfig, accum);
 				break;
-			}
-			case 'hiero': {
-				const {CommentedToken}: typeof Commented = require('../commented');
+			case 'hiero':
+				CommentedToken ??= (require('../commented') as typeof Commented).CommentedToken;
 				// @ts-expect-error abstract class
 				innerToken = new CommentedToken(inner, newConfig, accum);
 				break;
-			}
-			case 'categorytree': {
-				const {CategorytreeToken}: typeof Categorytree = require('../link/categorytree');
+			case 'categorytree':
+				CategorytreeToken ??= (require('../link/categorytree') as typeof Categorytree).CategorytreeToken;
 				// @ts-expect-error abstract class
 				innerToken = new CategorytreeToken(inner, undefined, newConfig, accum);
 				break;
-			}
-			case 'seo': {
-				const {FuncTagToken}: typeof FuncTag = require('../funcTag');
+			case 'seo':
+				FuncTagToken ??= (require('../funcTag') as typeof FuncTag).FuncTagToken;
 				// @ts-expect-error abstract class
 				innerToken = new FuncTagToken(inner, newConfig, accum);
 				break;
-			}
-			case 'charinsert': {
-				const {CharinsertToken}: typeof Charinsert = require('../multiLine/charinsert');
+			case 'charinsert':
+				CharinsertToken ??= (require('../multiLine/charinsert') as typeof Charinsert).CharinsertToken;
 				// @ts-expect-error abstract class
 				innerToken = new CharinsertToken(inner, newConfig, accum);
 				break;
-			}
 			// 更多定制扩展的代码示例：
 			// ```
 			// case 'extensionName': {
@@ -224,11 +227,10 @@ export abstract class ExtToken extends TagPairToken {
 			//   break;
 			// }
 			// ```
-			default: {
-				const {NowikiToken}: typeof Nowiki = require('../nowiki/index');
+			default:
+				NowikiToken ??= (require('../nowiki/index') as typeof Nowiki).NowikiToken;
 				// @ts-expect-error abstract class
 				innerToken = new NowikiToken(inner, newConfig, accum);
-			}
 		}
 		innerToken.setAttribute('name', lcName);
 		if (innerToken.type === 'plain') {
@@ -353,14 +355,16 @@ export abstract class ExtToken extends TagPairToken {
 	/** @private */
 	@cached()
 	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nowrap'>): string {
-		const {renderExt}: typeof Extension = require('../../render/extension');
+		renderExtension ??= require('../../render/extension') as typeof Extension;
+		const {renderExt} = renderExtension;
 		return this.#toHtmlOrPlain(renderExt, opt);
 	}
 
 	/** @private */
 	@cached()
 	override plainTextInternal(): string {
-		const {renderExtPlain}: typeof Extension = require('../../render/extension');
+		renderExtension ??= require('../../render/extension') as typeof Extension;
+		const {renderExtPlain} = renderExtension;
 		return this.#toHtmlOrPlain(renderExtPlain);
 	}
 }

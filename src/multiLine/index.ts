@@ -45,7 +45,9 @@ export abstract class MultiLineToken extends Token {
 	) {
 		super(undefined, config, accum, acceptable);
 		if (wikitext) {
-			const newConfig = {...config, excludes: [...config.excludes, 'list']};
+			const newConfig = config.excludes.includes('list')
+				? config
+				: {...config, excludes: [...config.excludes, 'list']};
 			// @ts-expect-error abstract class
 			this.safeAppend(wikitext.split('\n').map(line => new SingleLineToken(line, newConfig, accum)));
 		}

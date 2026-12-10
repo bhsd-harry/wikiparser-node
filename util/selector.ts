@@ -1,9 +1,10 @@
-import type {AstElement} from '../lib/element';
-import type {Token} from '../internal';
-
 /* NOT FOR BROWSER */
 
+import type {AstElement} from '../lib/element';
+import type {Token} from '../internal';
 import type * as Selector from '../parser/selector';
+
+let checkToken: typeof Selector.checkToken | undefined;
 
 /* NOT FOR BROWSER END */
 
@@ -14,9 +15,9 @@ declare type BasicCondition = (type: string, name?: string) => boolean;
  * @param selector
  */
 export const basic = (selector: string): BasicCondition => {
-	if (selector.includes('#')) {
-		const i = selector.indexOf('#'),
-			targetType = selector.slice(0, i),
+	const i = selector.indexOf('#');
+	if (i !== -1) {
+		const targetType = selector.slice(0, i),
 			targetName = selector.slice(i + 1);
 		return (type, name) => (i === 0 || type === targetType) && name === targetName;
 	}
@@ -40,7 +41,7 @@ export const getCondition = <T>(
 	/* NOT FOR BROWSER */
 
 	if (/[^\w\-,#\s]|(?<![\s,])\s+(?![\s,])/u.test(selector)) {
-		const {checkToken}: typeof Selector = require('../parser/selector');
+		checkToken ??= (require('../parser/selector') as typeof Selector).checkToken;
 		return checkToken(selector, scope, has) as TokenPredicate<T>;
 	}
 

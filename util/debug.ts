@@ -3,6 +3,8 @@ import type * as Src from '../src/index';
 import type {AstNodes, Token} from '../internal';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 
+let BaseToken: typeof Src.Token | undefined;
+
 export const Shadow = {
 	running: false,
 
@@ -21,9 +23,9 @@ export const Shadow = {
 		/* PRINT ONLY END */
 
 		try {
-			const {Token}: typeof Src = require('../src/index');
+			BaseToken ??= (require('../src/index') as typeof Src).Token;
 			const result = callback();
-			if (result instanceof Token && !result.getAttribute('built')) {
+			if (result instanceof BaseToken && !result.getAttribute('built')) {
 				result.afterBuild();
 			}
 			return result;

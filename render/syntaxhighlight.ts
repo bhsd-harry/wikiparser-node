@@ -10,6 +10,7 @@ export const Prism = (() => {
 		return undefined;
 	}
 })();
+let registerWiki: typeof PrismWiki.default | undefined;
 
 /**
  * @see https://github.com/PrismJS/prism/blob/master/plugins/autoloader/prism-autoloader.js
@@ -394,7 +395,7 @@ export const loadLanguage = (lang: string): string => {
 	}
 	if (lang === 'wiki') {
 		try {
-			const {default: registerWiki}: typeof PrismWiki = require('prism-wiki');
+			registerWiki ??= (require('prism-wiki') as typeof PrismWiki).default;
 			// eslint-disable-next-line @typescript-eslint/no-explicit-any, @typescript-eslint/no-unsafe-argument
 			registerWiki(Prism!, Parser as any);
 			loadLanguage('json');

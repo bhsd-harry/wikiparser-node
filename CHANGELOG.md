@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## v2.3.0
 
-*2026-12-09*
+*2026-12-11*
 
 **Added**
 
@@ -12,6 +12,7 @@
 
 - Compatibility with TypeScript 7
 - Evaluation of parser functions `#expr` and `#ifexpr` associated with `NAN` in PHP
+- Significant performance improvement for parsing
 
 ## v2.2.2
 

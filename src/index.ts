@@ -96,6 +96,18 @@ declare type ExtendedLintError = LintError[] & {
 };
 
 const lintSelectors = ['category', 'html-attr#id,ext-attr#id,table-attr#id', 'ext#indicator'];
+let parseCommentAndExt: typeof CommentAndExtParser.parseCommentAndExt | undefined,
+	parseBraces: typeof BracesParser.parseBraces | undefined;
+let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
+	parseHtml: typeof HtmlParser.parseHtml | undefined,
+	parseTable: typeof TableParser.parseTable | undefined,
+	parseHrAndDoubleUnderscore: typeof HrAndDoubleUnderscoreParser.parseHrAndDoubleUnderscore | undefined,
+	parseLinks: typeof LinksParser.parseLinks | undefined,
+	parseQuotes: typeof QuotesParser.parseQuotes | undefined,
+	parseExternalLinks: typeof ExternalLinksParser.parseExternalLinks | undefined,
+	parseMagicLinks: typeof MagicLinksParser.parseMagicLinks | undefined,
+	parseList: typeof ListParser.parseList | undefined,
+	parseConverter: typeof ConverterParser.parseConverter | undefined;
 
 /* NOT FOR BROWSER */
 
@@ -120,6 +132,10 @@ const getAcceptable = (value: WikiParserAcceptable): Record<string, Ranges> => {
 	}
 	return acceptable;
 };
+
+let AstRange: typeof LibRange.AstRange | undefined,
+	expandToken: typeof Expand.expandToken | undefined,
+	toHtml: typeof RenderHtml.toHtml | undefined;
 
 /* NOT FOR BROWSER END */
 
@@ -323,12 +339,12 @@ export class Token extends AstElement {
 	/** @private */
 	build(): void {
 		this.#stage = MAX_STAGE;
-		const {length, firstChild} = this;
+		const {length, firstChild, type} = this;
 		if (length === 1 && firstChild!.type === 'text') {
 			const {data} = firstChild!;
 			if (data.includes('\0')) {
 				setChildNodes(this, 0, 1, this.buildFromStr(data));
-				if (this.type === 'root') {
+				if (type === 'root') {
 					for (const token of this.#accum) {
 						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 					}
@@ -366,7 +382,7 @@ export class Token extends AstElement {
 
 	/** 解析重定向 */
 	#parseRedirect(): boolean {
-		const {parseRedirect}: typeof RedirectParser = require('../parser/redirect');
+		parseRedirect ??= (require('../parser/redirect') as typeof RedirectParser).parseRedirect;
 		const wikitext = (this.firstChild as AstText).data,
 			parsed = parseRedirect(wikitext, this.#config, this.#accum);
 		if (parsed !== false) {
@@ -380,13 +396,14 @@ export class Token extends AstElement {
 	 * @param includeOnly 是否嵌入
 	 */
 	#parseCommentAndExt(includeOnly: boolean): void {
-		const {parseCommentAndExt}: typeof CommentAndExtParser = require('../parser/commentAndExt');
+		parseCommentAndExt ??= (require('../parser/commentAndExt') as typeof CommentAndExtParser)
+			.parseCommentAndExt;
 		this.setText(parseCommentAndExt((this.firstChild as AstText).data, this.#config, this.#accum, includeOnly));
 	}
 
 	/** 解析花括号 */
 	#parseBraces(): void {
-		const {parseBraces}: typeof BracesParser = require('../parser/braces');
+		parseBraces ??= (require('../parser/braces') as typeof BracesParser).parseBraces;
 		const {data} = this.firstChild as AstText,
 			str = this.type === 'root' ? data : `\0${data}`,
 			parsed = parseBraces(str, this.#config, this.#accum);
@@ -398,7 +415,7 @@ export class Token extends AstElement {
 		if (this.#config.excludes.includes('html')) {
 			return;
 		}
-		const {parseHtml}: typeof HtmlParser = require('../parser/html');
+		parseHtml ??= (require('../parser/html') as typeof HtmlParser).parseHtml;
 		this.setText(parseHtml((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
@@ -407,7 +424,7 @@ export class Token extends AstElement {
 		if (this.#config.excludes.includes('table')) {
 			return;
 		}
-		const {parseTable}: typeof TableParser = require('../parser/table');
+		parseTable ??= (require('../parser/table') as typeof TableParser).parseTable;
 		this.setText(parseTable(this as Token & {firstChild: AstText}, this.#config, this.#accum));
 	}
 
@@ -416,8 +433,9 @@ export class Token extends AstElement {
 		if (this.#config.excludes.includes('hr')) {
 			return;
 		}
-		const {parseHrAndDoubleUnderscore}: typeof HrAndDoubleUnderscoreParser =
-			require('../parser/hrAndDoubleUnderscore');
+		parseHrAndDoubleUnderscore ??= (
+			require('../parser/hrAndDoubleUnderscore') as typeof HrAndDoubleUnderscoreParser
+		).parseHrAndDoubleUnderscore;
 		this.setText(parseHrAndDoubleUnderscore(this as Token & {firstChild: AstText}, this.#config, this.#accum));
 	}
 
@@ -426,7 +444,7 @@ export class Token extends AstElement {
 	 * @param tidy 是否整理
 	 */
 	#parseLinks(tidy?: boolean): void {
-		const {parseLinks}: typeof LinksParser = require('../parser/links');
+		parseLinks ??= (require('../parser/links') as typeof LinksParser).parseLinks;
 		this.setText(parseLinks((this.firstChild as AstText).data, this.#config, this.#accum, this.pageName, tidy));
 	}
 
@@ -435,8 +453,12 @@ export class Token extends AstElement {
 	 * @param tidy 是否整理
 	 */
 	#parseQuotes(tidy?: boolean): void {
-		const {parseQuotes}: typeof QuotesParser = require('../parser/quotes');
-		const lines = (this.firstChild as AstText).data.split('\n');
+		const {data} = this.firstChild as AstText;
+		if (!data.includes(`''`)) {
+			return;
+		}
+		parseQuotes ??= (require('../parser/quotes') as typeof QuotesParser).parseQuotes;
+		const lines = data.split('\n');
 		for (let i = 0; i < lines.length; i++) {
 			lines[i] = parseQuotes(lines[i]!, this.#config, this.#accum, tidy);
 		}
@@ -445,13 +467,14 @@ export class Token extends AstElement {
 
 	/** 解析外部链接 */
 	#parseExternalLinks(): void {
-		const {parseExternalLinks}: typeof ExternalLinksParser = require('../parser/externalLinks');
+		parseExternalLinks ??= (require('../parser/externalLinks') as typeof ExternalLinksParser)
+			.parseExternalLinks;
 		this.setText(parseExternalLinks((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
 	/** 解析自由外链 */
 	#parseMagicLinks(): void {
-		const {parseMagicLinks}: typeof MagicLinksParser = require('../parser/magicLinks');
+		parseMagicLinks ??= (require('../parser/magicLinks') as typeof MagicLinksParser).parseMagicLinks;
 		this.setText(parseMagicLinks((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
@@ -460,9 +483,13 @@ export class Token extends AstElement {
 		if (this.#config.excludes.includes('list')) {
 			return;
 		}
-		const {parseList}: typeof ListParser = require('../parser/list');
 		const {firstChild, type, name} = this,
-			lines = (firstChild as AstText).data.split('\n'),
+			{data} = firstChild as AstText;
+		if (!/[;:*#]/u.test(data)) {
+			return;
+		}
+		parseList ??= (require('../parser/list') as typeof ListParser).parseList;
+		const lines = data.split('\n'),
 			state = {lastPrefix: ''};
 		let i = type === 'root' || type === 'ext-inner' && isIsolated(name) ? 0 : 1;
 		for (; i < lines.length; i++) {
@@ -473,10 +500,11 @@ export class Token extends AstElement {
 
 	/** 解析语言变体转换 */
 	#parseConverter(): void {
-		if (this.#config.variants.length > 0) {
-			const {parseConverter}: typeof ConverterParser = require('../parser/converter');
-			this.setText(parseConverter((this.firstChild as AstText).data, this.#config, this.#accum));
+		if (this.#config.variants.length === 0) {
+			return;
 		}
+		parseConverter ??= (require('../parser/converter') as typeof ConverterParser).parseConverter;
+		this.setText(parseConverter((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
 	/** @private */
@@ -955,7 +983,7 @@ export class Token extends AstElement {
 	 * 创建AstRange对象
 	 */
 	createRange(): LibRange.AstRange {
-		const {AstRange}: typeof LibRange = require('../lib/range');
+		AstRange ??= (require('../lib/range') as typeof LibRange).AstRange;
 		return new AstRange();
 	}
 
@@ -1055,8 +1083,8 @@ export class Token extends AstElement {
 	 * @since v1.10.0
 	 */
 	expand(): Token {
-		const {expandToken}: typeof Expand = require('../render/expand');
-		return Shadow.run(() => expandToken(this).parse());
+		expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
+		return Shadow.run(() => expandToken!(this).parse());
 	}
 
 	/**
@@ -1065,8 +1093,8 @@ export class Token extends AstElement {
 	 * 解析部分魔术字
 	 */
 	solveConst(): Token {
-		const {expandToken}: typeof Expand = require('../render/expand');
-		return Shadow.run(() => expandToken(this, false).parse());
+		expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
+		return Shadow.run(() => expandToken!(this, false).parse());
 	}
 
 	/**
@@ -1091,9 +1119,9 @@ export class Token extends AstElement {
 		return Shadow.internal(() => {
 			let output: string;
 			if (this.type === 'root') {
-				const {expandToken}: typeof Expand = require('../render/expand');
+				expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
 				Parser.viewOnly = true;
-				const expanded = Shadow.run(() => expandToken(this).parse(undefined, false, true));
+				const expanded = Shadow.run(() => expandToken!(this).parse(undefined, false, true));
 				const e = new Event('expand');
 				this.dispatchEvent(e, {type: 'expand', token: expanded});
 				Parser.viewOnly = false;
@@ -1115,7 +1143,7 @@ export class Token extends AstElement {
 	 * @since v1.10.0
 	 */
 	toHtml(opt?: RenderOpt): string {
-		const {toHtml}: typeof RenderHtml = require('../render/html');
+		toHtml ??= (require('../render/html') as typeof RenderHtml).toHtml;
 		return this.#toHtmlOrPlain(toHtml, 'toHtmlInternal', opt);
 	}
 

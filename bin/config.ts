@@ -30,6 +30,9 @@ const arrToObj = ({articlePath, ...obj}: ConfigData): Record<string, unknown> =>
 
 const pkg = $PKG,
 	version = $VERSION;
+const dir = path.join('..', '..', 'config'),
+	tempFile = path.join(__dirname, 'mw.js');
+const minConfig: ConfigData = require(path.join(dir, 'minimum.json'));
 
 /**
  * Get the parser configuration for a Wikimedia Foundation project.
@@ -58,8 +61,7 @@ export default async (
 	}
 
 	// internal calls with stored configuration
-	const dir = path.join('..', '..', 'config'),
-		file = path.join(__dirname, dir, `${site}.json`);
+	const file = path.join(__dirname, dir, `${site}.json`);
 	if (internal && !force && fs.existsSync(file)) {
 		return require(file) as ConfigData;
 	}
@@ -80,8 +82,7 @@ export default async (
 				},
 			}
 			: undefined,
-		m = await (await fetch(`${url}/load.php?modules=ext.CodeMirror.data|ext.CodeMirror`, headers)).text(),
-		tempFile = path.join(__dirname, 'mw.js');
+		m = await (await fetch(`${url}/load.php?modules=ext.CodeMirror.data|ext.CodeMirror`, headers)).text();
 	fs.writeFileSync(tempFile, m);
 	const {stdout, stderr} = spawnSync(
 		process.execPath,
@@ -108,7 +109,6 @@ export default async (
 	} catch {
 		throw new RangeError('Extension:CodeMirror is not installed!');
 	}
-	const minConfig: ConfigData = require(path.join(dir, 'minimum.json'));
 	const config = await getConfigFromApi(minConfig, mwConfig, url, headers);
 
 	// saving configuration

@@ -32,6 +32,9 @@ const getCiteNoteId = (i: number, refName?: string): string =>
 		}
 	},
 	trimNewlines = (str: string): string => str.trimEnd().replace(/^\n+/u, '');
+let SyntaxHighlightModule: typeof SyntaxHighlight | undefined,
+	TemplateDataModule: typeof TemplateData | undefined,
+	texToSvg: typeof Math.texToSvg | undefined;
 
 /**
  * 将扩展标签渲染为HTML
@@ -115,7 +118,8 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 				{classList} = firstChild;
 			classList.add('mw-highlight');
 			if (lexer) {
-				const {Prism, loadLanguage}: typeof SyntaxHighlight = require('./syntaxhighlight');
+				SyntaxHighlightModule ??= require('./syntaxhighlight') as typeof SyntaxHighlight;
+				const {Prism, loadLanguage} = SyntaxHighlightModule;
 				lexer = lexer.toLowerCase();
 				if (Prism) {
 					try {
@@ -369,7 +373,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 		case 'math':
 		case 'chem':
 		case 'ce': {
-			const {texToSvg}: typeof Math = require('./math');
+			texToSvg ??= (require('./math') as typeof Math).texToSvg;
 			const id = firstChild.getAttr('id');
 			return `<span class="mwe-math-element mwe-math-element-${
 				firstChild.getAttr('display') === 'block' ? 'block' : 'inline'
@@ -378,12 +382,9 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			}</span>`;
 		}
 		case 'templatedata': {
-			const {
-				validateTemplateData,
-				resolveInterfaceText,
-				resolveOptionalInterfaceText,
-			}: typeof TemplateData = require('./templatedata');
-			const data = validateTemplateData(token.innerText ?? '');
+			TemplateDataModule ??= require('./templatedata') as typeof TemplateData;
+			const {validateTemplateData, resolveInterfaceText, resolveOptionalInterfaceText} = TemplateDataModule,
+				data = validateTemplateData(token.innerText ?? '');
 			if (typeof data === 'string') {
 				return '<div class="cdx-message--error cdx-message cdx-message--block">'
 					+ '<span class="cdx-message__icon"></span>'
