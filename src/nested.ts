@@ -1,6 +1,9 @@
 import {generateForChild, fixByRemove, fixByComment} from '../util/lint.js';
 import {BoundingRect} from '../lib/rect.js';
-import {parseCommentAndExt} from '../parser/commentAndExt.js';
+import {
+	parseCommentAndExt,
+	getCloseExtRegex,
+} from '../parser/commentAndExt.js';
 import {parseBraces} from '../parser/braces.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -63,8 +66,8 @@ export abstract class NestedToken extends Token {
 			wikitext &&= parseCommentAndExt(wikitext, config, accum, regex);
 			wikitext &&= parseBraces(wikitext, config, accum);
 			accum.splice(length, 1);
-		} else if (wikitext) {
-			const noMoreTags = new Set<string>();
+		} else if (wikitext?.includes('<')) {
+			let noMoreTags: Set<string> | undefined;
 			regex.lastIndex = 0;
 			let lastIndex = 0,
 				text = '';
@@ -85,18 +88,20 @@ export abstract class NestedToken extends Token {
 					attr = wikitext.slice(lastIndex, i - 1);
 					lastIndex = i + 1;
 					regex.lastIndex = lastIndex;
-				} else if (noMoreTags.has(name!.toLowerCase())) {
+				} else if (noMoreTags?.has(name!.toLowerCase())) {
 					matched = false;
 				} else {
-					const after = wikitext.slice(i + 1),
-						m = new RegExp(String.raw`</(${name}\s*)>`, 'iu').exec(after);
+					const re = getCloseExtRegex(name!);
+					re.lastIndex = i + 1;
+					const m = re.exec(wikitext);
 					if (m) {
-						inner = after.slice(0, m.index);
+						inner = wikitext.slice(i + 1, m.index);
 						[, closing] = m;
 						lastIndex = i + 1 + m.index + m[0].length;
 						regex.lastIndex = lastIndex;
 					} else {
 						matched = false;
+						noMoreTags ??= new Set();
 						noMoreTags.add(name!.toLowerCase());
 					}
 				}
@@ -109,7 +114,9 @@ export abstract class NestedToken extends Token {
 					text += substr;
 				}
 			}
-			wikitext = text + wikitext.slice(lastIndex);
+			if (lastIndex) {
+				wikitext = text + wikitext.slice(lastIndex);
+			}
 		}
 		wikitext &&= wikitext.replace(
 			/(^|\0\d+.\x7F)([^\0]+)(?=$|\0\d+.\x7F)/gu,

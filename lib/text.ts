@@ -58,6 +58,7 @@ const errorSyntaxUrl = /* #__PURE__ */ new RegExp(source, 'giu'),
 		'select',
 		'textarea',
 	]);
+let TemplateToken: typeof Transclude.TranscludeToken | undefined;
 
 /**
  * text node
@@ -393,7 +394,7 @@ export class AstText extends AstNode {
 			if (!parentNode) {
 				throw new Error('The text node to be escaped has no parent node!');
 			}
-			const {TranscludeToken}: typeof Transclude = require('../src/transclude');
+			TemplateToken ??= (require('../src/transclude') as typeof Transclude).TranscludeToken;
 			const config = parentNode.getAttribute('config'),
 				index = parentNode.childNodes.indexOf(this) + 1;
 
@@ -406,7 +407,7 @@ export class AstText extends AstNode {
 			let i = lastIndexOf();
 			const callback = /** @ignore */ (): TranscludeToken =>
 				// @ts-expect-error abstract class
-				new TranscludeToken(this.data[i] === '=' ? '=' : '!', [], config);
+				new TemplateToken(this.data[i] === '=' ? '=' : '!', [], config);
 			for (; i >= 0; i = lastIndexOf(i - 1)) {
 				if (i < this.data.length - 1) {
 					this.splitText(i + 1);

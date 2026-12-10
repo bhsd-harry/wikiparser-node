@@ -179,23 +179,23 @@ export abstract class ImageParameterToken extends Token {
 		accum?: Token[],
 	) {
 		let mt: [string, string, string, string?] | null;
-		const regexes = Object.entries(config.img)
-				.map(([syntax, param]) => [syntax, param, getSyntaxRegex(syntax)] as const),
-			param = regexes.find(([, key, regex]) => {
-				mt = regex.exec(str) as [string, string, string, string?] | null;
-				return mt
-					&& (
-						mt.length !== 4
-						|| validate(
-							key as 'link',
-							mt[2],
-							config,
-							key === 'link' ? type : extension as GalleryImageTypes | undefined,
-							true,
-							accum,
-						) !== false
-					);
-			});
+		config.regexImageParam ??= Object.entries(config.img)
+			.map(([syntax, param]) => [syntax, param, getSyntaxRegex(syntax)] as const);
+		const param = config.regexImageParam.find(([, key, regex]) => {
+			mt = regex.exec(str) as [string, string, string, string?] | null;
+			return mt
+				&& (
+					mt.length !== 4
+					|| validate(
+						key as 'link',
+						mt[2],
+						config,
+						key === 'link' ? type : extension as GalleryImageTypes | undefined,
+						true,
+						accum,
+					) !== false
+				);
+		});
 		// @ts-expect-error mt already assigned
 		if (param && mt) {
 			if (mt.length === 3) {
@@ -211,14 +211,15 @@ export abstract class ImageParameterToken extends Token {
 				this.setAttribute('stage', MAX_STAGE - 1);
 			}
 		} else {
+			config.noListConfig ??= config.excludes.includes('list')
+				? config
+				: {
+					...config,
+					excludes: [...config.excludes, 'list'],
+				};
 			super(
 				str,
-				config.excludes.includes('list')
-					? config
-					: {
-						...config,
-						excludes: [...config.excludes, 'list'],
-					},
+				config.noListConfig,
 				accum,
 			);
 			this.setAttribute('name', 'caption');

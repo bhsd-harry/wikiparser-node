@@ -80,9 +80,15 @@ export abstract class LinkBaseToken extends Token {
 			),
 		);
 		if (linkText !== undefined) {
+			config.noListConfig ??= config.excludes.includes('list')
+				? config
+				: {
+					...config,
+					excludes: [...config.excludes, 'list'],
+				};
 			const inner = new Token(
 				linkText,
-				{...config, excludes: [...config.excludes, 'list']},
+				config.noListConfig,
 				accum,
 			);
 			inner.type = 'link-text';

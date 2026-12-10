@@ -65,8 +65,7 @@ export abstract class GalleryToken extends MultiLineToken {
 					new CommentToken(p, true, config, accum);
 					return `\0${accum.length}c\x7F`;
 				});
-				const matches = /^([^|]+)(?:\|(.*))?/u.exec(line) as [string, string, string | undefined] | null;
-				if (!matches) {
+				if (!line || line.startsWith('|')) {
 					super.insertAt(
 						(
 							line.trim()
@@ -81,7 +80,9 @@ export abstract class GalleryToken extends MultiLineToken {
 					);
 					continue;
 				}
-				const [, file, alt] = matches;
+				const pipe = line.indexOf('|'),
+					file = pipe === -1 ? line : line.slice(0, pipe),
+					alt = pipe === -1 ? undefined : line.slice(pipe + 1);
 				if ( // eslint-disable-line unicorn/prefer-ternary
 					this.#checkFile(
 						file,

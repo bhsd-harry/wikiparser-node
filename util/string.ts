@@ -26,7 +26,9 @@ export function restore(
 		string[],
 	translate?: 1 | 2,
 ): string {
-	if (translate === 1) {
+	if (stack.length === 0 || !s.includes('\0')) {
+		return s;
+	} else if (translate === 1) {
 		return s.replace(
 			/\0(\d+)g\x7F/gu,
 			(_, p1: number) => restore(String(stack[p1]), stack as Token[], 2),
@@ -41,18 +43,22 @@ export function restore(
  * 生成正则替换函数
  * @param regex 正则表达式
  * @param replace 替换字符串或函数
+ * @param guard 判断是否进行替换
  */
 const factory = (
 	regex: RegExp,
 	replace: string | ((str: string, ...args: any[]) => string),
+	guard?: (str: string) => boolean,
 // eslint-disable-next-line unicorn/no-unsafe-string-replacement
-) => (str: string): string => str.replace(regex, replace as string);
+) => (str: string): string => !guard || guard(str) ? str.replace(regex, replace as string) : str;
 
 /** 清理解析专用的不可见字符 */
 export const tidy = factory(/[\0\x7F]|\r$/gmu, '');
 
 /** remove half-parsed comment-like tokens */
-export const removeComment = factory(/\0\d+[cn]\x7F/gu, '');
+export const removeComment = factory(/\0\d+[cn]\x7F/gu, '', s => s.includes('\0'));
+
+const reCommentLine = /^(?!\s*$)(?:\s|\0\d+c\x7F)*$/u;
 
 /**
  * remove lines that only contain comments
@@ -60,20 +66,27 @@ export const removeComment = factory(/\0\d+[cn]\x7F/gu, '');
  * @param standalone whether for a standalone document
  */
 export const removeCommentLine = (str: string, standalone?: boolean): string => {
+	if (!str.includes('\0')) {
+		return str;
+	}
 	const lines = str.split('\n'),
 		{length} = lines;
 	if (!standalone && length < 3) {
 		return removeComment(str);
 	}
-	const offset = standalone ? 0 : 1,
-		end = length - offset;
-	return removeComment(
-		[
-			...lines.slice(0, offset),
-			...lines.slice(offset, end).filter(line => !/^(?!\s*$)(?:\s|\0\d+c\x7F)*$/u.test(line)),
-			...lines.slice(end),
-		].join('\n'),
-	);
+	const start = standalone ? 0 : 1,
+		end = length - start,
+		output: string[] = standalone ? [] : [lines[0]!];
+	for (let i = start; i < end; i++) {
+		const line = lines[i]!;
+		if (!reCommentLine.test(line)) {
+			output.push(line);
+		}
+	}
+	if (start) {
+		output.push(lines[length - 1]!);
+	}
+	return removeComment(output.join('\n'));
 };
 
 /**
@@ -86,12 +99,22 @@ export const text = (childNodes: readonly (string | AstNodes)[], separator = '')
 
 const names = {lt: '<', gt: '>', lbrack: '[', rbrack: ']', lbrace: '{', rbrace: '}', nbsp: ' ', amp: '&', quot: '"'};
 
+/**
+ * Convert a decimal or hexadecimal code to a code point string
+ * @param code decimal or hexadecimal code
+ */
+const codeToUnit = (code: string): string => {
+	const [first] = code;
+	return String.fromCodePoint(
+		first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code),
+	);
+};
+
 /** decode HTML entities */
 export const decodeHtmlBasic = factory(
 	/&(?:#(\d+|[Xx][\da-fA-F]+)|([lg]t|[LG]T|[lr]brac[ke]|nbsp|amp|AMP|quot|QUOT));/gu,
-	(_, code: string, name: string) => code
-		? String.fromCodePoint(Number((/^x/iu.test(code) ? '0' : '') + code))
-		: names[name.toLowerCase() as keyof typeof names],
+	(_, code: string, name: string) => code ? codeToUnit(code) : names[name.toLowerCase() as keyof typeof names],
+	s => s.includes('&'),
 );
 
 let decodeHtmlResolved: ((str: string) => string) | undefined;
@@ -112,7 +135,8 @@ export const decodeHtml = (str: string): string => {
 /** decode numbered HTML entities */
 export const decodeNumber = factory(
 	/&#(\d+|x[\da-f]+);/giu,
-	(_, code: string) => String.fromCodePoint(Number((/^x/iu.test(code) ? '0' : '') + code)),
+	(_, code: string) => codeToUnit(code),
+	s => s.includes('&#'),
 );
 
 /**
