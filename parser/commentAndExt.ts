@@ -11,6 +11,8 @@ import type {RegexGetter} from '@bhsd/common';
 import type {Config} from '../base';
 import type {Token} from '../internal';
 
+export const getCloseExtRegex = getRegex(tag => new RegExp(String.raw`</(${tag}\s*)>`, 'giu'));
+
 const onlyincludeLeft = '<onlyinclude>',
 	onlyincludeRight = '</onlyinclude>',
 	getExtRegex = [false, true].map(includeOnly => {
@@ -32,9 +34,11 @@ const onlyincludeLeft = '<onlyinclude>',
  * @param includeOnly 是否嵌入
  */
 export const parseCommentAndExt = (wikitext: string, config: Config, accum: Token[], includeOnly: boolean): string => {
-	if (includeOnly) {
+	if (!wikitext.includes('<')) {
+		return wikitext;
+	} else if (includeOnly) {
 		const i = wikitext.indexOf(onlyincludeLeft);
-		if (i !== -1 && wikitext.includes(onlyincludeRight, i)) { // `<onlyinclude>`拥有最高优先级
+		if (i !== -1 && wikitext.includes(onlyincludeRight, i + 13)) { // `<onlyinclude>`拥有最高优先级
 			return safeStringReplace(
 				wikitext,
 				onlyincludeLeft,
@@ -63,12 +67,12 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 		newExt = ext.filter(e => e !== 'translate' && e !== 'tvar');
 		newConfig = {...config, ext: newExt};
 	}
-	const re = getExtRegex[includeOnly ? 1 : 0](newExt.join('|')),
-		noMoreTags = new Set<string>();
+	const re = getExtRegex[includeOnly ? 1 : 0](newExt.join('|'));
 	re.lastIndex = 0;
 	let lastIndex = 0,
 		text = '',
-		noMoreGt = false;
+		noMoreGt = false,
+		noMoreTags: Set<string> | undefined;
 	for (let mt = re.exec(wikitext); mt; mt = re.exec(wikitext)) {
 		const [substr, name, include] = mt,
 			tag = name || include,
@@ -103,23 +107,25 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 				attr = wikitext.slice(lastIndex, i - 1);
 				lastIndex = i + 1;
 				re.lastIndex = lastIndex;
-			} else if (noMoreTags.has(tag.toLowerCase())) {
+			} else if (noMoreTags?.has(tag.toLowerCase())) {
 				matched = false;
 			} else {
 				attr = wikitext.slice(lastIndex, i);
-				const after = wikitext.slice(i + 1),
-					m = new RegExp(String.raw`</(${tag}\s*)>`, 'iu').exec(after);
+				const reClose = getCloseExtRegex(tag);
+				reClose.lastIndex = i + 1;
+				const m = reClose.exec(wikitext);
 				if (m) {
-					inner = after.slice(0, m.index);
+					inner = wikitext.slice(i + 1, m.index);
 					[, closing] = m;
-					lastIndex = i + 1 + m.index + m[0].length;
+					({lastIndex} = reClose);
 					re.lastIndex = lastIndex;
 				} else if (include) {
-					inner = after;
+					inner = wikitext.slice(i + 1);
 					lastIndex = wikitext.length;
 					re.lastIndex = lastIndex;
 				} else {
 					matched = false;
+					noMoreTags ??= new Set();
 					noMoreTags.add(tag.toLowerCase());
 				}
 			}

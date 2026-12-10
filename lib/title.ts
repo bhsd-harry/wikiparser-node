@@ -107,13 +107,13 @@ export class Title {
 				ns = 0;
 				title = title.slice(1).trim();
 			}
-			const m = title.split(':');
-			if (m.length > 1) {
-				const k = trimLc(m[0]!),
+			const colon = title.indexOf(':');
+			if (colon !== -1) {
+				const k = trimLc(title.slice(0, colon)),
 					id = Object.prototype.hasOwnProperty.call(config.nsid, k) && config.nsid[k];
 				if (id) {
 					ns = id;
-					title = m.slice(1).join(':').trim();
+					title = title.slice(colon + 1).trim();
 				}
 			}
 			this.#ns = ns;
@@ -127,7 +127,7 @@ export class Title {
 			title
 			,
 		)
-		&& decodeHtml(title) === title
+		&& (!title.includes('&') || decodeHtml(title) === title)
 		&& !/^:|\0\d+[eh!+-]\x7F|[<>[\]{}|\n]|%[\da-f]{2}|(?:^|\/)\.{1,2}(?:$|\/)/iu.test(sub);
 		this.#capitalLinks = config.capitalLinks !== false;
 		this.main = title;

@@ -1,4 +1,6 @@
-import {parseCommentAndExt} from '../parser/commentAndExt.js';
+import {
+	parseCommentAndExt,
+} from '../parser/commentAndExt.js';
 import {parseBraces} from '../parser/braces.js';
 import {Token} from './index.js';
 /* eslint-disable @typescript-eslint/consistent-type-imports */

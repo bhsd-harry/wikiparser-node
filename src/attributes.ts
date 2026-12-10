@@ -22,6 +22,9 @@ declare type Child = AtomToken | AttributeToken;
 export const toAttributeType = (type: AttributesTypes): AttributeTypes =>
 	type.slice(0, -1) as AttributeTypes;
 
+const reAttr =
+	/([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
+
 /**
  * attributes of extension and HTML tags
  *
@@ -52,9 +55,7 @@ export abstract class AttributesToken extends Token {
 		});
 		this.#type = type;
 		if (attr) {
-			const regex = /([^\s/][^\s/=]*)(?:(\s*=\s*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
-			let out = '',
-				lastIndex = 0;
+			let out = '';
 			const insertDirty = /** 插入无效属性 */ (): void => {
 				if (out) {
 					super.insertAt(
@@ -63,7 +64,14 @@ export abstract class AttributesToken extends Token {
 					out = '';
 				}
 			};
-			for (let mt = regex.exec(attr); mt; mt = regex.exec(attr)) {
+			if (!attr.trim()) {
+				out = attr;
+				insertDirty();
+				return;
+			}
+			reAttr.lastIndex = 0;
+			let lastIndex = 0;
+			for (let mt = reAttr.exec(attr); mt; mt = reAttr.exec(attr)) {
 				const {index, 0: full, 1: key, 2: equal, 3: quoteStart, 4: quoted, 5: quoteEnd, 6: unquoted} = mt;
 				out += attr.slice(lastIndex, index);
 				if (
@@ -88,7 +96,7 @@ export abstract class AttributesToken extends Token {
 				} else {
 					out += full;
 				}
-				({lastIndex} = regex);
+				({lastIndex} = reAttr);
 			}
 			out += attr.slice(lastIndex);
 			insertDirty();

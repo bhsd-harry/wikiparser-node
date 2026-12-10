@@ -27,14 +27,15 @@ export abstract class GalleryToken extends MultiLineToken {
 		if (inner) {
 			// eslint-disable-next-line prefer-const
 			for (let line of inner.split('\n')) {
-				const matches = /^([^|]+)(?:\|(.*))?/u.exec(line) as [string, string, string | undefined] | null;
-				if (!matches) {
+				if (!line || line.startsWith('|')) {
 					super.insertAt(
 						line,
 					);
 					continue;
 				}
-				const [, file, alt] = matches;
+				const pipe = line.indexOf('|'),
+					file = pipe === -1 ? line : line.slice(0, pipe),
+					alt = pipe === -1 ? undefined : line.slice(pipe + 1);
 				if ( // eslint-disable-line unicorn/prefer-ternary
 					this.#checkFile(
 						file,

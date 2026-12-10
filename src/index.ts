@@ -21,6 +21,9 @@ import type {
 	AstNodes,
 } from '../internal.js';
 
+let parseCommentAndExt: typeof CommentAndExtParser.parseCommentAndExt | undefined,
+	parseBraces: typeof BracesParser.parseBraces | undefined;
+
 /**
  * base class for all tokens
  *
@@ -124,12 +127,12 @@ export class Token extends AstElement {
 	/** @private */
 	build(): void {
 		this.#stage = MAX_STAGE;
-		const {length, firstChild} = this;
+		const {length, firstChild, type} = this;
 		if (length === 1 && firstChild!.type === 'text') {
 			const {data} = firstChild!;
 			if (data.includes('\0')) {
 				setChildNodes(this, 0, 1, this.buildFromStr(data));
-				if (this.type === 'root') {
+				if (type === 'root') {
 					for (const token of this.#accum) {
 						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 					}
@@ -165,13 +168,14 @@ export class Token extends AstElement {
 	 * @param includeOnly 是否嵌入
 	 */
 	#parseCommentAndExt(includeOnly: boolean): void {
-		const {parseCommentAndExt}: typeof CommentAndExtParser = require('../parser/commentAndExt');
+		parseCommentAndExt ??= (require('../parser/commentAndExt') as typeof CommentAndExtParser)
+			.parseCommentAndExt;
 		this.setText(parseCommentAndExt((this.firstChild as AstText).data, this.#config, this.#accum, includeOnly));
 	}
 
 	/** 解析花括号 */
 	#parseBraces(): void {
-		const {parseBraces}: typeof BracesParser = require('../parser/braces');
+		parseBraces ??= (require('../parser/braces') as typeof BracesParser).parseBraces;
 		const {data} = this.firstChild as AstText,
 			str = this.type === 'root' ? data : `\0${data}`,
 			parsed = parseBraces(str, this.#config, this.#accum);

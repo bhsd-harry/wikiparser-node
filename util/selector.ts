@@ -5,9 +5,9 @@ declare type BasicCondition = (type: string, name?: string) => boolean;
  * @param selector
  */
 export const basic = (selector: string): BasicCondition => {
-	if (selector.includes('#')) {
-		const i = selector.indexOf('#'),
-			targetType = selector.slice(0, i),
+	const i = selector.indexOf('#');
+	if (i !== -1) {
+		const targetType = selector.slice(0, i),
 			targetName = selector.slice(i + 1);
 		return (type, name) => (i === 0 || type === targetType) && name === targetName;
 	}
