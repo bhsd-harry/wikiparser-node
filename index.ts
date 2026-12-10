@@ -138,10 +138,15 @@ const rootRequire = (file: string, dir: string): unknown => jsonRequire(
 		: path.join('..', file.includes('/') ? '' : dir, file),
 );
 
+let fetchConfig: typeof Bin.default | undefined;
+
 /* NOT FOR BROWSER ONLY END */
 
 let viewOnly =
 	true;
+let TitleObj: typeof LibTitle.Title | undefined,
+	Token: typeof Src.Token | undefined;
+let LSPModule: typeof LSP | undefined;
 
 let lintConfig = (() => {
 	LINT: return new LintConfiguration();
@@ -294,19 +299,19 @@ const Parser = {
 		opt?: TitleOptions,
 		accum: _Token[] = [],
 	) {
-		const {Title: TitleObj}: typeof LibTitle = require('./lib/title');
+		TitleObj ??= (require('./lib/title') as typeof LibTitle).Title;
 		const config = this.getConfig(configData);
 		let titleObj: _Title;
 		if (opt?.halfParsed) {
 			titleObj = new TitleObj(title, defaultNs, config, opt, accum);
 		} else {
-			const {Token}: typeof Src = require('./src/index');
+			Token ??= (require('./src/index') as typeof Src).Token;
 			titleObj = Shadow.run(() => {
-				const root = new Token(title, config, accum);
+				const root = new Token!(title, config, accum);
 				root.type = 'root';
 				root.pageName = opt?.page;
 				root.parseOnce(0, include).parseOnce();
-				const t = new TitleObj(root.firstChild!.toString(), defaultNs, config, opt, accum);
+				const t = new TitleObj!(root.firstChild!.toString(), defaultNs, config, opt, accum);
 				root.build();
 				const keys = [
 					'main',
@@ -352,9 +357,9 @@ const Parser = {
 			const types = Array.isArray(maxStage) ? maxStage : [maxStage];
 			maxStage = Math.max(...types.map(t => stages[t] || MAX_STAGE + 1));
 		}
-		const {Token}: typeof Src = require('./src/index');
+		Token ??= (require('./src/index') as typeof Src).Token;
 		const root = Shadow.run(() => {
-			const token = new Token(wikitext, config);
+			const token = new Token!(wikitext, config);
 			token.type = 'root';
 			token.pageName = page;
 			try {
@@ -401,7 +406,9 @@ const Parser = {
 	/** @implements */
 	createLanguageService(uri = {}) {
 		LSP: {
-			const {LanguageService: LS, tasks}: typeof LSP = require('./lib/lsp');
+			LSPModule ??= require('./lib/lsp') as typeof LSP;
+			const {LanguageService: LS, tasks} = LSPModule;
+			this.viewOnly = true;
 			return tasks.get(uri) ?? new LS(uri);
 		}
 	},
@@ -434,7 +441,7 @@ const Parser = {
 		url,
 		user,
 	) {
-		const {default: fetchConfig}: typeof Bin = require('./bin/config');
+		fetchConfig ??= (require('./bin/config') as typeof Bin).default;
 		return this.getConfig(await fetchConfig(site, url, user, false, true));
 	},
 	/* c8 ignore stop */

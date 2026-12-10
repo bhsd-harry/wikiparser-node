@@ -100,7 +100,8 @@ export abstract class TranscludeToken extends Token {
 		accum: Token[] = [],
 	) {
 		let heading: number | undefined;
-		const m = /^(?:\s|\0\d+[cn]\x7F)*\0(\d+)h\x7F(?:\s|\0\d+[cn]\x7F)*/u.exec(title);
+		const m = title.includes('h\x7F')
+			&& /^(?:\s|\0\d+[cn]\x7F)*\0(\d+)h\x7F(?:\s|\0\d+[cn]\x7F)*/u.exec(title);
 		if (m) {
 			heading = Number(m[1]);
 			title = title.replace(
@@ -111,20 +112,28 @@ export abstract class TranscludeToken extends Token {
 		super(undefined, config, accum, {
 		});
 		const {parserFunction, variable, functionHook} = config,
-			argSubst = /^(?:\s|\0\d+[cn]\x7F)*\0\d+s\x7F/u.exec(title)?.[0];
+			argSubst = title.includes('s\x7F') && /^(?:\s|\0\d+[cn]\x7F)*\0\d+s\x7F/u.exec(title)?.[0];
 		if (argSubst) {
 			this.setAttribute('modifier', argSubst);
 			title = title.slice(argSubst.length);
-		} else if (title.includes(':')) {
-			const [modifier, ...arg] = title.split(':'),
-				[mt] = /^(?:\s|\0\d+[cn]\x7F)*/u.exec(arg[0] ?? '')!;
-			if (this.setModifier(`${modifier!}:${mt}`)) {
-				title = arg.join(':').slice(mt.length);
+		} else {
+			const colon = title.indexOf(':');
+			if (colon !== -1) {
+				const after = title.slice(colon + 1),
+					[mt] = /^(?:\s|\0\d+[cn]\x7F)*/u.exec(after)!;
+				if (this.setModifier(`${title.slice(0, colon)}:${mt}`)) {
+					title = after.slice(mt.length);
+				}
 			}
 		}
-		const colon = title.search(/[:：]/u),
-			fullWidth = title[colon] === '：',
-			isFunction = colon !== -1;
+		const fwColon = title.indexOf('：');
+		let colon = title.indexOf(':'),
+			fullWidth = false;
+		if (colon === -1 || fwColon !== -1 && fwColon < colon) {
+			colon = fwColon;
+			fullWidth = fwColon !== -1;
+		}
+		const isFunction = colon !== -1;
 		if (isFunction || parts.length === 0 && !this.#raw) {
 			const magicWord = isFunction ? title.slice(0, colon) : title,
 				arg = isFunction && title.slice(colon + 1),
@@ -194,11 +203,13 @@ export abstract class TranscludeToken extends Token {
 				part.length = 1;
 			}
 			if (part.length === 1) {
-				(part as (number | string)[]).unshift(i);
+				// @ts-expect-error abstract class
+				this.insertAt(new ParameterToken(i, part[0], config, accum) as ParameterToken);
 				i++;
+			} else {
+				// @ts-expect-error abstract class
+				this.insertAt(new ParameterToken(part[0], part[1], config, accum) as ParameterToken);
 			}
-			// @ts-expect-error abstract class
-			this.insertAt(new ParameterToken(...part, config, accum) as ParameterToken);
 		}
 	}
 

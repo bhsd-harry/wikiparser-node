@@ -8,7 +8,10 @@ import {CategoryToken} from '../src/link/category';
 import type {Config} from '../base';
 import type {Token} from '../internal';
 
-const regexImg = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(\||\0\d+!\x7F)(.*)$/su;
+const regexImg = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(\||\0\d+!\x7F)(.*)$/su,
+	regexInExt = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(?:(\||\0\d+!\x7F)(.*?[^\]]))?\]\](.*)$/su,
+	regexNormal = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])*)(?:(\||\0\d+!\x7F)(.*?[^\]])?)?\]\](.*)$/su,
+	regexInvalid = /\0\d+[exhbru]\x7F/u;
 
 /**
  * 解析内部链接
@@ -19,20 +22,24 @@ const regexImg = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(\||\0\d+!\x7F)(.*)$/su;
  * @param tidy 是否整理链接
  */
 export const parseLinks = (wikitext: string, config: Config, accum: Token[], page?: string, tidy?: boolean): string => {
-	config.regexLinks ??= new RegExp(String.raw`^\s*(?:${config.protocol}|//)`, 'iu');
-	const regex = config.inExt
-			? /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(?:(\||\0\d+!\x7F)(.*?[^\]]))?\]\](.*)$/su
-			: /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])*)(?:(\||\0\d+!\x7F)(.*?[^\]])?)?\]\](.*)$/su,
-		bits = wikitext.split('[[');
-	let s = bits.shift()!;
-	for (let i = 0; i < bits.length; i++) {
+	const firstLbrack = wikitext.indexOf('[[');
+	if (firstLbrack === -1 || !wikitext.includes(']]', firstLbrack + 2)) {
+		return wikitext;
+	}
+	config.regexLinks ??= new RegExp(String.raw`^\s*(?:${config.protocol})`, 'iu');
+	const regex = config.inExt ? regexInExt : regexNormal,
+		bits = wikitext.split('[['),
+		{length} = bits;
+	let s = bits[0]!;
+	for (let i = 1; i < length; i++) {
 		let mightBeImg = false,
 			link: string | undefined,
 			delimiter: string | undefined,
 			text: string | undefined,
 			after: string;
 		const x = bits[i]!,
-			m = regex.exec(x) as [string, string, string | undefined, string | undefined, string] | null;
+			m = x.includes(']]')
+				&& regex.exec(x) as [string, string, string | undefined, string | undefined, string] | null;
 		if (m) {
 			[, link, delimiter, text, after] = m;
 			if (after.startsWith(']') && text?.includes('[')) {
@@ -46,7 +53,12 @@ export const parseLinks = (wikitext: string, config: Config, accum: Token[], pag
 				[, link, delimiter, text] = m2;
 			}
 		}
-		if (link === undefined || config.regexLinks.test(link) || /\0\d+[exhbru]\x7F/u.test(link)) {
+		if (
+			link === undefined
+			|| link.trimStart().startsWith('//')
+			|| link.includes(':') && config.regexLinks.test(link)
+			|| link.includes('\0') && regexInvalid.test(link)
+		) {
 			s += `[[${x}`;
 			continue;
 		}
@@ -78,7 +90,7 @@ export const parseLinks = (wikitext: string, config: Config, accum: Token[], pag
 				continue;
 			}
 			let found = false;
-			for (i++; i < bits.length; i++) {
+			for (i++; i < length; i++) {
 				const next = bits[i]!,
 					p = next.split(']]');
 				if (p.length > 2) {

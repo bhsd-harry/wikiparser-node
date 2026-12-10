@@ -75,9 +75,9 @@ export abstract class TdToken extends TableBaseToken {
 	 * @param inner 内部wikitext
 	 */
 	constructor(syntax: string, inner?: string, config?: Config, accum: Token[] = []) {
-		let innerSyntax = /\||\0\d+!\x7F/u.exec(inner ?? ''),
+		let innerSyntax = inner ? /\||\0\d+!\x7F/u.exec(inner) : null,
 			attr = innerSyntax ? inner!.slice(0, innerSyntax.index) : '';
-		if (/\[\[|-\{/u.test(attr)) {
+		if (attr && /\[\[|-\{/u.test(attr)) {
 			innerSyntax = null;
 			attr = '';
 		}
@@ -92,7 +92,7 @@ export abstract class TdToken extends TableBaseToken {
 			[this.#innerSyntax] = innerSyntax;
 		}
 		const innerToken = new Token(
-			inner?.slice((innerSyntax?.index ?? NaN) + this.#innerSyntax.length),
+			inner && innerSyntax ? inner.slice(innerSyntax.index + this.#innerSyntax.length) : inner,
 			config,
 			accum,
 		);

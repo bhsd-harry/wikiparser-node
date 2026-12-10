@@ -288,9 +288,11 @@ for (let i = 2; i < argv.length; i++) {
 			break;
 		default: {
 			let known = true;
-			if (option.includes('=')) {
-				const j = option.indexOf('='),
-					value = option.slice(j + 1);
+			const j = option.indexOf('=');
+			if (j === -1) {
+				known = false;
+			} else {
+				const value = option.slice(j + 1);
 				switch (option.slice(0, j)) {
 					case '--config':
 						throwOnConfig(value);
@@ -314,8 +316,6 @@ for (let i = 2; i < argv.length; i++) {
 					default:
 						known = false;
 				}
-			} else {
-				known = false;
 			}
 			if (!known) {
 				if (option.startsWith('-')) {

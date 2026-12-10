@@ -114,7 +114,7 @@ export class Title {
 		accum: Token[] = [],
 	) {
 		this.page = page;
-		if (nowiki) {
+		if (nowiki && title.includes('e\x7F')) {
 			title = title.replace(
 				/\0(\d+)e\x7F/gu,
 				(_, p1: number) => (accum[p1] as ExtToken).innerText ?? '',
@@ -141,13 +141,13 @@ export class Title {
 				ns = 0;
 				title = title.slice(1).trim();
 			}
-			const m = title.split(':');
-			if (m.length > 1) {
-				const k = trimLc(m[0]!),
+			const colon = title.indexOf(':');
+			if (colon !== -1) {
+				const k = trimLc(title.slice(0, colon)),
 					id = Object.prototype.hasOwnProperty.call(config.nsid, k) && config.nsid[k];
 				if (id) {
 					ns = id;
-					title = m.slice(1).join(':').trim();
+					title = title.slice(colon + 1).trim();
 				}
 			}
 			this.#ns = ns;
@@ -168,7 +168,7 @@ export class Title {
 			title
 			|| selfLink && this.ns === 0 && this.#fragment !== undefined,
 		)
-		&& decodeHtml(title) === title
+		&& (!title.includes('&') || decodeHtml(title) === title)
 		&& (level === 0 || page === undefined || page.split('/', level + 1).length > level)
 		&& !/^:|\0\d+[eh!+-]\x7F|[<>[\]{}|\n]|%[\da-f]{2}|(?:^|\/)\.{1,2}(?:$|\/)/iu.test(sub);
 		this.#capitalLinks = config.capitalLinks !== false;

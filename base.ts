@@ -55,11 +55,17 @@ export interface Config {
 	/** @private */
 	regexConverter?: RegExp;
 	/** @private */
+	regexImageParam?: [string, string, RegExp][];
+	/** @private */
 	insensitiveDoubleUnderscore?: Set<string>;
 	/** @private */
 	sensitiveDoubleUnderscore?: Set<string>;
 	/** @private */
 	htmlElements?: Set<string>;
+	/** @private */
+	protocols?: Set<string>;
+	/** @private */
+	noListConfig?: Config;
 }
 export type ConfigData = Omit<Config, 'excludes'>;
 
