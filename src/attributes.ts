@@ -51,6 +51,9 @@ export const toAttributeType = (type: AttributesTypes): AttributeTypes =>
  */
 const toDirty = (type: AttributesTypes): AttributeDirty => `${toAttributeType(type)}-dirty`;
 
+const reAttr =
+	/([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
+
 /* NOT FOR BROWSER */
 
 /**
@@ -142,9 +145,7 @@ export abstract class AttributesToken extends Token {
 		this.#type = type;
 		this.setAttribute('name', name);
 		if (attr) {
-			const regex = /([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
-			let out = '',
-				lastIndex = 0;
+			let out = '';
 			const insertDirty = /** 插入无效属性 */ (): void => {
 				if (out) {
 					super.insertAt(
@@ -158,6 +159,14 @@ export abstract class AttributesToken extends Token {
 					out = '';
 				}
 			};
+			if (!attr.trim()) {
+				out = attr;
+				insertDirty();
+				return;
+			}
+			const regex = reAttr;
+			regex.lastIndex = 0;
+			let lastIndex = 0;
 			for (let mt = regex.exec(attr); mt; mt = regex.exec(attr)) {
 				const {index, 0: full, 1: key, 2: equal, 3: quoteStart, 4: quoted, 5: quoteEnd, 6: unquoted} = mt;
 				out += attr.slice(lastIndex, index);

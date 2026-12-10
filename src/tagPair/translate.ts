@@ -10,6 +10,9 @@ import {Shadow} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 
+const start = /<(tvar)(\s+name\s*=)/giu,
+	end = /<\/(tvar)(\s*)>/giu;
+
 /**
  * `<translate>`
  * @classdesc `{childNodes: [SyntaxToken, Token]}`
@@ -44,38 +47,44 @@ export abstract class TranslateToken extends TagPairToken {
 			config,
 			accum,
 		);
-		if (inner) {
-			let result = '',
-				lastIndex = 0,
-				i: number,
-				j: number,
-				k: number,
-				index: number;
-			const update = /** @ignore */ (): [number, number, number] => {
-				i = inner!.indexOf('<tvar|', lastIndex);
-				index = i + 6;
-				j = inner!.indexOf('>', index);
-				k = inner!.indexOf('</>', j + 1);
-				return [i, j === index ? -1 : j, k];
-			};
-			for ([i, j, k] = update(); i !== -1 && j !== -1 && k !== -1; [i, j, k] = update()) {
-				result += inner.slice(lastIndex, i);
-				lastIndex = k + 3;
-				// @ts-expect-error abstract class
-				new TvarToken('tvar', inner.slice(index - 1, j), false, config, accum);
-				// @ts-expect-error abstract class
-				new TvarToken('', '', true, config, accum);
-				result += `\0${accum.length - 2}n\x7F${inner.slice(j + 1, k)}\0${accum.length}n\x7F`;
+		if (inner?.includes('</')) {
+			let i = inner.indexOf('<tvar|');
+			if (i !== -1) {
+				let result = '',
+					lastIndex = 0;
+				while (i !== -1) {
+					const index = i + 6,
+						j = inner.indexOf('>', index);
+					if (j === -1 || j === index) {
+						break;
+					}
+					const k = inner.indexOf('</>', j + 1);
+					if (k === -1) {
+						break;
+					}
+					result += inner.slice(lastIndex, i);
+					lastIndex = k + 3;
+					// @ts-expect-error abstract class
+					new TvarToken('tvar', inner.slice(index - 1, j), false, config, accum);
+					// @ts-expect-error abstract class
+					new TvarToken('', '', true, config, accum);
+					result += `\0${accum.length - 2}n\x7F${inner.slice(j + 1, k)}\0${accum.length}n\x7F`;
+					i = inner.indexOf('<tvar|', lastIndex);
+				}
+				if (lastIndex) {
+					inner = result + inner.slice(lastIndex);
+				}
 			}
-			inner = result + inner.slice(lastIndex);
-			result = '';
-			lastIndex = 0;
-			const start = /<(tvar)(\s+name\s*=)/giu,
-				end = /<\/(tvar)(\s*)>/giu;
+			let result = '',
+				lastIndex = 0;
+			start.lastIndex = 0;
 			for (let mt = start.exec(inner); mt; mt = start.exec(inner)) {
 				i = inner.indexOf('>', start.lastIndex);
+				if (i === -1) {
+					break;
+				}
 				const name = inner.slice(start.lastIndex, i);
-				if (i === -1 || !/^(?:\s*(?:(["']).*?\1|[^"'\s>]+))?\s*$/su.test(name)) {
+				if (!/^(?:\s*(?:(["']).*?\1|[^"'\s>]+))?\s*$/su.test(name)) {
 					break;
 				}
 				end.lastIndex = i + 1;
@@ -93,7 +102,9 @@ export abstract class TranslateToken extends TagPairToken {
 				({lastIndex} = end);
 				start.lastIndex = lastIndex;
 			}
-			inner = result + inner.slice(lastIndex);
+			if (lastIndex) {
+				inner = result + inner.slice(lastIndex);
+			}
 		}
 		const innerToken = new Token(inner, config, accum);
 		innerToken.type = 'translate-inner';

@@ -240,18 +240,21 @@ const inlineTags = new Set([
 	'bdo',
 ]);
 
+let Parse5: typeof parse5 | undefined;
+
 /** 修正HTML字符串，确保其符合HTML规范 */
 export const formalize = (() => {
 	NPM: try {
-		const {parseFragment, serialize, html: {NS}}: typeof parse5 = require('parse5');
-		const body: Element = {
-			nodeName: 'body',
-			tagName: 'body',
-			attrs: [],
-			namespaceURI: NS.HTML,
-			parentNode: null,
-			childNodes: [],
-		};
+		Parse5 ??= require('parse5') as typeof parse5;
+		const {parseFragment, serialize, html: {NS}} = Parse5,
+			body: Element = {
+				nodeName: 'body',
+				tagName: 'body',
+				attrs: [],
+				namespaceURI: NS.HTML,
+				parentNode: null,
+				childNodes: [],
+			};
 
 		/**
 		 * 将当前收集的内联元素使用`<p>`标签包裹，并添加到子节点列表中

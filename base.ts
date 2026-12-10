@@ -31,11 +31,15 @@ export interface Config {
 	/** @private */
 	regexConverter?: RegExp;
 	/** @private */
+	regexImageParam?: [string, string, RegExp][];
+	/** @private */
 	insensitiveDoubleUnderscore?: Set<string>;
 	/** @private */
 	sensitiveDoubleUnderscore?: Set<string>;
 	/** @private */
 	htmlElements?: Set<string>;
+	/** @private */
+	noListConfig?: Config;
 
 	/* NOT FOR BROWSER */
 

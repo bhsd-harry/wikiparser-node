@@ -117,6 +117,8 @@ declare interface Parser extends ParserBase {
 
 let viewOnly =
 	false;
+let TitleObj: typeof LibTitle.Title | undefined,
+	Token: typeof Src.Token | undefined;
 
 /* NOT FOR BROWSER */
 
@@ -261,19 +263,19 @@ const Parser = {
 		opt?: TitleOptions,
 		accum: _Token[] = [],
 	) {
-		const {Title: TitleObj}: typeof LibTitle = require('./lib/title');
+		TitleObj ??= (require('./lib/title') as typeof LibTitle).Title;
 		const config = this.getConfig(configData);
 		let titleObj: _Title;
 		if (opt?.halfParsed) {
 			titleObj = new TitleObj(title, defaultNs, config, opt, accum);
 		} else {
-			const {Token}: typeof Src = require('./src/index');
+			Token ??= (require('./src/index') as typeof Src).Token;
 			titleObj = Shadow.run(() => {
-				const root = new Token(title, config, accum);
+				const root = new Token!(title, config, accum);
 				root.type = 'root';
 				root.pageName = opt?.page;
 				root.parseOnce(0, include).parseOnce();
-				const t = new TitleObj(root.firstChild!.toString(), defaultNs, config, opt, accum);
+				const t = new TitleObj!(root.firstChild!.toString(), defaultNs, config, opt, accum);
 				root.build();
 				const keys = [
 					'main',
@@ -323,9 +325,9 @@ const Parser = {
 			page = pageOrConfig as string | undefined;
 		}
 		maxStage ??= MAX_STAGE + 1;
-		const {Token}: typeof Src = require('./src/index');
+		Token ??= (require('./src/index') as typeof Src).Token;
 		const root = Shadow.run(() => {
-			const token = new Token(wikitext, config);
+			const token = new Token!(wikitext, config);
 			token.type = 'root';
 			token.pageName = page;
 			token.parse(maxStage, include);

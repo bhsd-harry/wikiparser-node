@@ -22,6 +22,12 @@ import type * as Extension from '../../render/extension.js';
 
 export interface ExtToken extends AttributesParentBase {}
 
+let GalleryToken: typeof Gallery.GalleryToken | undefined,
+	PreToken: typeof Pre.PreToken | undefined,
+	NowikiToken: typeof Nowiki.NowikiToken | undefined,
+	NestedToken: typeof Nested.NestedToken | undefined;
+let renderExtension: typeof Extension | undefined;
+
 /**
  * extension tag
  *
@@ -81,7 +87,7 @@ export abstract class ExtToken extends TagPairToken {
 		switch (lcName) {
 			case 'pre':
 				if (attrToken.getAttr('format') !== 'wikitext') {
-					const {PreToken}: typeof Pre = require('../pre');
+					PreToken ??= (require('../pre') as typeof Pre).PreToken;
 					// @ts-expect-error abstract class
 					innerToken = new PreToken(inner, newConfig, accum);
 					break;
@@ -104,20 +110,18 @@ export abstract class ExtToken extends TagPairToken {
 				}
 				innerToken = new Token(inner, newConfig, accum);
 				break;
-			case 'references': {
+			case 'references':
 				// NestedToken 依赖 ExtToken
-				const {NestedToken}: typeof Nested = require('../nested');
+				NestedToken ??= (require('../nested') as typeof Nested).NestedToken;
 				newConfig.excludes.push('heading');
 				// @ts-expect-error abstract class
 				innerToken = new NestedToken(inner, include, ['ref'], newConfig, accum);
 				break;
-			}
-			case 'gallery': {
-				const {GalleryToken}: typeof Gallery = require('../multiLine/gallery');
+			case 'gallery':
+				GalleryToken ??= (require('../multiLine/gallery') as typeof Gallery).GalleryToken;
 				// @ts-expect-error abstract class
 				innerToken = new GalleryToken(inner, newConfig, accum);
 				break;
-			}
 			// 更多定制扩展的代码示例：
 			// ```
 			// case 'extensionName': {
@@ -126,11 +130,10 @@ export abstract class ExtToken extends TagPairToken {
 			//   break;
 			// }
 			// ```
-			default: {
-				const {NowikiToken}: typeof Nowiki = require('../nowiki/index');
+			default:
+				NowikiToken ??= (require('../nowiki/index') as typeof Nowiki).NowikiToken;
 				// @ts-expect-error abstract class
 				innerToken = new NowikiToken(inner, newConfig, accum);
-			}
 		}
 		innerToken.setAttribute('name', lcName);
 		if (innerToken.type === 'plain') {
@@ -197,7 +200,8 @@ export abstract class ExtToken extends TagPairToken {
 	/** @private */
 	@cached()
 	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nowrap'>): string {
-		const {renderExt}: typeof Extension = require('../../render/extension');
+		renderExtension ??= require('../../render/extension') as typeof Extension;
+		const {renderExt} = renderExtension;
 		return this.#toHtmlOrPlain(renderExt, opt);
 	}
 }

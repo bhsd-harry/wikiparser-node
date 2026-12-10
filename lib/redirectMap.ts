@@ -1,12 +1,14 @@
 import type ParserBase from '../index.js';
 
+let Parser: typeof ParserBase | undefined;
+
 /**
  * 快速规范化页面标题
  * @param title 标题
  */
 const normalizeTitle = (title: string): string => {
 	// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-	const Parser: typeof ParserBase = require('../index').default;
+	Parser ??= require('../index').default as typeof ParserBase;
 	return String(Parser.normalizeTitle(
 		title,
 		0,

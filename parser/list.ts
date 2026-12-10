@@ -4,6 +4,10 @@ import {DdToken} from '../src/nowiki/dd';
 import type {Config} from '../base';
 import type {Token, HtmlToken, QuoteToken} from '../internal';
 
+const firstChars = new Set<string | undefined>([';', ':', '*', '#', '\0']),
+	fullRegex = /:+|-\{|\0\d+[xq]\x7F/gu,
+	converterRegex = /-\{|\}-/gu;
+
 /**
  * 解析列表
  * @param wikitext
@@ -13,6 +17,10 @@ import type {Token, HtmlToken, QuoteToken} from '../internal';
  * @param accum
  */
 export const parseList = (wikitext: string, state: {lastPrefix: string}, config: Config, accum: Token[]): string => {
+	if (!firstChars.has(wikitext[0])) {
+		state.lastPrefix = '';
+		return wikitext;
+	}
 	const mt = /^((?:\0\d+[cno]\x7F)*)([;:*#]+)(\s*)/u.exec(wikitext) as [string, string, string, string] | null;
 	if (!mt) {
 		state.lastPrefix = '';
@@ -36,18 +44,19 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 		}
 	}
 	state.lastPrefix = prefix2;
-	let text = comment
-		+ parts.map((_, i) => `\0${accum.length + i}d\x7F`).join('')
-		+ wikitext.slice(total.length);
+	let text = comment;
 	for (const part of parts) {
+		text += `\0${accum.length}d\x7F`;
 		// @ts-expect-error abstract class
 		new ListToken(part, config, accum);
 	}
-	if (!dt) {
+	const after = wikitext.slice(total.length);
+	text += after;
+	if (!dt || !after.includes(':')) {
 		return text;
 	}
-	const [normalTags,, voidTags] = config.html,
-		fullRegex = /:+|-\{|\0\d+[xq]\x7F/gu;
+	const [normalTags,, voidTags] = config.html;
+	fullRegex.lastIndex = 0;
 	let regex = fullRegex,
 		ex = regex.exec(text),
 		lt = 0,
@@ -82,7 +91,7 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 		if (syntax === '-{') {
 			if (!lc) {
 				const {lastIndex} = regex;
-				regex = /-\{|\}-/gu;
+				regex = converterRegex;
 				regex.lastIndex = lastIndex;
 			}
 			lc++;

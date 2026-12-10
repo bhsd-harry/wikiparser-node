@@ -15,20 +15,21 @@ export const safeStringReplace = (
 	matched: (inner: string, open: string, close: string) => string,
 	unmatched = (str: string): string => str,
 ): string => {
-	const text = insensitive ? wikitext.replace(/[A-Z]/gu, ch => ch.toLowerCase()) : wikitext,
-		lStart = start.length,
+	const text = insensitive ? wikitext.replace(/[A-Z]+/gu, ch => ch.toLowerCase()) : wikitext;
+	let i = text.indexOf(start);
+	if (i === -1) {
+		return unmatched(wikitext);
+	}
+	const lStart = start.length,
 		lEnd = end.length;
 	let result = '',
-		lastIndex = 0,
-		i: number,
-		j: number,
-		index: number;
-	const update = /** @ignore */ (): [number, number, number] => {
-		i = text.indexOf(start, lastIndex);
-		index = i + lStart;
-		return [i, text.indexOf(end, index), index];
-	};
-	for ([i, j, index] = update(); i !== -1 && j !== -1; [i, j, index] = update()) {
+		lastIndex = 0;
+	while (i !== -1) {
+		const index = i + lStart,
+			j = text.indexOf(end, index);
+		if (j === -1) {
+			break;
+		}
 		result += unmatched(wikitext.slice(lastIndex, i));
 		lastIndex = j + lEnd;
 		result += matched(
@@ -36,6 +37,7 @@ export const safeStringReplace = (
 			insensitive ? wikitext.slice(i, index) : start,
 			insensitive ? wikitext.slice(j, lastIndex) : end,
 		);
+		i = text.indexOf(start, lastIndex);
 	}
 	return result + unmatched(wikitext.slice(lastIndex));
 };
@@ -53,6 +55,7 @@ export const safePatternReplace = (
 	end: string,
 	matched: (inner: string, m: RegExpExecArray) => string | false,
 ): string => {
+	const lEnd = end.length;
 	let result = '',
 		lastIndex = 0;
 	start.lastIndex = 0;
@@ -63,7 +66,7 @@ export const safePatternReplace = (
 		}
 		const {index} = mt;
 		result += wikitext.slice(lastIndex, index);
-		lastIndex = i + end.length;
+		lastIndex = i + lEnd;
 		const r = matched(wikitext.slice(start.lastIndex, i), mt);
 		if (r === false) {
 			({lastIndex} = start);
