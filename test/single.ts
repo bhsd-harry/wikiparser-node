@@ -24,10 +24,12 @@ Parser.viewOnly = true;
  * @param page.ns 页面命名空间
  * @param page.content 页面源代码
  * @param method 方法
+ * @param debug 是否调试
  */
 export default async (
 	{pageid, title, ns, content}: SimplePage,
 	method?: string,
+	debug = true,
 ): Promise<
 	void
 > => {
@@ -39,13 +41,15 @@ export default async (
 	console.time(`parse: ${title}`);
 	const token = Parser.parse(content, title, include);
 	console.timeEnd(`parse: ${title}`);
-	const parsed = token.toString();
-	if (parsed !== content) {
-		error('解析过程中不可逆地修改了原始文本！');
-		return diff(content, parsed, pageid);
+	if (debug) {
+		const parsed = token.toString();
+		if (parsed !== content) {
+			error('解析过程中不可逆地修改了原始文本！');
+			return diff(content, parsed, pageid);
+		}
 	}
 
-	if (method === undefined) {
+	if (debug && method === undefined) {
 		const set = new Set<string>();
 		for (const t of token.querySelectorAll('')) {
 			if (!t.getAttribute('built')) {
@@ -66,10 +70,12 @@ export default async (
 		console.time(`html: ${title}`);
 		token.toHtml();
 		console.timeEnd(`html: ${title}`);
-		const reparsed = token.toString();
-		if (reparsed !== content) {
-			error('渲染HTML过程中不可逆地修改了原始文本！');
-			return diff(content, reparsed, pageid);
+		if (debug) {
+			const reparsed = token.toString();
+			if (reparsed !== content) {
+				error('渲染HTML过程中不可逆地修改了原始文本！');
+				return diff(content, reparsed, pageid);
+			}
 		}
 	}
 
