@@ -11,7 +11,8 @@ import type {
 } from '../internal';
 
 export const packedModes = new Set<string | undefined>(['packed', 'packed-hover', 'packed-overlay']);
-const galleryModes = new Set([...packedModes, 'nolines', 'slideshow']);
+const galleryModes = new Set([...packedModes, 'nolines', 'slideshow']),
+	reSyntaxHighlight = /<\/?span\b[^<>]*>|\n/gu;
 
 /** @ignore */
 const getCiteNoteId = (i: number, refName?: string): string =>
@@ -132,8 +133,8 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 							end = '</span>';
 						}
 					}
-					const re = /<\/?span\b[^<>]*>|\n/gu,
-						stack: string[] = [],
+					reSyntaxHighlight.lastIndex = 0;
+					const stack: string[] = [],
 
 						/**
 						 * 是否高亮
@@ -156,7 +157,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 						lastIndex = 0,
 						// eslint-disable-next-line unicorn/no-unsafe-string-replacement
 						output = g(i) + f(1) + (lineReplace?.replaceAll('$1', String(start)) ?? '');
-					for (let mt = re.exec(html); mt; mt = re.exec(html)) {
+					for (let mt = reSyntaxHighlight.exec(html); mt; mt = reSyntaxHighlight.exec(html)) {
 						if (mt[0] === '\n') {
 							output += `${html.slice(lastIndex, mt.index)}${'</span>'.repeat(stack.length)}\n${
 								f(i, true)
@@ -165,7 +166,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 								lineReplace?.replaceAll('$1', String(i + start)) ?? ''
 							}${stack.join('')}`;
 							i++;
-							({lastIndex} = re);
+							({lastIndex} = reSyntaxHighlight);
 						} else if (mt[0].startsWith('</')) {
 							stack.pop();
 						} else {
@@ -232,10 +233,12 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 				}
 			}
 			const group = firstChild.getAttr('group') || '';
-			if (!refs.has(group)) {
-				refs.set(group, {referencesGroup: [], follows: []});
+			let refGroup = refs.get(group);
+			if (!refGroup) {
+				refGroup = {referencesGroup: [], follows: []};
+				refs.set(group, refGroup);
 			}
-			const {referencesGroup, follows} = refs.get(group)!,
+			const {referencesGroup, follows} = refGroup,
 				follow = firstChild.getAttr('follow') || '';
 			if (follow) {
 				const ref = referencesGroup.find(({name: n}) => n === follow);
@@ -291,11 +294,12 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			if (!refs.has(group)) {
 				return '';
 			}
-			const html = lastChild.toHtmlInternal(renderOpt);
-			if (!refs.has(group)) { // 嵌套的`<ref>`
+			const html = lastChild.toHtmlInternal(renderOpt),
+				refGroup = refs.get(group);
+			if (!refGroup) { // 嵌套的`<ref>`
 				return html;
 			}
-			const {referencesGroup, follows} = refs.get(group)!;
+			const {referencesGroup, follows} = refGroup;
 			if (referencesGroup.length === 0 && follows.length === 0) {
 				return '';
 			}

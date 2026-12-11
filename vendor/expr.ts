@@ -4,7 +4,7 @@
  * @license MIT
  * @see https://github.com/t7ru/mediawiki-expr/blob/master/index.js
  */
-/* eslint-disable jsdoc/require-jsdoc */
+/* eslint-disable jsdoc/require-jsdoc, @typescript-eslint/only-throw-error */
 
 declare interface Token {
 	type: 'number' | 'word' | 'op' | 'paren' | 'eof';
@@ -133,18 +133,18 @@ const expression = Symbol('expression'),
 	operator = Symbol('operator');
 
 const throwUnclosed = (): never => {
-		throw new SyntaxError('Unclosed bracket.');
+		throw 'Expression error: Unclosed bracket.';
 	},
 	throwUnknown = (value: string): never => {
-		throw new SyntaxError(`Unknown error (${value}).`);
+		throw `Expression error: Unknown error (${value}).`;
 	},
 	throwDevision = (right: number): void => {
 		if (right === 0) {
-			throw new Error('Division by zero.');
+			throw 'Division by zero.';
 		}
 	},
 	throwMissing = (op: Op): never => {
-		throw new SyntaxError(`Missing operand for ${op === '+u' || op === '-u' ? op[0] : op}.`);
+		throw `Expression error: Missing operand for ${op === '+u' || op === '-u' ? op[0] : op}.`;
 	};
 
 const tokenize = (exp: string): Token[] => {
@@ -158,12 +158,12 @@ const tokenize = (exp: string): Token[] => {
 		expecting = expression;
 	const throwNumber = (): void => {
 			if (expecting === operator) {
-				throw new SyntaxError('Unexpected number.');
+				throw 'Expression error: Unexpected number.';
 			}
 		},
 		throwOperator = (op: string, unexpected: symbol): void => {
 			if (expecting === unexpected) {
-				throw new SyntaxError(`Unexpected ${op} operator.`);
+				throw `Expression error: Unexpected ${op} operator.`;
 			}
 		};
 	while (i < input.length) {
@@ -176,7 +176,7 @@ const tokenize = (exp: string): Token[] => {
 			continue;
 		} else if (ch === ')') {
 			if (--parens < 0) {
-				throw new SyntaxError('Unexpected closing bracket.');
+				throw 'Expression error: Unexpected closing bracket.';
 			}
 			tokens.push({type: 'paren', value: ch});
 			i++;
@@ -212,7 +212,7 @@ const tokenize = (exp: string): Token[] => {
 				throwOperator(value, expression);
 				expecting = expression;
 			} else {
-				throw new SyntaxError(`Unrecognized word "${word}".`);
+				throw `Expression error: Unrecognized word "${word}".`;
 			}
 			tokens.push({type: 'word', value});
 			continue;
@@ -233,9 +233,7 @@ const tokenize = (exp: string): Token[] => {
 			expecting = expression;
 			continue;
 		}
-		throw new SyntaxError(
-			`Unrecognized punctuation character "${String.fromCodePoint(input.codePointAt(i)!)}".`,
-		);
+		throw `Expression error: Unrecognized punctuation character "${String.fromCodePoint(input.codePointAt(i)!)}".`;
 	}
 	if (parens) {
 		throwUnclosed();
@@ -365,7 +363,7 @@ const emit = (node: ExprNode): number => {
 			case 'asin':
 			case 'acos':
 				if (Math.abs(arg) > 1) {
-					throw new Error(`Invalid argument for ${op}: less than -1 or greater than 1.`);
+					throw `Invalid argument for ${op}: less than -1 or greater than 1.`;
 				}
 				// fall through
 			case 'sin':
@@ -380,12 +378,12 @@ const emit = (node: ExprNode): number => {
 				return Math[op](arg);
 			case 'ln':
 				if (arg <= 0) {
-					throw new Error('Invalid argument for ln: less than or equal to 0.');
+					throw 'Invalid argument for ln: less than or equal to 0.';
 				}
 				return Math.log(arg);
 			case 'sqrt':
 				if (arg < 0) {
-					throw new Error('In sqrt: Result is not a number.');
+					throw 'In sqrt: Result is not a number.';
 				}
 				return Math.sqrt(arg);
 			// no default
@@ -465,9 +463,7 @@ export const expr = (exp: string): string | number => {
 	try {
 		return emit(new ExprParser(exp).parse());
 	} catch (e) {
-		return `<strong class="error">${
-			e instanceof SyntaxError ? 'Expression error: ' : ''
-		}${(e as Error).message}</strong>`;
+		return `<strong class="error">${e as string}</strong>`;
 	}
 };
 

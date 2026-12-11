@@ -164,10 +164,9 @@ export abstract class AttributesToken extends Token {
 				insertDirty();
 				return;
 			}
-			const regex = reAttr;
-			regex.lastIndex = 0;
+			reAttr.lastIndex = 0;
 			let lastIndex = 0;
-			for (let mt = regex.exec(attr); mt; mt = regex.exec(attr)) {
+			for (let mt = reAttr.exec(attr); mt; mt = reAttr.exec(attr)) {
 				const {index, 0: full, 1: key, 2: equal, 3: quoteStart, 4: quoted, 5: quoteEnd, 6: unquoted} = mt;
 				out += attr.slice(lastIndex, index);
 				if (
@@ -192,7 +191,7 @@ export abstract class AttributesToken extends Token {
 				} else {
 					out += full;
 				}
-				({lastIndex} = regex);
+				({lastIndex} = reAttr);
 			}
 			out += attr.slice(lastIndex);
 			insertDirty();
