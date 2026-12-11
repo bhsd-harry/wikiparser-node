@@ -15,11 +15,16 @@ declare global {
 		T extends 'stage' | 'padding' | 'aIndex' ? number :
 		T extends 'config' ? Config :
 		T extends 'accum' ? Token[] :
-		T extends 'parentNode' ? Token | undefined :
 		T extends 'nextSibling' | 'previousSibling' ? AstNodes | undefined :
 		T extends 'childNodes' ? AstNodes[] :
 		T extends 'bracket' | 'include' | 'built' | 'invalid' ? boolean :
 		T extends 'title' ? Title :
+
+		/* PRINT ONLY */
+
+		T extends 'parentNode' ? Token | undefined :
+
+		/* PRINT ONLY END */
 
 		/* NOT FOR BROWSER */
 

@@ -18,7 +18,7 @@ const start = /<(tvar)(\s+name\s*=)/giu,
  * @classdesc `{childNodes: [SyntaxToken, Token]}`
  */
 export abstract class TranslateToken extends TagPairToken {
-	declare name: 'translate';
+	declare readonly name: 'translate';
 	declare closed: true;
 
 	declare readonly childNodes: readonly [SyntaxToken, Token];

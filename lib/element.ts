@@ -119,7 +119,6 @@ export abstract class AstElement extends AstNode {
 	 * @throws `RangeError` if the child node does not exist or is not a text node
 	 */
 	setText(str: string, i = 0): string {
-		i += i < 0 ? this.length : 0;
 		const oldText = this.childNodes[i] as AstText;
 		const {data} = oldText;
 		oldText.replaceData(str);
@@ -148,8 +147,7 @@ export abstract class AstElement extends AstNode {
 		const remove = (i: number): void => {
 			childNodes[i]!.setAttribute('parentNode', undefined);
 			childNodes.splice(i, 1);
-			childNodes[i - 1]?.setAttribute('nextSibling', childNodes[i]);
-			childNodes[i]?.setAttribute('previousSibling', childNodes[i - 1]);
+			childNodes[i]?.updatePrev(childNodes[i - 1]);
 		};
 		for (let i = childNodes.length - 1; i >= 0; i--) {
 			const {type, data} = childNodes[i]!;

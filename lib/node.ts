@@ -91,6 +91,15 @@ export abstract class AstNode implements AstNodeBase {
 	/** @private */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
+			case 'nextSibling':
+				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
+				break;
+			case 'previousSibling':
+				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
+				break;
+
+				/* PRINT ONLY */
+
 			case 'parentNode':
 				this.#parentNode = value as TokenAttribute<'parentNode'>;
 				if (!value) {
@@ -98,15 +107,19 @@ export abstract class AstNode implements AstNodeBase {
 					this.#previousSibling = undefined;
 				}
 				break;
-			case 'nextSibling':
-				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
-				break;
-			case 'previousSibling':
-				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
-				break;
+
+				/* PRINT ONLY END */
+
 			default:
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 		}
+	}
+
+	/** @private */
+	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+		this.#parentNode = parent;
+		this.#nextSibling = next;
+		this.#previousSibling = previous;
 	}
 
 	/**
@@ -146,6 +159,14 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/* PRINT ONLY */
+
+	/** @private */
+	updatePrev(prev: AstNodes | undefined): void {
+		this.#previousSibling = prev;
+		if (prev) {
+			prev.#nextSibling = this as AstNode as AstNodes;
+		}
+	}
 
 	/** @private */
 	removeInternal(): number | undefined {
