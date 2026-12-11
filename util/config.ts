@@ -3,7 +3,7 @@ import {
 	getConfig,
 	getVariants,
 
-	/* NOT FOR BROWSER */
+	/* NOT FOR BROWSER ONLY */
 
 	getKeywords,
 } from '@bhsd/cm-util';
@@ -80,7 +80,7 @@ export default async (
 			namespaces,
 			namespacealiases,
 
-			/* NOT FOR BROWSER */
+			/* NOT FOR BROWSER ONLY */
 
 			functionhooks,
 		} = (await (await fetch(`${url}/api.php?${search}`, headers)).json() as Response).query,
@@ -101,7 +101,7 @@ export default async (
 			server,
 			...capitalLinks === 'case-sensitive' && {capitalLinks: false},
 
-			/* NOT FOR BROWSER */
+			/* NOT FOR BROWSER ONLY */
 
 			...!(mwConfig.imageKeywords && mwConfig.redirection) && getKeywords(magicwords),
 		},
@@ -119,7 +119,7 @@ export default async (
 		}
 	}
 
-	/* NOT FOR BROWSER */
+	/* NOT FOR BROWSER ONLY */
 
 	if (!mwConfig.functionHooks) {
 		config.functionHook = [...toLowerCase(functionhooks!), 'msgnw'];
@@ -134,7 +134,7 @@ export default async (
 		config.variable = [...new Set([...variables, '='])];
 	}
 
-	/* NOT FOR BROWSER */
+	/* NOT FOR BROWSER ONLY */
 
 	return config;
 };

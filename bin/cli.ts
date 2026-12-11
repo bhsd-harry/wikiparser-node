@@ -47,7 +47,6 @@ Available options:
 		fs.readdirSync(path.join(root, 'i18n')).filter(file => file.endsWith('.json'))
 			.map(file => file.slice(0, -5)),
 	),
-	colorSet = new Set(['red', 'yellow']),
 	{argv} = process,
 	exts: string[] = [],
 	ignorePatterns: string[] = [];
@@ -185,23 +184,11 @@ const throwOnCacheFile = (input: string | undefined): void => {
 const plural = (n: number, word: string): string => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 /**
- * style text if possible
- * @param format style format
- * @param text text to style
- */
-const styleText = (format: Parameters<typeof util.styleText>[0], text: string): string => {
-	if (!colors) {
-		format = (Array.isArray(format) ? format : [format]).filter((f: util.InspectColor) => !colorSet.has(f));
-	}
-	return util.styleText(format, text);
-};
-
-/**
  * color the severity
  * @param severity problem severity
  */
 const coloredSeverity = (severity: 'error' | 'warning'): string =>
-	styleText(severity === 'error' ? 'red' : 'yellow', severity.padEnd(7));
+	util.styleText(severity === 'error' ? 'red' : 'yellow', severity.padEnd(7));
 
 /** get the lint config as a plain object */
 const cloneLintConfig = (): FullLintConfig => ({
@@ -258,6 +245,7 @@ for (let i = 2; i < argv.length; i++) {
 		case '--nc':
 		case '--no-color':
 			colors = false;
+			process.stdout.getColorDepth = /** @implements */ (): number => 1;
 			break;
 		case '--print-config':
 		case '--print-lint-config':
@@ -483,7 +471,7 @@ for (const file of new Set(files.map(f => path.resolve(f)))) {
 		nFixableWarn += nLocalFixableWarn;
 	}
 	if (problems.length > 0) {
-		console.error('\n%s', styleText('underline', file));
+		console.error('\n%s', util.styleText('underline', file));
 		let maxLineChars = 0,
 			maxColChars = 0,
 			maxMessageChars = 0;
@@ -494,12 +482,12 @@ for (const file of new Set(files.map(f => path.resolve(f)))) {
 		}
 		for (const {rule, message, severity, startLine, startCol} of problems) {
 			console.error(
-				`  ${styleText('dim', '%s:%s')}  %s  %s  %s`,
+				`  ${util.styleText('dim', '%s:%s')}  %s  %s  %s`,
 				String(startLine).padStart(maxLineChars),
 				String(startCol).padEnd(maxColChars),
 				coloredSeverity(severity),
 				message.padEnd(maxMessageChars),
-				styleText('dim', rule),
+				util.styleText('dim', rule),
 			);
 		}
 	}
@@ -510,14 +498,14 @@ for (const file of new Set(files.map(f => path.resolve(f)))) {
 
 if (nErr || nWarn) {
 	console.error(
-		styleText(['red', 'bold'], '\n✖ %s (%s, %s)'),
+		util.styleText(['red', 'bold'], '\n✖ %s (%s, %s)'),
 		plural(nErr + nWarn, 'problem'),
 		plural(nErr, 'error'),
 		plural(nWarn, 'warning'),
 	);
 	if (nFixableErr || nFixableWarn) {
 		console.error(
-			styleText(['red', 'bold'], '  %s and %s potentially fixable with the `--fix` option.'),
+			util.styleText(['red', 'bold'], '  %s and %s potentially fixable with the `--fix` option.'),
 			plural(nFixableErr, 'error'),
 			plural(nFixableWarn, 'warning'),
 		);

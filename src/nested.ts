@@ -97,7 +97,7 @@ export abstract class NestedToken extends Token {
 					if (m) {
 						inner = wikitext.slice(i + 1, m.index);
 						[, closing] = m;
-						lastIndex = i + 1 + m.index + m[0].length;
+						({lastIndex} = re);
 						regex.lastIndex = lastIndex;
 					} else {
 						matched = false;
