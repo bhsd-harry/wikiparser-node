@@ -65,7 +65,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	cmd,
 	info,
 	diff,
 } from './util/diff.js';
@@ -254,9 +253,6 @@ declare interface Parser extends ParserBase {
 
 	/** @private */
 	require(file: string): unknown;
-
-	/** @private */
-	clearCache(): Promise<void>;
 
 	/**
 	 * Check if the title is an interwiki link
@@ -863,26 +859,6 @@ const Parser = {
 		// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
 		return Object.hasOwn(classes, name) ? require(classes[name]!)[name] : require(path.join(__dirname, name));
 	},
-
-	/* c8 ignore start */
-	/** @implements */
-	async clearCache(): Promise<void> {
-		await cmd('npm', ['--prefix', path.join(__dirname, '..'), 'run', 'build:core']);
-		const entries = Object.entries(classes);
-		for (const [, filePath] of entries) {
-			try {
-				delete require.cache[require.resolve(filePath)];
-			} catch {}
-		}
-		for (const [name, filePath] of entries) {
-			if (Object.hasOwn(globalThis, name)) {
-				// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-				Object.assign(globalThis, {[name]: require(filePath)[name]});
-			}
-		}
-		this.info('已重新加载Parser');
-	},
-	/* c8 ignore stop */
 
 	/** @implements */
 	isInterwiki(title, config) {

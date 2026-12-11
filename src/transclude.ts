@@ -263,7 +263,7 @@ export abstract class TranscludeToken extends Token {
 
 				/* NOT FOR BROWSER END */
 
-				throw new SyntaxError(invalidTemplateMsg);
+				throw invalidTemplateMsg; // eslint-disable-line @typescript-eslint/only-throw-error
 			}
 			const token = new AtomToken(title, 'template-name', config, accum, {
 				'Stage-2': ':',
@@ -652,10 +652,8 @@ export abstract class TranscludeToken extends Token {
 	getArgs(key: string | number, exact?: boolean, copy = true, init = true): Set<ParameterToken> {
 		const keyStr = String(key)
 			.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
-		let args: Set<ParameterToken>;
-		if (this.#args.has(keyStr)) {
-			args = this.#args.get(keyStr)!;
-		} else {
+		let args = this.#args.get(keyStr);
+		if (!args) {
 			args = new Set(
 				init ? [] : this.getAllArgs().filter(({name}) => keyStr === name),
 			);

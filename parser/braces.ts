@@ -67,9 +67,10 @@ try {
  * @param s 模板或魔术字名
  */
 const getSymbol = (s: string): string => {
-	const name = trimLc(removeComment(s));
-	if (marks.has(name)) {
-		return marks.get(name)!; // 标记{{!}}等
+	const name = trimLc(removeComment(s)),
+		mark = marks.get(name);
+	if (mark) {
+		return mark; // 标记{{!}}等
 	} else if (/^(?:filepath|(?:full|canonical)urle?):./u.test(name)) {
 		return 'm';
 	} else if (/^#vardefine:./u.test(name)) {
@@ -130,7 +131,7 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 					return `\0${length}${getSymbol(parts[0]!)}\x7F`;
 				} catch (e) {
 					/* c8 ignore next 3 */
-					if (!(e instanceof SyntaxError) || e.message !== invalidTemplateMsg) {
+					if (e !== invalidTemplateMsg) {
 						throw e;
 					}
 				}
@@ -232,7 +233,7 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 					ch = getSymbol(parts![0]![0]!);
 				} catch (e) {
 					/* c8 ignore next 3 */
-					if (!(e instanceof SyntaxError && e.message === invalidTemplateMsg)) {
+					if (e !== invalidTemplateMsg) {
 						throw e;
 					}
 					skip = true;

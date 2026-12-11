@@ -344,10 +344,11 @@ export abstract class ExtToken extends TagPairToken {
 
 	/** @ignore */
 	#toHtmlOrPlain(render: typeof Extension.renderExt, opt?: Omit<HtmlOpt, 'nowrap'>): string {
-		const {name} = this;
+		const {name} = this,
+			hook = tagHooks.get(name);
 		const result =
-			tagHooks.has(name)
-				? tagHooks.get(name)!(this) :
+			hook
+				? hook(this) :
 				render(this, opt);
 		return result;
 	}

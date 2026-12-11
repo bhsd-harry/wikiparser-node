@@ -50,7 +50,8 @@ const frame = new Map([
 	argTypes = new Set<TokenTypes>(['arg']),
 	transclusion = new Set<TokenTypes>(['template', 'magic-word']),
 	horizAlign = new Set(['left', 'right', 'center', 'none']),
-	vertAlign = new Set(['baseline', 'sub', 'super', 'top', 'text-top', 'middle', 'bottom', 'text-bottom']);
+	vertAlign = new Set(['baseline', 'sub', 'super', 'top', 'text-top', 'middle', 'bottom', 'text-bottom']),
+	regex = /-\{|\}-|\|/gu;
 
 /**
  * a more sophisticated string-explode function
@@ -60,8 +61,8 @@ const explode = (str?: string): string[] => {
 	if (str === undefined) {
 		return [];
 	}
-	const regex = /-\{|\}-|\|/gu,
-		exploded: string[] = [];
+	regex.lastIndex = 0;
+	const exploded: string[] = [];
 	let depth = 0,
 		lastIndex = 0;
 	for (let mt = regex.exec(str); mt; mt = regex.exec(str)) {

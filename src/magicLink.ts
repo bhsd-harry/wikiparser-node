@@ -35,6 +35,7 @@ const space = String.raw`(?:[${zs}\t]|&nbsp;|&#0*160;|&#[xX]0*[aA]0;)`;
 // eslint-disable-next-line @typescript-eslint/no-unused-expressions
 /(?:[\p{Zs}\t]|&nbsp;|&#0*160;|&#[xX]0*[aA]0;)+/gu;
 const spaceRegex = new RegExp(`${space}+`, 'gu');
+const magicWords = new Map([['!', '|'], ['=', '=']]);
 
 /* NOT FOR BROWSER */
 
@@ -85,11 +86,10 @@ export abstract class MagicLinkToken extends Token {
 	 * @since v1.10.0
 	 */
 	get innerText(): string {
-		const map = new Map([['!', '|'], ['=', '=']]);
 		let link = text(this.childNodes.map(child => {
 			const {type} = child,
 				name = String(child.name);
-			return type === 'magic-word' && map.has(name) ? map.get(name)! : child;
+			return type === 'magic-word' ? magicWords.get(name) || child : child;
 		}));
 		if (this.type === 'magic-link') {
 			link = link.replace(spaceRegex, ' ');

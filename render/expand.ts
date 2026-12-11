@@ -252,9 +252,11 @@ const expand = (
 					);
 				} else if (context === false && !solvedMagicWords.has(name)) {
 					return m;
-				} else if (functionHooks.has(name)) {
+				}
+				const hook = functionHooks.get(name);
+				if (hook) {
 					clean(accum, args);
-					return implicitNewLine(functionHooks.get(name)!(target, context || undefined), prev);
+					return implicitNewLine(hook(target, context || undefined), prev);
 				}
 				try {
 					const result = expandMagicWord(

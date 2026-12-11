@@ -121,9 +121,10 @@ TranscludeToken.prototype.fixDuplication =
 			}
 			const values = new Map<string, ParameterToken[]>();
 			for (const arg of args) {
-				const val = arg.getValue().trim();
-				if (values.has(val)) {
-					values.get(val)!.push(arg);
+				const val = arg.getValue().trim(),
+					stored = values.get(val);
+				if (stored) {
+					stored.push(arg);
 				} else {
 					values.set(val, [arg]);
 				}

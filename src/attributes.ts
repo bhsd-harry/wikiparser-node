@@ -212,10 +212,9 @@ export abstract class AttributesToken extends Token {
 				insertDirty();
 				return;
 			}
-			const regex = reAttr;
-			regex.lastIndex = 0;
+			reAttr.lastIndex = 0;
 			let lastIndex = 0;
-			for (let mt = regex.exec(attr); mt; mt = regex.exec(attr)) {
+			for (let mt = reAttr.exec(attr); mt; mt = reAttr.exec(attr)) {
 				const {index, 0: full, 1: key, 2: equal, 3: quoteStart, 4: quoted, 5: quoteEnd, 6: unquoted} = mt;
 				out += attr.slice(lastIndex, index);
 				if (
@@ -240,7 +239,7 @@ export abstract class AttributesToken extends Token {
 				} else {
 					out += full;
 				}
-				({lastIndex} = regex);
+				({lastIndex} = reAttr);
 			}
 			out += attr.slice(lastIndex);
 			insertDirty();
@@ -368,10 +367,11 @@ export abstract class AttributesToken extends Token {
 			for (let i = l - 1; i >= 0; i--) {
 				const attr = childNodes[i]!;
 				if (attr instanceof AttributeToken) {
-					const {name} = attr;
-					if (attrs.has(name)) {
+					const {name} = attr,
+						entry = attrs.get(name);
+					if (entry) {
 						duplicated.add(name);
-						attrs.get(name)!.push(attr);
+						entry.push(attr);
 					} else {
 						attrs.set(name, [attr]);
 					}
@@ -387,19 +387,22 @@ export abstract class AttributesToken extends Token {
 					}
 				}
 			}
-			if (type === 'ext-attrs' && required.has(tag)) {
-				const severity = lintConfig.getSeverity(rules[1], tag);
-				if (severity) {
-					for (const key of required.get(tag)!) {
-						const keys = typeof key === 'string' ? [key] : key;
-						if (!keys.some(k => this.getAttr(k))) {
-							errors.push(generateForSelf(
-								this,
-								rect,
-								rules[1],
-								Parser.msg('required-attribute', keys.join('/')),
-								severity,
-							));
+			if (type === 'ext-attrs') {
+				const requiredKeys = required.get(tag);
+				if (requiredKeys) {
+					const severity = lintConfig.getSeverity(rules[1], tag);
+					if (severity) {
+						for (const key of requiredKeys) {
+							const keys = typeof key === 'string' ? [key] : key;
+							if (!keys.some(k => this.getAttr(k))) {
+								errors.push(generateForSelf(
+									this,
+									rect,
+									rules[1],
+									Parser.msg('required-attribute', keys.join('/')),
+									severity,
+								));
+							}
 						}
 					}
 				}
