@@ -44,7 +44,7 @@ export abstract class TranscludeToken extends Token {
 	readonly #type: 'template' | 'magic-word' = 'template';
 	#colon = ':';
 	#raw = false;
-	readonly #args = new Map<string, Set<ParameterToken>>();
+	#args: Map<string, Set<ParameterToken>> | undefined;
 	#anonCount = 0;
 	// @ts-expect-error lazy initialization
 	#title: Title;
@@ -465,6 +465,7 @@ export abstract class TranscludeToken extends Token {
 	getArgs(key: string | number, exact?: boolean, copy = true, init = true): Set<ParameterToken> {
 		const keyStr = String(key)
 			.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
+		this.#args ??= new Map();
 		let args = this.#args.get(keyStr);
 		if (!args) {
 			args = new Set(
@@ -485,7 +486,7 @@ export abstract class TranscludeToken extends Token {
 	getDuplicatedArgs(): [string, ParameterToken[]][] {
 		LINT: {
 			const isTemplate = this.isTemplate();
-			const duplicatedArgs = [...this.#args].filter(([, {size}]) => size > 1)
+			const duplicatedArgs = (this.#args ? [...this.#args] : []).filter(([, {size}]) => size > 1)
 				.map(([key, args]): [string, ParameterToken[]] => [key, sortArgs(this, args)]);
 			return isTemplate
 				? duplicatedArgs

@@ -50,7 +50,7 @@ export abstract class AstNode implements AstNodeBase {
 	#previousSibling: AstNodes | undefined;
 	#root: Cached<Token | this> | undefined;
 	#aIndex: Cached<number> | undefined;
-	readonly #rIndex: Record<number, Cached<number>> = {};
+	#rIndex: Record<number, Cached<number>> | undefined;
 
 	abstract get type(): TokenTypes | 'text';
 	abstract set type(value);
@@ -100,13 +100,6 @@ export abstract class AstNode implements AstNodeBase {
 	/** @private */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
-				break;
 			case 'nextSibling':
 				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
 				break;
@@ -120,9 +113,29 @@ export abstract class AstNode implements AstNodeBase {
 					}
 				}
 				break;
+
+				/* PRINT ONLY */
+
+			case 'parentNode':
+				this.#parentNode = value as TokenAttribute<'parentNode'>;
+				if (!value) {
+					this.#nextSibling = undefined;
+					this.#previousSibling = undefined;
+				}
+				break;
+
+				/* PRINT ONLY END */
+
 			default:
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 		}
+	}
+
+	/** @private */
+	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+		this.#parentNode = parent;
+		this.#nextSibling = next;
+		this.#previousSibling = previous;
 	}
 
 	/**
@@ -211,6 +224,7 @@ export abstract class AstNode implements AstNodeBase {
 				? parentNode.getRelativeIndex(parentNode.childNodes.indexOf(this as AstNode as AstNodes))
 				: 0;
 		}
+		this.#rIndex ??= {};
 		return cache<number>(
 			this.#rIndex[j],
 			() => {
@@ -220,7 +234,7 @@ export abstract class AstNode implements AstNodeBase {
 				let acc = this.getAttribute('padding');
 				for (let i = 0; i < n; i++) {
 					if (Parser.viewOnly) {
-						this.#rIndex[i] = [Shadow.rev, acc];
+						this.#rIndex![i] = [Shadow.rev, acc];
 						if (parentAIndex !== false) {
 							childNodes[i]!.#aIndex = [Shadow.rev, parentAIndex + acc];
 						}
@@ -230,7 +244,7 @@ export abstract class AstNode implements AstNodeBase {
 				return acc;
 			},
 			value => {
-				this.#rIndex[j] = value;
+				this.#rIndex![j] = value;
 			},
 		);
 	}
@@ -291,6 +305,14 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/* PRINT ONLY */
+
+	/** @private */
+	updatePrev(prev: AstNodes | undefined): void {
+		this.#previousSibling = prev;
+		if (prev) {
+			prev.#nextSibling = this as AstNode as AstNodes;
+		}
+	}
 
 	/** @private */
 	removeInternal(): number | undefined {
