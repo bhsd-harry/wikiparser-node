@@ -328,7 +328,8 @@ const Parser = {
 				const root = new Token!(title, config, accum);
 				root.type = 'root';
 				root.pageName = opt?.page;
-				root.parseOnce(0, include).parseOnce();
+				root.parseOnce(0, include);
+				root.parseOnce();
 				const t = new TitleObj!(root.firstChild!.toString(), defaultNs, config, opt, accum);
 				root.build();
 				const keys = [

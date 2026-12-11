@@ -82,7 +82,7 @@ export class Token extends AstElement {
 	readonly #config;
 
 	/** 这个数组起两个作用：1. 数组中的Token会在build时替换`/\0\d+.\x7F/`标记；2. 数组中的Token会依次执行parseOnce和build方法。 */
-	#accum;
+	#accum: Token[] & {active?: Token[], scanned?: number};
 	#include?: boolean;
 	#built = false;
 	#string: Cached<string> | undefined;
@@ -132,16 +132,17 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	parseOnce(n = this.#stage, include = false, tidy?: boolean): this {
-		if (n < this.#stage || this.length !== 1 || !this.isPlain()) {
-			return this;
-		}
+	parseOnce(n = this.#stage, include = false, tidy?: boolean): boolean {
 		/* c8 ignore start */
-		// eslint-disable-next-line unicorn/prefer-combined-guards
 		if (this.#stage >= MAX_STAGE) {
-			return this;
+			return false;
 		}
 		/* c8 ignore stop */
+		if (this.length !== 1 || !this.isPlain()) {
+			return false;
+		} else if (n < this.#stage) {
+			return true;
+		}
 		switch (n) {
 			case 0:
 				if (this.type === 'root') {
@@ -184,12 +185,24 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			for (const token of this.#accum) {
-				token?.parseOnce(n, include, tidy); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+			const {length, active, scanned = 0} = this.#accum;
+			if (active) {
+				for (const token of active) {
+					token.parseOnce(n, include, tidy);
+				}
+			} else {
+				this.#accum.active = [];
 			}
+			for (let i = scanned; i < length; i++) {
+				const token = this.#accum[i];
+				if (token?.parseOnce(n, include, tidy)) {
+					this.#accum.active!.push(token);
+				}
+			}
+			this.#accum.scanned = length;
 		}
 		this.#stage++;
-		return this;
+		return true;
 	}
 
 	/** @private */
