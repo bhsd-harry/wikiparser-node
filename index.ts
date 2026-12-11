@@ -400,7 +400,11 @@ const Parser = {
 						stage = token.getAttribute('stage'),
 						isMax = stage === MAX_STAGE;
 					for (const k in config) {
-						if (k.startsWith('regex') || config[k as keyof Config] instanceof Set) {
+						if (
+							k.startsWith('regex')
+							|| k.endsWith('Config')
+							|| config[k as keyof Config] instanceof Set
+						) {
 							delete config[k as keyof Config];
 						}
 					}
