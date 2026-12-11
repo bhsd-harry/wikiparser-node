@@ -12,7 +12,7 @@ let i = 0;
 const loop = async (end: number): Promise<void> => {
 	for (; i < end; i++) {
 		const page: SimplePage = {content, ns: 0, pageid: 0, title: `Pass ${i}`};
-		await single(page, method);
+		await single(page, method, false);
 		console.log();
 	}
 };
