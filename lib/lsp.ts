@@ -477,7 +477,7 @@ const partialParse = async (
 const colors = Object.keys(colorsNamed),
 	sources: Partial<Record<LintError.Rule, string>> = {'invalid-css': 'css', 'invalid-math': 'texvc'},
 	jsonSelector = jsonTags.map(s => `ext#${s}`).join(),
-	scores = new Map<string, LilyPondError[] | undefined>(),
+	scores = new Map<string, LilyPondError[]>(),
 	dataDir = path.join('..', '..', 'data'),
 	extDir = path.join(dataDir, 'ext');
 const signatureData = require(path.join('..', '..', 'data', 'signatures.json')),
@@ -549,8 +549,8 @@ function getStylelintPos(
  * @param token `<score>` extension token
  * @param errors LilyPond errors
  */
-const getLilyPondDiagnostics = (root: Token, token: ExtToken, errors?: LilyPondError[]): DiagnosticBase[] => {
-	if (!errors) {
+const getLilyPondDiagnostics = (root: Token, token: ExtToken, errors: LilyPondError[]): DiagnosticBase[] => {
+	if (errors.length === 0) {
 		return [];
 	}
 	const {top, left} = root.posFromIndex(token.lastChild.getAbsoluteIndex())!;
@@ -1330,9 +1330,10 @@ export class LanguageService implements LanguageServiceBase {
 					const {innerText, lastChild} = token,
 						score = `showLastLength = R1${
 							token.hasAttr('raw') ? `\n${innerText}` : ` \\score {\n${innerText}\n}`
-						}`;
-					if (scores.has(score)) {
-						return getLilyPondDiagnostics(root, token, scores.get(score));
+						}`,
+						entry = scores.get(score);
+					if (entry) {
+						return getLilyPondDiagnostics(root, token, entry);
 					}
 					const hash = createHash('sha256');
 					hash.update(score);
@@ -1341,7 +1342,7 @@ export class LanguageService implements LanguageServiceBase {
 					try {
 						// eslint-disable-next-line @typescript-eslint/strict-void-return
 						await util.promisify(execFile)(this.lilypond, ['-dno-print-pages', '-s', '-o', dir, file]);
-						scores.set(score, undefined);
+						scores.set(score, []);
 					} catch (e) {
 						const {stderr} = e as ExecException;
 						if (stderr) {
