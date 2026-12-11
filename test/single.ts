@@ -21,10 +21,12 @@ const ignored = new Set<LintError.Rule>(['obsolete-attr', 'obsolete-tag', 'table
  * @param page.ns 页面命名空间
  * @param page.content 页面源代码
  * @param method 方法
+ * @param debug 是否调试
  */
 export default async (
 	{pageid, title, ns, content}: SimplePage,
 	method?: string,
+	debug = true,
 ): Promise<
 	// eslint-disable-next-line @typescript-eslint/no-invalid-void-type
 	void
@@ -38,13 +40,15 @@ export default async (
 	console.time(`parse: ${title}`);
 	const token = Parser.parse(content, title, include);
 	console.timeEnd(`parse: ${title}`);
-	const parsed = token.toString();
-	if (parsed !== content) {
-		error('解析过程中不可逆地修改了原始文本！');
-		return diff(content, parsed, pageid);
+	if (debug) {
+		const parsed = token.toString();
+		if (parsed !== content) {
+			error('解析过程中不可逆地修改了原始文本！');
+			return diff(content, parsed, pageid);
+		}
 	}
 
-	if (method === undefined) {
+	if (debug && method === undefined) {
 		const set = new Set<string>();
 		for (const t of token.querySelectorAll('')) {
 			if (!t.getAttribute('built')) {
@@ -61,9 +65,10 @@ export default async (
 
 	if (!method || method === 'lint') {
 		console.time(`lint: ${title}`);
-		const errors =
-			token.lint()
-				.filter(({rule}) => !ignored.has(rule));
+		let errors = token.lint();
+		if (debug) {
+			errors = errors.filter(({rule}) => !ignored.has(rule));
+		}
 		console.timeEnd(`lint: ${title}`);
 		return errors;
 	}

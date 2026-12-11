@@ -24,7 +24,7 @@ const loop = async (end: number): Promise<void> => {
 		if (
 			method !== 'lsp'
 		) {
-			await single(page, method);
+			await single(page, method, false);
 		}
 		if (!method || method === 'lsp') {
 			await lsp(page);
