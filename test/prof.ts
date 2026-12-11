@@ -13,19 +13,28 @@ Parser.config = require('../../config/default');
 
 const content = readFileSync('test/page.wiki', 'utf8'),
 	[,, count, method = ''] = process.argv;
+let i = 0;
+
+/** @ignore */
+const loop = async (end: number): Promise<void> => {
+	for (; i < end; i++) {
+		const page: SimplePage = {content, ns: 0, pageid: 0, title: `Pass ${i}`};
+		await single(page, method);
+		console.log();
+	}
+};
 
 (async () => {
 	/* NOT FOR BROWSER ONLY */
+
+	i = -3;
+	await loop(0);
 
 	await profile(
 		async () => {
 			/* NOT FOR BROWSER ONLY END */
 
-			for (let i = 0; i < (Number(count) || 10); i++) {
-				const page: SimplePage = {content, ns: 0, pageid: 0, title: `Pass ${i}`};
-				await single(page, method);
-				console.log();
-			}
+			await loop(Number(count) || 10);
 
 			/* NOT FOR BROWSER ONLY */
 		},
