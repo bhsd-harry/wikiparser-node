@@ -162,7 +162,7 @@ export class Token extends AstElement {
 	/* NOT FOR BROWSER */
 
 	#acceptable?: Record<string, Ranges> | (() => Record<string, Ranges>) | undefined;
-	readonly #protectedChildren = new Ranges();
+	#protectedChildren: Ranges | undefined;
 
 	/* NOT FOR BROWSER END */
 
@@ -302,7 +302,7 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			const {length, active, scanned = 0} = this.#accum;
+			const {active, scanned = 0} = this.#accum;
 			if (active) {
 				for (const token of active) {
 					token.parseOnce(n, include, tidy);
@@ -310,13 +310,13 @@ export class Token extends AstElement {
 			} else {
 				this.#accum.active = [];
 			}
-			for (let i = scanned; i < length; i++) {
+			for (let i = scanned; i < this.#accum.length; i++) {
 				const token = this.#accum[i];
 				if (token?.parseOnce(n, include, tidy)) {
 					this.#accum.active!.push(token);
 				}
 			}
-			this.#accum.scanned = length;
+			this.#accum.scanned = this.#accum.length;
 		}
 		this.#stage++;
 		return true;
@@ -595,15 +595,15 @@ export class Token extends AstElement {
 	override insertAt(child: string, i?: number): AstText;
 	override insertAt<T extends AstNodes>(child: T, i?: number): T;
 	override insertAt<T extends AstNodes>(child: T | string, i = this.length): T | AstText {
-		const token = typeof child === 'string' ? new AstText(child) : child,
-			{length} = this;
-		i += i < 0 ? length : 0;
+		const token = typeof child === 'string' ? new AstText(child) : child;
+		i += i < 0 ? this.length : 0;
 
 		/* NOT FOR BROWSER */
 
 		const acceptable = this.getAcceptable();
 		if (acceptable && !Shadow.running) {
 			const nodesAfter = this.childNodes.slice(i),
+				{length} = this,
 				insertedName = token.constructor.name;
 			if (!acceptable[insertedName]?.has(i, length + 1)) {
 				this.constructorError(`cannot insert a ${insertedName} at position ${i}`);
@@ -850,8 +850,7 @@ export class Token extends AstElement {
 			for (const element of elements) {
 				element.setAttribute('parentNode', this);
 			}
-			lastChild?.setAttribute('nextSibling', first);
-			first.setAttribute('previousSibling', lastChild);
+			first.updatePrev(lastChild);
 			last.setAttribute('nextSibling', undefined);
 			this.setAttribute('childNodes', [...childNodes, ...elements]);
 		}
@@ -883,22 +882,25 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	protectChildren(args: string | number | Range | (string | number | Range)[]): void {
-		this.#protectedChildren.push(...new Ranges(args));
+	protectChildren(args?: string | number | Range | (string | number | Range)[]): void {
+		if (args !== undefined) {
+			this.#protectedChildren ??= new Ranges();
+			this.#protectedChildren.push(...new Ranges(args));
+		}
 	}
 
 	/** @private */
 	override removeAt(i: number): AstNodes {
-		const {length, childNodes} = this;
-		i += i < 0 ? length : 0;
+		const {childNodes} = this;
+		i += i < 0 ? this.length : 0;
 		if (!Shadow.running) {
-			if (this.#protectedChildren.has(i, length)) {
+			if (this.#protectedChildren?.has(i, this.length)) {
 				this.constructorError(`cannot remove the child node at position ${i}`);
 			}
 			const acceptable = this.getAcceptable();
 			if (acceptable) {
 				const nodesAfter = childNodes.slice(i + 1);
-				if (nodesAfter.some(({constructor: {name}}, j) => !acceptable[name]?.has(i + j, length - 1))) {
+				if (nodesAfter.some(({constructor: {name}}, j) => !acceptable[name]?.has(i + j, this.length - 1))) {
 					this.constructorError(
 						`violates the order of acceptable nodes by removing the child node at position ${i}`,
 					);

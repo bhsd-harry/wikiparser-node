@@ -24,7 +24,7 @@ export abstract class TranslateToken extends TagPairToken implements Omit<
 	AttributesParentBase,
 	'attributes' | 'className' | 'classList' | 'id' | 'getAttrNames' | 'getAttrs' | 'css'
 > {
-	declare name: 'translate';
+	declare readonly name: 'translate';
 	declare closed: true;
 
 	declare readonly childNodes: readonly [SyntaxToken, Token];

@@ -59,12 +59,12 @@ export abstract class AstNode implements AstNodeBase {
 	#previousSibling: AstNodes | undefined;
 	#root: Cached<Token | this> | undefined;
 	#aIndex: Cached<number> | undefined;
-	readonly #rIndex: Record<number, Cached<number>> = {};
+	#rIndex: Record<number, Cached<number>> | undefined;
 
 	/* NOT FOR BROWSER */
 
-	readonly #optional = new Set<string>();
-	readonly #events = new EventEmitter();
+	#optional: Set<string> | undefined;
+	#events: EventEmitter | undefined;
 
 	/* NOT FOR BROWSER END */
 
@@ -232,13 +232,6 @@ export abstract class AstNode implements AstNodeBase {
 	/** @private */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
-				break;
 			case 'nextSibling':
 				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
 				break;
@@ -252,6 +245,19 @@ export abstract class AstNode implements AstNodeBase {
 					}
 				}
 				break;
+
+				/* PRINT ONLY */
+
+			case 'parentNode':
+				this.#parentNode = value as TokenAttribute<'parentNode'>;
+				if (!value) {
+					this.#nextSibling = undefined;
+					this.#previousSibling = undefined;
+				}
+				break;
+
+				/* PRINT ONLY END */
+
 			default:
 
 				/* NOT FOR BROWSER */
@@ -259,7 +265,7 @@ export abstract class AstNode implements AstNodeBase {
 				if (Object.hasOwn(this, key)) {
 					const descriptor = Object.getOwnPropertyDescriptor(this, key)!,
 						bool = Boolean(value),
-						optional = this.#optional.has(key) && descriptor.enumerable !== bool;
+						optional = this.#optional?.has(key) && descriptor.enumerable !== bool;
 					if (optional) {
 						descriptor.enumerable = bool;
 					}
@@ -277,6 +283,13 @@ export abstract class AstNode implements AstNodeBase {
 
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 		}
+	}
+
+	/** @private */
+	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+		this.#parentNode = parent;
+		this.#nextSibling = next;
+		this.#previousSibling = previous;
 	}
 
 	/**
@@ -373,6 +386,7 @@ export abstract class AstNode implements AstNodeBase {
 
 		/* NOT FOR BROWSER END */
 
+		this.#rIndex ??= {};
 		return cache<number>(
 			this.#rIndex[j],
 			() => {
@@ -382,7 +396,7 @@ export abstract class AstNode implements AstNodeBase {
 				let acc = this.getAttribute('padding');
 				for (let i = 0; i < n; i++) {
 					if (Parser.viewOnly) {
-						this.#rIndex[i] = [Shadow.rev, acc];
+						this.#rIndex![i] = [Shadow.rev, acc];
 						if (parentAIndex !== false) {
 							childNodes[i]!.#aIndex = [Shadow.rev, parentAIndex + acc];
 						}
@@ -392,7 +406,7 @@ export abstract class AstNode implements AstNodeBase {
 				return acc;
 			},
 			value => {
-				this.#rIndex[j] = value;
+				this.#rIndex![j] = value;
 			},
 		);
 	}
@@ -455,6 +469,14 @@ export abstract class AstNode implements AstNodeBase {
 	/* PRINT ONLY */
 
 	/** @private */
+	updatePrev(prev: AstNodes | undefined): void {
+		this.#previousSibling = prev;
+		if (prev) {
+			prev.#nextSibling = this as AstNode as AstNodes;
+		}
+	}
+
+	/** @private */
 	removeInternal(): number | undefined {
 		LSP: {
 			const {parentNode} = this,
@@ -472,6 +494,7 @@ export abstract class AstNode implements AstNodeBase {
 
 				/* NOT FOR BROWSER */
 			} else if (!permanent) {
+				this.#optional ??= new Set();
 				this.#optional.add(key);
 
 				/* NOT FOR BROWSER END */
@@ -644,6 +667,7 @@ export abstract class AstNode implements AstNodeBase {
 				this.addEventListener(type, listener, options);
 			}
 		} else {
+			this.#events ??= new EventEmitter();
 			this.#events[options?.once ? 'once' : 'on'](types, listener);
 		}
 	}
@@ -661,7 +685,7 @@ export abstract class AstNode implements AstNodeBase {
 				this.removeEventListener(type, listener);
 			}
 		} else {
-			this.#events.off(types, listener);
+			this.#events?.off(types, listener);
 		}
 	}
 
@@ -677,9 +701,9 @@ export abstract class AstNode implements AstNodeBase {
 				this.removeAllEventListeners(type);
 			}
 		} else if (types === undefined) {
-			this.#events.removeAllListeners();
+			this.#events?.removeAllListeners();
 		} else {
-			this.#events.removeAllListeners(types);
+			this.#events?.removeAllListeners(types);
 		}
 	}
 
@@ -690,7 +714,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @param type event type / 事件类型
 	 */
 	listEventListeners(type: string): Function[] {
-		return this.#events.listeners(type);
+		return this.#events?.listeners(type) ?? [];
 	}
 
 	/**
@@ -708,7 +732,7 @@ export abstract class AstNode implements AstNodeBase {
 			prevTarget: {value: e.currentTarget, enumerable: true, configurable: true},
 			currentTarget: {value: this, enumerable: true, configurable: true},
 		});
-		this.#events.emit(e.type, e, data);
+		this.#events?.emit(e.type, e, data);
 		if (e.bubbles && !e.cancelBubble && this.parentNode) {
 			this.parentNode.dispatchEvent(e, data);
 		}

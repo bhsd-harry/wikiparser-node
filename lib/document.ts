@@ -139,9 +139,9 @@ export const loadStylelint = /** @ignore */ (): StylelintUtil | null => {
 
 /** embedded document */
 abstract class EmbeddedDocument implements TextDocument {
-	declare languageId: string;
-	declare lineCount: number;
-	declare pre: string;
+	languageId: string;
+	lineCount: number;
+	pre: string;
 	uri = '';
 	version = 0;
 	#root;
@@ -196,7 +196,7 @@ abstract class EmbeddedDocument implements TextDocument {
 
 /** embedded JSON document */
 export class EmbeddedJSONDocument extends EmbeddedDocument {
-	declare jsonDoc: JsonLanguageService.JSONDocument;
+	jsonDoc: JsonLanguageService.JSONDocument;
 
 	declare getLineRange: () => Range;
 	declare getEOLCharacters: () => string;
@@ -214,7 +214,7 @@ export class EmbeddedJSONDocument extends EmbeddedDocument {
 
 /** embedded CSS document */
 export class EmbeddedCSSDocument extends EmbeddedDocument {
-	declare styleSheet: CssLanguageService.Stylesheet;
+	styleSheet: CssLanguageService.Stylesheet;
 
 	declare getLineRange: () => Range;
 	declare getEOLCharacters: () => string;

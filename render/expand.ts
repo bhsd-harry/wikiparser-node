@@ -71,12 +71,15 @@ const loadTemplate = (
 		Parser.templateDir = path.join(__dirname, '..', '..', Parser.templateDir);
 	}
 	const file = fs.readdirSync(Parser.templateDir, {withFileTypes: true, recursive: true})
-		.filter(dirent => dirent.isFile())
-		.find(({name, parentPath}) => {
-			const t = path.relative(
-				Parser.templateDir!,
-				path.join(parentPath, name.replace(/\.(?:wiki|txt)$/iu, '')),
-			).replaceAll('꞉', ':');
+		.find(dirent => {
+			if (!dirent.isFile()) {
+				return false;
+			}
+			const {name, parentPath} = dirent,
+				t = path.relative(
+					Parser.templateDir!,
+					path.join(parentPath, name.replace(/\.(?:wiki|txt)$/iu, '')),
+				).replaceAll('꞉', ':');
 			try {
 				return decodeURIComponent(t) === title;
 			} catch {

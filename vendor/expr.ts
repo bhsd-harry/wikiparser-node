@@ -244,7 +244,7 @@ const tokenize = (exp: string): Token[] => {
 
 class ExprParser {
 	pos = 0;
-	declare tokens: Token[];
+	tokens: Token[];
 
 	constructor(exp: string) {
 		this.tokens = tokenize(exp);

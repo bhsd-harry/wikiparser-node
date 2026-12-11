@@ -65,16 +65,10 @@ export abstract class TranscludeToken extends Token {
 	readonly #type: 'template' | 'magic-word' = 'template';
 	#colon = ':';
 	#raw = false;
-	readonly #args = new Map<string, Set<ParameterToken>>();
+	#args: Map<string, Set<ParameterToken>> | undefined;
 	#anonCount = 0;
 	// @ts-expect-error lazy initialization
 	#title: Title;
-
-	/* NOT FOR BROWSER */
-
-	readonly #keys = new Set<string>();
-
-	/* NOT FOR BROWSER END */
 
 	declare readonly name: string;
 	declare readonly childNodes: readonly [
@@ -395,8 +389,8 @@ export abstract class TranscludeToken extends Token {
 			const transcludeListener: AstListener = ({prevTarget}, data) => {
 				const {oldKey, newKey} = data;
 				if (typeof oldKey === 'string') {
-					delete data.oldKey;
-					delete data.newKey;
+					data.oldKey = undefined;
+					data.newKey = undefined;
 				}
 				if (isTemplate && prevTarget === this.firstChild) {
 					this.#title = this.#getTitle();
@@ -405,10 +399,6 @@ export abstract class TranscludeToken extends Token {
 					const oldArgs = this.getArgs(oldKey!, false, false);
 					oldArgs.delete(prevTarget);
 					this.getArgs(newKey!, false, false).add(prevTarget);
-					this.#keys.add(newKey!);
-					if (oldArgs.size === 0) {
-						this.#keys.delete(oldKey!);
-					}
 				}
 			};
 			this.addEventListener(['remove', 'insert', 'replace', 'text'], transcludeListener);
@@ -468,13 +458,6 @@ export abstract class TranscludeToken extends Token {
 				) as TokenAttribute<T>;
 
 				/* PRINT ONLY END */
-
-				/* NOT FOR BROWSER */
-
-			case 'keys':
-				return this.#keys as TokenAttribute<T>;
-
-				/* NOT FOR BROWSER END */
 
 			default:
 				return super.getAttribute(key);
@@ -576,12 +559,6 @@ export abstract class TranscludeToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		const maxAnon = String(this.#anonCount + (removing ? 1 : 0));
-		if (!removing) {
-			this.#keys.add(maxAnon);
-		} else if (!this.hasArg(maxAnon, true)) {
-			this.#keys.delete(maxAnon);
-		}
 		let args: ParameterToken[];
 
 		/* NOT FOR BROWSER END */
@@ -632,10 +609,6 @@ export abstract class TranscludeToken extends Token {
 			);
 		} else if (token.name) {
 			this.getArgs(token.name, false, false).add(token);
-
-			/* NOT FOR BROWSER */
-
-			this.#keys.add(token.name);
 		}
 		return token;
 	}
@@ -652,6 +625,7 @@ export abstract class TranscludeToken extends Token {
 	getArgs(key: string | number, exact?: boolean, copy = true, init = true): Set<ParameterToken> {
 		const keyStr = String(key)
 			.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
+		this.#args ??= new Map();
 		let args = this.#args.get(keyStr);
 		if (!args) {
 			args = new Set(
@@ -684,7 +658,7 @@ export abstract class TranscludeToken extends Token {
 		LINT: {
 			const isTemplate = this.isTemplate();
 			if (isTemplate || this.name === 'tag') {
-				const duplicatedArgs = [...this.#args].filter(([, {size}]) => size > 1)
+				const duplicatedArgs = (this.#args ? [...this.#args] : []).filter(([, {size}]) => size > 1)
 					.map(([key, args]): [string, ParameterToken[]] => [key, sortArgs(this, args)]);
 				return isTemplate
 					? duplicatedArgs
@@ -782,7 +756,7 @@ export abstract class TranscludeToken extends Token {
 	/* NOT FOR BROWSER */
 
 	override destroy(): void {
-		this.#args.clear();
+		this.#args?.clear();
 		super.destroy();
 	}
 
@@ -838,9 +812,6 @@ export abstract class TranscludeToken extends Token {
 		} else {
 			const args = this.getArgs(token.name, false, false);
 			args.delete(token);
-			if (args.size === 0) {
-				this.#keys.delete(token.name);
-			}
 		}
 		return token;
 	}
@@ -920,13 +891,7 @@ export abstract class TranscludeToken extends Token {
 	 * 获取所有参数名
 	 */
 	getKeys(): string[] {
-		const args = this.getAllArgs();
-		if (this.#keys.size === 0 && args.length > 0) {
-			for (const {name} of args) {
-				this.#keys.add(name);
-			}
-		}
-		return [...this.#keys];
+		return [...new Set(this.getAllArgs().map(({name}) => name))];
 	}
 
 	/**

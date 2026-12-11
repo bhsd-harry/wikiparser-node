@@ -151,8 +151,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 					contents = childNodes.slice(start, end);
 					const last = contents.at(-1);
 					if (last) {
-						last.setAttribute('nextSibling', text);
-						text.setAttribute('previousSibling', last);
+						text.updatePrev(last);
 					}
 					contents.push(text);
 					nextSibling.setAttribute('data', data.slice(offset));

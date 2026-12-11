@@ -25,8 +25,8 @@ declare global {
 		readonly position: number;
 		readonly oldToken: Token;
 	}) & {
-		oldKey?: string;
-		newKey?: string;
+		oldKey: string | undefined;
+		newKey: string | undefined;
 	};
 
 	type AstListener = (e: AstEvent, data: AstEventData) => void;

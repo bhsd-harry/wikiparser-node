@@ -21,18 +21,22 @@ declare global {
 		T extends 'stage' | 'padding' | 'aIndex' ? number :
 		T extends 'config' ? Config :
 		T extends 'accum' ? Token[] :
-		T extends 'parentNode' ? Token | undefined :
 		T extends 'nextSibling' | 'previousSibling' ? AstNodes | undefined :
 		T extends 'childNodes' ? AstNodes[] :
 		T extends 'bracket' | 'include' | 'built' | 'invalid' ? boolean :
 		T extends 'title' ? Title :
 
+		/* PRINT ONLY */
+
+		T extends 'parentNode' ? Token | undefined :
+
+		/* PRINT ONLY END */
+
 		/* NOT FOR BROWSER */
 
 		T extends 'pattern' ? RegExp :
 		T extends 'tags' | 'quotes' ? [string, string] :
-		T extends 'keys' ? Set<string> :
-		T extends 'protectedChildren' ? Ranges :
+		T extends 'protectedChildren' ? Ranges | undefined :
 		T extends 'acceptable' ? WikiParserAcceptable | undefined :
 		T extends 'bold' | 'italic' ? QuoteToken :
 
