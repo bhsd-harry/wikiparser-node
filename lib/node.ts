@@ -67,13 +67,6 @@ export abstract class AstNode implements AstNodeBase {
 	/** @private */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
-				break;
 			case 'nextSibling':
 				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
 				break;
@@ -83,6 +76,13 @@ export abstract class AstNode implements AstNodeBase {
 			default:
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 		}
+	}
+
+	/** @private */
+	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+		this.#parentNode = parent;
+		this.#nextSibling = next;
+		this.#previousSibling = previous;
 	}
 
 	/**
