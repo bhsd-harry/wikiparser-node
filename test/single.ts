@@ -22,10 +22,12 @@ const ignored = new Set<LintError.Rule>(['obsolete-attr', 'obsolete-tag', 'table
  * @param page.ns 页面命名空间
  * @param page.content 页面源代码
  * @param method 方法
+ * @param debug 是否调试
  */
 export default async (
 	{pageid, title, ns, content}: SimplePage,
 	method?: string,
+	debug = true,
 ): Promise<
 	// eslint-disable-next-line @typescript-eslint/no-invalid-void-type
 	void
@@ -43,13 +45,15 @@ export default async (
 		const printed =
 			(await wikiparse.print(content, include)).map(([,, s]) => s).join('');
 		console.timeEnd(`print: ${title}`);
-		const restored = printed.replaceAll(
-			/<[^<]+?>|&([lg]t|amp);/gu,
-			(_, s?: keyof typeof entities) => s ? entities[s] : '',
-		);
-		if (restored !== content) {
-			error('高亮过程中不可逆地修改了原始文本！');
-			return diff(content, restored, pageid);
+		if (debug) {
+			const restored = printed.replaceAll(
+				/<[^<]+?>|&([lg]t|amp);/gu,
+				(_, s?: keyof typeof entities) => s ? entities[s] : '',
+			);
+			if (restored !== content) {
+				error('高亮过程中不可逆地修改了原始文本！');
+				return diff(content, restored, pageid);
+			}
 		}
 	}
 
@@ -63,9 +67,10 @@ export default async (
 
 	if (!method || method === 'lint') {
 		console.time(`lint: ${title}`);
-		const errors =
-			(await wikiparse.lint(content, include))
-				.filter(({rule}) => !ignored.has(rule));
+		let errors = await wikiparse.lint(content, include);
+		if (debug) {
+			errors = errors.filter(({rule}) => !ignored.has(rule));
+		}
 		console.timeEnd(`lint: ${title}`);
 		return errors;
 	}
