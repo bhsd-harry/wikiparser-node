@@ -117,7 +117,7 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 		noMoreTags: Set<string> | undefined;
 	for (let mt = re.exec(wikitext); mt; mt = re.exec(wikitext)) {
 		const [substr, name, include] = mt,
-			tag = name || include,
+			tag = (name || include)?.toLowerCase(),
 			{index} = mt,
 			l = accum.length;
 		text += wikitext.slice(lastIndex, index);
@@ -149,7 +149,7 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 				attr = wikitext.slice(lastIndex, i - 1);
 				lastIndex = i + 1;
 				re.lastIndex = lastIndex;
-			} else if (noMoreTags?.has(tag.toLowerCase())) {
+			} else if (noMoreTags?.has(tag)) {
 				matched = false;
 			} else {
 				attr = wikitext.slice(lastIndex, i);
@@ -168,7 +168,7 @@ export const parseCommentAndExt = (wikitext: string, config: Config, accum: Toke
 				} else {
 					matched = false;
 					noMoreTags ??= new Set();
-					noMoreTags.add(tag.toLowerCase());
+					noMoreTags.add(tag);
 				}
 			}
 			if (matched) {
