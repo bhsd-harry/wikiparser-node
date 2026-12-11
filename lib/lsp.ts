@@ -468,7 +468,8 @@ const colors = Object.keys(colorsNamed),
 	jsonSelector = jsonTags.map(s => `ext#${s}`).join(),
 	scores = new Map<string, LilyPondError[]>(),
 	dataDir = path.join('..', '..', 'data'),
-	extDir = path.join(dataDir, 'ext');
+	extDir = path.join(dataDir, 'ext'),
+	lilypondDir = path.join(__dirname, 'lilypond');
 const signatureData = require(path.join('..', '..', 'data', 'signatures.json')),
 	lilypondData = require(path.join(extDir, 'score.json')),
 	mathData = require(path.join(extDir, 'math.json'));
@@ -647,9 +648,10 @@ export class LanguageService implements LanguageServiceBase {
 
 		/* NOT FOR BROWSER ONLY */
 
-		const dir = path.join(__dirname, 'lilypond');
-		if (fs.existsSync(dir)) {
-			await Promise.allSettled(fs.readdirSync(dir).map(file => fs.promises.unlink(path.join(dir, file))));
+		if (fs.existsSync(lilypondDir)) {
+			await Promise.allSettled(
+				fs.readdirSync(lilypondDir).map(file => fs.promises.unlink(path.join(lilypondDir, file))),
+			);
 		}
 	}
 
@@ -1313,8 +1315,7 @@ export class LanguageService implements LanguageServiceBase {
 					&& !/[#$](?!@?\s*(?:'\s*)?(?:[#"]|-?\.?\d|[a-z_][-:\w]*(?![^)\]}\s])))/iu.test(innerText);
 			});
 			if (tokens.length > 0) {
-				const dir = path.join(__dirname, 'lilypond');
-				fs.mkdirSync(dir, {recursive: true});
+				fs.mkdirSync(lilypondDir, {recursive: true});
 				lilypondDiagnostics = await Promise.all(tokens.map(async (token): Promise<DiagnosticBase[]> => {
 					const {innerText, lastChild} = token,
 						score = `showLastLength = R1${
@@ -1326,11 +1327,14 @@ export class LanguageService implements LanguageServiceBase {
 					}
 					const hash = createHash('sha256');
 					hash.update(score);
-					const file = path.join(dir, `${hash.digest('hex')}.ly`);
+					const file = path.join(lilypondDir, `${hash.digest('hex')}.ly`);
 					fs.writeFileSync(file, score);
 					try {
 						// eslint-disable-next-line @typescript-eslint/strict-void-return
-						await util.promisify(execFile)(this.lilypond, ['-dno-print-pages', '-s', '-o', dir, file]);
+						await util.promisify(execFile)(
+							this.lilypond,
+							['-dno-print-pages', '-s', '-o', lilypondDir, file],
+						);
 						scores.set(score, []);
 					} catch (e) {
 						const {stderr} = e as ExecException;

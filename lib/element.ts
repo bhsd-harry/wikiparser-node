@@ -108,7 +108,6 @@ export abstract class AstElement extends AstNode {
 	 * @param i position of the text child node / 子节点位置
 	 */
 	setText(str: string, i = 0): string {
-		i += i < 0 ? this.length : 0;
 		const oldText = this.childNodes[i] as AstText;
 		const {data} = oldText;
 		oldText.replaceData(str);

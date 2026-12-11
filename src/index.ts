@@ -181,7 +181,7 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			const {length, active, scanned = 0} = this.#accum;
+			const {active, scanned = 0} = this.#accum;
 			if (active) {
 				for (const token of active) {
 					token.parseOnce(n, include, tidy);
@@ -189,13 +189,13 @@ export class Token extends AstElement {
 			} else {
 				this.#accum.active = [];
 			}
-			for (let i = scanned; i < length; i++) {
+			for (let i = scanned; i < this.#accum.length; i++) {
 				const token = this.#accum[i];
 				if (token?.parseOnce(n, include, tidy)) {
 					this.#accum.active!.push(token);
 				}
 			}
-			this.#accum.scanned = length;
+			this.#accum.scanned = this.#accum.length;
 		}
 		this.#stage++;
 		return true;
@@ -207,19 +207,22 @@ export class Token extends AstElement {
 	buildFromStr(str: string): AstNodes[];
 	/** @private */
 	buildFromStr(str: string, type?: BuildMethod): string | readonly AstNodes[] {
-		const nodes = str.split(/[\0\x7F]/u).map((s, i) => {
-			if (i % 2 === 0) {
-				return s && new AstText(s);
-			}
-			const n = Number(s.slice(0, -1));
-			return this.#accum[n]!;
-		}).filter(node => node !== '');
-		if (type === BuildMethod.String) {
+		const isString = type === BuildMethod.String,
+			isText = type === BuildMethod.Text,
+			isNode = !isString && !isText,
+			nodes = str.split(/[\0\x7F]/u).map((s, i) => {
+				if (i % 2 === 0) {
+					return s && (isNode ? new AstText(s) : s);
+				}
+				const n = Number(s.slice(0, -1));
+				return this.#accum[n]!;
+			}).filter(node => node !== '');
+		if (isString) {
 			return nodes.map(String).join('');
-		} else if (type === BuildMethod.Text) {
+		} else if (isText) {
 			return text(nodes);
 		}
-		return nodes;
+		return nodes as AstNodes[];
 	}
 
 	/** @private */
@@ -438,9 +441,7 @@ export class Token extends AstElement {
 	override insertAt(child: string, i?: number): AstText;
 	override insertAt<T extends AstNodes>(child: T, i?: number): T;
 	override insertAt<T extends AstNodes>(child: T | string, i = this.length): T | AstText {
-		const token = typeof child === 'string' ? new AstText(child) : child,
-			{length} = this;
-		i += i < 0 ? length : 0;
+		const token = typeof child === 'string' ? new AstText(child) : child;
 		super.insertAt(token, i);
 		const {
 			type,
