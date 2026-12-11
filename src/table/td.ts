@@ -395,8 +395,10 @@ export abstract class TdToken extends TableBaseToken {
 			if (
 				!str.includes('\n')
 				|| Shadow.run(() => {
-					const token = new Token(str, this.getAttribute('config'))
-						.parseOnce(0, this.getAttribute('include')).parseOnce().parseOnce();
+					const token = new Token(str, this.getAttribute('config'));
+					token.parseOnce(0, this.getAttribute('include'));
+					token.parseOnce();
+					token.parseOnce();
 					return !token.firstChild!.toString().includes('\n');
 				}, Parser)
 			) {
