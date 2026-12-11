@@ -77,6 +77,7 @@ export abstract class NestedToken extends Token {
 					break;
 				}
 				const [substr, name] = mt,
+					lcName = name!.toLowerCase(),
 					{index} = mt;
 				text += wikitext.slice(lastIndex, index);
 				({lastIndex} = regex);
@@ -88,10 +89,10 @@ export abstract class NestedToken extends Token {
 					attr = wikitext.slice(lastIndex, i - 1);
 					lastIndex = i + 1;
 					regex.lastIndex = lastIndex;
-				} else if (noMoreTags?.has(name!.toLowerCase())) {
+				} else if (noMoreTags?.has(lcName)) {
 					matched = false;
 				} else {
-					const re = getCloseExtRegex(name!);
+					const re = getCloseExtRegex(lcName);
 					re.lastIndex = i + 1;
 					const m = re.exec(wikitext);
 					if (m) {
@@ -102,7 +103,7 @@ export abstract class NestedToken extends Token {
 					} else {
 						matched = false;
 						noMoreTags ??= new Set();
-						noMoreTags.add(name!.toLowerCase());
+						noMoreTags.add(lcName);
 					}
 				}
 				if (matched) {

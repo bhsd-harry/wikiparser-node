@@ -7,6 +7,8 @@ import {ExtToken} from '../tagPair/ext.js';
 import type {Config, LintError} from '../../base.js';
 import type {Token, CharinsertToken, AstText} from '../../internal.js';
 
+const reLint = /(?:^|\s)\S+/gu;
+
 /**
  * lines in `<charinsert>`
  *
@@ -66,10 +68,10 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 						? child.data
 						: `<nowiki>${child.innerText!.replace(/[^+]/gu, '_')}</nowiki>`,
 				).join(''),
-				re = /(?:^|\s)\S+/gu,
 				rect = new BoundingRect(this, start),
 				msg = Parser.msg('invalid-content', 'charinsert');
-			for (let mt = re.exec(str); mt; mt = re.exec(str)) {
+			reLint.lastIndex = 0;
+			for (let mt = reLint.exec(str); mt; mt = reLint.exec(str)) {
 				const [item] = mt;
 				let i = item.indexOf('+');
 				if (i !== -1 && item.slice(0, i).trim()) {
