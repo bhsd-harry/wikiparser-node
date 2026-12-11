@@ -42,7 +42,6 @@
 		"lint:css": "stylelint --cache css/*.css extensions/*.css",
 		"lint:bundle": "eslint --no-config-lookup --no-inline-config --parser=@typescript-eslint/parser --rule 'no-unused-vars: [2, {args: none}]' build/*.js",
 		"lint": "npm run lint:redos && npm run lint:css",
-		"prof": "node dist/test/prof.js",
 		"checkout": "git checkout html bundle/bundle-html.min.js",
 		"server": "npm run test:end; http-server .. -c-1 --cors -s &",
 		"coverage:test": "npm run test:unit && npm run test:parser",
