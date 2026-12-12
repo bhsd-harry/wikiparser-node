@@ -8,4 +8,3 @@ export const enum BuildMethod {
 	Text,
 }
 export const minConfig: ConfigData = require('../config/minimum');
-

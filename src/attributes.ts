@@ -2,7 +2,9 @@ import {
 	removeComment,
 } from '../util/string.js';
 import {Token} from './index.js';
-import {AttributeToken} from './attribute.js';
+import {
+	AttributeToken,
+} from './attribute.js';
 import type {
 	Config,
 } from '../base.js';
@@ -51,8 +53,11 @@ export abstract class AttributesToken extends Token {
 	 * @param name 标签名
 	 */
 	constructor(attr: string | undefined, type: AttributesTypes, name: string, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		this.#type = type;
 		if (attr) {
 			let out = '';

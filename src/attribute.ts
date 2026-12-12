@@ -67,8 +67,11 @@ export abstract class AttributeToken extends Token {
 				...config,
 				excludes: [...config.excludes, 'heading', 'html', 'table', 'hr', 'list'],
 			};
-			valueToken = new Token(value, newConfig, accum, {
-			});
+			valueToken = new Token(
+				value,
+				newConfig,
+				accum,
+			);
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', 1);
 		} else {

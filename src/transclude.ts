@@ -72,8 +72,11 @@ export abstract class TranscludeToken extends Token {
 				() => accum[heading!]!.toString().replace(/^\n/u, ''),
 			);
 		}
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		const {parserFunction, variable, functionHook} = config,
 			argSubst = title.includes('s\x7F') && /^(?:\s|\0\d+[cn]\x7F)*\0\d+s\x7F/u.exec(title)?.[0];
 		if (argSubst) {
@@ -129,8 +132,12 @@ export abstract class TranscludeToken extends Token {
 				accum.pop();
 				throw invalidTemplateMsg; // eslint-disable-line @typescript-eslint/only-throw-error
 			}
-			const token = new AtomToken(title, 'template-name', config, accum, {
-			});
+			const token = new AtomToken(
+				title,
+				'template-name',
+				config,
+				accum,
+			);
 			super.insertAt(token);
 		}
 		if (typeof heading === 'number') {

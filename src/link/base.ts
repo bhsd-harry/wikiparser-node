@@ -25,8 +25,11 @@ export abstract class LinkBaseToken extends Token {
 	 * @param delimiter `|`
 	 */
 	constructor(link: string, linkText?: string, config = Parser.getConfig(), accum: Token[] = [], delimiter = '|') {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		this.insertAt(
 			link,
 		);

@@ -1,11 +1,5 @@
 declare global {
-	type WikiParserAcceptable =
-		Record<
-			string,
-			number
-			| string
-			| (number | string)[]
-		>;
+	type WikiParserAcceptable = Record<string, Ranges>;
 
 	type AstConstructor = abstract new (...args: any[]) => {
 		text(separator?: string): string;
