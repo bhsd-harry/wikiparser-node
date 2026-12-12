@@ -141,6 +141,10 @@ declare interface FixAllData {
 
 export const tasks = new WeakMap<object, LanguageService>();
 
+const descriptorMap: PropertyDescriptorMap = {
+	config: {enumerable: false},
+};
+
 const refTags = new Set(['ref']),
 	referencesTags = new Set(['ref', 'references']),
 	nameAttrs = new Set(['name', 'follow']),
@@ -645,9 +649,7 @@ export class LanguageService implements LanguageServiceBase {
 	/** @param uri 任务标识 */
 	constructor(uri: object) {
 		tasks.set(uri, this);
-		Object.defineProperties(this, {
-			config: {enumerable: false},
-		});
+		Object.defineProperties(this, descriptorMap);
 
 		/* NOT FOR BROWSER ONLY */
 

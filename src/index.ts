@@ -357,6 +357,9 @@ export class Token extends AstElement {
 			Parser.viewOnly = viewOnly;
 		}
 		this.#built = true;
+
+		/* NOT FOR BROWSER */
+
 		this.seal('name');
 	}
 

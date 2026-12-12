@@ -45,6 +45,12 @@ export interface Font {
 
 export interface AstNode extends NodeLike {}
 
+/* NOT FOR BROWSER */
+
+const descriptor: PropertyDescriptor = {writable: false};
+
+/* NOT FOR BROWSER END */
+
 /**
  * Node-like
  *
@@ -204,7 +210,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	constructor() {
 		if (!Parser.viewOnly && !Parser.internal) {
-			Object.defineProperty(this, 'childNodes', {writable: false});
+			Object.defineProperty(this, 'childNodes', descriptor);
 			Object.freeze(this.childNodes);
 		}
 	}

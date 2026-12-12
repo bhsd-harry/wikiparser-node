@@ -41,6 +41,16 @@ const resolve = (title: string): [number, string] => {
 
 const capitalLinkNs = new Set([-1, 2, 3, 8, 9]);
 
+const descriptorMap: PropertyDescriptorMap = {
+	encoded: {enumerable: false, writable: false},
+
+	/* NOT FOR BROWSER */
+
+	valid: {writable: false},
+	conversionTable: {enumerable: false},
+	redirects: {enumerable: false},
+};
+
 /* NOT FOR BROWSER */
 
 let expandMagicWord: typeof MagicWords.expandMagicWord | undefined;
@@ -267,15 +277,7 @@ export class Title {
 		/* PRINT ONLY */
 
 		LSP: if (!temporary) {
-			Object.defineProperties(this, {
-				encoded: {enumerable: false, writable: false},
-
-				/* NOT FOR BROWSER */
-
-				valid: {writable: false},
-				conversionTable: {enumerable: false},
-				redirects: {enumerable: false},
-			});
+			Object.defineProperties(this, descriptorMap);
 		}
 	}
 

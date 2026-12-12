@@ -24,6 +24,8 @@ import {classes} from '../util/constants.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
+const descriptor: PropertyDescriptor = {enumerable: false, configurable: false};
+
 /* NOT FOR BROWSER END */
 
 const sp = /* #__PURE__ */ (() => String.raw`[${zs}\t]*`)(),
@@ -142,7 +144,7 @@ export class AstText extends AstNode {
 		} else {
 			Object.defineProperties(this, {
 				data: {value: text, writable: false},
-				childNodes: {enumerable: false, configurable: false},
+				childNodes: descriptor,
 			});
 		}
 	}
