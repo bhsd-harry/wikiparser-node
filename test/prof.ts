@@ -13,6 +13,15 @@ registerHooks({resolve});
 
 /* NOT FOR BROWSER ONLY END */
 
+/* NOT FOR BROWSER */
+
+import Parser from '../index';
+
+Parser.viewOnly = false;
+Parser.internal = false;
+
+/* NOT FOR BROWSER END */
+
 const content = readFileSync('test/page.wiki', 'utf8'),
 	[,, count, method = ''] = process.argv;
 let i = 0;
