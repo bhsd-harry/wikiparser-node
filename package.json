@@ -49,10 +49,10 @@
 		"@bhsd/code-standard": "^5.3.0",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.4.1",
-		"@bhsd/test-util": "^3.4.0",
+		"@bhsd/test-util": "^3.4.1",
 		"diff2html-cli": "^5.2.15",
 		"esbuild": "^0.28.2",
-		"eslint": "^10.16.0",
+		"eslint": "^10.17.0",
 		"typescript": "^6.0.3"
 	}
 }
