@@ -28,8 +28,11 @@ export abstract class FuncTagToken extends Token {
 
 	/** @class */
 	constructor(wikitext: string | undefined, config: Config, accum: Token[]) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		if (wikitext) {
 			for (const parameter of wikitext.split('|')) {
 				// @ts-expect-error abstract class

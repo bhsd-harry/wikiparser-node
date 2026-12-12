@@ -58,8 +58,11 @@ export abstract class ConverterRuleToken extends Token {
 	 * @param hasColon 是否带有":"
 	 */
 	constructor(rule: string, hasColon = true, config = Parser.getConfig(), accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		const i = rule.indexOf(':'),
 			j = rule.slice(0, i).indexOf('=>'),
 			v = rule.slice(j === -1 ? 0 : j + 2, i);
