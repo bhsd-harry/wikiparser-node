@@ -126,8 +126,10 @@ export abstract class AstNode implements AstNodeBase {
 
 				/* PRINT ONLY END */
 
-			default:
+			// eslint-disable-next-line unicorn/switch-case-braces
+			default: {
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+			}
 		}
 	}
 
@@ -308,9 +310,11 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @private */
 	updatePrev(prev: AstNodes | undefined): void {
-		this.#previousSibling = prev;
-		if (prev) {
-			prev.#nextSibling = this as AstNode as AstNodes;
+		LSP: {
+			this.#previousSibling = prev;
+			if (prev) {
+				prev.#nextSibling = this as AstNode as AstNodes;
+			}
 		}
 	}
 

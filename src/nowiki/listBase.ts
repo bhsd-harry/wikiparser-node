@@ -47,7 +47,10 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	 * 获取列表行的范围
 	 * @throws `Error` if the token has no parent node
 	 */
-	getRange(): ListRangeToken {
+	getRange(): ListRangeToken;
+	/** @private */
+	getRange(start: number): ListRangeToken; // eslint-disable-line @typescript-eslint/unified-signatures
+	getRange(start?: number): ListRangeToken {
 		LSP: {
 			const {parentNode} = this;
 			if (!parentNode) {
@@ -58,7 +61,10 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				return nextSibling;
 			}
 			const {dt, type} = this;
-			let nDt = 0;
+			let {childNodes} = parentNode,
+				nDt = 0;
+			start ??= childNodes.indexOf(this) + 1;
+			let end = start;
 			while (nextSibling && (nextSibling.type !== 'text' || !nextSibling.data.includes('\n'))) {
 				if (type === 'list') {
 					if (nextSibling.is('dd')) {
@@ -72,26 +78,25 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				} else if (nextSibling.is('dd')) {
 					break;
 				}
+				end++;
 				({nextSibling} = nextSibling);
 			}
-			let start: number,
-				end: number,
-				contents: AstNodes[];
+			let contents: AstNodes[];
 			if (nextSibling && nextSibling.type !== 'text') {
-				const {childNodes} = parentNode;
-				start = childNodes.indexOf(this) + 1;
-				end = childNodes.indexOf(nextSibling);
 				contents = childNodes.slice(start, end);
 			} else {
 				if (type === 'list') {
 					while (this.previousSibling?.is('list')) {
 						this.setText(this.previousSibling.innerText + this.innerText);
 						this.previousSibling.removeInternal();
+						start--;
+						end--;
 					}
 					for (let i = 0; i < nDt; i++) {
 						const token = this.nextSibling as ListToken;
 						this.setText(this.innerText + token.innerText);
 						token.removeInternal();
+						end--;
 					}
 					if (parentNode.is('list-range')) {
 						parentNode.previousSibling.setText(parentNode.previousSibling.innerText + this.innerText);
@@ -99,22 +104,18 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 						return parentNode;
 					}
 				}
-				const {childNodes} = parentNode;
-				start = childNodes.indexOf(this) + 1;
+				({childNodes} = parentNode);
 				if (nextSibling) {
-					const {data} = nextSibling,
+					const {data, previousSibling} = nextSibling,
 						offset = data.indexOf('\n'),
 						text = new AstText(data.slice(0, offset));
-					end = childNodes.indexOf(nextSibling);
 					contents = childNodes.slice(start, end);
-					const last = contents.at(-1);
-					if (last) {
-						text.updatePrev(last);
+					if (end !== start) {
+						text.updatePrev(previousSibling);
 					}
 					contents.push(text);
 					nextSibling.setAttribute('data', data.slice(offset));
 				} else {
-					end = childNodes.length;
 					contents = childNodes.slice(start);
 				}
 			}
