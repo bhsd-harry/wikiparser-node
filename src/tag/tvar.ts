@@ -9,6 +9,7 @@ import type {Token} from '../../internal.js';
 
 import {classes} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
+import {textOnlyAccepted} from '../../lib/ranges.js';
 
 const legacyPattern = /^\|([^>]+)$/u,
 	newPattern = /^\s+name\s*=(?:\s*(?:(["'])(.*?)\1|([^"'\s>]+)))?\s*$/isu,
@@ -77,7 +78,7 @@ export abstract class TvarToken extends TagToken {
 			'tvar-name',
 			config,
 			accum,
-			{AstText: ':'},
+			textOnlyAccepted,
 		);
 		super(tag, attrToken, closing, config, accum);
 

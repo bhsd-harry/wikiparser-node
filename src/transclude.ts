@@ -38,6 +38,7 @@ import type {AstText, AstNodes} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
+import {Ranges, stage1Accepted, stage2Accepted, getAcceptable} from '../lib/ranges.js';
 import {cached} from '../mixin/cached.js';
 
 declare interface Frame {
@@ -45,6 +46,11 @@ declare interface Frame {
 	parent?: this | undefined;
 	title: string;
 }
+
+const accepted = getAcceptable({AtomToken: 0, SyntaxToken: 0, ParameterToken: '1:'}),
+	invokeAccepted = getAcceptable({SyntaxToken: 0, AtomToken: '1:3', ParameterToken: '3:'}),
+	ranges = new Ranges(0),
+	invokeRanges = new Ranges(':3');
 
 /* NOT FOR BROWSER END */
 
@@ -166,11 +172,19 @@ export abstract class TranscludeToken extends Token {
 				() => accum[heading!]!.toString().replace(/^\n/u, ''),
 			);
 		}
-		super(undefined, config, accum, {
-			AtomToken: 0,
-			SyntaxToken: 0,
-			ParameterToken: '1:',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
+
+		/* NOT FOR BROWSER */
+
+		this.protectChildren(ranges);
+
+		/* NOT FOR BROWSER END */
+
 		const {parserFunction, variable, functionHook} = config,
 			argSubst = title.includes('s\x7F') && /^(?:\s|\0\d+[cn]\x7F)*\0\d+s\x7F/u.exec(title)?.[0];
 		if (argSubst) {
@@ -215,7 +229,7 @@ export abstract class TranscludeToken extends Token {
 					'magic-word-name',
 					config,
 					accum,
-					{'Stage-1': ':', '!ExtToken': ''},
+					stage1Accepted,
 				);
 				super.insertAt(token);
 				if (arg !== false) {
@@ -224,8 +238,8 @@ export abstract class TranscludeToken extends Token {
 				if (this.name === 'invoke') {
 					/* NOT FOR BROWSER */
 
-					this.setAttribute('acceptable', {SyntaxToken: 0, AtomToken: '1:3', ParameterToken: '3:'});
-					this.protectChildren('1:3');
+					this.setAttribute('acceptable', invokeAccepted);
+					this.protectChildren(invokeRanges);
 
 					/* NOT FOR BROWSER END */
 
@@ -239,7 +253,7 @@ export abstract class TranscludeToken extends Token {
 							`invoke-${i ? 'function' : 'module'}`,
 							config,
 							accum,
-							{'Stage-2': ':', '!ExtToken': '', '!HeadingToken': ''},
+							stage2Accepted,
 						);
 						super.insertAt(invoke);
 					}
@@ -259,11 +273,13 @@ export abstract class TranscludeToken extends Token {
 
 				throw invalidTemplateMsg; // eslint-disable-line @typescript-eslint/only-throw-error
 			}
-			const token = new AtomToken(title, 'template-name', config, accum, {
-				'Stage-2': ':',
-				'!ExtToken': '',
-				'!HeadingToken': '',
-			});
+			const token = new AtomToken(
+				title,
+				'template-name',
+				config,
+				accum,
+				stage2Accepted,
+			);
 			super.insertAt(token);
 		}
 		if (typeof heading === 'number') {
@@ -295,12 +311,6 @@ export abstract class TranscludeToken extends Token {
 		/* PRINT ONLY */
 
 		this.seal('modifier');
-
-		/* PRINT ONLY END */
-
-		/* NOT FOR BROWSER */
-
-		this.protectChildren(0);
 	}
 
 	/**

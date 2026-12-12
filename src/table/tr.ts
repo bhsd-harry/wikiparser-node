@@ -5,6 +5,9 @@ import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
+
+const accepted = getAcceptable({Token: 2, SyntaxToken: 0, AttributesToken: 1, TdToken: '2:'});
 
 /* NOT FOR BROWSER END */
 
@@ -47,7 +50,7 @@ export abstract class TrToken extends TrBaseToken {
 			attr,
 			config,
 			accum,
-			{Token: 2, SyntaxToken: 0, AttributesToken: 1, TdToken: '2:'},
+			accepted,
 		);
 	}
 

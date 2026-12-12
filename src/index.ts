@@ -12,7 +12,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	aliases,
 	classes,
 } from '../util/constants.js';
 import {
@@ -75,10 +74,9 @@ import {
 	html,
 	plainText,
 } from '../util/html.js';
-import {Ranges} from '../lib/ranges.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
-import type {Range} from '../lib/ranges.js';
+import type {Ranges} from '../lib/ranges.js';
 import type * as LibRange from '../lib/range.js';
 import type * as Expand from '../render/expand.js';
 import type * as RenderHtml from '../render/html.js';
@@ -111,28 +109,6 @@ let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
 
 /* NOT FOR BROWSER */
 
-/**
- * 可接受的Token类型
- * @param value 可接受的Token类型
- */
-const getAcceptable = (value: WikiParserAcceptable): Record<string, Ranges> => {
-	const acceptable: Record<string, Ranges> = {};
-	for (const k in value) {
-		if (k.startsWith('Stage-')) {
-			for (let i = 0; i <= Number(k.slice(6)); i++) {
-				for (const type of aliases[i]!) {
-					acceptable[type] = new Ranges(value[k] as string | number);
-				}
-			}
-		} else if (k.startsWith('!')) { // `!`项必须放在最后
-			delete acceptable[k.slice(1)];
-		} else {
-			acceptable[k] = new Ranges(value[k] as string | number);
-		}
-	}
-	return acceptable;
-};
-
 let AstRange: typeof LibRange.AstRange | undefined,
 	expandToken: typeof Expand.expandToken | undefined,
 	toHtml: typeof RenderHtml.toHtml | undefined;
@@ -161,7 +137,7 @@ export class Token extends AstElement {
 
 	/* NOT FOR BROWSER */
 
-	#acceptable?: Record<string, Ranges> | (() => Record<string, Ranges>) | undefined;
+	#acceptable: WikiParserAcceptable | undefined;
 	#protectedChildren: Ranges | undefined;
 
 	/* NOT FOR BROWSER END */
@@ -328,26 +304,29 @@ export class Token extends AstElement {
 	buildFromStr(str: string): AstNodes[];
 	/** @private */
 	buildFromStr(str: string, type?: BuildMethod): string | readonly AstNodes[] {
-		const nodes = str.split(/[\0\x7F]/u).map((s, i) => {
-			if (i % 2 === 0) {
-				return s && new AstText(s);
-			}
-			const n = Number(s.slice(0, -1));
-			if (
-				isNaN(s.slice(-1) as unknown as number)
-				&& Number.isSafeInteger(n) && n >= 0 && n < this.#accum.length
-			) {
-				return this.#accum[n]!;
-			}
-			/* c8 ignore next */
-			throw new Error(`Failed to build! Unrecognized token: ${s}`);
-		}).filter(node => node !== '');
-		if (type === BuildMethod.String) {
+		const isString = type === BuildMethod.String,
+			isText = type === BuildMethod.Text,
+			isNode = !isString && !isText,
+			nodes = str.split(/[\0\x7F]/u).map((s, i) => {
+				if (i % 2 === 0) {
+					return s && (isNode ? new AstText(s) : s);
+				}
+				const n = Number(s.slice(0, -1));
+				if (
+					isNaN(s.slice(-1) as unknown as number)
+					&& Number.isSafeInteger(n) && n >= 0 && n < this.#accum.length
+				) {
+					return this.#accum[n]!;
+				}
+				/* c8 ignore next */
+				throw new Error(`Failed to build! Unrecognized token: ${s}`);
+			}).filter(node => node !== '');
+		if (isString) {
 			return nodes.map(String).join('');
-		} else if (type === BuildMethod.Text) {
+		} else if (isText) {
 			return text(nodes);
 		}
-		return nodes;
+		return nodes as AstNodes[];
 	}
 
 	/** @private */
@@ -573,8 +552,7 @@ export class Token extends AstElement {
 				/* NOT FOR BROWSER */
 
 			case 'acceptable':
-				this.#acceptable = value
-					&& ((): Record<string, Ranges> => getAcceptable(value as WikiParserAcceptable));
+				this.#acceptable = value as WikiParserAcceptable;
 				break;
 			case 'include':
 				this.#include = value as TokenAttribute<'include'>;
@@ -596,11 +574,11 @@ export class Token extends AstElement {
 	override insertAt<T extends AstNodes>(child: T, i?: number): T;
 	override insertAt<T extends AstNodes>(child: T | string, i = this.length): T | AstText {
 		const token = typeof child === 'string' ? new AstText(child) : child;
-		i += i < 0 ? this.length : 0;
 
 		/* NOT FOR BROWSER */
 
-		const acceptable = this.getAcceptable();
+		i += i < 0 ? this.length : 0;
+		const acceptable = this.#acceptable;
 		if (acceptable && !Shadow.running) {
 			const nodesAfter = this.childNodes.slice(i),
 				{length} = this,
@@ -867,10 +845,7 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	getAcceptable(): Record<string, Ranges> | undefined {
-		if (typeof this.#acceptable === 'function') {
-			this.#acceptable = this.#acceptable();
-		}
+	getAcceptable(): WikiParserAcceptable | undefined {
 		return this.#acceptable;
 	}
 
@@ -882,11 +857,8 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	protectChildren(args?: string | number | Range | (string | number | Range)[]): void {
-		if (args !== undefined) {
-			this.#protectedChildren ??= new Ranges();
-			this.#protectedChildren.push(...new Ranges(args));
-		}
+	protectChildren(args?: Ranges): void {
+		this.#protectedChildren = args;
 	}
 
 	/** @private */
@@ -897,7 +869,7 @@ export class Token extends AstElement {
 			if (this.#protectedChildren?.has(i, this.length)) {
 				this.constructorError(`cannot remove the child node at position ${i}`);
 			}
-			const acceptable = this.getAcceptable();
+			const acceptable = this.#acceptable;
 			if (acceptable) {
 				const nodesAfter = childNodes.slice(i + 1);
 				if (nodesAfter.some(({constructor: {name}}, j) => !acceptable[name]?.has(i + j, this.length - 1))) {
@@ -930,7 +902,7 @@ export class Token extends AstElement {
 			this.typeError('safeReplaceWith', this.constructor.name);
 		}
 		try {
-			assert.deepEqual(token.getAcceptable(), this.getAcceptable());
+			assert.deepEqual(token.#acceptable, this.#acceptable);
 		} catch (e) {
 			if (e instanceof assert.AssertionError) {
 				this.constructorError('has a different #acceptable property');
@@ -1034,7 +1006,7 @@ export class Token extends AstElement {
 				undefined,
 				this.#config,
 				[],
-				this.getAcceptable(),
+				this.#acceptable,
 			) as this;
 			token.type = this.type;
 			token.pageName = this.pageName;

@@ -3,6 +3,7 @@
 import {classes} from '../util/constants';
 import {Shadow} from '../util/debug';
 import {escapeRegExp} from '../util/string';
+import {stage2Accepted} from '../lib/ranges';
 import Parser from '../index';
 import {Token} from '../src/index';
 import {TranscludeToken} from '../src/transclude';
@@ -99,7 +100,7 @@ TranscludeToken.prototype.replaceFunction =
 					'invoke-function',
 					this.getAttribute('config'),
 					[],
-					{'Stage-2': ':', '!ExtToken': '', '!HeadingToken': ''},
+					stage2Accepted,
 				)),
 			);
 		}

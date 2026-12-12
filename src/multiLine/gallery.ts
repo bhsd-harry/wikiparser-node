@@ -27,11 +27,18 @@ import {
 	Shadow,
 } from '../../util/debug.js';
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
 
 declare type Child = GalleryImageToken
 	| CommentLineToken;
+
+/* NOT FOR BROWSER */
+
+const accepted = getAcceptable({AstText: ':', GalleryImageToken: ':', CommentLineToken: ':'});
+
+/* NOT FOR BROWSER END */
 
 /**
  * `<gallery>`
@@ -83,11 +90,12 @@ export abstract class GalleryToken extends MultiLineToken {
 
 	/** @param inner 标签内部wikitext */
 	constructor(inner?: string, config?: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			AstText: ':',
-			GalleryImageToken: ':',
-			CommentLineToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		if (inner) {
 			for (let line of inner.split('\n')) {
 				line = safeStringReplace(line, '<!--', '-->', false, p => {

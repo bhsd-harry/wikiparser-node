@@ -1,4 +1,4 @@
-import {classes} from '../util/constants.js';
+import {aliases, classes} from '../util/constants.js';
 import {error} from '../util/diff.js';
 
 /** 模拟Python的Range对象。除`step`至少为`1`外，允许负数、小数或`end < start`的情形。 */
@@ -117,5 +117,37 @@ export class Ranges extends Array<number | Range> {
 			&& this.some(ele => typeof ele === 'number' ? ele === i || ele + length === i : ele.has(i, length));
 	}
 }
+
+/**
+ * 可接受的Token类型
+ * @param value 可接受的Token类型
+ */
+export const getAcceptable = (
+	value: Record<string, number | string | (number | string)[]>,
+): WikiParserAcceptable => {
+	const acceptable: WikiParserAcceptable = {};
+	for (const k in value) {
+		if (k.startsWith('Stage-')) {
+			for (let i = 0; i <= Number(k.slice(6)); i++) {
+				for (const type of aliases[i]!) {
+					acceptable[type] = new Ranges(value[k]);
+				}
+			}
+		} else if (k.startsWith('!')) { // `!`项必须放在最后
+			delete acceptable[k.slice(1)];
+		} else {
+			acceptable[k] = new Ranges(value[k]);
+		}
+	}
+	return acceptable;
+};
+
+const stage1Obj = {'Stage-1': ':', '!ExtToken': ''},
+	noHeadingObj = {'Stage-2': ':', '!HeadingToken': ''};
+export const textOnlyAccepted = getAcceptable({AstText: ''}),
+	stage1Accepted = getAcceptable(stage1Obj),
+	transcludeAccepted = getAcceptable({...stage1Obj, TranscludeToken: ''}),
+	noHeadingAccepted = getAcceptable(noHeadingObj),
+	stage2Accepted = getAcceptable({...noHeadingObj, '!ExtToken': ''});
 
 classes['Ranges'] = __filename;

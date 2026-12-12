@@ -18,7 +18,10 @@ import type {
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
+
+const accepted = getAcceptable({AstText: 0});
 
 /* NOT FOR BROWSER END */
 
@@ -61,7 +64,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		/* NOT FOR BROWSER */
 
 		// @ts-expect-error abstract getter override
-		this.firstChild.setAttribute('acceptable', {AstText: 0});
+		this.firstChild.setAttribute('acceptable', accepted);
 	}
 
 	/** @private */

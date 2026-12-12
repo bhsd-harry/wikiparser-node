@@ -7,7 +7,10 @@ import type {AstText, AttributesToken, ExtToken} from '../internal.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants.js';
+import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
+
+const accepted = getAcceptable({AstText: ':', CommentToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -42,10 +45,12 @@ export abstract class CommentedToken extends Token {
 
 	/** @class */
 	constructor(wikitext?: string, config?: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			AstText: ':',
-			CommentToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		if (wikitext) {
 			safeStringReplace(
 				wikitext,

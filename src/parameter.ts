@@ -21,7 +21,10 @@ import type {
 
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
+
+const accepted = getAcceptable({'Stage-11': ':', '!HeadingToken': ''});
 
 /* NOT FOR BROWSER END */
 
@@ -117,10 +120,12 @@ export abstract class ParameterToken extends Token {
 	 */
 	constructor(key?: string | number, value?: string, config?: Config, accum: Token[] = []) {
 		super(undefined, config, accum);
-		const keyToken = new Token(typeof key === 'number' ? undefined : key, config, accum, {
-				'Stage-11': ':',
-				'!HeadingToken': '',
-			}),
+		const keyToken = new Token(
+				typeof key === 'number' ? undefined : key,
+				config,
+				accum,
+				accepted,
+			),
 			token = new Token(value, config, accum);
 		keyToken.type = 'parameter-key';
 		keyToken.setAttribute('stage', 2);

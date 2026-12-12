@@ -9,6 +9,7 @@ import type {ParamLineParentBase} from '../mixin/paramLineParent.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants.js';
+import {textOnlyAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
@@ -46,9 +47,12 @@ export abstract class FuncTagToken extends Token {
 
 	/** @class */
 	constructor(wikitext: string | undefined, config: Config, accum: Token[]) {
-		super(undefined, config, accum, {
-			AstText: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			textOnlyAccepted,
+		);
 		if (wikitext) {
 			for (const parameter of wikitext.split('|')) {
 				// @ts-expect-error abstract class

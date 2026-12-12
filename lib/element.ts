@@ -212,10 +212,9 @@ export abstract class AstElement extends AstNode {
 	 * @throws `RangeError` if the child node does not exist or is not a text node
 	 */
 	setText(str: string, i = 0): string {
-		i += i < 0 ? this.length : 0;
-
 		/* NOT FOR BROWSER */
 
+		i += i < 0 ? this.length : 0;
 		this.verifyChild(i);
 
 		/* NOT FOR BROWSER END */

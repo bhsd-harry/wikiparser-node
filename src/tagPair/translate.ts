@@ -9,6 +9,7 @@ import type {Config} from '../../base.js';
 import {Shadow} from '../../util/debug.js';
 import {classes} from '../../util/constants.js';
 import {trimLc} from '../../util/string.js';
+import {textOnlyAccepted} from '../../lib/ranges.js';
 import type {AttributesParentBase} from '../../mixin/attributesParent.js';
 
 /* NOT FOR BROWSER END */
@@ -59,7 +60,7 @@ export abstract class TranslateToken extends TagPairToken implements Omit<
 			'translate-attr',
 			config,
 			accum,
-			{AstText: ':'},
+			textOnlyAccepted,
 		);
 		if (inner?.includes('</')) {
 			let i = inner.indexOf('<tvar|');

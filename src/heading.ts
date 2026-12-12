@@ -30,6 +30,7 @@ import {
 } from '../util/constants.js';
 import {sanitizeId} from '../util/string.js';
 import {getId, getTocData} from '../util/html.js';
+import {stage1Accepted} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 import {sol} from '../mixin/sol.js';
 import {cached} from '../mixin/cached.js';
@@ -119,7 +120,7 @@ export abstract class HeadingToken extends Token {
 			'heading-trail',
 			config,
 			accum,
-			{'Stage-1': ':', '!ExtToken': ''},
+			stage1Accepted,
 		);
 		this.append(token, trail);
 	}

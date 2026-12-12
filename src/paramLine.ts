@@ -11,7 +11,10 @@ import type {ParamTagToken, FuncTagToken} from '../internal.js';
 
 import {classes} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {getAcceptable, textOnlyAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
+
+const accepted = getAcceptable({AtomToken: '0:2'});
 
 /* NOT FOR BROWSER END */
 
@@ -86,22 +89,40 @@ export abstract class ParamLineToken extends Token {
 		wikitext: string,
 		config: Config,
 		accum: Token[],
-		// eslint-disable-next-line unicorn/no-object-as-default-parameter
-		acceptable: WikiParserAcceptable = {
-			AstText: ':',
-		},
+		acceptable: WikiParserAcceptable = textOnlyAccepted,
 	) {
-		super(undefined, config, accum, {
-			AtomToken: '0:2',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		this.setAttribute('name', name);
 		const equal = wikitext.indexOf('=');
 		if (equal === -1) {
-			this.insertAt(new AtomToken(wikitext, 'param-line-key', config, accum, acceptable));
+			this.insertAt(new AtomToken(
+				wikitext,
+				'param-line-key',
+				config,
+				accum,
+				acceptable,
+			));
 		} else {
 			this.append(
-				new AtomToken(wikitext.slice(0, equal), 'param-line-key', config, accum, acceptable),
-				new AtomToken(wikitext.slice(equal + 1), 'param-line-value', config, accum, acceptable),
+				new AtomToken(
+					wikitext.slice(0, equal),
+					'param-line-key',
+					config,
+					accum,
+					acceptable,
+				),
+				new AtomToken(
+					wikitext.slice(equal + 1),
+					'param-line-value',
+					config,
+					accum,
+					acceptable,
+				),
 			);
 		}
 	}

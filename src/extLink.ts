@@ -19,7 +19,12 @@ import type {
 
 import {normalizeSpace} from '../util/string.js';
 import {Shadow} from '../util/debug.js';
+import {Ranges, getAcceptable} from '../lib/ranges.js';
 import {cached} from '../mixin/cached.js';
+
+const accepted = getAcceptable({MagicLinkToken: 0, Token: 1}),
+	stage7Accepted = getAcceptable({'Stage-7': ':', ConverterToken: ':'}),
+	ranges = new Ranges(0);
 
 /* NOT FOR BROWSER END */
 
@@ -90,10 +95,12 @@ export abstract class ExtLinkToken extends Token {
 	 * @param text 链接文字
 	 */
 	constructor(url?: string, space = '', text = '', config?: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			MagicLinkToken: 0,
-			Token: 1,
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		const link: MagicLinkToken = url && /^\0\d+f\x7F$/u.test(url)
 			? accum[Number(url.slice(1, -2))]
 			// @ts-expect-error abstract class
@@ -101,10 +108,12 @@ export abstract class ExtLinkToken extends Token {
 		this.insertAt(link);
 		this.#space = space;
 		if (text) {
-			const inner = new Token(text, config, accum, {
-				'Stage-7': ':',
-				ConverterToken: ':',
-			});
+			const inner = new Token(
+				text,
+				config,
+				accum,
+				stage7Accepted,
+			);
 			inner.type = 'ext-link-text';
 			inner.setAttribute('stage', MAX_STAGE - 1);
 			this.insertAt(inner);
@@ -112,7 +121,7 @@ export abstract class ExtLinkToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren(0);
+		this.protectChildren(ranges);
 	}
 
 	/** @private */
@@ -215,10 +224,7 @@ export abstract class ExtLinkToken extends Token {
 			root = Parser.parseWithRef(str, this, 7);
 		if (length === 1) {
 			root.type = 'ext-link-text';
-			root.setAttribute('acceptable', {
-				'Stage-7': ':',
-				ConverterToken: ':',
-			});
+			root.setAttribute('acceptable', stage7Accepted);
 			this.insertAt(root);
 		} else {
 			lastChild.safeReplaceChildren(root.childNodes);

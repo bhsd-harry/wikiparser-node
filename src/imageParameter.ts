@@ -32,6 +32,12 @@ import type {
 	AstText,
 } from '../internal.js';
 
+/* NOT FOR BROWSER */
+
+import {noHeadingAccepted} from '../lib/ranges.js';
+
+/* NOT FOR BROWSER END */
+
 export type GalleryImageTypes = 'gallery-image' | 'imagemap-image';
 
 /^(?:ftp:\/\/|\/\/|\0\d+m\x7F)/iu; // eslint-disable-line @typescript-eslint/no-unused-expressions
@@ -314,10 +320,12 @@ export abstract class ImageParameterToken extends Token {
 				super(undefined, config, accum);
 				this.#syntax = str;
 			} else {
-				super(mt[2], config, accum, {
-					'Stage-2': ':',
-					'!HeadingToken': '',
-				});
+				super(
+					mt[2],
+					config,
+					accum,
+					noHeadingAccepted,
+				);
 				this.#syntax = mt[1] + param[0] + mt[3]!;
 			}
 			this.setAttribute('name', param[1]);

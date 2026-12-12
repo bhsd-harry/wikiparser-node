@@ -11,11 +11,14 @@ import type {Token, CharinsertToken, AstText} from '../../internal.js';
 
 import {classes} from '../../util/constants.js';
 import {decodeHtml} from '../../util/string.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
 /** @ignore */
 const getInsertAttribute = (text: string): string =>
 	decodeHtml(text.replaceAll(/&(?=(?:nbsp|#160);)/gu, '&amp;'));
+
+const accepted = getAcceptable({AstText: ':', ExtToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -74,7 +77,7 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 			),
 			config,
 			accum,
-			{AstText: ':', ExtToken: ':'},
+			accepted,
 		);
 	}
 

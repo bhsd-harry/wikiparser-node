@@ -14,6 +14,7 @@ import type {
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants.js';
+import {noHeadingAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
@@ -67,10 +68,7 @@ export class HiddenToken extends Token {
 
 	/** @class */
 	constructor(wikitext?: string, config?: Config, accum?: Token[]) {
-		super(wikitext, config, accum, {
-			'Stage-2': ':',
-			'!HeadingToken': '',
-		});
+		super(wikitext, config, accum, noHeadingAccepted);
 	}
 
 	@clone

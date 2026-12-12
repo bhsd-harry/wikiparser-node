@@ -29,6 +29,7 @@ import {
 } from '../../util/html.js';
 import {classes} from '../../util/constants.js';
 import {noWrap} from '../../util/string.js';
+import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
 import type {TdAttrs, TdSubtypes} from './td.js';
 
 export interface TableRenderedCoords {
@@ -39,6 +40,8 @@ export interface TableRenderedCoords {
 }
 
 const closingPattern = /^\n[^\S\n]*(?:\|\}|\{\{\s*!\s*\}\}\}|\{\{\s*!\)\s*\}\})$/u;
+
+const accepted = getAcceptable({Token: 2, SyntaxToken: [0, -1], AttributesToken: 1, TdToken: '2:', TrToken: '2:'});
 
 /* NOT FOR BROWSER END */
 
@@ -111,7 +114,7 @@ export abstract class TableToken extends TrBaseToken {
 			attr,
 			config,
 			accum,
-			{Token: 2, SyntaxToken: [0, -1], AttributesToken: 1, TdToken: '2:', TrToken: '2:'},
+			accepted,
 		);
 	}
 
@@ -182,7 +185,7 @@ export abstract class TableToken extends TrBaseToken {
 					'table-syntax',
 					this.getAttribute('config'),
 					this.getAttribute('accum'),
-					{'Stage-1': ':', '!ExtToken': '', TranscludeToken: ':'},
+					transcludeAccepted,
 				);
 				super.insertAt(token);
 

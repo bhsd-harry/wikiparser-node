@@ -7,6 +7,9 @@ import type {Token} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
+
+const accepted = getAcceptable({'Stage-1': ':', ArgToken: ':', TranscludeToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -28,11 +31,14 @@ export abstract class InputboxToken extends ParamTagToken {
 		wikitext &&= parseCommentAndExt(wikitext, newConfig, accum, include);
 		wikitext &&= parseBraces(wikitext, newConfig, accum);
 		accum.splice(length, 1);
-		super(name, include, wikitext, newConfig, accum, {
-			'Stage-1': ':',
-			ArgToken: ':',
-			TranscludeToken: ':',
-		});
+		super(
+			name,
+			include,
+			wikitext,
+			newConfig,
+			accum,
+			accepted,
+		);
 	}
 }
 

@@ -21,6 +21,10 @@ import {
 	Shadow,
 	undo,
 } from '../util/debug.js';
+import {Ranges, getAcceptable} from '../lib/ranges.js';
+
+const accepted = getAcceptable({Token: '0:3', AtomToken: '0:2'}),
+	ranges = new Ranges('1:');
 
 /* NOT FOR BROWSER END */
 
@@ -141,10 +145,12 @@ export abstract class ConverterRuleToken extends Token {
 	 * @param hasColon 是否带有":"
 	 */
 	constructor(rule: string, hasColon = true, config = Parser.getConfig(), accum: Token[] = []) {
-		super(undefined, config, accum, {
-			Token: '0:3',
-			AtomToken: '0:2',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		const i = rule.indexOf(':'),
 			j = rule.slice(0, i).indexOf('=>'),
 			v = rule.slice(j === -1 ? 0 : j + 2, i);
@@ -160,7 +166,7 @@ export abstract class ConverterRuleToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren('1:');
+		this.protectChildren(ranges);
 	}
 
 	/** @private */

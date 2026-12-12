@@ -3,9 +3,10 @@
 import {classes, MAX_STAGE} from '../util/constants';
 import {Shadow, isLink} from '../util/debug';
 import {encode} from '../util/string';
+import {stage2Accepted} from '../lib/ranges';
 import Parser from '../index';
 import {Token} from '../src/index';
-import {LinkBaseToken} from '../src/link/base';
+import {LinkBaseToken, textAccepted} from '../src/link/base';
 import {LinkToken} from '../src/link/index';
 import {AtomToken} from '../src/atom';
 
@@ -17,7 +18,7 @@ LinkBaseToken.prototype.setTarget =
 			'link-target',
 			this.getAttribute('config'),
 			[],
-			{'Stage-2': ':', '!ExtToken': '', '!HeadingToken': ''},
+			stage2Accepted,
 		));
 		token.concatenate(Parser.parseWithRef(link, this, 2).childNodes);
 		this.firstChild.safeReplaceWith(token);
@@ -46,7 +47,7 @@ LinkBaseToken.prototype.setLinkText =
 					undefined,
 					{...config, excludes: [...config.excludes, 'list']},
 					[],
-					{'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'},
+					textAccepted,
 				);
 				inner.type = 'link-text';
 				return inner;

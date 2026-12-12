@@ -17,7 +17,10 @@ import {text} from '../../util/string.js';
 
 import {classes} from '../../util/constants.js';
 import {html} from '../../util/html.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
+
+const accepted = getAcceptable({SingleLineToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -42,9 +45,12 @@ export abstract class CharinsertToken extends MultiLineToken {
 
 	/** @class */
 	constructor(wikitext: string | undefined, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			SingleLineToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		if (wikitext) {
 			this.safeAppend(
 				wikitext.split('\n')

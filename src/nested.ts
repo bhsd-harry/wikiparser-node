@@ -20,6 +20,7 @@ import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeTo
 
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
@@ -33,6 +34,12 @@ const childTypes = new Set<TokenTypes>(['comment', 'include', 'arg', 'template',
 		/^(?:<noinclude(?:\s[^>]*)?\/?>|<\/noinclude\s*>)$/iu;
 		return new RegExp(String.raw`^(?:<${noinclude}(?:\s[^>]*)?/?>|</${noinclude}\s*>)$`, 'iu');
 	}) as [RegExp, RegExp])();
+
+/* NOT FOR BROWSER */
+
+const accepted = getAcceptable({NoincludeToken: ':', ExtToken: ':'});
+
+/* NOT FOR BROWSER END */
 
 /**
  * extension tag that has a nested structure
@@ -152,7 +159,7 @@ export abstract class NestedToken extends Token {
 			wikitext,
 			config,
 			accum,
-			typeof regex === 'boolean' ? {'Stage-2': ':', '!HeadingToken': ''} : {NoincludeToken: ':', ExtToken: ':'},
+			typeof regex === 'boolean' ? noHeadingAccepted : accepted,
 		);
 		this.#tags = [...tags];
 		this.#regex = regex;

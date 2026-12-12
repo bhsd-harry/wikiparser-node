@@ -47,9 +47,14 @@ import type {
 
 /* NOT FOR BROWSER */
 
+import {Ranges, getAcceptable, stage2Accepted} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
 const fileTypes = new Set<TokenTypes>(['file', 'gallery-image', 'imagemap-image']);
+
+const accepted = getAcceptable({AtomToken: 0, Token: 1}),
+	ranges = new Ranges(0);
+export const textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -136,17 +141,19 @@ export abstract class LinkBaseToken extends Token {
 	 * @param delimiter `|`
 	 */
 	constructor(link: string, linkText?: string, config = Parser.getConfig(), accum: Token[] = [], delimiter = '|') {
-		super(undefined, config, accum, {
-			AtomToken: 0,
-			Token: 1,
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		this.insertAt(
 			new AtomToken(
 				link,
 				'link-target',
 				config,
 				accum,
-				{'Stage-2': ':', '!ExtToken': '', '!HeadingToken': ''},
+				stage2Accepted,
 			),
 		);
 		if (linkText !== undefined) {
@@ -160,7 +167,7 @@ export abstract class LinkBaseToken extends Token {
 				linkText,
 				config.noListConfig,
 				accum,
-				{'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'},
+				textAccepted,
 			);
 			inner.type = 'link-text';
 			inner.setAttribute('stage', MAX_STAGE - 1);
@@ -170,7 +177,7 @@ export abstract class LinkBaseToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren(0);
+		this.protectChildren(ranges);
 	}
 
 	/** 更新name */

@@ -16,7 +16,10 @@ import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
+
+const accepted = getAcceptable({AtomToken: ':'});
 
 /* NOT FOR BROWSER END */
 
@@ -72,9 +75,12 @@ export abstract class ConverterFlagsToken extends Token {
 
 	/** @param flags 转换类型标记 */
 	constructor(flags: readonly string[], config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			AtomToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		for (const flag of flags) {
 			super.insertAt(new AtomToken(flag, 'converter-flag', config, accum));
 		}

@@ -16,11 +16,18 @@ import type {AstText, AttributesToken, ExtToken, ConverterToken} from '../intern
 
 /* NOT FOR BROWSER */
 
+import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 
 declare type Child = NoincludeToken | ConverterToken;
+
+/* NOT FOR BROWSER */
+
+const accepted = getAcceptable({AstText: ':', NoincludeToken: ':', ConverterToken: ':'});
+
+/* NOT FOR BROWSER END */
 
 /**
  * `<pre>`
@@ -66,11 +73,12 @@ export abstract class PreToken extends Token {
 				return `\0${accum.length - 1}n\x7F${inner}\0${accum.length}n\x7F`;
 			},
 		);
-		super(wikitext, config, accum, {
-			AstText: ':',
-			NoincludeToken: ':',
-			ConverterToken: ':',
-		});
+		super(
+			wikitext,
+			config,
+			accum,
+			accepted,
+		);
 		this.setAttribute('stage', MAX_STAGE - 1);
 	}
 

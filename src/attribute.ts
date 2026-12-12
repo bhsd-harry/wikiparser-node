@@ -49,11 +49,27 @@ import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
+import {textOnlyAccepted, stage2Accepted, getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 import {cached} from '../mixin/cached.js';
 
+export const attributeTypes = ['ext-attr', 'html-attr', 'table-attr'] as const;
 export const stages = {'ext-attr': 0, 'html-attr': 2, 'table-attr': 3};
 const ariaAttrs = new Set(['aria-describedby', 'aria-flowto', 'aria-labelledby', 'aria-owns']);
+
+const acceptedArray = attributeTypes.map(type => [type, {[`Stage-${stages[type]}`]: ':'}] as const),
+	accepted = new Map(acceptedArray.map(([type, acc]) => [type, getAcceptable(acc)])),
+	titleAccepted = new Map(acceptedArray.map(([type, acc]) => [type, getAcceptable({...acc, ConverterToken: ':'})])),
+	valueAccepted = getAcceptable({
+		'Stage-2': ':',
+		'!HeadingToken': '',
+		LinkToken: ':',
+		FileToken: ':',
+		CategoryToken: ':',
+		QuoteToken: ':',
+		MagicLinkToken: ':',
+		ConverterToken: ':',
+	});
 
 /* NOT FOR BROWSER END */
 
@@ -173,7 +189,7 @@ export abstract class AttributeToken extends Token {
 				'attr-key',
 				config,
 				accum,
-				type === 'ext-attr' ? {AstText: ':'} : {'Stage-2': ':', '!ExtToken': '', '!HeadingToken': ''},
+				type === 'ext-attr' ? textOnlyAccepted : stage2Accepted,
 			);
 		let valueToken: Token
 		;
@@ -181,10 +197,12 @@ export abstract class AttributeToken extends Token {
 			key === 'title'
 			|| tag === 'img' && key === 'alt'
 		) {
-			valueToken = new Token(value, config, accum, {
-				[`Stage-${stages[type]}`]: ':',
-				ConverterToken: ':',
-			});
+			valueToken = new Token(
+				value,
+				config,
+				accum,
+				titleAccepted.get(type),
+			);
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', MAX_STAGE - 1);
 		} else if (
@@ -197,23 +215,23 @@ export abstract class AttributeToken extends Token {
 				...config,
 				excludes: [...config.excludes, 'heading', 'html', 'table', 'hr', 'list'],
 			};
-			valueToken = new Token(value, newConfig, accum, {
-				'Stage-2': ':',
-				'!HeadingToken': '',
-				LinkToken: ':',
-				FileToken: ':',
-				CategoryToken: ':',
-				QuoteToken: ':',
-				MagicLinkToken: ':',
-				ConverterToken: ':',
-			});
+			valueToken = new Token(
+				value,
+				newConfig,
+				accum,
+				valueAccepted,
+			);
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', 1);
 		} else {
 			valueToken =
-				new AtomToken(value, 'attr-value', config, accum, {
-					[`Stage-${stages[type]}`]: ':',
-				});
+				new AtomToken(
+					value,
+					'attr-value',
+					config,
+					accum,
+					accepted.get(type),
+				);
 		}
 		super(undefined, config, accum);
 		this.#type = type;

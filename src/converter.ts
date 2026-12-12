@@ -14,6 +14,9 @@ import type {Config} from '../base.js';
 
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {Ranges} from '../lib/ranges.js';
+
+const ranges = new Ranges(0);
 
 /* NOT FOR BROWSER END */
 
@@ -87,7 +90,7 @@ export abstract class ConverterToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren(0);
+		this.protectChildren(ranges);
 	}
 
 	/** @private */

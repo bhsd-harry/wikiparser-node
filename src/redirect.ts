@@ -13,6 +13,7 @@ import type {
 import {getRegex} from '@bhsd/common';
 import {classes} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {textOnlyAccepted} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 
 /^(?:#redirect|#重定向)\s*(?::\s*)?$/iu; // eslint-disable-line @typescript-eslint/no-unused-expressions
@@ -78,7 +79,7 @@ export abstract class RedirectToken extends Token {
 				'redirect-syntax',
 				config,
 				accum,
-				{AstText: ':'},
+				textOnlyAccepted,
 			),
 			// @ts-expect-error abstract class
 			new RedirectTargetToken(link, text?.slice(1), config, accum) as RedirectTargetToken,

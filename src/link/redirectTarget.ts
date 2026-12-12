@@ -12,6 +12,9 @@ import type {Token, AtomToken} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {textOnlyAccepted, getAcceptable} from '../../lib/ranges.js';
+
+const accepted = getAcceptable({AtomToken: 0, NoincludeToken: 1});
 
 /* NOT FOR BROWSER END */
 
@@ -65,9 +68,9 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 
 		/* NOT FOR BROWSER */
 
-		this.setAttribute('acceptable', {AtomToken: 0, NoincludeToken: 1});
+		this.setAttribute('acceptable', accepted);
 		// @ts-expect-error abstract getter
-		this.firstChild.setAttribute('acceptable', {AstText: ':'});
+		this.firstChild.setAttribute('acceptable', textOnlyAccepted);
 	}
 
 	/** @private */

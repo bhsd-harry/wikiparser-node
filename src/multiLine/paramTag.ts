@@ -8,11 +8,18 @@ import type {ParamLineParentBase} from '../../mixin/paramLineParent.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {clone} from '../../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
 
 export interface ParamTagToken extends ParamLineParentBase {}
+
+/* NOT FOR BROWSER */
+
+const accepted = getAcceptable({ParamLineToken: ':'});
+
+/* NOT FOR BROWSER END */
 
 /**
  * `<dynamicpagelist>`
@@ -42,9 +49,12 @@ export abstract class ParamTagToken extends MultiLineToken {
 		accum: Token[] = [],
 		acceptable?: WikiParserAcceptable,
 	) {
-		super(undefined, config, accum, {
-			ParamLineToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		if (wikitext) {
 			this.safeAppend(
 				// @ts-expect-error abstract class

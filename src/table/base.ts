@@ -10,6 +10,7 @@ import type {AttributesParentBase} from '../../mixin/attributesParent.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {Ranges, transcludeAccepted} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
 
@@ -32,6 +33,12 @@ export const escapeTable = (syntax: SyntaxToken): void => {
 		syntax.safeReplaceChildren(childNodes);
 	});
 };
+
+/* NOT FOR BROWSER */
+
+const ranges = new Ranges([0, 1]);
+
+/* NOT FOR BROWSER END */
 
 /**
  * table row that contains the newline at the beginning but not at the end
@@ -77,7 +84,7 @@ export abstract class TableBaseToken extends Token {
 				'table-syntax',
 				config,
 				accum,
-				{'Stage-1': ':', '!ExtToken': '', TranscludeToken: ':'},
+				transcludeAccepted,
 			),
 		);
 		super.insertAt(
@@ -87,7 +94,7 @@ export abstract class TableBaseToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren([0, 1]);
+		this.protectChildren(ranges);
 	}
 
 	/** @private */

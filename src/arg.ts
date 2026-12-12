@@ -17,6 +17,10 @@ import type {
 
 import {classes} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
+
+const accepted = getAcceptable({AtomToken: 0, Token: 1, HiddenToken: '2:'}),
+	ranges = new Ranges(0);
 
 /* NOT FOR BROWSER END */
 
@@ -64,19 +68,23 @@ export abstract class ArgToken extends Token {
 
 	/** @param parts 以'|'分隔的各部分 */
 	constructor(parts: readonly string[], config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			AtomToken: 0,
-			Token: 1,
-			HiddenToken: '2:',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		for (let i = 0; i < parts.length; i++) {
 			const part = parts[i]!;
 			let token: Token;
 			if (i === 0) {
-				token = new AtomToken(part, 'arg-name', config, accum, {
-					'Stage-2': ':',
-					'!HeadingToken': '',
-				});
+				token = new AtomToken(
+					part,
+					'arg-name',
+					config,
+					accum,
+					noHeadingAccepted,
+				);
 			} else if (i > 1) {
 				token = new HiddenToken(part, config, accum);
 			} else {
@@ -89,7 +97,7 @@ export abstract class ArgToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.protectChildren(0);
+		this.protectChildren(ranges);
 	}
 
 	/** @private */

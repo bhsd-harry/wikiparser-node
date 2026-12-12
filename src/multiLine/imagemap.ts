@@ -19,10 +19,17 @@ import type {
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {getAcceptable} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
 
 declare type Child = GalleryImageToken | CommentLineToken | ImagemapLinkToken;
+
+/* NOT FOR BROWSER */
+
+const accepted = getAcceptable({GalleryImageToken: ':', ImagemapLinkToken: ':', CommentLineToken: ':', AstText: ':'});
+
+/* NOT FOR BROWSER END */
 
 /**
  * `<imagemap>`
@@ -50,12 +57,12 @@ export abstract class ImagemapToken extends MultiLineToken {
 
 	/** @param inner 标签内部wikitext */
 	constructor(inner?: string, config = Parser.getConfig(), accum: Token[] = []) {
-		super(undefined, config, accum, {
-			GalleryImageToken: ':',
-			ImagemapLinkToken: ':',
-			CommentLineToken: ':',
-			AstText: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		if (!inner) {
 			return;
 		}

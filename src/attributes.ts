@@ -11,7 +11,14 @@ import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
-import {AttributeToken} from './attribute.js';
+import {
+	AttributeToken,
+
+	/* NOT FOR BROWSER */
+
+	stages,
+	attributeTypes,
+} from './attribute.js';
 import type {
 	Config,
 	LintError,
@@ -34,10 +41,9 @@ import {html} from '../util/html.js';
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
 import {ClassList} from '../lib/classList.js';
+import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 import {cached} from '../mixin/cached.js';
-
-const stages = {'ext-attrs': 0, 'html-attrs': 2, 'table-attrs': 3};
 
 /* NOT FOR BROWSER END */
 
@@ -71,6 +77,11 @@ const reAttr =
 	/([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
 
 /* NOT FOR BROWSER */
+
+const accepted = getAcceptable({AtomToken: ':', AttributeToken: ':'}),
+	dirtyAccepted = new Map<AttributesTypes, WikiParserAcceptable>(
+		attributeTypes.map(type => [`${type}s`, getAcceptable({[`Stage-${stages[type]}`]: ':'})]),
+	);
 
 /**
  * 处理不显示的`<ref>`
@@ -185,10 +196,12 @@ export abstract class AttributesToken extends Token {
 	 * @param name 标签名
 	 */
 	constructor(attr: string | undefined, type: AttributesTypes, name: string, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-			AtomToken: ':',
-			AttributeToken: ':',
-		});
+		super(
+			undefined,
+			config,
+			accum,
+			accepted,
+		);
 		this.#type = type;
 		this.setAttribute('name', name);
 		if (attr) {
@@ -201,7 +214,7 @@ export abstract class AttributesToken extends Token {
 							toDirty(type),
 							config,
 							accum,
-							{[`Stage-${stages[type]}`]: ':'},
+							dirtyAccepted.get(type),
 						),
 					);
 					out = '';
@@ -552,15 +565,31 @@ export abstract class AttributesToken extends Token {
 		super.insertAt(token, i);
 		const {previousVisibleSibling, nextVisibleSibling} = token,
 			dirtyType = toDirty(type),
-			config = this.getAttribute('config'),
-			acceptable = {
-				[`Stage-${stages[type]}`]: ':',
-			};
+			config = this.getAttribute('config');
+		const acceptable = dirtyAccepted.get(type);
 		if (nextVisibleSibling && !/^\s/u.test(nextVisibleSibling.toString())) {
-			super.insertAt(Shadow.run(() => new AtomToken(' ', dirtyType, config, [], acceptable)), i + 1);
+			super.insertAt(
+				Shadow.run(() => new AtomToken(
+					' ',
+					dirtyType,
+					config,
+					[],
+					acceptable,
+				)),
+				i + 1,
+			);
 		}
 		if (previousVisibleSibling && !/\s$/u.test(previousVisibleSibling.toString())) {
-			super.insertAt(Shadow.run(() => new AtomToken(' ', dirtyType, config, [], acceptable)), i);
+			super.insertAt(
+				Shadow.run(() => new AtomToken(
+					' ',
+					dirtyType,
+					config,
+					[],
+					acceptable,
+				)),
+				i,
+			);
 		}
 		return token;
 	}

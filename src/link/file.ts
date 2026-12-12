@@ -34,6 +34,7 @@ import {sanitizeAlt, sanitizeId} from '../../util/string.js';
 import {Shadow} from '../../util/debug.js';
 import {Title} from '../../lib/title.js';
 import {ClassList} from '../../lib/classList.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 import {packedModes} from '../../render/extension.js';
 
@@ -93,6 +94,8 @@ const filterArgs = (args: ImageParameterToken[], types: Set<TokenTypes | 'text'>
  * @param n string to be checked
  */
 const isInteger = (n: string | undefined): boolean => Boolean(n && !/\D/u.test(n));
+
+const accepted = getAcceptable({AtomToken: 0, ImageParameterToken: '1:'});
 
 /* NOT FOR BROWSER END */
 
@@ -235,7 +238,7 @@ export abstract class FileToken extends LinkBaseToken {
 
 		/* NOT FOR BROWSER */
 
-		this.setAttribute('acceptable', {AtomToken: 0, ImageParameterToken: '1:'});
+		this.setAttribute('acceptable', accepted);
 
 		/* NOT FOR BROWSER END */
 

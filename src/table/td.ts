@@ -31,6 +31,7 @@ import {
 	newline,
 	trimLc,
 } from '../../util/string.js';
+import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
@@ -53,6 +54,8 @@ declare type TdAttrGetter<T extends string> = T extends keyof TdSpanAttrs ? numb
 
 declare type TdAttrSetter<T extends string> = T extends keyof TdSpanAttrs ? number : string | boolean;
 export type TdAttrs = Record<string, string> & TdSpanAttrs;
+
+const accepted = getAcceptable({SyntaxToken: 0, AttributesToken: 1, Token: 2});
 
 /* NOT FOR BROWSER END */
 
@@ -155,7 +158,7 @@ export abstract class TdToken extends TableBaseToken {
 			attr,
 			config,
 			accum,
-			{SyntaxToken: 0, AttributesToken: 1, Token: 2},
+			accepted,
 		);
 		if (innerSyntax) {
 			[this.#innerSyntax] = innerSyntax;

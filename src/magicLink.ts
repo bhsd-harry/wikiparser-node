@@ -21,6 +21,7 @@ import type {
 import {getRegex} from '@bhsd/common';
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 import {syntax} from '../mixin/syntax.js';
 import {cached} from '../mixin/cached.js';
@@ -38,6 +39,8 @@ const spaceRegex = new RegExp(`${space}+`, 'gu');
 const magicWords = new Map([['!', '|'], ['=', '=']]);
 
 /* NOT FOR BROWSER */
+
+const accepted = getAcceptable({'Stage-1': '1:', '!ExtToken': '', AstText: ':', TranscludeToken: ':'});
 
 const spdash = String.raw`(?:[\p{Zs}\t-]|&nbsp;|&#0*160;|&#[xX]0*[aA]0;)`;
 // eslint-disable-next-line @typescript-eslint/no-unused-expressions
@@ -138,12 +141,12 @@ export abstract class MagicLinkToken extends Token {
 	 * @param type 类型
 	 */
 	constructor(url?: string, type: ExtLinkTypes = 'free-ext-link', config = Parser.getConfig(), accum?: Token[]) {
-		super(url, config, accum, {
-			'Stage-1': '1:',
-			'!ExtToken': '',
-			AstText: ':',
-			TranscludeToken: ':',
-		});
+		super(
+			url,
+			config,
+			accum,
+			accepted,
+		);
 		this.#type = type;
 
 		/* NOT FOR BROWSER */
