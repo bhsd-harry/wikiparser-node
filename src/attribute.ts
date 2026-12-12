@@ -130,8 +130,11 @@ export abstract class AttributeToken extends Token {
 			key === 'title'
 			|| tag === 'img' && key === 'alt'
 		) {
-			valueToken = new Token(value, config, accum, {
-			});
+			valueToken = new Token(
+				value,
+				config,
+				accum,
+			);
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', MAX_STAGE - 1);
 		} else if (
@@ -144,14 +147,21 @@ export abstract class AttributeToken extends Token {
 				...config,
 				excludes: [...config.excludes, 'heading', 'html', 'table', 'hr', 'list'],
 			};
-			valueToken = new Token(value, newConfig, accum, {
-			});
+			valueToken = new Token(
+				value,
+				newConfig,
+				accum,
+			);
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', 1);
 		} else {
 			valueToken =
-				new AtomToken(value, 'attr-value', config, accum, {
-				});
+				new AtomToken(
+					value,
+					'attr-value',
+					config,
+					accum,
+				);
 		}
 		super(undefined, config, accum);
 		this.#type = type;

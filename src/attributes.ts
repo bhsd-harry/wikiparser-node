@@ -7,7 +7,9 @@ import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
-import {AttributeToken} from './attribute.js';
+import {
+	AttributeToken,
+} from './attribute.js';
 import type {
 	Config,
 	LintError,
@@ -80,8 +82,11 @@ export abstract class AttributesToken extends Token {
 	 * @param name 标签名
 	 */
 	constructor(attr: string | undefined, type: AttributesTypes, name: string, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		this.#type = type;
 		this.setAttribute('name', name);
 		if (attr) {

@@ -45,19 +45,35 @@ export abstract class ParamLineToken extends Token {
 		wikitext: string,
 		config: Config,
 		accum: Token[],
-		acceptable: WikiParserAcceptable = {
-		},
 	) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		this.setAttribute('name', name);
 		const equal = wikitext.indexOf('=');
 		if (equal === -1) {
-			this.insertAt(new AtomToken(wikitext, 'param-line-key', config, accum, acceptable));
+			this.insertAt(new AtomToken(
+				wikitext,
+				'param-line-key',
+				config,
+				accum,
+			));
 		} else {
 			this.append(
-				new AtomToken(wikitext.slice(0, equal), 'param-line-key', config, accum, acceptable),
-				new AtomToken(wikitext.slice(equal + 1), 'param-line-value', config, accum, acceptable),
+				new AtomToken(
+					wikitext.slice(0, equal),
+					'param-line-key',
+					config,
+					accum,
+				),
+				new AtomToken(
+					wikitext.slice(equal + 1),
+					'param-line-value',
+					config,
+					accum,
+				),
 			);
 		}
 	}

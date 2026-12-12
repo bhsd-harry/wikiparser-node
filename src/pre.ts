@@ -45,8 +45,11 @@ export abstract class PreToken extends Token {
 				return `\0${accum.length - 1}n\x7F${inner}\0${accum.length}n\x7F`;
 			},
 		);
-		super(wikitext, config, accum, {
-		});
+		super(
+			wikitext,
+			config,
+			accum,
+		);
 		this.setAttribute('stage', MAX_STAGE - 1);
 	}
 

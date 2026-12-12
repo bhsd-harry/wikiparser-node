@@ -26,8 +26,11 @@ export abstract class CharinsertToken extends MultiLineToken {
 
 	/** @class */
 	constructor(wikitext: string | undefined, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		if (wikitext) {
 			this.safeAppend(
 				wikitext.split('\n')
