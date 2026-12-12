@@ -37,8 +37,11 @@ export abstract class ConverterFlagsToken extends Token {
 
 	/** @param flags 转换类型标记 */
 	constructor(flags: readonly string[], config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		for (const flag of flags) {
 			super.insertAt(new AtomToken(flag, 'converter-flag', config, accum));
 		}

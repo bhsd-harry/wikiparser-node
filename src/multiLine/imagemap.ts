@@ -32,8 +32,11 @@ export abstract class ImagemapToken extends MultiLineToken {
 
 	/** @param inner 标签内部wikitext */
 	constructor(inner?: string, config = Parser.getConfig(), accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		if (!inner) {
 			return;
 		}

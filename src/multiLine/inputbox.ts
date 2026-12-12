@@ -22,7 +22,12 @@ export abstract class InputboxToken extends ParamTagToken {
 		wikitext &&= parseCommentAndExt(wikitext, newConfig, accum, include);
 		wikitext &&= parseBraces(wikitext, newConfig, accum);
 		accum.splice(length, 1);
-		super(name, include, wikitext, newConfig, accum, {
-		});
+		super(
+			name,
+			include,
+			wikitext,
+			newConfig,
+			accum,
+		);
 	}
 }

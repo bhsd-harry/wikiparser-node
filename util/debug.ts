@@ -76,8 +76,11 @@ export const setChildNodes = (
 	inserted: AstNodes[] = [],
 ): void => {
 	let nodes = parent.getChildNodes();
-	if (nodes.length === deleteCount) {
+	const {length} = nodes;
+	if (deleteCount === length) {
 		nodes = inserted;
+	} else if (position === length) {
+		nodes.push(...inserted); // 不会发生stack overflow
 	} else {
 		nodes.splice(position, deleteCount, ...inserted); // 不会发生stack overflow
 	}

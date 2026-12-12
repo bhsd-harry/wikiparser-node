@@ -53,8 +53,11 @@ export abstract class ParameterToken extends Token {
 	 */
 	constructor(key?: string | number, value?: string, config?: Config, accum: Token[] = []) {
 		super(undefined, config, accum);
-		const keyToken = new Token(typeof key === 'number' ? undefined : key, config, accum, {
-			}),
+		const keyToken = new Token(
+				typeof key === 'number' ? undefined : key,
+				config,
+				accum,
+			),
 			token = new Token(value, config, accum);
 		keyToken.type = 'parameter-key';
 		keyToken.setAttribute('stage', 2);

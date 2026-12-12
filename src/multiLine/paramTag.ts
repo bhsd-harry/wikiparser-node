@@ -26,8 +26,11 @@ export abstract class ParamTagToken extends MultiLineToken {
 		accum: Token[] = [],
 		acceptable?: WikiParserAcceptable,
 	) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		if (wikitext) {
 			this.safeAppend(
 				// @ts-expect-error abstract class
