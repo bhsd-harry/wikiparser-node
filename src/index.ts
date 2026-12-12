@@ -368,10 +368,18 @@ export class Token extends AstElement {
 		}
 		parseQuotes ??= (require('../parser/quotes') as typeof QuotesParser).parseQuotes;
 		const lines = data.split('\n');
+		let changed = false;
 		for (let i = 0; i < lines.length; i++) {
-			lines[i] = parseQuotes(lines[i]!, this.#config, this.#accum, tidy);
+			const line = lines[i]!,
+				parsed = parseQuotes(line, this.#config, this.#accum, tidy);
+			if (parsed !== line) {
+				changed = true;
+				lines[i] = parsed;
+			}
 		}
-		this.setText(lines.join('\n'));
+		if (changed) {
+			this.setText(lines.join('\n'));
+		}
 	}
 
 	/** 解析外部链接 */
@@ -400,11 +408,19 @@ export class Token extends AstElement {
 		parseList ??= (require('../parser/list') as typeof ListParser).parseList;
 		const lines = data.split('\n'),
 			state = {lastPrefix: ''};
-		let i = type === 'root' || type === 'ext-inner' && isIsolated(name) ? 0 : 1;
+		let i = type === 'root' || type === 'ext-inner' && isIsolated(name) ? 0 : 1,
+			changed = false;
 		for (; i < lines.length; i++) {
-			lines[i] = parseList(lines[i]!, state, this.#config, this.#accum);
+			const line = lines[i]!,
+				parsed = parseList(line, state, this.#config, this.#accum);
+			if (parsed !== line) {
+				changed = true;
+				lines[i] = parsed;
+			}
 		}
-		this.setText(lines.join('\n'));
+		if (changed) {
+			this.setText(lines.join('\n'));
+		}
 	}
 
 	/** 解析语言变体转换 */
@@ -523,7 +539,7 @@ export class Token extends AstElement {
 		LSP: for (let i = 0; i < this.length; i++) {
 			const child = this.childNodes[i]!;
 			if (child.is('list') || child.is('dd')) {
-				child.getRange();
+				child.getRange(i + 1);
 			} else if (recursive && child.type !== 'text') {
 				child.#buildLists(true);
 			}

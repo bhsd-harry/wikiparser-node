@@ -116,14 +116,9 @@ export abstract class TranscludeToken extends Token {
 				}
 			}
 		}
-		const fwColon = title.indexOf('：');
-		let colon = title.indexOf(':'),
-			fullWidth = false;
-		if (colon === -1 || fwColon !== -1 && fwColon < colon) {
-			colon = fwColon;
-			fullWidth = fwColon !== -1;
-		}
-		const isFunction = colon !== -1;
+		const colon = title.search(/[:：]/u),
+			fullWidth = title[colon] === '：',
+			isFunction = colon !== -1;
 		if (isFunction || parts.length === 0 && !this.#raw) {
 			const magicWord = isFunction ? title.slice(0, colon) : title,
 				arg = isFunction && title.slice(colon + 1),

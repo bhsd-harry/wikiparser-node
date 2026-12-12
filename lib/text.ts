@@ -21,7 +21,7 @@ import {cached} from '../mixin/cached.js';
  */
 export class AstText extends AstNode {
 	declare readonly name: undefined;
-	override readonly data: string = '';
+	declare readonly data: string;
 
 	override get type(): 'text' {
 		return 'text';
