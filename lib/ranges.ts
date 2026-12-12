@@ -122,9 +122,7 @@ export class Ranges extends Array<number | Range> {
  * 可接受的Token类型
  * @param value 可接受的Token类型
  */
-export const getAcceptable = (
-	value: Record<string, number | string | (number | string)[]>,
-): WikiParserAcceptable => {
+export const getAcceptable = (value: Record<string, number | string | (number | string)[]>): WikiParserAcceptable => {
 	const acceptable: WikiParserAcceptable = {};
 	for (const k in value) {
 		if (k.startsWith('Stage-')) {

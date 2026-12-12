@@ -45,12 +45,6 @@ export interface Font {
 
 export interface AstNode extends NodeLike {}
 
-/* NOT FOR BROWSER */
-
-const descriptor: PropertyDescriptor = {writable: false};
-
-/* NOT FOR BROWSER END */
-
 /**
  * Node-like
  *
@@ -208,13 +202,6 @@ export abstract class AstNode implements AstNodeBase {
 		return this.font.italic;
 	}
 
-	constructor() {
-		if (!Parser.viewOnly && !Parser.internal) {
-			Object.defineProperty(this, 'childNodes', descriptor);
-			Object.freeze(this.childNodes);
-		}
-	}
-
 	/* NOT FOR BROWSER END */
 
 	/** @private */
@@ -264,23 +251,25 @@ export abstract class AstNode implements AstNodeBase {
 
 				/* PRINT ONLY END */
 
-			default:
-
+			default: {
 				/* NOT FOR BROWSER */
 
-				if (Object.hasOwn(this, key)) {
+				const oldValue = this[key as keyof this];
+				if (oldValue === value) {
+					return;
+				} else if (Object.hasOwn(this, key)) {
 					const descriptor = Object.getOwnPropertyDescriptor(this, key)!,
 						bool = Boolean(value),
 						optional = this.#optional?.has(key) && descriptor.enumerable !== bool;
 					if (optional) {
 						descriptor.enumerable = bool;
 					}
-					const oldValue = this[key as keyof this];
 					if (typeof value === 'object' && typeof oldValue === 'object' && Object.isFrozen(oldValue)) {
 						Object.freeze(value);
 					}
 					if (optional || !descriptor.writable) {
-						Object.defineProperty(this, key, {...descriptor, value});
+						descriptor.value = value;
+						Object.defineProperty(this, key, descriptor);
 						return;
 					}
 				}
@@ -288,6 +277,7 @@ export abstract class AstNode implements AstNodeBase {
 				/* NOT FOR BROWSER END */
 
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+			}
 		}
 	}
 
@@ -476,9 +466,11 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @private */
 	updatePrev(prev: AstNodes | undefined): void {
-		this.#previousSibling = prev;
-		if (prev) {
-			prev.#nextSibling = this as AstNode as AstNodes;
+		LSP: {
+			this.#previousSibling = prev;
+			if (prev) {
+				prev.#nextSibling = this as AstNode as AstNodes;
+			}
 		}
 	}
 

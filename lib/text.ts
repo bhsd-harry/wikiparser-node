@@ -24,7 +24,11 @@ import {classes} from '../util/constants.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
-const descriptor: PropertyDescriptor = {enumerable: false, configurable: false};
+const descriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true},
+	descriptorMap: PropertyDescriptorMap = {
+		data: descriptor,
+		childNodes: {writable: false, enumerable: false, configurable: false, value: Object.freeze([])},
+	};
 
 /* NOT FOR BROWSER END */
 
@@ -113,7 +117,7 @@ let TemplateToken: typeof Transclude.TranscludeToken | undefined;
  */
 export class AstText extends AstNode {
 	declare readonly name: undefined;
-	override readonly data: string = '';
+	declare readonly data: string;
 
 	override get type(): 'text' {
 		return 'text';
@@ -142,10 +146,8 @@ export class AstText extends AstNode {
 
 			/* NOT FOR BROWSER */
 		} else {
-			Object.defineProperties(this, {
-				data: {value: text, writable: false},
-				childNodes: descriptor,
-			});
+			descriptor.value = text;
+			Object.defineProperties(this, descriptorMap);
 		}
 	}
 
