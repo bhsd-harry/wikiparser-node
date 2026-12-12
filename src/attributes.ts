@@ -8,7 +8,9 @@ import {
 } from '../util/string.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
-import {AttributeToken} from './attribute.js';
+import {
+	AttributeToken,
+} from './attribute.js';
 import type {
 	Config,
 
@@ -140,8 +142,11 @@ export abstract class AttributesToken extends Token {
 	 * @param name 标签名
 	 */
 	constructor(attr: string | undefined, type: AttributesTypes, name: string, config: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		this.#type = type;
 		this.setAttribute('name', name);
 		if (attr) {
@@ -304,14 +309,26 @@ export abstract class AttributesToken extends Token {
 		super.insertAt(token, i);
 		const {previousVisibleSibling, nextVisibleSibling} = token,
 			dirtyType = toDirty(type),
-			config = this.getAttribute('config'),
-			acceptable = {
-			};
+			config = this.getAttribute('config');
 		if (nextVisibleSibling && !/^\s/u.test(nextVisibleSibling.toString())) {
-			super.insertAt(Shadow.run(() => new AtomToken(' ', dirtyType, config, [], acceptable)), i + 1);
+			super.insertAt(
+				Shadow.run(() => new AtomToken(
+					' ',
+					dirtyType,
+					config,
+				)),
+				i + 1,
+			);
 		}
 		if (previousVisibleSibling && !/\s$/u.test(previousVisibleSibling.toString())) {
-			super.insertAt(Shadow.run(() => new AtomToken(' ', dirtyType, config, [], acceptable)), i);
+			super.insertAt(
+				Shadow.run(() => new AtomToken(
+					' ',
+					dirtyType,
+					config,
+				)),
+				i,
+			);
 		}
 		return token;
 	}

@@ -13,13 +13,7 @@ import type {
 } from '../internal';
 
 declare global {
-	type WikiParserAcceptable =
-		Record<
-			string,
-			number
-			| string
-			| (number | string)[]
-		>;
+	type WikiParserAcceptable = Record<string, Ranges>;
 
 	type AstConstructor = abstract new (...args: any[]) => {
 		readonly childNodes: readonly AstNodes[];

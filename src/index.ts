@@ -70,9 +70,13 @@ let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
 	parseList: typeof ListParser.parseList | undefined,
 	parseConverter: typeof ConverterParser.parseConverter | undefined;
 
+/* NOT FOR BROWSER */
+
 let AstRange: typeof LibRange.AstRange | undefined,
 	expandToken: typeof Expand.expandToken | undefined,
 	toHtml: typeof RenderHtml.toHtml | undefined;
+
+/* NOT FOR BROWSER END */
 
 /**
  * base class for all tokens

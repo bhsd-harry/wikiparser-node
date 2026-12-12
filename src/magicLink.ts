@@ -107,8 +107,11 @@ export abstract class MagicLinkToken extends Token {
 	 * @param type 类型
 	 */
 	constructor(url?: string, type: ExtLinkTypes = 'free-ext-link', config = Parser.getConfig(), accum?: Token[]) {
-		super(url, config, accum, {
-		});
+		super(
+			url,
+			config,
+			accum,
+		);
 		this.#type = type;
 
 		/* NOT FOR BROWSER */

@@ -56,8 +56,11 @@ export abstract class ExtLinkToken extends Token {
 	 * @param text 链接文字
 	 */
 	constructor(url?: string, space = '', text = '', config?: Config, accum: Token[] = []) {
-		super(undefined, config, accum, {
-		});
+		super(
+			undefined,
+			config,
+			accum,
+		);
 		const link: MagicLinkToken = url && /^\0\d+f\x7F$/u.test(url)
 			? accum[Number(url.slice(1, -2))]
 			// @ts-expect-error abstract class
@@ -65,8 +68,11 @@ export abstract class ExtLinkToken extends Token {
 		this.insertAt(link);
 		this.#space = space;
 		if (text) {
-			const inner = new Token(text, config, accum, {
-			});
+			const inner = new Token(
+				text,
+				config,
+				accum,
+			);
 			inner.type = 'ext-link-text';
 			inner.setAttribute('stage', MAX_STAGE - 1);
 			this.insertAt(inner);
