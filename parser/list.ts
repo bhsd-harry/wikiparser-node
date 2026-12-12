@@ -27,12 +27,22 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 		return wikitext;
 	}
 	const [total, comment, prefix, space] = mt,
-		prefix2 = prefix.replace(/;/gu, ':'),
+		hasSemicolon = prefix.includes(';'),
+		prefix2 = hasSemicolon ? prefix.replace(/;/gu, ':') : prefix,
 		commonPrefixLength = getCommon(prefix2, state.lastPrefix),
-		parts = ((commonPrefixLength > 1 ? prefix.slice(commonPrefixLength - 1) : prefix) + space)
-			.split(/(?=;)/u),
+		tail = (commonPrefixLength > 1 ? prefix.slice(commonPrefixLength - 1) : prefix) + space;
+	let parts: string[],
+		isDt: boolean,
+		dt: number;
+	if (hasSemicolon) {
+		parts = tail.split(/(?=;)/u);
 		isDt = parts[0]!.startsWith(';');
-	let dt = parts.length - (isDt ? 0 : 1);
+		dt = parts.length - (isDt ? 0 : 1);
+	} else {
+		parts = [tail];
+		isDt = false;
+		dt = 0;
+	}
 	if (commonPrefixLength > 1) {
 		const commonPrefix = prefix.slice(0, commonPrefixLength - 1);
 		if (isDt) {
@@ -102,28 +112,31 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 				regex = fullRegex;
 				regex.lastIndex = lastIndex;
 			}
-		} else if (syntax.endsWith('x\x7F')) {
-			const {name, closing, selfClosing} = accum[Number(syntax.slice(1, -2))] as HtmlToken;
-			if (normalTags.includes(name) || !selfClosing && !voidTags.includes(name)) {
-				update(closing);
+		} else {
+			const ch = syntax[syntax.length - 2];
+			if (ch === 'x') {
+				const {name, closing, selfClosing} = accum[Number(syntax.slice(1, -2))] as HtmlToken;
+				if (normalTags.includes(name) || !selfClosing && !voidTags.includes(name)) {
+					update(closing);
+				}
+			} else if (ch === 'q') {
+				const {bold, italic} = accum[Number(syntax.slice(1, -2))] as QuoteToken;
+				if (bold) {
+					update(lb);
+					lb = !lb;
+				}
+				if (italic) {
+					update(li);
+					li = !li;
+				}
+			} else if (lt === 0) { // syntax === ':'
+				if (syntax.length >= dt) {
+					return dd(syntax.slice(0, dt), index);
+				}
+				dt -= syntax.length;
+				regex.lastIndex = index + 3 + String(accum.length).length;
+				text = dd(syntax, index);
 			}
-		} else if (syntax.endsWith('q\x7F')) {
-			const {bold, italic} = accum[Number(syntax.slice(1, -2))] as QuoteToken;
-			if (bold) {
-				update(lb);
-				lb = !lb;
-			}
-			if (italic) {
-				update(li);
-				li = !li;
-			}
-		} else if (lt === 0) { // syntax === ':'
-			if (syntax.length >= dt) {
-				return dd(syntax.slice(0, dt), index);
-			}
-			dt -= syntax.length;
-			regex.lastIndex = index + 3 + String(accum.length).length;
-			text = dd(syntax, index);
 		}
 		ex = regex.exec(text);
 	}
