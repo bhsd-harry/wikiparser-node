@@ -135,6 +135,8 @@ declare interface FixAllData {
 
 export const tasks = new WeakMap<object, LanguageService>();
 
+const descriptor: PropertyDescriptor = {enumerable: false};
+
 const refTags = new Set(['ref']),
 	referencesTags = new Set(['ref', 'references']),
 	nameAttrs = new Set(['name', 'follow']),
@@ -471,8 +473,8 @@ const colors = Object.keys(colorsNamed),
 	extDir = path.join(dataDir, 'ext'),
 	lilypondDir = path.join(__dirname, 'lilypond');
 const signatureData = require(path.join('..', '..', 'data', 'signatures.json')),
-	lilypondData = require(path.join(extDir, 'score.json')),
-	mathData = require(path.join(extDir, 'math.json'));
+	lilypondData: string[] = require(path.join(extDir, 'score.json')),
+	mathData: string[] = require(path.join(extDir, 'math.json'));
 
 /**
  * Correct the position of an error.
@@ -598,8 +600,6 @@ export class LanguageService implements LanguageServiceBase {
 	/** @private */
 	// @ts-expect-error lazy initialization
 	lilypond: string;
-	#lilypondData: string[];
-	#mathData: string[];
 
 	static {
 		this.data = signatureData;
@@ -627,14 +627,7 @@ export class LanguageService implements LanguageServiceBase {
 	/** @param uri 任务标识 */
 	constructor(uri: object) {
 		tasks.set(uri, this);
-		Object.defineProperties(this, {
-			config: {enumerable: false},
-		});
-
-		/* NOT FOR BROWSER ONLY */
-
-		this.#lilypondData = lilypondData;
-		this.#mathData = mathData;
+		Object.defineProperty(this, 'config', descriptor);
 	}
 
 	/** @implements */
@@ -987,11 +980,11 @@ export class LanguageService implements LanguageServiceBase {
 			}
 			({type, parentNode} = cur);
 		}
+		const content = this.#text;
 		if (type === 'image-parameter' || mt?.[7] !== undefined) { // image parameter
 			const index = root.indexFromPos(line, character)!,
-				match = mt?.[7]?.trimStart()
-					?? this.#text.slice(cur!.getAbsoluteIndex(), index).trimStart(),
-				equal = this.#text[index] === '=';
+				match = mt?.[7]?.trimStart() ?? content.slice(cur!.getAbsoluteIndex(), index).trimStart(),
+				equal = content[index] === '=';
 			return getCompletion(params, 'Property', match, position)
 				.filter(({label}) => !equal || !/[= ]$/u.test(label));
 		} else if (type === 'attr-key' || mt?.[8] !== undefined) { // attribute key
@@ -1024,7 +1017,7 @@ export class LanguageService implements LanguageServiceBase {
 			if (t === 'magic-word' && n !== 'invoke') {
 				return undefined;
 			}
-			const key = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart(),
+			const key = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart(),
 				{module: mod, function: func} = transclusion;
 			return key
 				? getCompletion(
@@ -1049,7 +1042,7 @@ export class LanguageService implements LanguageServiceBase {
 				: undefined;
 		} else if (type === 'param-line-key') {
 			// parameter line of `<dynamicpagelist>`, `<inputbox>` or `<seo>`
-			const key = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
+			const key = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
 			return /^[a-z]+$/iu.test(key)
 				? getCompletion(extParams[parentNode!.name!]!, 'Property', key, position)
 				: undefined;
@@ -1077,7 +1070,7 @@ export class LanguageService implements LanguageServiceBase {
 			if (lang !== undefined && lang !== 'lilypond') {
 				return undefined;
 			}
-			const before = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)),
+			const before = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)),
 				comment = before.lastIndexOf('%');
 			if (
 				comment !== -1
@@ -1088,14 +1081,14 @@ export class LanguageService implements LanguageServiceBase {
 			const word = /(?<!\\)\\[-a-z]+$/u.exec(curLine!.slice(0, character))?.[0];
 			if (word) {
 				const words = (parentNode as ExtToken).hasAttr('raw')
-					? this.#lilypondData
-					: this.#lilypondData.filter(c => !rawLilyPondCommands.has(c));
+					? lilypondData
+					: lilypondData.filter(c => !rawLilyPondCommands.has(c));
 				return getCompletion(words, 'Function', word, position);
 			}
 		} else if (type === 'ext-inner' && mathTags.has(cur!.name!)) {
 			const word = /(?<!\\)\\[a-z]+$/iu.exec(curLine!.slice(0, character))?.[0];
 			if (word) {
-				const data = this.#mathData;
+				const data = mathData;
 				return getCompletion(
 					cur!.name === 'math' && (parentNode as ExtToken).hasAttr('chem')
 						? [...data, String.raw`\ce`]
@@ -1112,7 +1105,7 @@ export class LanguageService implements LanguageServiceBase {
 			if (data.length === 0) {
 				return undefined;
 			}
-			const val = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
+			const val = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
 			return getCompletion(data, 'Value', val, position);
 		}
 		return undefined;

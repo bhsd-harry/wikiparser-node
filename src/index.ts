@@ -145,10 +145,11 @@ export class Token extends AstElement {
 		} else if (n < this.#stage) {
 			return true;
 		}
+		const accum = this.#accum;
 		switch (n) {
 			case 0:
 				if (this.type === 'root') {
-					this.#accum.pop();
+					accum.pop();
 					const isRedirect = this.#parseRedirect();
 					include &&= !isRedirect;
 				}
@@ -187,8 +188,7 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			const accum = this.#accum,
-				{active, scanned = 0} = accum;
+			const {active, scanned = 0} = accum;
 			if (active) {
 				for (const i of active) {
 					accum[i]?.parseOnce(n, include, tidy);
@@ -217,12 +217,13 @@ export class Token extends AstElement {
 		const isString = type === BuildMethod.String,
 			isText = type === BuildMethod.Text,
 			isNode = !isString && !isText,
+			accum = this.#accum,
 			nodes = str.split(/[\0\x7F]/u).map((s, i) => {
 				if (i % 2 === 0) {
 					return s && (isNode ? new AstText(s) : s);
 				}
 				const n = Number(s.slice(0, -1));
-				return this.#accum[n]!;
+				return accum[n]!;
 			}).filter(node => node !== '');
 		if (isString) {
 			return nodes.map(String).join('');
@@ -241,7 +242,8 @@ export class Token extends AstElement {
 			if (data.includes('\0')) {
 				setChildNodes(this, 0, 1, this.buildFromStr(data));
 				if (type === 'root') {
-					for (const token of this.#accum) {
+					const accum = this.#accum;
+					for (const token of accum) {
 						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 					}
 				}
@@ -254,7 +256,8 @@ export class Token extends AstElement {
 		if (this.type === 'root') {
 			const {viewOnly} = Parser;
 			Parser.viewOnly = true;
-			for (const token of this.#accum) {
+			const accum = this.#accum;
+			for (const token of accum) {
 				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
 			Parser.viewOnly = viewOnly;
@@ -353,11 +356,13 @@ export class Token extends AstElement {
 			return;
 		}
 		parseQuotes ??= (require('../parser/quotes') as typeof QuotesParser).parseQuotes;
-		const lines = data.split('\n');
+		const lines = data.split('\n'),
+			config = this.#config,
+			accum = this.#accum;
 		let changed = false;
 		for (let i = 0; i < lines.length; i++) {
 			const line = lines[i]!,
-				parsed = parseQuotes(line, this.#config, this.#accum, tidy);
+				parsed = parseQuotes(line, config, accum, tidy);
 			if (parsed !== line) {
 				changed = true;
 				lines[i] = parsed;
@@ -383,7 +388,8 @@ export class Token extends AstElement {
 
 	/** 解析列表 */
 	#parseList(): void {
-		if (this.#config.excludes.includes('list')) {
+		const config = this.#config;
+		if (config.excludes.includes('list')) {
 			return;
 		}
 		const {firstChild, type, name} = this,
@@ -393,12 +399,13 @@ export class Token extends AstElement {
 		}
 		parseList ??= (require('../parser/list') as typeof ListParser).parseList;
 		const lines = data.split('\n'),
-			state = {lastPrefix: ''};
+			state = {lastPrefix: ''},
+			accum = this.#accum;
 		let i = type === 'root' || type === 'ext-inner' && isIsolated(name) ? 0 : 1,
 			changed = false;
 		for (; i < lines.length; i++) {
 			const line = lines[i]!,
-				parsed = parseList(line, state, this.#config, this.#accum);
+				parsed = parseList(line, state, config, accum);
 			if (parsed !== line) {
 				changed = true;
 				lines[i] = parsed;
