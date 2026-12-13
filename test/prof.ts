@@ -21,11 +21,13 @@ const loop = async (end: number): Promise<void> => {
 	i = -3;
 	await loop(0);
 
+	const n = Number(count) || 10;
 	await profile(
 		async () => {
-			await loop(Number(count) || 10);
+			await loop(n);
 		},
 
 		'test',
+		n,
 	);
 })();

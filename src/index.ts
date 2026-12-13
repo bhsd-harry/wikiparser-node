@@ -58,8 +58,12 @@ export class Token extends AstElement {
 		super();
 		if (typeof wikitext === 'string') {
 			const t = new AstText(wikitext);
-			this.setAttribute('childNodes', [t]);
+			// @ts-expect-error not readonly yet
+			this.childNodes = [t];
 			t.setAttribute('parentNode', this);
+		} else {
+			// @ts-expect-error not readonly yet
+			this.childNodes = [];
 		}
 		this.#config = config;
 		this.#accum = accum;
@@ -163,9 +167,7 @@ export class Token extends AstElement {
 	afterBuild(): void {
 		if (this.type === 'root') {
 			for (const token of this.#accum) {
-				if (token?.parentNode) { // eslint-disable-line @typescript-eslint/no-unnecessary-condition
-					token.afterBuild();
-				}
+				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
 		}
 	}
