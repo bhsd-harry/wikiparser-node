@@ -61,7 +61,8 @@ export abstract class ConverterFlagsToken extends Token {
 
 	/** @private */
 	override afterBuild(): void {
-		this.#flags = this.#getFlags();
+		const flags = this.#getFlags();
+		this.#flags = flags;
 		super.afterBuild();
 	}
 
