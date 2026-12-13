@@ -26,7 +26,8 @@ declare type Child = ExtToken | NoincludeToken | CommentToken | IncludeToken | A
  * @classdesc `{childNodes: (ExtToken|NoincludeToken|CommentToken|IncludeToken|ArgToken|TranscludeToken)[]}`
  */
 export abstract class NestedToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #tags;
 	readonly #regex;
 

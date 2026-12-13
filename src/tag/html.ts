@@ -24,7 +24,8 @@ export interface HtmlToken extends AttributesParentBase {}
  */
 @attributesParent()
 export abstract class HtmlToken extends TagToken {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	#selfClosing;
 
 	declare readonly childNodes: readonly [AttributesToken];

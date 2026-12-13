@@ -33,7 +33,8 @@ import {cached} from '../../mixin/cached.js';
  * @classdesc `{childNodes: [AtomToken, ...Token[]]}`
  */
 export abstract class LinkBaseToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	#bracket = true;
 	#delimiter;
 	// @ts-expect-error lazy initialization

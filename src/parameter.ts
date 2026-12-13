@@ -24,7 +24,8 @@ import {Shadow} from '../util/debug.js';
  * @classdesc `{childNodes: [Token, Token]}`
  */
 export abstract class ParameterToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 
 	declare readonly childNodes: readonly [Token, Token];
 	abstract override get firstChild(): Token;
