@@ -36,6 +36,15 @@ export interface Font {
 
 export interface AstNode extends NodeLike {}
 
+/* PRINT ONLY */
+
+const sealedDescriptor: PropertyDescriptor = {
+	enumerable: false,
+	configurable: true,
+};
+
+/* PRINT ONLY END */
+
 /**
  * Node-like
  *
@@ -333,8 +342,11 @@ export abstract class AstNode implements AstNodeBase {
 		LSP: {
 			if (Parser.internal) {
 				return;
+			} else if (permanent) {
+				Object.defineProperty(this, key, sealedDescriptor);
+				return;
 			}
-			const enumerable = !permanent && Boolean(this[key as keyof this]);
+			const enumerable = Boolean(this[key as keyof this]);
 			if (
 				!enumerable
 			) {
