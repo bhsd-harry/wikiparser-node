@@ -24,13 +24,7 @@ import {classes} from '../util/constants.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
-const dataDescriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true},
-	childNodesDescriptor: PropertyDescriptor = {
-		writable: false,
-		enumerable: false,
-		configurable: false,
-		value: Object.freeze([]),
-	};
+const dataDescriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true};
 
 /* NOT FOR BROWSER END */
 
@@ -125,6 +119,12 @@ export class AstText extends AstNode {
 		return 'text';
 	}
 
+	/** @private */
+	// @ts-expect-error override readonly childNodes with a getter
+	get childNodes(): readonly AstNodes[] { // eslint-disable-line @typescript-eslint/class-methods-use-this
+		return [];
+	}
+
 	/* NOT FOR BROWSER */
 
 	/** text length / 文本长度 */
@@ -145,15 +145,11 @@ export class AstText extends AstNode {
 		super();
 		if (Parser.viewOnly || Parser.internal) {
 			this.data = text;
-			// @ts-expect-error not readonly yet
-			this.childNodes = [];
 
 			/* NOT FOR BROWSER */
 		} else {
 			dataDescriptor.value = text;
-			// eslint-disable-next-line unicorn/prefer-object-define-properties
 			Object.defineProperty(this, 'data', dataDescriptor);
-			Object.defineProperty(this, 'childNodes', childNodesDescriptor);
 		}
 	}
 
