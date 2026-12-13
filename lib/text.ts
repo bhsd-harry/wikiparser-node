@@ -31,6 +31,8 @@ export class AstText extends AstNode {
 	constructor(text: string) {
 		super();
 		this.data = text;
+		// @ts-expect-error not readonly yet
+		this.childNodes = [];
 	}
 
 	/** @private */

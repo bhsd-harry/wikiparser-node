@@ -1,6 +1,6 @@
 {
 	"name": "wikiparser-html",
-	"version": "2.2.2",
+	"version": "2.3.0",
 	"description": "A browser parser that renders MediaWiki markup to HTML",
 	"keywords": [
 		"mediawiki",
