@@ -16,7 +16,8 @@ import type {
  * 模板或魔术字参数
  */
 export abstract class ParameterToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 
 	declare readonly childNodes: readonly [Token, Token];
 	abstract override get firstChild(): Token;

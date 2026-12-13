@@ -11,5 +11,6 @@ declare global {
 		T extends 'config' ? Config :
 		T extends 'nextSibling' | 'previousSibling' ? AstNodes | undefined :
 		T extends 'childNodes' ? AstNodes[] :
+		T extends 'parentNode' ? Token | undefined :
 		string;
 }

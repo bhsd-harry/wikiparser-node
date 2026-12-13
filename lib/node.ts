@@ -73,6 +73,9 @@ export abstract class AstNode implements AstNodeBase {
 			case 'previousSibling':
 				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
 				break;
+			case 'parentNode':
+				this.#parentNode = value as TokenAttribute<'parentNode'>;
+				break;
 			// eslint-disable-next-line unicorn/switch-case-braces
 			default: {
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any

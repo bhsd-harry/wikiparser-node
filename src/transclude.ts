@@ -36,7 +36,8 @@ export abstract class TranscludeToken extends Token {
 	// @ts-expect-error lazy initialization
 	#title: Title;
 
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	declare readonly childNodes: readonly [
 		AtomToken,
 		...ParameterToken[],
