@@ -210,8 +210,12 @@ export class Token extends AstElement {
 		super();
 		if (typeof wikitext === 'string') {
 			const t = new AstText(wikitext);
-			this.setAttribute('childNodes', [t]);
+			// @ts-expect-error not readonly yet
+			this.childNodes = [t];
 			t.setAttribute('parentNode', this);
+		} else {
+			// @ts-expect-error not readonly yet
+			this.childNodes = [];
 		}
 		this.#config = config;
 		this.#accum = accum;
@@ -360,9 +364,7 @@ export class Token extends AstElement {
 			const {viewOnly} = Parser;
 			Parser.viewOnly = true;
 			for (const token of this.#accum) {
-				if (token?.parentNode) { // eslint-disable-line @typescript-eslint/no-unnecessary-condition
-					token.afterBuild();
-				}
+				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
 			Parser.viewOnly = viewOnly;
 		}
@@ -615,15 +617,18 @@ export class Token extends AstElement {
 		i += i < 0 ? this.length : 0;
 		const acceptable = this.#acceptable;
 		if (acceptable && !Shadow.running) {
-			const nodesAfter = this.childNodes.slice(i),
-				{length} = this,
+			const {length} = this,
 				insertedName = token.constructor.name;
 			if (!acceptable[insertedName]?.has(i, length + 1)) {
 				this.constructorError(`cannot insert a ${insertedName} at position ${i}`);
-			} else if (nodesAfter.some(({constructor: {name}}, j) => !acceptable[name]?.has(i + j + 1, length + 1))) {
-				this.constructorError(
-					`violates the order of acceptable nodes by inserting a child node at position ${i}`,
-				);
+			}
+			for (let j = i; j < length; j++) {
+				const {constructor: {name}} = this.childNodes[j]!;
+				if (!acceptable[name]?.has(j + 1, length + 1)) {
+					this.constructorError(
+						`violates the order of acceptable nodes by inserting a child node at position ${i}`,
+					);
+				}
 			}
 		}
 
@@ -640,13 +645,15 @@ export class Token extends AstElement {
 
 		/* NOT FOR BROWSER */
 
-		const e = new Event('insert', {bubbles: true});
-		this.dispatchEvent(e, {type: 'insert', position: i});
-		if (type !== 'list-range' && constructor === Token && this.isPlain()) {
-			Parser.warn(
-				'You are inserting a plain token as a child of another plain token. '
-				+ 'Consider calling Token.flatten method afterwards.',
-			);
+		if (this.#built) {
+			const e = new Event('insert', {bubbles: true});
+			this.dispatchEvent(e, {type: 'insert', position: i});
+			if (type !== 'list-range' && constructor === Token && this.isPlain()) {
+				Parser.warn(
+					'You are inserting a plain token as a child of another plain token. '
+					+ 'Consider calling Token.flatten method afterwards.',
+				);
+			}
 		}
 
 		/* NOT FOR BROWSER END */
@@ -915,8 +922,10 @@ export class Token extends AstElement {
 			}
 		}
 		const node = super.removeAt(i);
-		const e = new Event('remove', {bubbles: true});
-		this.dispatchEvent(e, {type: 'remove', position: i, removed: node});
+		if (this.#built) {
+			const e = new Event('remove', {bubbles: true});
+			this.dispatchEvent(e, {type: 'remove', position: i, removed: node});
+		}
 		return node;
 	}
 
@@ -952,8 +961,10 @@ export class Token extends AstElement {
 		if (token.type === 'root') {
 			token.type = 'plain';
 		}
-		const e = new Event('replace', {bubbles: true});
-		token.dispatchEvent(e, {type: 'replace', position: i, oldToken: this});
+		if (this.#built) {
+			const e = new Event('replace', {bubbles: true});
+			token.dispatchEvent(e, {type: 'replace', position: i, oldToken: this});
+		}
 	}
 
 	/* c8 ignore start */

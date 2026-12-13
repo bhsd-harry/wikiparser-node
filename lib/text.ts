@@ -24,10 +24,12 @@ import {classes} from '../util/constants.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
-const descriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true},
-	descriptorMap: PropertyDescriptorMap = {
-		data: descriptor,
-		childNodes: {writable: false, enumerable: false, configurable: false, value: Object.freeze([])},
+const dataDescriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true},
+	childNodesDescriptor: PropertyDescriptor = {
+		writable: false,
+		enumerable: false,
+		configurable: false,
+		value: Object.freeze([]),
 	};
 
 /* NOT FOR BROWSER END */
@@ -143,11 +145,15 @@ export class AstText extends AstNode {
 		super();
 		if (Parser.viewOnly || Parser.internal) {
 			this.data = text;
+			// @ts-expect-error not readonly yet
+			this.childNodes = [];
 
 			/* NOT FOR BROWSER */
 		} else {
-			descriptor.value = text;
-			Object.defineProperties(this, descriptorMap);
+			dataDescriptor.value = text;
+			// eslint-disable-next-line unicorn/prefer-object-define-properties
+			Object.defineProperty(this, 'data', dataDescriptor);
+			Object.defineProperty(this, 'childNodes', childNodesDescriptor);
 		}
 	}
 
@@ -420,8 +426,7 @@ export class AstText extends AstNode {
 	#setData(text: string): void {
 		/* NOT FOR BROWSER */
 
-		const {data} = this,
-			e = new Event('text', {bubbles: true});
+		const {data} = this;
 
 		/* NOT FOR BROWSER END */
 
@@ -430,6 +435,7 @@ export class AstText extends AstNode {
 		/* NOT FOR BROWSER */
 
 		if (data !== text) {
+			const e = new Event('text', {bubbles: true});
 			this.dispatchEvent(e, {type: 'text', oldText: data});
 		}
 	}

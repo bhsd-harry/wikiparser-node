@@ -66,7 +66,7 @@ const sealedDescriptor: PropertyDescriptor = {
 @nodeLike
 export abstract class AstNode implements AstNodeBase {
 	declare data?: string | undefined;
-	readonly childNodes: readonly AstNodes[] = [];
+	declare readonly childNodes: readonly AstNodes[];
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;

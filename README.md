@@ -69,7 +69,7 @@ Wikitext. These tests are available [here](https://bhsd-harry.github.io/wikipars
 
 This version provides a [CLI](https://en.wikipedia.org/wiki/Command-line_interface),
 but only retains the parsing and linting functionality. At the cost of losing
-AST modification and HTML rendering capabilities, it executes [2.4x faster](#performance).
+AST modification and HTML rendering capabilities, it executes [36% faster](#performance).
 Projects can use WikiLint in their CI pipelines to automatically lint wiki
 content (e.g., [qBittorrent](https://github.com/qbittorrent/wiki/blob/master/.pre-commit-config.yaml)).
 
@@ -222,8 +222,8 @@ articles—from short stubs to massive, template-heavy pages—takes about 5 hou
 
 | Version | Average time per article | Max time per article |
 | :-: | :-: | :-: |
-| WikiParser-Node | 3.6ms | 2.8s |
-| WikiLint | 1.5ms | 0.75s |
+| WikiParser-Node | 1.0ms | 0.47s |
+| WikiLint | 0.71ms | 0.39s |
 
 ## Best fit
 
