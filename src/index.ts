@@ -92,7 +92,7 @@ export class Token extends AstElement {
 	readonly #config;
 
 	/** 这个数组起两个作用：1. 数组中的Token会在build时替换`/\0\d+.\x7F/`标记；2. 数组中的Token会依次执行parseOnce和build方法。 */
-	#accum: Token[] & {active?: Token[], scanned?: number};
+	#accum: Token[] & {active?: number[], scanned?: number};
 	#include?: boolean;
 	#built = false;
 	#string: Cached<string> | undefined;
@@ -201,21 +201,22 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			const {active, scanned = 0} = this.#accum;
+			const accum = this.#accum,
+				{active, scanned = 0} = accum;
 			if (active) {
-				for (const token of active) {
-					token.parseOnce(n, include, tidy);
+				for (const i of active) {
+					accum[i]?.parseOnce(n, include, tidy);
 				}
 			} else {
-				this.#accum.active = [];
+				accum.active = [];
 			}
-			for (let i = scanned; i < this.#accum.length; i++) {
-				const token = this.#accum[i];
+			for (let i = scanned; i < accum.length; i++) {
+				const token = accum[i];
 				if (token?.parseOnce(n, include, tidy)) {
-					this.#accum.active!.push(token);
+					accum.active!.push(i);
 				}
 			}
-			this.#accum.scanned = this.#accum.length;
+			accum.scanned = accum.length;
 		}
 		this.#stage++;
 		return true;
