@@ -51,7 +51,8 @@ const magicWords = new Set<string | undefined>(['if', 'ifeq', 'ifexpr', 'ifexist
  */
 @attributesParent()
 export abstract class HtmlToken extends TagToken {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	#selfClosing;
 
 	declare readonly childNodes: readonly [AttributesToken];

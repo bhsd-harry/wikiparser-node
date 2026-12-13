@@ -122,19 +122,9 @@ export abstract class AstNode implements AstNodeBase {
 					}
 				}
 				break;
-
-				/* PRINT ONLY */
-
 			case 'parentNode':
 				this.#parentNode = value as TokenAttribute<'parentNode'>;
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
 				break;
-
-				/* PRINT ONLY END */
-
 			// eslint-disable-next-line unicorn/switch-case-braces
 			default: {
 				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
