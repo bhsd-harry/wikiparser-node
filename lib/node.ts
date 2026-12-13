@@ -674,13 +674,15 @@ export abstract class AstNode implements AstNodeBase {
 	 * @param options.once to be executed only once / 仅执行一次
 	 */
 	addEventListener(types: string | string[], listener: (...args: any[]) => void, options?: {once?: boolean}): void {
+		this.#events ??= new EventEmitter();
+		const method = options?.once ? 'once' : 'on',
+			events = this.#events;
 		if (Array.isArray(types)) {
 			for (const type of types) {
-				this.addEventListener(type, listener, options);
+				events[method](type, listener);
 			}
 		} else {
-			this.#events ??= new EventEmitter();
-			this.#events[options?.once ? 'once' : 'on'](types, listener);
+			events[method](types, listener);
 		}
 	}
 

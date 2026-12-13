@@ -1,5 +1,5 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
+import {mixins, events} from '../util/constants.js';
 import {text} from '../util/string.js';
 import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
@@ -9,32 +9,37 @@ export interface SyntaxBase {
 	pattern: RegExp;
 }
 
+const patternMap = new WeakMap<object, RegExp>();
+
+const getListener = (token: AstNodes & SyntaxBase): AstListener => (e, data) => {
+	if (!Shadow.running && !token.pattern.test(text(token.childNodes))) {
+		undo(e, data);
+		token.constructorError('cannot modify the syntax pattern');
+	}
+};
+
 /**
  * 满足特定语法格式的Token
  * @param pattern 语法正则
  */
 export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class SyntaxToken extends constructor implements SyntaxBase {
-		declare pattern: RegExp;
+		get pattern(): RegExp {
+			return patternMap.get(this) ?? pattern!;
+		}
 
-		constructor(...args: any[]) {
-			super(...args); // eslint-disable-line @typescript-eslint/no-unsafe-argument
-			if (pattern) {
-				this.pattern = pattern;
+		override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+			if (key === 'pattern') {
+				patternMap.set(this, value as TokenAttribute<'pattern'>);
+			} else {
+				super.setAttribute(key, value);
 			}
 		}
 
 		override afterBuild(): void {
 			super.afterBuild();
 			if (!Parser.internal) {
-				this.seal('pattern', true);
-				const /** @implements */ syntaxListener: AstListener = (e, data) => {
-					if (!Shadow.running && !this.pattern.test(text(this.childNodes))) {
-						undo(e, data);
-						this.constructorError('cannot modify the syntax pattern');
-					}
-				};
-				this.addEventListener(['remove', 'insert', 'replace', 'text'], syntaxListener);
+				this.addEventListener(events, getListener(this as SyntaxBase as AstNodes & SyntaxBase));
 			}
 		}
 

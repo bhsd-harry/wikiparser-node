@@ -20,6 +20,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
+	events,
 } from '../util/constants.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
@@ -408,7 +409,7 @@ export abstract class TranscludeToken extends Token {
 					this.getArgs(newKey!, false, false).add(prevTarget);
 				}
 			};
-			this.addEventListener(['remove', 'insert', 'replace', 'text'], transcludeListener);
+			this.addEventListener(events, transcludeListener);
 		}
 	}
 

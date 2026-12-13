@@ -20,11 +20,20 @@ import type {
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
-import {classes} from '../util/constants.js';
+import {classes, events} from '../util/constants.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 
 const accepted = getAcceptable({'Stage-11': ':', '!HeadingToken': ''});
+
+const getListener = /** @ignore */ (token: ParameterToken): AstListener => ({prevTarget}, data) => {
+	const {firstChild, name, anon} = token;
+	if (!anon && prevTarget === firstChild) { // 匿名参数不管怎么变动还是匿名
+		const newKey = token.trimName(firstChild);
+		data.oldKey = name;
+		data.newKey = newKey;
+	}
+};
 
 /* NOT FOR BROWSER END */
 
@@ -173,17 +182,7 @@ export abstract class ParameterToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		const /** @implements */ parameterListener: AstListener = ({prevTarget}, data) => {
-			if (!this.anon) { // 匿名参数不管怎么变动还是匿名
-				const {firstChild, name} = this;
-				if (prevTarget === firstChild) {
-					const newKey = this.trimName(firstChild);
-					data.oldKey = name;
-					data.newKey = newKey;
-				}
-			}
-		};
-		this.addEventListener(['remove', 'insert', 'replace', 'text'], parameterListener);
+		this.addEventListener(events, getListener(this));
 	}
 
 	/** @private */

@@ -15,7 +15,7 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
+import {classes, events} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
@@ -134,7 +134,7 @@ export abstract class ArgToken extends Token {
 				this.#setName();
 			}
 		};
-		this.addEventListener(['remove', 'insert', 'replace', 'text'], argListener);
+		this.addEventListener(events, argListener);
 	}
 
 	/** @private */

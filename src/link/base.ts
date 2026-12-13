@@ -6,6 +6,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
+	events,
 } from '../../util/constants.js';
 import {
 	isLink,
@@ -236,7 +237,7 @@ export abstract class LinkBaseToken extends Token {
 				this.#setName();
 			}
 		};
-		this.addEventListener(['remove', 'insert', 'replace', 'text'], linkListener);
+		this.addEventListener(events, linkListener);
 	}
 
 	/** @private */

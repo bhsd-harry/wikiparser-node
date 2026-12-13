@@ -15,7 +15,7 @@ import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
-import {classes} from '../util/constants.js';
+import {classes, events} from '../util/constants.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -103,7 +103,7 @@ export abstract class ConverterFlagsToken extends Token {
 				this.#flags![this.childNodes.indexOf(prevTarget as AtomToken)] = prevTarget.text().trim();
 			}
 		};
-		this.addEventListener(['remove', 'insert', 'text', 'replace'], converterFlagsListener);
+		this.addEventListener(events, converterFlagsListener);
 	}
 
 	/** @private */

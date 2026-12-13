@@ -7,7 +7,7 @@ import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
+import {classes, events} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
 import {textOnlyAccepted} from '../../lib/ranges.js';
 
@@ -121,7 +121,7 @@ export abstract class TvarToken extends TagToken {
 					}
 				}
 			};
-			this.addEventListener(['remove', 'insert', 'replace', 'text'], tvarListener);
+			this.addEventListener(events, tvarListener);
 		}
 	}
 

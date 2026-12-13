@@ -56,6 +56,8 @@ export const aliases = [
 	['ConverterToken'],
 ];
 
+export const events = ['remove', 'insert', 'replace', 'text'];
+
 export const states = new WeakMap<Token, State>();
 
 export const functionHooks = new Map<string, FunctionHook>();

@@ -43,6 +43,7 @@ declare global {
 		safeReplaceChildren(elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
 		seal(key: string, permanent?: boolean): void;
+		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
 		toHtmlInternal(opt?: HtmlOpt): string;
 		plainTextInternal(opt?: PlainOpt): string;
 	};

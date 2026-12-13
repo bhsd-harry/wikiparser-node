@@ -21,6 +21,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
+	events,
 } from '../util/constants.js';
 import {
 	commonHtmlAttrs,
@@ -270,7 +271,7 @@ export abstract class AttributeToken extends Token {
 				this.#setName();
 			}
 		};
-		this.addEventListener(['remove', 'insert', 'replace', 'text'], attributeListener);
+		this.addEventListener(events, attributeListener);
 	}
 
 	/** @private */

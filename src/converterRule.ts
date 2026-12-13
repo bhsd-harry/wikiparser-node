@@ -4,6 +4,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	classes,
+	events,
 } from '../util/constants.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -25,6 +26,17 @@ import {Ranges, getAcceptable} from '../lib/ranges.js';
 
 const accepted = getAcceptable({Token: '0:3', AtomToken: '0:2'}),
 	ranges = new Ranges('1:');
+
+const getListener = /** @ignore */ (token: ConverterRuleToken): AstListener => (e, data) => {
+	const {childNodes} = token;
+	if (childNodes.length > 1 && childNodes.at(-2) === e.prevTarget) {
+		const {variant} = token;
+		if (!token.getAttribute('config').variants.includes(variant)) {
+			undo(e, data);
+			throw new Error(`Invalid language variant: ${variant}`);
+		}
+	}
+};
 
 /* NOT FOR BROWSER END */
 
@@ -76,7 +88,7 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** language variant / 语言变体 */
 	get variant(): string {
-		LSP: return this.childNodes[this.length - 2]?.text().trim() ?? '';
+		LSP: return this.childNodes.at(-2)?.text().trim() ?? '';
 	}
 
 	/* PRINT ONLY END */
@@ -239,17 +251,7 @@ export abstract class ConverterRuleToken extends Token {
 	override afterBuild(): void {
 		super.afterBuild();
 		if (!Parser.internal) {
-			const /** @implements */ converterRuleListener: AstListener = (e, data) => {
-				const {prevTarget} = e;
-				if (this.length > 1 && this.childNodes[this.length - 2] === prevTarget) {
-					const {variant} = this;
-					if (!this.getAttribute('config').variants.includes(variant)) {
-						undo(e, data);
-						throw new Error(`Invalid language variant: ${variant}`);
-					}
-				}
-			};
-			this.addEventListener(['remove', 'insert', 'text', 'replace'], converterRuleListener);
+			this.addEventListener(events, getListener(this));
 		}
 	}
 
@@ -305,7 +307,7 @@ export abstract class ConverterRuleToken extends Token {
 				0,
 			);
 		} else {
-			this.childNodes[this.length - 2]!.setText(variant);
+			this.childNodes.at(-2)!.setText(variant);
 		}
 	}
 

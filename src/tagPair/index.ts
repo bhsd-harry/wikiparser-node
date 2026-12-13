@@ -14,6 +14,18 @@ import {undo} from '../../util/debug.js';
 import {fixedToken} from '../../mixin/fixed.js';
 import Parser from '../../index.js';
 
+const events = ['insert', 'replace', 'text'];
+
+const getListener = /** @ignore */ (token: TagPairToken): AstListener => (e, data) => {
+	/* c8 ignore start */
+	const {selfClosing, lastChild} = token;
+	if (selfClosing && e.prevTarget === lastChild && lastChild.toString()) {
+		undo(e, data);
+		throw new Error('A self-closing tag does not have inner content.');
+	}
+	/* c8 ignore stop */
+};
+
 /* NOT FOR BROWSER END */
 
 /**
@@ -159,15 +171,7 @@ export abstract class TagPairToken extends Token {
 	/** @private */
 	override afterBuild(): void {
 		super.afterBuild();
-		const /** @implements */ tagPairListener: AstListener = (e, data) => {
-			/* c8 ignore start */
-			if (this.#selfClosing && e.prevTarget === this.lastChild && this.lastChild.toString()) {
-				undo(e, data);
-				throw new Error('A self-closing tag does not have inner content.');
-			}
-			/* c8 ignore stop */
-		};
-		this.addEventListener(['insert', 'replace', 'text'], tagPairListener);
+		this.addEventListener(events, getListener(this));
 	}
 }
 
