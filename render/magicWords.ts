@@ -566,14 +566,13 @@ export const expandMagicWord = (
 			if (!accum) {
 				return tag;
 			}
-			const token = Shadow.internal(() => {
+			return Shadow.internal(() => {
 				const t = new Token(tag, config, accum);
 				t.parseOnce(0);
-				return t;
+				// @ts-expect-error sparse array
+				accum[accum.indexOf(t)] = undefined;
+				return t.firstChild!.toString();
 			}, Parser);
-			// @ts-expect-error sparse array
-			accum[accum.indexOf(token)] = undefined;
-			return token.firstChild!.toString();
 		}
 		case 'rel2abs': {
 			const to = !arg0 || arg0.startsWith('/') ? `.${arg0}` : arg0,

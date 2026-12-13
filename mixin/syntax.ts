@@ -22,12 +22,12 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 			if (pattern) {
 				this.pattern = pattern;
 			}
-			this.seal('pattern', true);
 		}
 
 		override afterBuild(): void {
 			super.afterBuild();
 			if (!Parser.internal) {
+				this.seal('pattern', true);
 				const /** @implements */ syntaxListener: AstListener = (e, data) => {
 					if (!Shadow.running && !this.pattern.test(text(this.childNodes))) {
 						undo(e, data);

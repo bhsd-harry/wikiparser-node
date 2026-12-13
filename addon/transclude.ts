@@ -218,9 +218,9 @@ TranscludeToken.prototype.escapeTables =
 						table.escape();
 					}
 				}
-				return token;
+				return token.toString();
 			}, Parser);
-		const {firstChild, length} = Parser.parseWithRef(`{{${parsed.toString()}}}`, this);
+		const {firstChild, length} = Parser.parseWithRef(`{{${parsed}}}`, this);
 		/* c8 ignore next 3 */
 		if (length !== 1 || !(firstChild instanceof TranscludeToken)) {
 			throw new Error('Failed to escape tables!');

@@ -302,10 +302,6 @@ export abstract class TranscludeToken extends Token {
 				this.insertAt(new ParameterToken(part[0], part[1], config, accum) as ParameterToken);
 			}
 		}
-
-		/* PRINT ONLY */
-
-		this.seal('modifier');
 	}
 
 	/**
@@ -382,6 +378,12 @@ export abstract class TranscludeToken extends Token {
 			this.setAttribute('name', this.#title.title);
 		}
 		super.afterBuild();
+
+		/* PRINT ONLY */
+
+		this.seal('modifier');
+
+		/* PRINT ONLY END */
 
 		/* NOT FOR BROWSER */
 

@@ -45,6 +45,19 @@ export interface Font {
 
 export interface AstNode extends NodeLike {}
 
+/* PRINT ONLY */
+
+const sealedDescriptor: PropertyDescriptor = {
+	enumerable: false,
+	configurable: true,
+
+	/* NOT FOR BROWSER */
+
+	writable: false,
+};
+
+/* PRINT ONLY END */
+
 /**
  * Node-like
  *
@@ -489,15 +502,11 @@ export abstract class AstNode implements AstNodeBase {
 		LSP: {
 			if (Parser.internal) {
 				return;
-
-				/* NOT FOR BROWSER */
-			} else if (!permanent) {
-				this.#optional ??= new Set();
-				this.#optional.add(key);
-
-				/* NOT FOR BROWSER END */
+			} else if (permanent) {
+				Object.defineProperty(this, key, sealedDescriptor);
+				return;
 			}
-			const enumerable = !permanent && Boolean(this[key as keyof this]);
+			const enumerable = Boolean(this[key as keyof this]);
 			if (
 				!enumerable
 				|| !Parser.viewOnly
@@ -511,6 +520,11 @@ export abstract class AstNode implements AstNodeBase {
 					writable: Parser.viewOnly,
 				});
 			}
+
+			/* NOT FOR BROWSER */
+
+			this.#optional ??= new Set();
+			this.#optional.add(key);
 		}
 	}
 
