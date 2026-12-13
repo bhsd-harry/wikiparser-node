@@ -58,7 +58,8 @@ const reAttr =
  * @classdesc `{childNodes: (AtomToken|AttributeToken)[]}`
  */
 export abstract class AttributesToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #type;
 
 	declare readonly childNodes: readonly Child[];

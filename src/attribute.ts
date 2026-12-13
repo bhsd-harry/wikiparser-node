@@ -61,7 +61,8 @@ const insecureStyle =
  * @classdesc `{childNodes: [AtomToken, Token|AtomToken]}`
  */
 export abstract class AttributeToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	#type;
 	#tag;
 	#equal;
