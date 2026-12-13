@@ -90,6 +90,8 @@ declare interface FixAllData {
 
 export const tasks = new WeakMap<object, LanguageService>();
 
+const descriptor: PropertyDescriptor = {enumerable: false};
+
 const refTags = new Set(['ref']),
 	referencesTags = new Set(['ref', 'references']),
 	nameAttrs = new Set(['name', 'follow']),
@@ -467,9 +469,7 @@ export class LanguageService implements LanguageServiceBase {
 	/** @param uri 任务标识 */
 	constructor(uri: object) {
 		tasks.set(uri, this);
-		Object.defineProperties(this, {
-			config: {enumerable: false},
-		});
+		Object.defineProperty(this, 'config', descriptor);
 	}
 
 	/** @implements */
@@ -798,11 +798,11 @@ export class LanguageService implements LanguageServiceBase {
 			}
 			({type, parentNode} = cur);
 		}
+		const content = this.#text;
 		if (type === 'image-parameter' || mt?.[7] !== undefined) { // image parameter
 			const index = root.indexFromPos(line, character)!,
-				match = mt?.[7]?.trimStart()
-					?? this.#text.slice(cur!.getAbsoluteIndex(), index).trimStart(),
-				equal = this.#text[index] === '=';
+				match = mt?.[7]?.trimStart() ?? content.slice(cur!.getAbsoluteIndex(), index).trimStart(),
+				equal = content[index] === '=';
 			return getCompletion(params, 'Property', match, position)
 				.filter(({label}) => !equal || !/[= ]$/u.test(label));
 		} else if (type === 'attr-key' || mt?.[8] !== undefined) { // attribute key
@@ -835,7 +835,7 @@ export class LanguageService implements LanguageServiceBase {
 			if (t === 'magic-word' && n !== 'invoke') {
 				return undefined;
 			}
-			const key = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart(),
+			const key = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart(),
 				{module: mod, function: func} = transclusion;
 			return key
 				? getCompletion(
@@ -860,7 +860,7 @@ export class LanguageService implements LanguageServiceBase {
 				: undefined;
 		} else if (type === 'param-line-key') {
 			// parameter line of `<dynamicpagelist>`, `<inputbox>` or `<seo>`
-			const key = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
+			const key = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
 			return /^[a-z]+$/iu.test(key)
 				? getCompletion(extParams[parentNode!.name!]!, 'Property', key, position)
 				: undefined;
@@ -869,7 +869,7 @@ export class LanguageService implements LanguageServiceBase {
 			if (data.length === 0) {
 				return undefined;
 			}
-			const val = this.#text.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
+			const val = content.slice(cur!.getAbsoluteIndex(), root.indexFromPos(line, character)).trimStart();
 			return getCompletion(data, 'Value', val, position);
 		}
 		return undefined;

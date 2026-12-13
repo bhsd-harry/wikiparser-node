@@ -226,16 +226,18 @@ export abstract class AstNode implements AstNodeBase {
 				: 0;
 		}
 		this.#rIndex ??= {};
+		const rIndex = this.#rIndex;
 		return cache<number>(
-			this.#rIndex[j],
+			rIndex[j],
 			() => {
 				const {childNodes} = this,
-					parentAIndex = this.#aIndex?.[0] === Shadow.rev && this.#aIndex[1],
+					aIndex = this.#aIndex,
+					parentAIndex = aIndex?.[0] === Shadow.rev && aIndex[1],
 					n = j + (j < 0 ? childNodes.length : 0);
 				let acc = this.getAttribute('padding');
 				for (let i = 0; i < n; i++) {
 					if (Parser.viewOnly) {
-						this.#rIndex![i] = [Shadow.rev, acc];
+						rIndex[i] = [Shadow.rev, acc];
 						if (parentAIndex !== false) {
 							childNodes[i]!.#aIndex = [Shadow.rev, parentAIndex + acc];
 						}
@@ -245,7 +247,7 @@ export abstract class AstNode implements AstNodeBase {
 				return acc;
 			},
 			value => {
-				this.#rIndex![j] = value;
+				rIndex[j] = value;
 			},
 		);
 	}
