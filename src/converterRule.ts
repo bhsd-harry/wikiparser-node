@@ -59,7 +59,7 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** language variant / 语言变体 */
 	get variant(): string {
-		LSP: return this.childNodes[this.length - 2]?.text().trim() ?? '';
+		LSP: return this.childNodes.at(-2)?.text().trim() ?? '';
 	}
 
 	/* PRINT ONLY END */

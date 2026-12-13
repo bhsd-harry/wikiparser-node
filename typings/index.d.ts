@@ -21,6 +21,7 @@ declare global {
 
 		/* NOT FOR BROWSER */
 
+		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
 		toHtmlInternal(opt?: HtmlOpt): string;
 	};
 
