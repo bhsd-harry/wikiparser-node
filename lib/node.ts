@@ -251,19 +251,19 @@ export abstract class AstNode implements AstNodeBase {
 					}
 				}
 				break;
-
-				/* PRINT ONLY */
-
 			case 'parentNode':
 				this.#parentNode = value as TokenAttribute<'parentNode'>;
+
+				/* NOT FOR BROWSER */
+
 				if (!value) {
 					this.#nextSibling = undefined;
 					this.#previousSibling = undefined;
 				}
+
+				/* NOT FOR BROWSER END */
+
 				break;
-
-				/* PRINT ONLY END */
-
 			default: {
 				/* NOT FOR BROWSER */
 

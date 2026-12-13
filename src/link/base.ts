@@ -67,7 +67,8 @@ export const textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', Conv
  */
 @noEscape @padded('[[')
 export abstract class LinkBaseToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	#bracket = true;
 	#delimiter;
 	// @ts-expect-error lazy initialization

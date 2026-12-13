@@ -36,7 +36,8 @@ const getListener = /** @ignore */ (token: TagPairToken): AstListener => (e, dat
 @fixedToken
 @gapped() @noEscape
 export abstract class TagPairToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #tags: [string, string];
 	#selfClosing;
 	closed;

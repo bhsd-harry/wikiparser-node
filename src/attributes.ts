@@ -103,7 +103,8 @@ const renderRefs = (token: Token, render?: RenderOpt): void => {
  * @classdesc `{childNodes: (AtomToken|AttributeToken)[]}`
  */
 export abstract class AttributesToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #type;
 
 	/* NOT FOR BROWSER */

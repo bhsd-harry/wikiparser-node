@@ -56,7 +56,8 @@ const voidExt = new Set(['languages', 'section', 'templatestyles']);
  * 扩展标签内的纯文字Token
  */
 export abstract class NowikiToken extends NowikiBaseToken {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 
 	abstract override get nextSibling(): undefined;
 	abstract override get previousSibling(): AttributesToken | undefined;

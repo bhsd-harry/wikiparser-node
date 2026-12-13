@@ -18,7 +18,8 @@ import {clone} from '../../mixin/clone.js';
  */
 @gapped()
 export abstract class MultiLineToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 
 	abstract override get nextSibling(): undefined;
 	abstract override get previousSibling(): AttributesToken | undefined;

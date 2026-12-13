@@ -24,7 +24,8 @@ export interface DoubleUnderscoreToken extends SyntaxBase {}
 @syntax()
 @hiddenToken(true, false) @padded('__')
 export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #fullWidth;
 
 	/* NOT FOR BROWSER */

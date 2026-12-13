@@ -209,7 +209,9 @@ export class Token extends AstElement {
 	) {
 		super();
 		if (typeof wikitext === 'string') {
-			this.insertAt(wikitext);
+			const t = new AstText(wikitext);
+			this.setAttribute('childNodes', [t]);
+			t.setAttribute('parentNode', this);
 		}
 		this.#config = config;
 		this.#accum = accum;
@@ -217,7 +219,9 @@ export class Token extends AstElement {
 
 		/* NOT FOR BROWSER */
 
-		this.setAttribute('acceptable', acceptable);
+		if (acceptable) {
+			this.setAttribute('acceptable', acceptable);
+		}
 	}
 
 	/** @private */
@@ -356,7 +360,9 @@ export class Token extends AstElement {
 			const {viewOnly} = Parser;
 			Parser.viewOnly = true;
 			for (const token of this.#accum) {
-				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+				if (token?.parentNode) { // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+					token.afterBuild();
+				}
 			}
 			Parser.viewOnly = viewOnly;
 		}
@@ -364,7 +370,9 @@ export class Token extends AstElement {
 
 		/* NOT FOR BROWSER */
 
-		this.seal('name');
+		if ('name' in this) {
+			this.seal('name');
+		}
 		if (!Parser.viewOnly && !Parser.internal) {
 			Object.defineProperty(this, 'childNodes', descriptor);
 			Object.freeze(this.childNodes);

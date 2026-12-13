@@ -77,7 +77,8 @@ export abstract class TranscludeToken extends Token {
 	// @ts-expect-error lazy initialization
 	#title: Title;
 
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	declare readonly childNodes: readonly [
 		SyntaxToken,
 		AtomToken,
@@ -231,6 +232,7 @@ export abstract class TranscludeToken extends Token {
 				if (arg !== false) {
 					parts.unshift([arg]);
 				}
+				// @ts-expect-error already assigned
 				if (this.name === 'invoke') {
 					/* NOT FOR BROWSER */
 
@@ -288,7 +290,9 @@ export abstract class TranscludeToken extends Token {
 			const part = parts[j]!;
 			if (!(
 				templateLike
+				// @ts-expect-error already assigned
 				|| this.name === 'switch' && j > 0
+				// @ts-expect-error already assigned
 				|| this.name === 'tag' && j > 1
 			)) {
 				part[0] = part.join('=');
