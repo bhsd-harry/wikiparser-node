@@ -39,16 +39,18 @@ const loop = async (end: number): Promise<void> => {
 	i = -3;
 	await loop(0);
 
+	const n = Number(count) || 10;
 	await profile(
 		async () => {
 			/* NOT FOR BROWSER ONLY END */
 
-			await loop(Number(count) || 10);
+			await loop(n);
 
 			/* NOT FOR BROWSER ONLY */
 		},
 
 		'test',
+		n,
 	);
 
 	/* NOT FOR BROWSER ONLY END */

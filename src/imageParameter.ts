@@ -65,6 +65,7 @@ function validate(
 	config: Config,
 	type?: TokenTypes,
 	halfParsed?: boolean,
+	temporary?: boolean,
 	accum?: Token[],
 ): string | Title | boolean;
 function validate(
@@ -73,6 +74,7 @@ function validate(
 	config: Config,
 	extOrType?: string,
 	halfParsed?: boolean,
+	temporary?: boolean,
 	accum?: Token[],
 ): string | Title | boolean {
 	val = removeComment(val).trim();
@@ -92,7 +94,7 @@ function validate(
 				0,
 				false,
 				config,
-				{halfParsed, decode: true, selfLink: true, page: '', nowiki: true},
+				{halfParsed, temporary, decode: true, selfLink: true, page: '', nowiki: true},
 				accum,
 			);
 			return title.valid ? title : isGalleryImage;
@@ -161,7 +163,15 @@ export abstract class ImageParameterToken extends Token {
 				if (/^\0\d+m\x7F/u.test(token.firstChild!.toString())) {
 					return value;
 				}
-				const link = validate('link', value, config, parentNode?.type, undefined, accum);
+				const link = validate(
+					'link',
+					value,
+					config,
+					parentNode?.type,
+					false,
+					false,
+					accum,
+				);
 				return typeof link === 'boolean' ? undefined : link;
 			}, Parser);
 		}
@@ -192,6 +202,7 @@ export abstract class ImageParameterToken extends Token {
 						mt[2],
 						config,
 						key === 'link' ? type : extension as GalleryImageTypes | undefined,
+						true,
 						true,
 						accum,
 					) !== false
@@ -306,6 +317,8 @@ export abstract class ImageParameterToken extends Token {
 									before,
 									this.getAttribute('config'),
 									this.parentNode?.type,
+									false,
+									true,
 								) === 'string'
 							) {
 								e.suggestions = [fixBySpace(start + this.getRelativeIndex(0) + index)];
