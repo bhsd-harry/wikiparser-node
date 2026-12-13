@@ -122,9 +122,8 @@ export abstract class TranscludeToken extends Token {
 	 * @since v1.21.2
 	 */
 	get function(): string | undefined {
-		LSP: return this.type === 'magic-word' && this.name === 'invoke'
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-			? this.childNodes[2]?.text().trim()
+		LSP: return this.type === 'magic-word' && this.name === 'invoke' && this.length > 2
+			? removeComment(this.childNodes[2].text()).trim()
 			: undefined;
 	}
 

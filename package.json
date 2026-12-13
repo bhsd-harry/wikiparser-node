@@ -159,7 +159,7 @@
 		"katex": "^0.19.1",
 		"mathoid-texvcjs": "^0.6.0",
 		"monaco-editor": "^0.58.0",
-		"prism-wiki": "^2.5.2",
+		"prism-wiki": "^2.5.3",
 		"prismjs": "^1.30.0",
 		"stylelint": "^18.2.0",
 		"stylelint-config-recommended": "^19.1.0",
