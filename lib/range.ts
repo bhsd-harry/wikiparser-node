@@ -473,6 +473,13 @@ export class AstRange {
 		return this.extractContents().map(node => node.getBoundingClientRect());
 	}
 
+	/** 更新终点位置 */
+	#updateEndOffset(): void {
+		if (this.#endContainer && this.#endContainer.type !== 'text') {
+			this.#endOffset!++;
+		}
+	}
+
 	/**
 	 * 断开范围两端的文本节点
 	 * @param end 是否在终点断开文本节点
@@ -491,8 +498,8 @@ export class AstRange {
 				if (this.#endContainer === startContainer) {
 					this.#endContainer = this.#startContainer;
 					this.#endOffset! -= startOffset;
-				} else if (this.#endContainer && this.#endContainer.type !== 'text') {
-					this.#endOffset!++;
+				} else {
+					this.#updateEndOffset();
 				}
 			}
 		}
@@ -523,9 +530,7 @@ export class AstRange {
 				startContainer.insertAt(newNode as string, startOffset);
 				this.#startOffset!++;
 			}
-			if (this.#endContainer && this.#endContainer.type !== 'text') {
-				this.#endOffset!++;
-			}
+			this.#updateEndOffset();
 		}
 	}
 

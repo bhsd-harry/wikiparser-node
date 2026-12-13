@@ -93,14 +93,15 @@ export abstract class ConverterFlagsToken extends Token {
 
 	/** @private */
 	override afterBuild(): void {
-		this.#flags = this.#getFlags();
+		const flags = this.#getFlags();
+		this.#flags = flags;
 		super.afterBuild();
 
 		/* NOT FOR BROWSER */
 
 		const /** @implements */ converterFlagsListener: AstListener = ({prevTarget}) => {
 			if (prevTarget) {
-				this.#flags![this.childNodes.indexOf(prevTarget as AtomToken)] = prevTarget.text().trim();
+				flags[this.childNodes.indexOf(prevTarget as AtomToken)] = prevTarget.text().trim();
 			}
 		};
 		this.addEventListener(events, converterFlagsListener);
@@ -142,14 +143,15 @@ export abstract class ConverterFlagsToken extends Token {
 		LINT: {
 			const variantFlags = this.getVariantFlags(),
 				unknownFlags = this.getUnknownFlags(),
-				emptyFlagCount = this.#flags!.filter(flag => !flag).length,
-				knownFlagCount = this.#flags!.length - unknownFlags.size - emptyFlagCount,
+				flags = this.#flags!,
+				emptyFlagCount = flags.filter(flag => !flag).length,
+				knownFlagCount = flags.length - unknownFlags.size - emptyFlagCount,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				errors = super.lint(start, re);
 			if (
 				variantFlags.size === knownFlagCount
-				|| this.#flags!.filter(flag => definedFlags.has(flag)).length === knownFlagCount
+				|| flags.filter(flag => definedFlags.has(flag)).length === knownFlagCount
 			) {
 				return errors;
 			}

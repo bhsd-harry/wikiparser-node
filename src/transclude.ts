@@ -127,6 +127,16 @@ export abstract class TranscludeToken extends Token {
 			: undefined;
 	}
 
+	/**
+	 * number of anonymous parameters
+	 *
+	 * 匿名参数的个数
+	 * @since v1.36.0
+	 */
+	get anonCount(): number {
+		return this.#anonCount;
+	}
+
 	/* NOT FOR BROWSER */
 
 	/** whether to contain duplicated parameters / 是否存在重复参数 */
@@ -138,16 +148,6 @@ export abstract class TranscludeToken extends Token {
 		if (!duplication && this.duplication) {
 			this.fixDuplication();
 		}
-	}
-
-	/**
-	 * number of anonymous parameters
-	 *
-	 * 匿名参数的个数
-	 * @since v1.36.0
-	 */
-	get anonCount(): number {
-		return this.#anonCount;
 	}
 
 	/* NOT FOR BROWSER END */
@@ -575,15 +575,16 @@ export abstract class TranscludeToken extends Token {
 		/* NOT FOR BROWSER END */
 
 		let i: number;
+		const {anonCount} = this;
 		if (append) {
-			i = this.#anonCount - 1;
+			i = anonCount - 1;
 
 			/* NOT FOR BROWSER */
 		} else {
 			args = this.getAnonArgs();
 			i = removing ? addedToken - 1 : args.indexOf(addedToken);
 		}
-		for (; i < this.#anonCount; i++) {
+		for (; i < anonCount; i++) {
 			/* NOT FOR BROWSER END */
 
 			const token =

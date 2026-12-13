@@ -368,25 +368,17 @@ export class Title {
 	getUrl(articlePath?: string): string {
 		LSP: {
 			if (typeof articlePath === 'string') {
-				this.#path = articlePath;
-				/* c8 ignore next 3 */
-				if (!this.#path.includes('$1')) {
-					this.#path += `${this.#path.endsWith('/') ? '' : '/'}$1`;
-				}
+				this.#path = articlePath.includes('$1')
+					? articlePath
+					: `${articlePath}${articlePath.endsWith('/') ? '' : '/'}$1`;
 			}
 			const {title, fragment} = this;
 			if (title) {
+				const realFragment = fragment
+					|| this.#redirectFragment;
 				return this.#path.replace(
 					'$1',
-					() => encodeURIComponent(title) + (
-						fragment
-						|| this.#redirectFragment
-							? `#${encodeURIComponent(
-								fragment
-								|| this.#redirectFragment!,
-							)}`
-							: ''
-					),
+					() => encodeURIComponent(title) + (realFragment ? `#${encodeURIComponent(realFragment)}` : ''),
 				);
 			}
 			return fragment === undefined ? '' : `#${encodeURIComponent(fragment)}`;
@@ -454,6 +446,7 @@ export class Title {
 		}
 		const {
 				prefix,
+				fragment,
 				interwiki,
 			} = this,
 			[, result] = this.#getTitle(
@@ -462,7 +455,7 @@ export class Title {
 				false,
 			);
 		return (display ? result.replaceAll('_', ' ') : result)
-			+ (this.#fragment === undefined ? '' : `#${this.#fragment}`);
+			+ (fragment === undefined ? '' : `#${fragment}`);
 	}
 
 	/**

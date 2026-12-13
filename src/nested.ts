@@ -181,10 +181,11 @@ export abstract class NestedToken extends Token {
 			const rect = new BoundingRect(this, start),
 				msg = Parser.msg('invalid-content', name),
 				regex = typeof this.#regex === 'boolean' ? lintRegex[this.#regex ? 1 : 0] : /^<!--.*-->$/su,
+				tags = this.#tags,
 				ignored = childNodes.filter(child => {
 					const {type, name: n} = child;
 					if (type === 'ext') {
-						return !this.#tags.includes(n);
+						return !tags.includes(n);
 					} else if (childTypes.has(type)) {
 						return false;
 					}
