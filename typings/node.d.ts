@@ -15,5 +15,6 @@ declare global {
 		T extends 'childNodes' ? AstNodes[] :
 		T extends 'bracket' | 'include' | 'built' | 'invalid' ? boolean :
 		T extends 'title' ? Title :
+		T extends 'parentNode' ? Token | undefined :
 		string;
 }

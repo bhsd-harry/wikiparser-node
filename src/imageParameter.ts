@@ -117,7 +117,8 @@ function validate(
  */
 @noEscape
 export abstract class ImageParameterToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	readonly #syntax: string = '';
 
 	abstract override get parentNode(): FileToken | undefined;

@@ -17,7 +17,8 @@ const skipTypes = new Set<TokenTypes | 'text'>(['comment', 'include', 'noinclude
  */
 @gapped()
 export abstract class ParamLineToken extends Token {
-	declare readonly name: string;
+	// @ts-expect-error not writable
+	readonly name: string;
 	declare readonly childNodes: readonly [AtomToken] | readonly [AtomToken, AtomToken];
 	abstract override get firstChild(): AtomToken;
 	abstract override get lastChild(): AtomToken;
