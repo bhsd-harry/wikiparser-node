@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v2.3.1
+
+*2026-12-14*
+
+**Fixed**
+
+- [`Token#expand`](https://github.com/bhsd-harry/wikiparser-node/wiki/Token-%28EN%29#expand) for transclusion, since [v2.3.0](#v230)
+
 ## v2.3.0
 
 *2026-12-13*
