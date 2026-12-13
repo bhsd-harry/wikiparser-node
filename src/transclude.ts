@@ -91,6 +91,16 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/**
+	 * number of anonymous parameters
+	 *
+	 * 匿名参数的个数
+	 * @since v1.36.0
+	 */
+	get anonCount(): number {
+		return this.#anonCount;
+	}
+
+	/**
 	 * @param title 模板标题或魔术字
 	 * @param parts 参数各部分
 	 * @throws `SyntaxError` 非法的模板名称
@@ -433,8 +443,9 @@ export abstract class TranscludeToken extends Token {
 		this.#anonCount +=
 			1;
 		let i: number;
-		// eslint-disable-next-line prefer-const, unicorn/no-immediate-mutation
-		i = this.#anonCount - 1;
+		const {anonCount} = this;
+		// eslint-disable-next-line prefer-const
+		i = anonCount - 1;
 		const token =
 				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 				addedToken as ParameterToken,
