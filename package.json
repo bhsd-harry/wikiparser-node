@@ -132,7 +132,7 @@
 	"dependencies": {
 		"@bhsd/cm-util": "^2.4.3",
 		"@bhsd/common": "^5.0.0",
-		"@bhsd/nodejs": "^1.4.1",
+		"@bhsd/nodejs": "^1.5.0",
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
 		"entities": "^9.0.0",
