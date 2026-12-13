@@ -82,10 +82,11 @@ export class Token extends AstElement {
 		} else if (n < this.#stage) {
 			return true;
 		}
+		const accum = this.#accum;
 		switch (n) {
 			case 0:
 				if (this.type === 'root') {
-					this.#accum.pop();
+					accum.pop();
 				}
 				this.#include = include;
 				this.#parseCommentAndExt(include);
@@ -95,8 +96,7 @@ export class Token extends AstElement {
 				// no default
 		}
 		if (this.type === 'root') {
-			const accum = this.#accum,
-				{active, scanned = 0} = accum;
+			const {active, scanned = 0} = accum;
 			if (active) {
 				for (const i of active) {
 					accum[i]?.parseOnce(n, include, tidy);
@@ -125,6 +125,8 @@ export class Token extends AstElement {
 		const isString = type === BuildMethod.String,
 			isText = type === BuildMethod.Text,
 			isNode = !isString && !isText,
+			accum = this.#accum,
+			{length} = accum,
 			nodes = str.split(/[\0\x7F]/u).map((s, i) => {
 				if (i % 2 === 0) {
 					return s && (isNode ? new AstText(s) : s);
@@ -132,9 +134,9 @@ export class Token extends AstElement {
 				const n = Number(s.slice(0, -1));
 				if (
 					isNaN(s.slice(-1) as unknown as number)
-					&& Number.isSafeInteger(n) && n >= 0 && n < this.#accum.length
+					&& Number.isSafeInteger(n) && n >= 0 && n < length
 				) {
-					return this.#accum[n]!;
+					return accum[n]!;
 				}
 				/* c8 ignore next */
 				throw new Error(`Failed to build! Unrecognized token: ${s}`);
@@ -156,7 +158,8 @@ export class Token extends AstElement {
 			if (data.includes('\0')) {
 				setChildNodes(this, 0, 1, this.buildFromStr(data));
 				if (type === 'root') {
-					for (const token of this.#accum) {
+					const accum = this.#accum;
+					for (const token of accum) {
 						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 					}
 				}
@@ -167,7 +170,8 @@ export class Token extends AstElement {
 	/** @private */
 	afterBuild(): void {
 		if (this.type === 'root') {
-			for (const token of this.#accum) {
+			const accum = this.#accum;
+			for (const token of accum) {
 				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
 		}
