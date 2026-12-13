@@ -12,7 +12,7 @@
 
 - Compatibility with TypeScript 7
 - Evaluation of parser functions `#expr` and `#ifexpr` associated with `NAN` in PHP
-- Significant [performance](./README#performance) improvement for parsing
+- Significant [performance](./README.md#performance) improvement for parsing
 
 ## v2.2.2
 
@@ -267,7 +267,7 @@
 
 **Changed**
 
-- Updated executable [`getParserConfig`](./README#cli-usage) to match MediaWiki's [CodeMirror extension](https://mediawiki.org/wiki/Extension:CodeMirror)
+- Updated executable [`getParserConfig`](./README.md#cli-usage) to match MediaWiki's [CodeMirror extension](https://mediawiki.org/wiki/Extension:CodeMirror)
 
 ## v1.40.0
 
@@ -345,7 +345,7 @@
 
 **Changed**
 
-- The executable [`getParserConfig`](./README#cli-usage) now executes JavaScript modules fetched from the specified MediaWiki site in a sandboxed environment using the [permission model](https://nodejs.org/api/permissions.html)
+- The executable [`getParserConfig`](./README.md#cli-usage) now executes JavaScript modules fetched from the specified MediaWiki site in a sandboxed environment using the [permission model](https://nodejs.org/api/permissions.html)
 
 ## v1.36.0
 
@@ -387,7 +387,7 @@
 
 **Fixed**
 
-- The executable [`getParserConfig`](./README#cli-usage) now checks whether language conversion is disabled for a MediaWiki site
+- The executable [`getParserConfig`](./README.md#cli-usage) now checks whether language conversion is disabled for a MediaWiki site
 
 **Removed**
 
@@ -637,7 +637,7 @@
 **Changed**
 
 - Update the [`<img>` extension tag](https://github.com/moegirlwiki/mediawiki-extension-MoeImgTag)
-- According to the [Wikimedia Foundation's policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy), the [`getParserConfig`](./README#cli-usage) executable, the [`Parser.fetchConfig`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#fetchconfig) method and the [`LanguageService#setTargetWikipedia`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#settargetwikipedia) method now requires a `user` parameter to identify the user when accessing Wikimedia sites
+- According to the [Wikimedia Foundation's policy](https://foundation.wikimedia.org/wiki/Policy:Wikimedia_Foundation_User-Agent_Policy), the [`getParserConfig`](./README.md#cli-usage) executable, the [`Parser.fetchConfig`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#fetchconfig) method and the [`LanguageService#setTargetWikipedia`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#settargetwikipedia) method now requires a `user` parameter to identify the user when accessing Wikimedia sites
 
 ## v1.23.0
 
@@ -818,7 +818,7 @@
 
 - External links starting with `//` in `<imagemap>` are valid
 - Internal links with empty alt text in `<imagemap>` are valid
-- The executable [`getParserConfig`](./README#cli-usage) for MediaWiki sites not [hosted by Wikimedia](https://meta.wikimedia.org/wiki/Special:SiteMatrix)
+- The executable [`getParserConfig`](./README.md#cli-usage) for MediaWiki sites not [hosted by Wikimedia](https://meta.wikimedia.org/wiki/Special:SiteMatrix)
 - More potential stack overflow issues
 - Do not suggest more than 6 consecutive `=` when fixing unbalanced `=` in a section header
 - A unicode number before a URL protocol prevents it from being parsed as an external link
@@ -841,7 +841,7 @@
 
 **Added**
 
-- [`Parser.fetchConfig`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#fetchconfig) that executes the [`getParserConfig`](./README#cli-usage) executable
+- [`Parser.fetchConfig`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#fetchconfig) that executes the [`getParserConfig`](./README.md#cli-usage) executable
 - [`TranscludeToken#getPossibleValues`](https://github.com/bhsd-harry/wikiparser-node/wiki/TranscludeToken-%28EN%29#getpossiblevalues) now supports the `#switch` parser function
 
 **Fixed**
@@ -884,7 +884,7 @@
 - [`Config.functionHook`](https://github.com/bhsd-harry/wikiparser-node/wiki/types-%28EN%29#config) property
 - [`LanguageService#provideLinks`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providelinks) now supports the `filepath` parser function
 - New preset configuration [`jawiki`](https://github.com/bhsd-harry/wikiparser-node/blob/main/config/jawiki.json) for Japanese Wikipedia
-- The executable [`getParserConfig`](./README#cli-usage) now supports more MediaWiki sites with the [CodeMirror extension](https://mediawiki.org/wiki/Extension:CodeMirror) installed
+- The executable [`getParserConfig`](./README.md#cli-usage) now supports more MediaWiki sites with the [CodeMirror extension](https://mediawiki.org/wiki/Extension:CodeMirror) installed
 
 **Fixed**
 
@@ -914,7 +914,7 @@
 
 - [`LanguageService#provideCompletionItems`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providecompletionitems) now provide documentations for suggested magic words
 - [`LanguageService#provideDiagnostics`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providediagnostics) and [`LanguageService#provideCompletionItems`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#providecompletionitems) now support the `<score>` extension tag written in [LilyPond](https://lilypond.org)
-- New executable [`getParserConfig`](./README#cli-usage)
+- New executable [`getParserConfig`](./README.md#cli-usage)
 
 **Fixed**
 
