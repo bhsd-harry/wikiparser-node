@@ -164,11 +164,9 @@ const Parser = {
 		viewOnly = value;
 	},
 
-	/* PRINT ONLY */
-
-	internal: false,
-
-	/* PRINT ONLY END */
+	set internal(value: boolean) { // eslint-disable-line accessor-pairs
+		Shadow.isInternal = value;
+	},
 
 	/** @implements */
 	getConfig(config?: ConfigData) {
@@ -248,7 +246,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 		return titleObj;
 	},
@@ -315,7 +313,7 @@ const Parser = {
 	lint(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LINT: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint(), this);
+			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint());
 		}
 	},
 
@@ -323,10 +321,7 @@ const Parser = {
 	print(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LSP: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(
-				() => this.parse(wikitext, include, undefined, config, page).print(),
-				this,
-			);
+			return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).print());
 		}
 	},
 

@@ -374,13 +374,18 @@ const partialParse = async (
 	config = Parser.getConfig(),
 ): Promise<Token> => {
 	const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout,
-		{running} = Shadow;
+		{
+			running,
+
+			/* PRINT ONLY */
+
+			isInternal,
+		} = Shadow;
 	Shadow.running = true;
 
 	/* PRINT ONLY */
 
-	const {internal} = Parser;
-	Parser.internal = true;
+	Shadow.isInternal = true;
 
 	/* PRINT ONLY END */
 
@@ -390,7 +395,7 @@ const partialParse = async (
 
 		/* PRINT ONLY */
 
-		Parser.internal = internal;
+		Shadow.isInternal = isInternal;
 	};
 	const token = new Token(tidy(wikitext), config);
 	token.type = 'root';
@@ -1531,7 +1536,7 @@ export class LanguageService implements LanguageServiceBase {
 		Parser.viewOnly = false;
 		Shadow.internal(() => {
 			root.escape();
-		}, Parser);
+		});
 		Parser.viewOnly = viewOnly;
 		return [
 			{

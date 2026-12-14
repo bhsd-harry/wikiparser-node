@@ -332,7 +332,7 @@ export abstract class AstNode implements AstNodeBase {
 	/** @private */
 	seal(key: string, permanent?: boolean): void {
 		LSP: {
-			if (Parser.internal) {
+			if (Shadow.isInternal) {
 				return;
 			} else if (permanent) {
 				Object.defineProperty(this, key, sealedDescriptor);

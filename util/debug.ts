@@ -1,4 +1,4 @@
-import type {TokenTypes, Config, Parser as ParserBase} from '../base';
+import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
 import type {AstNodes, Token} from '../internal';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map';
@@ -6,18 +6,30 @@ import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 let BaseToken: typeof Src.Token | undefined;
 
 export const Shadow = {
+
+	/** 是否正在解析AST */
 	running: false,
 
-	/** @private */
-	run<T>(callback: () => T, Parser?: ParserBase): T {
+	/* PRINT ONLY */
+
+	/** 产生的AST是否不会被外部访问到 */
+	isInternal: false,
+
+	/* PRINT ONLY END */
+
+	/**
+	 * 视同正在解析AST
+	 * @private
+	 */
+	run<T>(callback: () => T, internal?: boolean): T {
 		const {running} = this;
 		this.running = true;
 
 		/* PRINT ONLY */
 
-		const internal = Parser?.internal;
-		if (Parser) {
-			Parser.internal = true;
+		const {isInternal} = this;
+		if (internal) {
+			this.isInternal = true;
 		}
 
 		/* PRINT ONLY END */
@@ -44,18 +56,21 @@ export const Shadow = {
 
 			/* PRINT ONLY */
 
-			if (Parser) {
-				Parser.internal = internal!;
+			if (internal) {
+				this.isInternal = isInternal;
 			}
 		}
 	},
 
-	/** @private */
-	internal<T>(callback: () => T, Parser: ParserBase): T {
+	/**
+	 * 期间产生的AST不会被外部访问到
+	 * @private
+	 */
+	internal<T>(callback: () => T): T {
 		/* PRINT ONLY */
 
-		const {internal} = Parser;
-		Parser.internal = true;
+		const {isInternal} = this;
+		this.isInternal = true;
 
 		/* PRINT ONLY END */
 
@@ -64,7 +79,7 @@ export const Shadow = {
 		} finally {
 			/* PRINT ONLY */
 
-			Parser.internal = internal;
+			this.isInternal = isInternal;
 		}
 	},
 

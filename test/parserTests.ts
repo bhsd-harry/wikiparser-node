@@ -25,7 +25,9 @@ Object.assign(Parser, {
 
 /* PRINT ONLY */
 
-Parser.internal = true;
+import {Shadow} from '../util/debug';
+
+Shadow.isInternal = true;
 
 const entities = {lt: '<', gt: '>', amp: '&'};
 
