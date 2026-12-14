@@ -570,7 +570,7 @@ export const expandMagicWord = (
 				// @ts-expect-error sparse array
 				accum[accum.indexOf(t)] = undefined;
 				return t.firstChild!.toString();
-			}, Parser);
+			});
 		}
 		case 'titleparts': {
 			const title = makeTitle(arg0, config, 0, true);

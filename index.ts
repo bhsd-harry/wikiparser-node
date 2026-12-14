@@ -294,7 +294,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 
 		/* NOT FOR BROWSER */
@@ -356,10 +356,7 @@ const Parser = {
 	/** @implements */
 	toHtml(wikitext, includeOrPage, configOrInclude, pageOrConfig, opt) {
 		const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-		return Shadow.internal(
-			() => this.parse(wikitext, include, undefined, config, page).toHtml(opt),
-			this,
-		);
+		return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).toHtml(opt));
 	},
 
 	/** @implements */
