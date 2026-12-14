@@ -97,30 +97,53 @@ export abstract class TagToken extends Token {
 				}
 				const {childNodes} = parentNode,
 					i = childNodes.indexOf(this),
+					dir = closing ? -1 : 1,
+					frames: [readonly AstNodes[], number][] = [[childNodes, i + dir]],
 					stack = [this];
 				const {viewOnly} = Parser;
 				const {rev} = Shadow;
-				let siblings = closing ? childNodes.slice(0, i) : childNodes.slice(i + 1).reverse(),
-					cur = siblings.pop();
 				let until: this | undefined;
-				while (
-					cur
-					|| parentNode.is('list-range') && parentNode.parentNode
-				) {
-					if (!cur) {
-						const parent: Token = parentNode.parentNode!,
-							ch = parent.childNodes,
-							j = ch.indexOf(parentNode);
-						siblings = [...siblings, ...closing ? ch.slice(0, j) : ch.slice(j + 1).reverse()];
-						parentNode = parent;
-					} else if (cur.is('list-range')) {
+				while (frames.length > 0) {
+					const frame = frames[frames.length - 1]!,
+						[nodes, idx] = frame;
+					if (idx < 0 || idx >= nodes.length) {
+						frames.pop();
+
+						/* PRINT ONLY */
+
+						if (frames.length === 0 && parentNode.is('list-range') && parentNode.parentNode) {
+							const parent: Token = parentNode.parentNode,
+								ch = parent.childNodes;
+							frames.push([ch, ch.indexOf(parentNode) + dir]);
+							parentNode = parent;
+						}
+
+						/* PRINT ONLY END */
+
+						continue;
+					}
+					frame[1] = idx + dir;
+					const cur = nodes[idx]!;
+
+					/* PRINT ONLY */
+
+					if (cur.is('list-range')) {
 						const ch = cur.childNodes;
-						siblings = [...siblings, ...closing ? ch as AstNodes[] : [...ch].reverse()];
-					} else if (until) {
+						if (ch.length > 0) {
+							frames.push([ch, closing ? ch.length - 1 : 0]);
+						}
+						continue;
+					}
+
+					/* PRINT ONLY END */
+
+					if (until) {
 						if (cur === until) {
 							until = undefined;
 						}
-					} else if (
+						continue;
+					}
+					if (
 						!cur.is<this>(type)
 						|| type === 'html' && (cur.name !== name || isFlexible && cur.selfClosing)
 					) {
@@ -135,6 +158,9 @@ export abstract class TagToken extends Token {
 						) {
 							const [, matched] = cur.#match;
 							if (!matched) {
+								for (const token of stack) {
+									token.#match = [rev, undefined];
+								}
 								return undefined;
 							}
 							until = matched;
@@ -151,7 +177,6 @@ export abstract class TagToken extends Token {
 							cur.#match = [rev, top];
 						}
 					}
-					cur = siblings.pop();
 				}
 				if (viewOnly) {
 					for (const token of stack) {
