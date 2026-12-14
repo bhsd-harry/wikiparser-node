@@ -156,6 +156,9 @@ export type TokenTypes = 'root'
 	| 'param-line-value'
 	| 'imagemap-link'
 	| 'charinsert-line'
+
+	/* PRINT ONLY */
+
 	| 'list-range';
 
 export const stages = /* #__PURE__ */ (() => {
@@ -184,6 +187,9 @@ export const stages = /* #__PURE__ */ (() => {
 		list: 10,
 		dd: 10,
 		converter: 11,
+
+		/* PRINT ONLY */
+
 		'list-range': 12,
 	} satisfies Partial<Record<TokenTypes, number>>;
 	Object.setPrototypeOf(obj, null);

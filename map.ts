@@ -39,6 +39,9 @@ import type {
 	ParamLineToken,
 	ImagemapLinkToken,
 	CharinsertLineToken,
+
+	/* PRINT ONLY */
+
 	ListRangeToken,
 } from './internal.js';
 
@@ -107,6 +110,9 @@ export interface TokenTypeMap {
 	'param-line-value': AtomToken;
 	'imagemap-link': ImagemapLinkToken;
 	'charinsert-line': CharinsertLineToken;
+
+	/* PRINT ONLY */
+
 	'list-range': ListRangeToken;
 }
 export type SelectedTokenTypes = keyof TokenTypeMap;
