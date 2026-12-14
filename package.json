@@ -41,6 +41,7 @@
 		"prof": "node dist/test/prof.js",
 		"test:unit": "testUtil --enable-source-maps dist/test/test.js",
 		"test:parser": "testUtil --enable-source-maps dist/test/parserTests.js",
+		"test:perf": "testUtil --test-reporter=spec dist/test/perf.js",
 		"test": "npm run test:unit && npm run test:parser",
 		"test:real": "node --enable-source-maps dist/test/real.js",
 		"size": "echo \"\n$(( $(gzip -c bundle/bundle.min.js | wc -c) / 1024 )) kB\""
