@@ -7,6 +7,7 @@ import type {
 import type {
 	AttributesToken,
 	SyntaxToken,
+	AstNodes,
 } from '../../internal.js';
 
 declare type Child = AttributesToken | SyntaxToken;
@@ -82,13 +83,18 @@ export abstract class TagToken extends Token {
 				const parentNode = this.parentNode!;
 				const {childNodes} = parentNode,
 					i = childNodes.indexOf(this),
+					dir = closing ? -1 : 1,
+					frames: [readonly AstNodes[], number][] = [[childNodes, i + dir]],
 					stack = [this];
-				// eslint-disable-next-line prefer-const
-				let siblings = closing ? childNodes.slice(0, i) : childNodes.slice(i + 1).reverse(),
-					cur = siblings.pop();
-				while (
-					cur
-				) {
+				while (frames.length > 0) {
+					const frame = frames[frames.length - 1]!,
+						[nodes, idx] = frame;
+					if (idx < 0 || idx >= nodes.length) {
+						frames.pop();
+						continue;
+					}
+					frame[1] = idx + dir;
+					const cur = nodes[idx]!;
 					if (
 						!cur.is<this>(type)
 						|| cur.name !== name
@@ -102,7 +108,6 @@ export abstract class TagToken extends Token {
 							return cur;
 						}
 					}
-					cur = siblings.pop();
 				}
 				return undefined;
 			},

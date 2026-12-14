@@ -1,18 +1,19 @@
+import {NowikiBaseToken} from './base.js';
+
+/* PRINT ONLY */
+
 import {Shadow, setChildNodes} from '../../util/debug.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
-import {NowikiBaseToken} from './base.js';
-import type {
-	DdToken,
-	ListToken,
-	AstNodes,
-} from '../../internal.js';
+import type {DdToken, ListToken, AstNodes} from '../../internal.js';
 
 export interface ListRangeToken extends Token {
 	readonly type: 'list-range';
 	readonly previousSibling: ListToken | DdToken;
 	readonly nextSibling: DdToken | AstText | undefined;
 }
+
+/* PRINT ONLY END */
 
 /** `;:*#` */
 export abstract class ListBaseToken extends NowikiBaseToken {

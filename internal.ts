@@ -44,4 +44,7 @@ export type {GalleryToken} from './src/multiLine/gallery.js';
 export type {CommentLineToken} from './src/nowiki/commentLine.js';
 export type {TranslateToken} from './src/tagPair/translate.js';
 export type {TvarToken} from './src/tag/tvar.js';
+
+/* PRINT ONLY */
+
 export type {ListRangeToken} from './src/nowiki/listBase.js';

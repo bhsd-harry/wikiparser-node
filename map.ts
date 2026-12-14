@@ -36,6 +36,9 @@ import type {
 	TvarToken,
 	HiddenToken,
 	GalleryImageToken,
+
+	/* PRINT ONLY */
+
 	ListRangeToken,
 } from './internal.js';
 
@@ -98,6 +101,9 @@ export interface TokenTypeMap {
 	'converter-flag': AtomToken;
 	'converter-rule': ConverterRuleToken;
 	'converter-rule-variant': AtomToken;
+
+	/* PRINT ONLY */
+
 	'list-range': ListRangeToken;
 }
 export type SelectedTokenTypes = keyof TokenTypeMap;
