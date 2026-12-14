@@ -273,8 +273,10 @@ export abstract class TranscludeToken extends Token {
 			1;
 		let i: number;
 		const {anonCount} = this;
+		// eslint-disable-next-line prefer-const
 		i = anonCount - 1;
 		const token =
+				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 				addedToken as ParameterToken,
 			newName = String(i + 1);
 		token.setAttribute('name', newName);
