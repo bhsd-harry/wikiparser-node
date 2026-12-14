@@ -791,7 +791,7 @@ export abstract class AstNode implements AstNodeBase {
 		const aAncestors = [...this.getAncestors().toReversed(), this as AstNode as AstNodes],
 			bAncestors = [...other.getAncestors().toReversed(), other],
 			depth = aAncestors.findIndex((ancestor, i) => bAncestors[i] !== ancestor),
-			{childNodes} = aAncestors[depth - 1]!;
+			{childNodes} = aAncestors[depth - 1] as Token;
 		return childNodes.indexOf(aAncestors[depth]!) - childNodes.indexOf(bAncestors[depth]!);
 	}
 

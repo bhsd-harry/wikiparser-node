@@ -419,14 +419,15 @@ export class AstRange {
 	 * 删除Range中的内容
 	 */
 	deleteContents(): void {
-		const {startContainer, endContainer, commonAncestorContainer} = this,
-			{childNodes} = commonAncestorContainer;
+		const {startContainer, endContainer, commonAncestorContainer} = this;
 		let {startOffset, endOffset} = this;
 		if (commonAncestorContainer.type === 'text') {
 			commonAncestorContainer.deleteData(startOffset, endOffset - startOffset);
 			this.#endOffset = this.#startOffset;
 			return;
-		} else if (startContainer.type === 'text') {
+		}
+		const {childNodes} = commonAncestorContainer;
+		if (startContainer.type === 'text') {
 			startContainer.deleteData(startOffset);
 			startOffset = childNodes.indexOf(startContainer) + 1;
 		}
