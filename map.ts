@@ -98,8 +98,6 @@ export interface TokenTypeMap {
 	'converter-flag': AtomToken;
 	'converter-rule': ConverterRuleToken;
 	'converter-rule-variant': AtomToken;
-	'param-line-key': AtomToken;
-	'param-line-value': AtomToken;
 	'list-range': ListRangeToken;
 }
 export type SelectedTokenTypes = keyof TokenTypeMap;

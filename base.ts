@@ -123,9 +123,6 @@ export type TokenTypes = 'root'
 	| 'converter-rule-variant'
 	| 'converter-rule-to'
 	| 'converter-rule-from'
-	| 'param-line'
-	| 'param-line-key'
-	| 'param-line-value'
 	| 'list-range';
 
 /**
