@@ -247,8 +247,8 @@ export class Title {
 			}
 			const {title, fragment} = this;
 			if (title) {
-				// eslint-disable-next-line @stylistic/semi
 				const realFragment = fragment
+				;
 				return this.#path.replace(
 					'$1',
 					() => encodeURIComponent(title) + (realFragment ? `#${encodeURIComponent(realFragment)}` : ''),
