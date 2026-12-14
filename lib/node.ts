@@ -807,10 +807,12 @@ export abstract class AstNode implements AstNodeBase {
 	 */
 	destroy(): void {
 		this.parentNode?.destroy();
-		for (const child of this.childNodes) {
-			child.setAttribute('parentNode', undefined);
+		if (this.type !== 'text') {
+			for (const child of this.childNodes) {
+				child.setAttribute('parentNode', undefined);
+			}
+			this.setAttribute('childNodes', []);
 		}
-		this.setAttribute('childNodes', []);
 		this.#root = undefined;
 		this.removeAllEventListeners();
 		Object.setPrototypeOf(this, Destroyed);

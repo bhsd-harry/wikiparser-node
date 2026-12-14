@@ -1,11 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## v2.3.1
 
-*2026-12-14*
+*2026-12-15*
 
 **Fixed**
 
 - [`Token#expand`](https://github.com/bhsd-harry/wikiparser-node/wiki/Token-%28EN%29#expand) for transclusion, since [v2.3.0](#v230)
+- [`Title#getUrl`](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#geturl) after changing the title from a redirect page to a non-redirect page
 
 ## v2.3.0
 

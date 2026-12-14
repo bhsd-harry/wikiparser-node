@@ -311,6 +311,7 @@ export class Title {
 				redirected = hash === -1 ? redirected : redirected.slice(0, hash);
 				return [true, media ? redirected.replace(/^File:/u, 'Media:') : redirected];
 			}
+			this.#redirectFragment = undefined;
 		}
 
 		/* NOT FOR BROWSER */
