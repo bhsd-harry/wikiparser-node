@@ -587,13 +587,6 @@ export interface Parser {
 	/** @since v1.22.0 */
 	lintConfig: LintConfig;
 
-	/* PRINT ONLY */
-
-	/** @private */
-	internal: boolean;
-
-	/* PRINT ONLY END */
-
 	/**
 	 * Get the current parser configuration
 	 *

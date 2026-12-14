@@ -240,12 +240,6 @@ const Parser = {
 
 	/* NOT FOR BROWSER ONLY END */
 
-	/* PRINT ONLY */
-
-	internal: false,
-
-	/* PRINT ONLY END */
-
 	/** @implements */
 	getConfig(config?: ConfigData) {
 		/* NOT FOR BROWSER ONLY */
@@ -348,7 +342,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 		return titleObj;
 	},
@@ -449,7 +443,7 @@ const Parser = {
 	lint(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LINT: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint(), this);
+			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint());
 		}
 	},
 
@@ -457,10 +451,7 @@ const Parser = {
 	print(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LSP: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(
-				() => this.parse(wikitext, include, undefined, config, page).print(),
-				this,
-			);
+			return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).print());
 		}
 	},
 
