@@ -210,7 +210,7 @@ export abstract class ImageParameterToken extends Token {
 					accum,
 				);
 				return typeof link === 'boolean' ? undefined : link;
-			}, Parser);
+			}, true);
 		}
 	}
 
@@ -259,7 +259,7 @@ export abstract class ImageParameterToken extends Token {
 					width: text(token.childNodes.slice(0, i + 1)),
 					height: text(token.childNodes.slice(i + 2)),
 				};
-			}, Parser);
+			});
 		}
 		return undefined;
 	}

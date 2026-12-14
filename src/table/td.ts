@@ -403,7 +403,7 @@ export abstract class TdToken extends TableBaseToken {
 					token.parseOnce();
 					token.parseOnce();
 					return !token.firstChild!.toString().includes('\n');
-				}, Parser)
+				}, true)
 			) {
 				return;
 			}

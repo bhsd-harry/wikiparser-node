@@ -36,6 +36,12 @@ Object.assign(Parser, {
 
 /* NOT FOR BROWSER ONLY END */
 
+/* PRINT ONLY */
+
+import {Shadow} from '../util/debug';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {JSDOM} from 'jsdom';
@@ -123,7 +129,7 @@ const purify = (render: string, plain?: string): void => {
 
 /* PRINT ONLY */
 
-Parser.internal = true;
+Shadow.isInternal = true;
 
 const entities = {lt: '<', gt: '>', amp: '&'};
 

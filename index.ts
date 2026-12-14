@@ -423,12 +423,6 @@ const Parser = {
 
 	/* NOT FOR BROWSER ONLY END */
 
-	/* PRINT ONLY */
-
-	internal: false,
-
-	/* PRINT ONLY END */
-
 	/** @implements */
 	getConfig(config?: ConfigData) {
 		/* NOT FOR BROWSER ONLY */
@@ -548,7 +542,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 
 		/* NOT FOR BROWSER */
@@ -692,7 +686,7 @@ const Parser = {
 	lint(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LINT: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint(), this);
+			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint());
 		}
 	},
 
@@ -703,10 +697,7 @@ const Parser = {
 	print(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LSP: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(
-				() => this.parse(wikitext, include, undefined, config, page).print(),
-				this,
-			);
+			return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).print());
 		}
 	},
 
@@ -745,10 +736,7 @@ const Parser = {
 	 */
 	toHtml(wikitext, includeOrPage, configOrInclude, pageOrConfig, opt) {
 		const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-		return Shadow.internal(
-			() => this.parse(wikitext, include, undefined, config, page).toHtml(opt),
-			this,
-		);
+		return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).toHtml(opt));
 	},
 
 	/**
@@ -757,10 +745,7 @@ const Parser = {
 	 */
 	plainText(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-		return Shadow.internal(
-			() => this.parse(wikitext, include, undefined, config, page).plainText(),
-			this,
-		);
+		return Shadow.internal(() => this.parse(wikitext, include, undefined, config, page).plainText());
 	},
 
 	/** @implements */
@@ -811,7 +796,6 @@ const Parser = {
 					false,
 					2,
 				),
-				this,
 			);
 			result = length === 1 && firstChild!.is('magic-word') && functionHooks.get(lcName)!(firstChild);
 		} else {
@@ -901,7 +885,7 @@ const Parser = {
 			fs.unlinkSync(file);
 			fs.rmSync(`${file}.err`, {force: true});
 			fs.rmSync(`${file}.json`, {force: true});
-		}, this);
+		}, true);
 	},
 	/* c8 ignore stop */
 } as Omit<Parser, 'default'> as Parser;

@@ -13,8 +13,10 @@ import Parser from '../index';
 
 /* NOT FOR BROWSER */
 
+import {Shadow} from '../util/debug';
+
 Parser.viewOnly = true;
-Parser.internal = true;
+Shadow.isInternal = true;
 
 /* NOT FOR BROWSER END */
 

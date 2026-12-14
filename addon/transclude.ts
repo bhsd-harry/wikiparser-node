@@ -219,7 +219,7 @@ TranscludeToken.prototype.escapeTables =
 					}
 				}
 				return token.toString();
-			}, Parser);
+			});
 		const {firstChild, length} = Parser.parseWithRef(`{{${parsed}}}`, this);
 		/* c8 ignore next 3 */
 		if (length !== 1 || !(firstChild instanceof TranscludeToken)) {

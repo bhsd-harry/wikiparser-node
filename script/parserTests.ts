@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import {info} from '../util/diff';
+import {Shadow} from '../util/debug';
 import Parser from '../index';
 import {prepare} from './util';
 import type {LintRuleConfig} from '../base';
@@ -9,7 +10,6 @@ import type {Test} from '../test/parserTests';
 prepare(Parser);
 Object.assign(Parser, {
 	viewOnly: false, // 用于检查`viewOnly=true`和`viewOnly=false`是否一致
-	internal: true,
 	lintConfig: {
 		fix: false,
 		rules: {
@@ -18,6 +18,7 @@ Object.assign(Parser, {
 		} satisfies LintRuleConfig,
 	},
 });
+Shadow.isInternal = true;
 
 const tests: Test[] = [],
 	regex = {

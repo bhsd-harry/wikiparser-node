@@ -1,7 +1,6 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
 import {mixins, events} from '../util/constants.js';
 import {text} from '../util/string.js';
-import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
 
 export interface SyntaxBase {
@@ -38,7 +37,7 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 
 		override afterBuild(): void {
 			super.afterBuild();
-			if (!Parser.internal) {
+			if (!Shadow.isInternal) {
 				this.addEventListener(events, getListener(this as SyntaxBase as AstNodes & SyntaxBase));
 			}
 		}

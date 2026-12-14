@@ -250,7 +250,7 @@ export abstract class ConverterRuleToken extends Token {
 	/** @private */
 	override afterBuild(): void {
 		super.afterBuild();
-		if (!Parser.internal) {
+		if (!Shadow.isInternal) {
 			this.addEventListener(events, getListener(this));
 		}
 	}

@@ -572,7 +572,7 @@ export const expandMagicWord = (
 				// @ts-expect-error sparse array
 				accum[accum.indexOf(t)] = undefined;
 				return t.firstChild!.toString();
-			}, Parser);
+			});
 		}
 		case 'rel2abs': {
 			const to = !arg0 || arg0.startsWith('/') ? `.${arg0}` : arg0,

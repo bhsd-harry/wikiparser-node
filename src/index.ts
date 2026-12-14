@@ -380,7 +380,7 @@ export class Token extends AstElement {
 		if ('name' in this) {
 			this.seal('name');
 		}
-		if (!Parser.viewOnly && !Parser.internal) {
+		if (!Parser.viewOnly && !Shadow.isInternal) {
 			Object.defineProperty(this, 'childNodes', descriptor);
 			Object.freeze(this.childNodes);
 		}
@@ -1175,7 +1175,7 @@ export class Token extends AstElement {
 			}
 			Parser.viewOnly = viewOnly;
 			return output;
-		}, Parser);
+		});
 	}
 
 	/**
