@@ -73,6 +73,7 @@ export abstract class TagToken extends Token {
 					closing,
 					selfClosing,
 				} = this;
+				// eslint-disable-next-line prefer-const
 				let {parentNode} = this,
 					isVoid = false,
 					isFlexible = false;

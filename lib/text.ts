@@ -74,7 +74,7 @@ export class AstText extends AstNode {
 
 	/** @private */
 	// @ts-expect-error override readonly childNodes with a getter
-	get childNodes(): readonly AstNodes[] { // eslint-disable-line @typescript-eslint/class-methods-use-this
+	get childNodes(): readonly [] { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return [];
 	}
 
