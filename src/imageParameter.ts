@@ -173,7 +173,7 @@ export abstract class ImageParameterToken extends Token {
 					accum,
 				);
 				return typeof link === 'boolean' ? undefined : link;
-			}, Parser);
+			}, true);
 		}
 	}
 

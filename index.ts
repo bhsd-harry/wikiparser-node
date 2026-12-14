@@ -330,7 +330,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 		return titleObj;
 	},
@@ -422,7 +422,7 @@ const Parser = {
 	lint(wikitext, includeOrPage, configOrInclude, pageOrConfig) {
 		LINT: {
 			const [include, config, page] = getParams(includeOrPage, configOrInclude, pageOrConfig);
-			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint(), this);
+			return Shadow.internal(() => this.parse(wikitext, include, MAX_STAGE, config, page).lint());
 		}
 	},
 

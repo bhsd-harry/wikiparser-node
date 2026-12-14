@@ -421,7 +421,9 @@ const partialParse = async (
 	config = Parser.getConfig(),
 ): Promise<Token> => {
 	const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout,
-		{running} = Shadow;
+		{
+			running,
+		} = Shadow;
 	Shadow.running = true;
 
 	/** restore state before exit */
@@ -1994,7 +1996,7 @@ export class LanguageService implements LanguageServiceBase {
 		Parser.viewOnly = false;
 		Shadow.internal(() => {
 			root.escape();
-		}, Parser);
+		});
 		Parser.viewOnly = viewOnly;
 		return [
 			{

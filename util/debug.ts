@@ -1,4 +1,4 @@
-import type {TokenTypes, Config, Parser as ParserBase} from '../base';
+import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
 import type {AstNodes, Token} from '../internal';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map';
@@ -6,10 +6,15 @@ import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 let BaseToken: typeof Src.Token | undefined;
 
 export const Shadow = {
+
+	/** 是否正在解析AST */
 	running: false,
 
-	/** @private */
-	run<T>(callback: () => T, Parser?: ParserBase): T {
+	/**
+	 * 视同正在解析AST
+	 * @private
+	 */
+	run<T>(callback: () => T, internal?: boolean): T {
 		const {running} = this;
 		this.running = true;
 
@@ -35,8 +40,11 @@ export const Shadow = {
 		}
 	},
 
-	/** @private */
-	internal<T>(callback: () => T, Parser: ParserBase): T {
+	/**
+	 * 期间产生的AST不会被外部访问到
+	 * @private
+	 */
+	internal<T>(callback: () => T): T {
 		return callback();
 	},
 
