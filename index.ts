@@ -102,7 +102,7 @@ const Parser = {
 					}
 				}
 				return t;
-			}, this);
+			}, true);
 		}
 		return titleObj;
 	},

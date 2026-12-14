@@ -29,7 +29,7 @@
 	"scripts": {
 		"prepublishOnly": "npm run build:core",
 		"build:core": "bash build.sh && npm run size && eslint --no-config-lookup -c eslint.browser.mjs bundle/bundle.min.js",
-		"build:test": "tsc -p tsconfig.dist.json",
+		"build:test": "tsc -p tsconfig.dist.json && gsed -i 's|../config|../../config|' dist/util/constants.js",
 		"build": "npm run build:core && npm run build:test",
 		"diff": "bash diff.sh",
 		"diff:stat": "f() { git diff --stat -w --color=always $1 $2 -- . | grep '\\.ts'; }; f",

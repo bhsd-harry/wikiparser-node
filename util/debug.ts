@@ -1,9 +1,13 @@
-import type {TokenTypes, Config, Parser as ParserBase} from '../base';
+import type {TokenTypes, Config} from '../base';
 import type {AstNodes, Token} from '../internal';
 
 export const Shadow = {
-	/** @private */
-	run<T>(callback: () => T, Parser?: ParserBase): T {
+
+	/**
+	 * 视同正在解析AST
+	 * @private
+	 */
+	run<T>(callback: () => T, internal?: boolean): T {
 		const result = callback();
 		return result;
 	},
