@@ -90,29 +90,27 @@ export abstract class TagToken extends Token {
 				}
 				const {childNodes} = parentNode,
 					i = childNodes.indexOf(this),
+					dir = closing ? -1 : 1,
+					frames: [readonly AstNodes[], number][] = [[childNodes, i + dir]],
 					stack = [this];
 				const {rev} = Shadow;
-				let siblings = closing ? childNodes.slice(0, i) : childNodes.slice(i + 1).reverse(),
-					cur = siblings.pop();
 				let until: this | undefined;
-				while (
-					cur
-					|| parentNode.is('list-range') && parentNode.parentNode
-				) {
-					if (!cur) {
-						const parent: Token = parentNode.parentNode!,
-							ch = parent.childNodes,
-							j = ch.indexOf(parentNode);
-						siblings = [...siblings, ...closing ? ch.slice(0, j) : ch.slice(j + 1).reverse()];
-						parentNode = parent;
-					} else if (cur.is('list-range')) {
-						const ch = cur.childNodes;
-						siblings = [...siblings, ...closing ? ch as AstNodes[] : [...ch].reverse()];
-					} else if (until) {
+				while (frames.length > 0) {
+					const frame = frames[frames.length - 1]!,
+						[nodes, idx] = frame;
+					if (idx < 0 || idx >= nodes.length) {
+						frames.pop();
+						continue;
+					}
+					frame[1] = idx + dir;
+					const cur = nodes[idx]!;
+					if (until) {
 						if (cur === until) {
 							until = undefined;
 						}
-					} else if (
+						continue;
+					}
+					if (
 						!cur.is<this>(type)
 						|| type === 'html' && (cur.name !== name || isFlexible && cur.selfClosing)
 					) {
@@ -126,6 +124,9 @@ export abstract class TagToken extends Token {
 						) {
 							const [, matched] = cur.#match;
 							if (!matched) {
+								for (const token of stack) {
+									token.#match = [rev, undefined];
+								}
 								return undefined;
 							}
 							until = matched;
@@ -140,7 +141,6 @@ export abstract class TagToken extends Token {
 						top.#match = [rev, cur];
 						cur.#match = [rev, top];
 					}
-					cur = siblings.pop();
 				}
 				for (const token of stack) {
 					token.#match = [rev, undefined];

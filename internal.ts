@@ -55,4 +55,3 @@ export type {CommentLineToken} from './src/nowiki/commentLine.js';
 export type {TranslateToken} from './src/tagPair/translate.js';
 export type {TvarToken} from './src/tag/tvar.js';
 export type {FuncTagToken} from './src/funcTag.js';
-export type {ListRangeToken} from './src/nowiki/listBase.js';
