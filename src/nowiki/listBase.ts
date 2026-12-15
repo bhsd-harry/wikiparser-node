@@ -2,7 +2,9 @@ import {NowikiBaseToken} from './base.js';
 
 /* PRINT ONLY */
 
-import {Shadow, setChildNodes} from '../../util/debug.js';
+import {
+	Shadow,
+} from '../../util/debug.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {DdToken, ListToken, AstNodes} from '../../internal.js';
@@ -36,30 +38,17 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 		LSP: return this.innerText.split(':').length - 1;
 	}
 
-	/**
-	 * Get the range of the list
-	 *
-	 * 获取列表行的范围
-	 * @throws `Error` if the token has no parent node
-	 */
-	getRange(): ListRangeToken;
 	/** @private */
-	getRange(start: number): ListRangeToken; // eslint-disable-line @typescript-eslint/unified-signatures
-	getRange(start?: number): ListRangeToken {
+	getRangeInternal(start: number): [ListRangeToken, number?, number?] {
 		LSP: {
-			const {parentNode} = this;
-			if (!parentNode) {
-				throw new Error('There is no parent node!');
-			}
 			let {nextSibling} = this;
 			if (nextSibling?.is('list-range')) {
-				return nextSibling;
+				return [nextSibling];
 			}
-			const {dt, type} = this;
-			let {childNodes} = parentNode,
-				nDt = 0;
-			start ??= childNodes.indexOf(this) + 1;
-			let end = start;
+			const {dt, type, parentNode} = this;
+			let {childNodes} = parentNode!,
+				nDt = 0,
+				end = start;
 			while (nextSibling && (nextSibling.type !== 'text' || !nextSibling.data.includes('\n'))) {
 				if (type === 'list') {
 					if (nextSibling.is('dd')) {
@@ -81,7 +70,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				contents = childNodes.slice(start, end);
 			} else {
 				if (type === 'list') {
-					while (this.previousSibling?.is('list')) {
+					while (this.previousSibling?.is('list')) { // 在`Token.#buildLists()`中不可能发生
 						this.setText(this.previousSibling.innerText + this.innerText);
 						this.previousSibling.removeInternal();
 						start--;
@@ -93,13 +82,13 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 						token.removeInternal();
 						end--;
 					}
-					if (parentNode.is('list-range')) {
+					if (parentNode!.is('list-range')) {
 						parentNode.previousSibling.setText(parentNode.previousSibling.innerText + this.innerText);
 						this.removeInternal();
-						return parentNode;
+						return [parentNode];
 					}
 				}
-				({childNodes} = parentNode);
+				({childNodes} = parentNode!);
 				if (nextSibling) {
 					const {data, previousSibling} = nextSibling,
 						offset = data.indexOf('\n'),
@@ -120,8 +109,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				return t;
 			});
 			token.concatenate(contents);
-			setChildNodes(parentNode, start, end - start, [token]);
-			return token as ListRangeToken;
+			return [token as ListRangeToken, start, end];
 		}
 	}
 

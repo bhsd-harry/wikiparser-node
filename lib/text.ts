@@ -135,9 +135,8 @@ export class AstText extends AstNode {
 					mt2 = index !== -1 && /^[^\S\n]*(?=\n)/u.exec(nextSibling.data);
 					if (mt2 || nextSibling.data.trim()) {
 						break;
-					} else {
-						spaces.push(nextSibling);
 					}
+					spaces.push(nextSibling);
 				} else {
 					hasCommentOrCat = true;
 				}
