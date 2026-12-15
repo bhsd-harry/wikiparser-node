@@ -175,6 +175,7 @@ const Parser = {
 		viewOnly = value;
 	},
 
+	/** @implements */
 	set internal(value: boolean) { // eslint-disable-line accessor-pairs
 		Shadow.isInternal = value;
 	},
