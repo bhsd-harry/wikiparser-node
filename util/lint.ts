@@ -35,8 +35,16 @@ export const isFostered = (token: AstNodes): 1 | 2 | false => {
 		return first.length > 1 && isFostered(first.childNodes[1]!);
 	} else if (first.is('magic-word')) {
 		try {
-			const severity = first.getPossibleValues().map(isFostered);
-			return severity.includes(2) ? 2 : severity.includes(1) && 1;
+			let result: 1 | 2 | false = false;
+			for (const branch of first.getPossibleValues()) {
+				const value = isFostered(branch);
+				if (value === 2) {
+					return 2;
+				} else if (value === 1) {
+					result = 1;
+				}
+			}
+			return result;
 		} catch {}
 	}
 	return first.is('template')

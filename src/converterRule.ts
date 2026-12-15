@@ -69,17 +69,17 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** @private */
 	override toString(skip?: boolean): string {
-		const {childNodes, firstChild, lastChild} = this;
-		return childNodes.length === 3
-			? `${firstChild.toString(skip)}=>${childNodes[1].toString(skip)}:${lastChild.toString(skip)}`
+		const {childNodes, firstChild, lastChild, length} = this;
+		return length === 3
+			? `${firstChild.toString(skip)}=>${childNodes[1]!.toString(skip)}:${lastChild.toString(skip)}`
 			: super.toString(skip, ':');
 	}
 
 	/** @private */
 	override text(): string {
-		const {childNodes, firstChild, lastChild} = this;
-		return childNodes.length === 3
-			? `${firstChild.text().trim()}=>${childNodes[1].text().trim()}:${lastChild.text().trim()}`
+		const {childNodes, firstChild, lastChild, length} = this;
+		return length === 3
+			? `${firstChild.text().trim()}=>${childNodes[1]!.text().trim()}:${lastChild.text().trim()}`
 			: childNodes.map(child => child.text().trim()).join(':');
 	}
 
