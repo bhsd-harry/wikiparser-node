@@ -178,14 +178,6 @@ export class Title {
 		if (!this.#path.includes('$1')) {
 			this.#path += `${this.#path.endsWith('/') ? '' : '/'}$1`;
 		}
-
-		/* PRINT ONLY */
-
-		LSP: if (!temporary) {
-			Object.defineProperties(this, {
-				encoded: {enumerable: false, writable: false},
-			});
-		}
 	}
 
 	/**

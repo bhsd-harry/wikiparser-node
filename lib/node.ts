@@ -338,14 +338,8 @@ export abstract class AstNode implements AstNodeBase {
 				Object.defineProperty(this, key, sealedDescriptor);
 				return;
 			}
-			const enumerable = Boolean(this[key as keyof this]);
-			if (
-				!enumerable
-			) {
-				Object.defineProperty(this, key, {
-					enumerable,
-					configurable: true,
-				});
+			if (!this[key as keyof this]) {
+				Object.defineProperty(this, key, sealedDescriptor);
 			}
 		}
 	}
