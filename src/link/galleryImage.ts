@@ -28,6 +28,8 @@ import type {AtomToken, ImageParameterToken} from '../../internal.js';
 declare type GalleryTypes = 'gallery'
 	| 'imagemap';
 
+const typeMap = new WeakMap<GalleryImageToken, `${GalleryTypes}-image`>();
+
 /**
  * gallery image
  *
@@ -36,11 +38,8 @@ declare type GalleryTypes = 'gallery'
 @singleLine
 @padded('')
 export abstract class GalleryImageToken extends FileToken {
-	/** @private */
-	private readonly privateType: `${GalleryTypes}-image` = 'imagemap-image';
-
 	override get type(): `${GalleryTypes}-image` {
-		return this.privateType;
+		return typeMap.get(this)!;
 	}
 
 	/* NOT FOR BROWSER */
@@ -77,11 +76,7 @@ export abstract class GalleryImageToken extends FileToken {
 		const privateType: `${GalleryTypes}-image` = `${type}-image`;
 		super(link, token?.firstChild!.toString(), config, accum, undefined, privateType);
 		this.setAttribute('bracket', false);
-		this.privateType = privateType;
-
-		/* PRINT ONLY */
-
-		this.seal('privateType', true);
+		typeMap.set(this, privateType);
 	}
 
 	/** @private */
