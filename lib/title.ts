@@ -41,17 +41,14 @@ const resolve = (title: string): [number, string] => {
 
 const capitalLinkNs = new Set([-1, 2, 3, 8, 9]);
 
+/* NOT FOR BROWSER */
+
 const descriptorMap: PropertyDescriptorMap = {
 	encoded: {enumerable: false, writable: false},
-
-	/* NOT FOR BROWSER */
-
 	valid: {writable: false},
 	conversionTable: {enumerable: false},
 	redirects: {enumerable: false},
 };
-
-/* NOT FOR BROWSER */
 
 let expandMagicWord: typeof MagicWords.expandMagicWord | undefined;
 
@@ -274,9 +271,9 @@ export class Title {
 			this.#path += `${this.#path.endsWith('/') ? '' : '/'}$1`;
 		}
 
-		/* PRINT ONLY */
+		/* NOT FOR BROWSER */
 
-		LSP: if (!temporary) {
+		if (!temporary) {
 			Object.defineProperties(this, descriptorMap);
 		}
 	}

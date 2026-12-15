@@ -15,10 +15,8 @@ registerHooks({resolve});
 
 /* NOT FOR BROWSER */
 
-import Parser from '../index';
 import {Shadow} from '../util/debug';
 
-Parser.viewOnly = false;
 Shadow.isInternal = false;
 
 /* NOT FOR BROWSER END */

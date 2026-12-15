@@ -58,6 +58,12 @@ const sealedDescriptor: PropertyDescriptor = {
 
 /* PRINT ONLY END */
 
+/* NOT FOR BROWSER */
+
+const unwritableDescriptor: PropertyDescriptor = {enumerable: true, configurable: true, writable: false};
+
+/* NOT FOR BROWSER END */
+
 /**
  * Node-like
  *
@@ -508,19 +514,12 @@ export abstract class AstNode implements AstNodeBase {
 				Object.defineProperty(this, key, sealedDescriptor);
 				return;
 			}
-			const enumerable = Boolean(this[key as keyof this]);
-			if (
-				!enumerable
-				|| !Parser.viewOnly
-			) {
-				Object.defineProperty(this, key, {
-					enumerable,
-					configurable: true,
+			if (!this[key as keyof this]) {
+				Object.defineProperty(this, key, sealedDescriptor);
 
-					/* NOT FOR BROWSER */
-
-					writable: Parser.viewOnly,
-				});
+				/* NOT FOR BROWSER */
+			} else if (!Parser.viewOnly) {
+				Object.defineProperty(this, key, unwritableDescriptor);
 			}
 
 			/* NOT FOR BROWSER */

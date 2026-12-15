@@ -159,8 +159,6 @@ describe('Parser tests', () => {
 			it(desc, () => {
 				/* NOT FOR BROWSER */
 
-				Parser.viewOnly = false;
-
 				assert.strictEqual(
 					tests.filter(({desc: d}) => d === desc).length,
 					1,
