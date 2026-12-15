@@ -26,6 +26,7 @@ const config = extend(
 		ignores: [
 			'coverage/',
 			'bundle/',
+			'errors/',
 			'wiki/',
 		],
 	},

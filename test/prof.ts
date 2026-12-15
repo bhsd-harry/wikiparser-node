@@ -1,8 +1,7 @@
 import {readFileSync} from 'fs';
+import {profile} from '@bhsd/nodejs';
 import single from './single';
 import type {SimplePage} from '@bhsd/test-util';
-
-import {profile} from '@bhsd/nodejs';
 
 const content = readFileSync('test/page.wiki', 'utf8'),
 	[,, count, method = ''] = process.argv;
@@ -18,7 +17,7 @@ const loop = async (end: number): Promise<void> => {
 };
 
 (async () => {
-	i = -3;
+	i = -5;
 	await loop(0);
 
 	const n = Number(count) || 10;
