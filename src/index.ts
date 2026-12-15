@@ -849,12 +849,47 @@ export class Token extends AstElement {
 	 * @param recursive 是否递归
 	 */
 	#buildLists(recursive?: boolean): void {
-		LSP: for (let i = 0; i < this.length; i++) {
-			const child = this.childNodes[i]!;
-			if (child.is('list') || child.is('dd')) {
-				child.getRange(i + 1);
-			} else if (recursive && child.type !== 'text') {
-				child.#buildLists(true);
+		LSP: {
+			let batch: AstNodes[] | undefined;
+			for (let i = 0; i < this.length; i++) { // `length`和`childNodes`可能会在循环中改变，所以不能缓存
+				const {childNodes} = this,
+					child = childNodes[i]!;
+				if (child.is('list') || child.is('dd')) {
+					const [range,, end] = child.getRangeInternal(i + 1),
+						/** 当前子节点已被删除 */ deleted = range as Token === this;
+					if (!batch) {
+						if (end === undefined && !deleted) { // 没有变化
+							continue;
+						}
+						batch = [];
+						for (let j = 0; j < i; j++) {
+							batch.push(childNodes[j]!);
+						}
+					}
+					if (deleted) {
+						i--;
+						continue;
+					}
+					batch.push(child);
+					if (end !== undefined) {
+						range.setAttribute('previousSibling', child);
+						batch.push(range);
+						i = end - 1;
+						if (recursive) {
+							range.#buildLists(true);
+						}
+					}
+				} else {
+					if (batch) {
+						batch.push(child);
+					}
+					if (recursive && child.type !== 'text') {
+						child.#buildLists(true);
+					}
+				}
+			}
+			if (batch) {
+				setChildNodes(this, 0, this.length, batch);
 			}
 		}
 	}

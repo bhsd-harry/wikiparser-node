@@ -154,19 +154,20 @@ for (const file of ['parserTests.txt', ...files]) {
 		const desc = /^!!\s*test\n(.*?)\n!!/msu.exec(test)![1]!,
 			mt = /\btitle\s*=\s*(?:\[\[([^\]]+)|\\"((?:(?!\\").)+)|(.+))/u.exec(option),
 			title = mt?.[1] ?? mt?.[2] ?? mt?.[3],
-			root = Parser.parse(wikitext, title ?? 'Parser test'),
 			t: Test = {desc, wikitext, title};
-		if (/^!!\s*html(?:\/(?:php|\*))?$/mu.test(test) && (!option || re.test(test))) {
-			t.html = html!;
-			try {
+		try {
+			const root = Parser.parse(wikitext, title ?? 'Parser test');
+			if (/^!!\s*html(?:\/(?:php|\*))?$/mu.test(test) && (!option || re.test(test))) {
+				t.html = html!;
 				t.render = root.toHtml({cats: false});
 				t.plain = root.plainText();
-			} catch {
-				console.error(`${test}\n`);
 			}
+			t.lint = root.lint();
+			t.print = root.print();
+		} catch (e) {
+			console.error(`${test}\n`);
+			throw e;
 		}
-		t.lint = root.lint();
-		t.print = root.print();
 		tests.push(t);
 	}
 }

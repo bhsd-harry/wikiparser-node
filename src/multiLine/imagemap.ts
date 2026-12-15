@@ -93,9 +93,8 @@ export abstract class ImagemapToken extends MultiLineToken {
 					super.insertAt(token);
 					first = false;
 					continue;
-				} else {
-					error = true;
 				}
+				error = true;
 			} else if (
 				trimmed.startsWith('desc')
 				&& (trimmed.length === 4 || trimmed[4] === ' ' || trimmed[4] === '\t')

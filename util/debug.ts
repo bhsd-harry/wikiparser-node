@@ -141,6 +141,17 @@ export const setChildNodes = (
 		removed =
 			nodes.splice(position, deleteCount, ...inserted); // 不会发生stack overflow
 	}
+
+	/* NOT FOR BROWSER */
+
+	for (const node of removed) {
+		if (node.parentNode === parent) {
+			node.setAttribute('parentNode', undefined);
+		}
+	}
+
+	/* NOT FOR BROWSER END */
+
 	for (let i = 0; i < inserted.length; i++) {
 		inserted[i]!.update(parent, nodes[position + i + 1], nodes[position + i - 1]);
 	}
@@ -150,14 +161,6 @@ export const setChildNodes = (
 	} else {
 		nodes[position - 1]?.setAttribute('nextSibling', nodes[position]);
 		nodes[position + inserted.length]?.setAttribute('previousSibling', nodes[position + inserted.length - 1]);
-	}
-
-	/* NOT FOR BROWSER */
-
-	for (const node of removed) {
-		if (node.parentNode === parent) {
-			node.setAttribute('parentNode', undefined);
-		}
 	}
 };
 
