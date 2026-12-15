@@ -40,7 +40,12 @@ import {RedirectMap} from './lib/redirectMap.js';
 
 declare interface Parser extends ParserBase {
 
-	/** @since v1.9.0 */
+	/**
+	 * If set to `true`, no AST modification should be made
+	 *
+	 * 如果设置为`true`，则不应进行任何AST修改
+	 * @since v1.9.0
+	 */
 	viewOnly: boolean;
 
 	/* NOT FOR BROWSER */
