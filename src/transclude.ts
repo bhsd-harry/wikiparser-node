@@ -538,37 +538,45 @@ export abstract class TranscludeToken extends Token {
 				case 'iferror':
 					start = l > 3 ? 2 : 1;
 					break;
-				case 'switch': {
-					const parameters = childNodes.slice(2) as ParameterToken[],
-						last = parameters[parameters.length - 1];
-					queue = [
-						...parameters.filter(({anon}) => !anon),
-						...last?.anon ? [last] : [],
-					].map(({lastChild}) => lastChild);
+				case 'switch':
+					queue = [];
+					for (let i = 2; i < l; i++) {
+						const parameter = childNodes[i] as ParameterToken;
+						if (!parameter.anon || i === l - 1) {
+							queue.push(parameter.lastChild);
+						}
+					}
 					break;
-				}
 				default:
 					throw new Error(
 						'TranscludeToken.getPossibleValues method is only for specific magic words!',
 					);
 			}
 			queue ??= (childNodes.slice(start, start! + 2) as ParameterToken[]).map(({lastChild}) => lastChild);
-			for (let i = 0; i < queue.length;) {
-				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-				const {length, 0: first} = queue[i]!.childNodes.filter(child => child.text().trim()) as AstNodes[];
-				if (length === 0) {
-					queue.splice(i, 1);
-				} else if (length > 1 || !first!.is('magic-word')) {
-					i++;
-				} else {
-					try {
-						const possibleValues = first.getPossibleValues();
-						queue = [...queue.slice(0, i), ...possibleValues, ...queue.slice(i + 1)];
-						i += possibleValues.length;
-					} catch {
-						i++;
+			const result: Token[] = [];
+			for (const item of queue) {
+				let multiple = false,
+					first: AstNodes | undefined;
+				for (const child of item.childNodes) {
+					if (child.text().trim()) {
+						if (first) {
+							multiple = true;
+							break;
+						}
+						first = child;
 					}
 				}
+				if (!first) {
+					continue;
+				} else if (!multiple && first.is('magic-word')) {
+					try {
+						for (const value of first.getPossibleValues()) {
+							result.push(value);
+						}
+						continue;
+					} catch {}
+				}
+				result.push(item);
 			}
 			return queue;
 		}

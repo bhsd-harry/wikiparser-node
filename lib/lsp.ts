@@ -1894,12 +1894,12 @@ export class LanguageService implements LanguageServiceBase {
 		if (!lastChild!.is('magic-word') || lastChild.length === 1) {
 			return undefined;
 		}
-		const {name, childNodes, firstChild} = lastChild,
+		const {name, childNodes, firstChild, length} = lastChild,
 			info = LanguageService.#getParserFunction(name);
 		if (!info?.signatures) {
 			return undefined;
 		}
-		const n = childNodes.length - 1,
+		const n = length - 1,
 			candidates = info.signatures.filter(
 				params => (params.length >= n || params.at(-1)?.rest)
 					&& params.every(({label, const: c}, i) => {
