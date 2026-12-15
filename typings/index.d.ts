@@ -37,7 +37,7 @@ declare global {
 		id: number;
 	}
 	interface State {
-		headings: Set<string>;
+		headings: Map<string, number>;
 		refs: Map<string, {referencesGroup: RefState[], follows: {content: Token}[]}> & {id: number};
 	}
 

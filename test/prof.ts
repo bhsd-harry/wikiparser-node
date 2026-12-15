@@ -1,12 +1,7 @@
 import {readFileSync} from 'fs';
+import {profile} from '@bhsd/nodejs';
 import single from './single';
 import type {SimplePage} from '@bhsd/test-util';
-
-/* NOT FOR BROWSER ONLY */
-
-import {profile} from '@bhsd/nodejs';
-
-/* NOT FOR BROWSER ONLY END */
 
 import Parser from '../index';
 Parser.config = require('../../config/default');
@@ -25,24 +20,16 @@ const loop = async (end: number): Promise<void> => {
 };
 
 (async () => {
-	/* NOT FOR BROWSER ONLY */
-
-	i = -3;
+	i = -5;
 	await loop(0);
 
 	const n = Number(count) || 10;
 	await profile(
 		async () => {
-			/* NOT FOR BROWSER ONLY END */
-
 			await loop(n);
-
-			/* NOT FOR BROWSER ONLY */
 		},
 
 		'test',
 		n,
 	);
-
-	/* NOT FOR BROWSER ONLY END */
 })();
