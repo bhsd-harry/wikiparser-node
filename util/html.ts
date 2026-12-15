@@ -120,7 +120,9 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt: Htm
 	const results: string[] = [],
 		{removeBlank} = opt,
 		state: State = {dt: []};
-	delete opt.removeBlank;
+	if (removeBlank) {
+		opt.removeBlank = false;
+	}
 	let skip = 0;
 	for (const child of childNodes) {
 		if (skip) {
@@ -311,8 +313,8 @@ export const formalize = (() => {
 		 * @param node 标签
 		 */
 		isInlineTag = (node: Element): boolean => {
-			let stack: ChildNode[] = [],
-				isEmpty = true,
+			const stack: ChildNode[] = [];
+			let isEmpty = true,
 				child: ChildNode | undefined = node;
 			while (child) {
 				if (isText(child)) {
@@ -320,7 +322,10 @@ export const formalize = (() => {
 						isEmpty = false;
 					}
 				} else if (inlineTags.has(child.tagName)) {
-					stack = [...stack, ...child.childNodes as ChildNode[]];
+					const {childNodes} = child;
+					for (const childNode of childNodes as ChildNode[]) {
+						stack.push(childNode);
+					}
 				} else {
 					return false;
 				}

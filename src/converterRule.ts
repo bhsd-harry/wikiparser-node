@@ -28,8 +28,8 @@ const accepted = getAcceptable({Token: '0:3', AtomToken: '0:2'}),
 	ranges = new Ranges('1:');
 
 const getListener = /** @ignore */ (token: ConverterRuleToken): AstListener => (e, data) => {
-	const {childNodes} = token;
-	if (childNodes.length > 1 && childNodes.at(-2) === e.prevTarget) {
+	const {childNodes, length} = token;
+	if (length > 1 && childNodes.at(-2) === e.prevTarget) {
 		const {variant} = token;
 		if (!token.getAttribute('config').variants.includes(variant)) {
 			undo(e, data);
@@ -183,17 +183,17 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** @private */
 	override toString(skip?: boolean): string {
-		const {childNodes, firstChild, lastChild} = this;
-		return childNodes.length === 3
-			? `${firstChild.toString(skip)}=>${childNodes[1].toString(skip)}:${lastChild.toString(skip)}`
+		const {childNodes, firstChild, lastChild, length} = this;
+		return length === 3
+			? `${firstChild.toString(skip)}=>${childNodes[1]!.toString(skip)}:${lastChild.toString(skip)}`
 			: super.toString(skip, ':');
 	}
 
 	/** @private */
 	override text(): string {
-		const {childNodes, firstChild, lastChild} = this;
-		return childNodes.length === 3
-			? `${firstChild.text().trim()}=>${childNodes[1].text().trim()}:${lastChild.text().trim()}`
+		const {childNodes, firstChild, lastChild, length} = this;
+		return length === 3
+			? `${firstChild.text().trim()}=>${childNodes[1]!.text().trim()}:${lastChild.text().trim()}`
 			: childNodes.map(child => child.text().trim()).join(':');
 	}
 
@@ -209,10 +209,10 @@ export abstract class ConverterRuleToken extends Token {
 	/** @private */
 	override print(): string {
 		LSP: {
-			const {childNodes} = this;
-			if (childNodes.length === 3) {
+			const {childNodes, length} = this;
+			if (length === 3) {
 				const [from, variant, to] = childNodes;
-				return `<span class="wpb-converter-rule">${from.print()}=>${variant.print()}:${to.print()}</span>`;
+				return `<span class="wpb-converter-rule">${from.print()}=>${variant!.print()}:${to!.print()}</span>`;
 			}
 			return super.print({sep: ':'});
 		}
@@ -354,9 +354,9 @@ export abstract class ConverterRuleToken extends Token {
 
 	/** @private */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: HtmlOpt): string {
-		const {childNodes, firstChild, lastChild} = this;
-		return childNodes.length === 3
-			? `${firstChild[method](opt)}=>${childNodes[1].text()}:${
+		const {childNodes, firstChild, lastChild, length} = this;
+		return length === 3
+			? `${firstChild[method](opt)}=>${childNodes[1]!.text()}:${
 				lastChild[method](opt)
 			}`
 			: func(childNodes, ':', opt);

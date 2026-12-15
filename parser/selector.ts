@@ -82,10 +82,8 @@ const isProtected = (token: Token): boolean | undefined => {
 	if (!parentNode) {
 		return undefined;
 	}
-	const {childNodes, fixed} = parentNode;
-	return fixed || Boolean(
-		parentNode.getAttribute('protectedChildren')?.has(childNodes.indexOf(token), childNodes.length),
-	);
+	const {childNodes, fixed, length} = parentNode;
+	return fixed || Boolean(parentNode.getAttribute('protectedChildren')?.has(childNodes.indexOf(token), length));
 };
 
 /**
