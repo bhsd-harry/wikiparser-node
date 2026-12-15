@@ -36,12 +36,23 @@ import type {
 } from './internal.js';
 
 declare interface Parser extends ParserBase {
-	/** @since v1.5.1 */
+
+	/**
+	 * All linting rules
+	 *
+	 * 所有的lint规则
+	 * @since v1.5.1
+	 */
 	readonly rules: readonly LintError.Rule[];
 	/** @private */
 	lintConfig: LintConfiguration;
 
-	/** @since v1.9.0 */
+	/**
+	 * If set to `true`, no AST modification should be made
+	 *
+	 * 如果设置为`true`，则不应进行任何AST修改
+	 * @since v1.9.0
+	 */
 	viewOnly: boolean;
 
 	/** @private */
