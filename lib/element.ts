@@ -137,13 +137,13 @@ export abstract class AstElement extends AstNode {
 				return undefined;
 			}
 			index += index < 0 ? length : 0;
-			let self: AstNode = this,
+			let self = this as AstNode as AstNodes,
 				acc = 0,
 				start = 0;
 			while (self.type !== 'text') {
-				const {childNodes} = self;
+				const {childNodes, length: len} = self;
 				acc += self.getAttribute('padding');
-				for (let i = 0; acc <= index && i < childNodes.length; i++) {
+				for (let i = 0; acc <= index && i < len; i++) {
 					const cur: AstNodes = childNodes[i]!,
 						{nextSibling} = cur,
 						str = cur.toString(),
@@ -170,7 +170,7 @@ export abstract class AstElement extends AstNode {
 					return {offsetNode: self as Token, offset: index - start};
 				}
 			}
-			return {offsetNode: self as AstText, offset: index - start};
+			return {offsetNode: self, offset: index - start};
 		}
 	}
 
