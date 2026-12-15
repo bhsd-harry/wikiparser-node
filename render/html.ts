@@ -42,7 +42,7 @@ const closeRegex = new RegExp(
  */
 export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 	states.set(token, {
-		headings: new Set(),
+		headings: new Map(),
 		categories: new Set(),
 		refs: Object.assign(new Map(), {id: 0}),
 	});

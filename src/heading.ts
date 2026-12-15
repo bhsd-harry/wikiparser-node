@@ -353,15 +353,16 @@ export abstract class HeadingToken extends Token {
 		let id = this.#getId();
 		const lcId = id.toLowerCase(),
 			headings = states.get(this.getRootNode())?.headings;
-		if (headings?.has(lcId)) {
-			let i = 2;
-			for (; headings.has(`${lcId}_${i}`); i++) {
+		let i = headings?.get(lcId);
+		if (i) {
+			for (i++; headings!.has(`${lcId}_${i}`); i++) {
 				//
 			}
 			id += `_${i}`;
-			headings.add(`${lcId}_${i}`);
+			headings!.set(`${lcId}_${i}`, 1);
+			headings!.set(lcId, i);
 		} else {
-			headings?.add(lcId);
+			headings?.set(lcId, 1);
 		}
 		return sanitizeId(id);
 	}
