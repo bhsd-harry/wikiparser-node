@@ -1,17 +1,12 @@
 import {readFileSync} from 'fs';
-import single from './single';
-import type {SimplePage} from '@bhsd/test-util';
-
-/* NOT FOR BROWSER ONLY */
-
 import {registerHooks} from 'module';
 import {profile} from '@bhsd/nodejs';
+import single from './single';
 import lsp from './lsp';
 import {resolve} from './hooks';
+import type {SimplePage} from '@bhsd/test-util';
 
 registerHooks({resolve});
-
-/* NOT FOR BROWSER ONLY END */
 
 const content = readFileSync('test/page.wiki', 'utf8'),
 	[,, count, method = ''] = process.argv;
@@ -34,24 +29,16 @@ const loop = async (end: number): Promise<void> => {
 };
 
 (async () => {
-	/* NOT FOR BROWSER ONLY */
-
-	i = -3;
+	i = -5;
 	await loop(0);
 
 	const n = Number(count) || 10;
 	await profile(
 		async () => {
-			/* NOT FOR BROWSER ONLY END */
-
 			await loop(n);
-
-			/* NOT FOR BROWSER ONLY */
 		},
 
 		'test',
 		n,
 	);
-
-	/* NOT FOR BROWSER ONLY END */
 })();
