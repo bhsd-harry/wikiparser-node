@@ -118,10 +118,9 @@ const names = {lt: '<', gt: '>', lbrack: '[', rbrack: ']', lbrace: '{', rbrace: 
  * @param code decimal or hexadecimal code
  */
 const codeToUnit = (code: string): string => {
-	const [first] = code;
-	return String.fromCodePoint(
-		first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code),
-	);
+	const [first] = code,
+		cp = first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code);
+	return cp <= 0x10_FF_FF ? String.fromCodePoint(cp) : code;
 };
 
 /** decode HTML entities */
@@ -275,9 +274,18 @@ const getInterwikiRegex = getRegex<string[]>(
  * @param config
  * @param config.interwiki 跨维基前缀列表
  */
-export const isInterwiki = (title: string, {interwiki}: Config): RegExpExecArray | null =>
-	interwiki.length > 0
-		? getInterwikiRegex(interwiki).exec(
-			title.replaceAll('_', ' ').replace(/^\s*:?\s*/u, ''),
-		)
-		: null;
+export const isInterwiki = (title: string, {interwiki}: Config): RegExpExecArray | null => {
+	if (interwiki.length === 0) {
+		return null;
+	}
+	const colon = title.indexOf(':');
+	if (colon === -1) {
+		return null;
+	}
+	const secondColon = title.indexOf(':', colon + 1);
+	return getInterwikiRegex(interwiki).exec(
+		title.slice(0, (secondColon === -1 ? colon : secondColon) + 1)
+			.replaceAll('_', ' ')
+			.replace(/^\s*:?\s*/u, ''),
+	);
+};
