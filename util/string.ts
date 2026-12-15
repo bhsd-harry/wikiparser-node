@@ -104,10 +104,9 @@ const names = {lt: '<', gt: '>', lbrack: '[', rbrack: ']', lbrace: '{', rbrace: 
  * @param code decimal or hexadecimal code
  */
 const codeToUnit = (code: string): string => {
-	const [first] = code;
-	return String.fromCodePoint(
-		first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code),
-	);
+	const [first] = code,
+		cp = first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code);
+	return cp <= 0x10_FF_FF ? String.fromCodePoint(cp) : code;
 };
 
 /** decode HTML entities */
