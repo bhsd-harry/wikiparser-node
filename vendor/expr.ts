@@ -145,6 +145,16 @@ const throwUnclosed = (): never => {
 	},
 	throwMissing = (op: Op): never => {
 		throw `Expression error: Missing operand for ${op === '+u' || op === '-u' ? op[0] : op}.`;
+	},
+	throwNumber = (expecting: symbol): void => {
+		if (expecting === operator) {
+			throw 'Expression error: Unexpected number.';
+		}
+	},
+	throwOperator = (expecting: symbol, op: string, unexpected: symbol): void => {
+		if (expecting === unexpected) {
+			throw `Expression error: Unexpected ${op} operator.`;
+		}
 	};
 
 const tokenize = (exp: string): Token[] => {
@@ -156,20 +166,10 @@ const tokenize = (exp: string): Token[] => {
 	let i = 0,
 		parens = 0,
 		expecting = expression;
-	const throwNumber = (): void => {
-			if (expecting === operator) {
-				throw 'Expression error: Unexpected number.';
-			}
-		},
-		throwOperator = (op: string, unexpected: symbol): void => {
-			if (expecting === unexpected) {
-				throw `Expression error: Unexpected ${op} operator.`;
-			}
-		};
 	while (i < input.length) {
 		const ch = input[i]!;
 		if (ch === '(') {
-			throwOperator(ch, operator);
+			throwOperator(expecting, ch, operator);
 			tokens.push({type: 'paren', value: ch});
 			i++;
 			parens++;
@@ -186,7 +186,7 @@ const tokenize = (exp: string): Token[] => {
 			i++;
 			continue;
 		} else if (isNumberChar(ch)) {
-			throwNumber();
+			throwNumber(expecting);
 			const from = i;
 			for (; i < input.length && isNumberChar(input[i]!); i++) {
 				//
@@ -202,14 +202,14 @@ const tokenize = (exp: string): Token[] => {
 			const word = input.slice(from, i),
 				value = word.toLowerCase();
 			if (value === 'pi') {
-				throwNumber();
+				throwNumber(expecting);
 				expecting = operator;
 			} else if (value === 'e') {
 				expecting = expecting === operator ? expression : operator;
 			} else if (PREFIX_OPERATORS.has(value as Op)) {
-				throwOperator(value, operator);
+				throwOperator(expecting, value, operator);
 			} else if (WORD_OPERATORS.has(value as Op)) {
-				throwOperator(value, expression);
+				throwOperator(expecting, value, expression);
 				expecting = expression;
 			} else {
 				throw `Expression error: Unrecognized word "${word}".`;
@@ -219,14 +219,14 @@ const tokenize = (exp: string): Token[] => {
 		}
 		const value = input.slice(i, i + 2);
 		if (COMPARE_OPERATORS.has(value as Op)) {
-			throwOperator(value, expression);
+			throwOperator(expecting, value, expression);
 			tokens.push({type: 'op', value});
 			i += 2;
 			expecting = expression;
 			continue;
 		} else if (ARITHMETIC_OPERATORS.has(ch as Op)) {
 			if (ch !== '+' && ch !== '-') {
-				throwOperator(ch, expression);
+				throwOperator(expecting, ch, expression);
 			}
 			tokens.push({type: 'op', value: ch});
 			i++;

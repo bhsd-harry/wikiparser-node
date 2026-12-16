@@ -38,6 +38,26 @@ let SyntaxHighlightModule: typeof SyntaxHighlight | undefined,
 	texToSvg: typeof Math.texToSvg | undefined;
 
 /**
+ * 是否高亮
+ * @param lines 高亮行号集合
+ * @param i 行号
+ * @param close 闭合标签
+ */
+const f = (lines: Set<number> | '' | undefined, i: number, close?: boolean): string => {
+		if (!lines || !lines.has(i)) {
+			return '';
+		}
+		return close ? '</span>' : '<span class="hll">';
+	},
+
+	/**
+	 * 是否添加id属性
+	 * @param begin 前缀
+	 * @param i 行号
+	 */
+	g = (begin: string, i: number): string => begin && `<span id="${sanitizeId(begin)}${i}">`;
+
+/**
  * 将扩展标签渲染为HTML
  * @param token 扩展标签节点
  * @param opt 渲染选项
@@ -176,34 +196,18 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 						}
 					}
 					reSyntaxHighlight.lastIndex = 0;
-					const stack: string[] = [],
-
-						/**
-						 * 是否高亮
-						 * @param i 行号
-						 * @param close 闭合标签
-						 */
-						f = (i: number, close?: boolean): string => {
-							if (!lines || !lines.has(i)) {
-								return '';
-							}
-							return close ? '</span>' : '<span class="hll">';
-						},
-
-						/**
-						 * 是否添加id属性
-						 * @param i 行号
-						 */
-						g = (i: number): string => begin && `<span id="${sanitizeId(begin)}${i}">`;
+					const stack: string[] = [];
 					let i = 1,
 						lastIndex = 0,
-						// eslint-disable-next-line unicorn/no-unsafe-string-replacement
-						output = g(i) + f(1) + (lineReplace?.replaceAll('$1', String(start)) ?? '');
+						output = g(begin, i)
+							+ f(lines, 1)
+							// eslint-disable-next-line unicorn/no-unsafe-string-replacement
+							+ (lineReplace?.replaceAll('$1', String(start)) ?? '');
 					for (let mt = reSyntaxHighlight.exec(html); mt; mt = reSyntaxHighlight.exec(html)) {
 						if (mt[0] === '\n') {
 							output += `${html.slice(lastIndex, mt.index)}${'</span>'.repeat(stack.length)}\n${
-								f(i, true)
-							}${end}${g(i + 1)}${f(i + 1)}${
+								f(lines, i, true)
+							}${end}${g(begin, i + 1)}${f(lines, i + 1)}${
 								// eslint-disable-next-line unicorn/no-unsafe-string-replacement
 								lineReplace?.replaceAll('$1', String(i + start)) ?? ''
 							}${stack.join('')}`;
@@ -215,7 +219,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 							stack.push(mt[0]);
 						}
 					}
-					html = output + html.slice(lastIndex) + f(i, true) + end;
+					html = output + html.slice(lastIndex) + f(lines, i, true) + end;
 				}
 			}
 			classList.add(`mw-content-${dir}`);
