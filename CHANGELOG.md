@@ -1,4 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
+## v2.3.2
+
+*2026-12-17*
+
+**Fixed**
+
+- Stack overflow in [`Parser.parse`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#parse) when building list items for a deeply nested AST
+
 ## v2.3.1
 
 *2026-12-15*

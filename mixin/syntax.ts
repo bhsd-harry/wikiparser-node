@@ -44,7 +44,7 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 		}
 
 		override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
-			if (Shadow.running || this.pattern.test(text(elements))) {
+			if (!Shadow.running && this.pattern.test(text(elements))) {
 				Shadow.run(() => {
 					super.safeReplaceChildren(elements);
 				});

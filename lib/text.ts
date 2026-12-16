@@ -430,7 +430,7 @@ export class AstText extends AstNode {
 
 		/* NOT FOR BROWSER */
 
-		if (data !== text) {
+		if (data !== text && this.parentNode?.getAttribute('built')) {
 			const e = new Event('text', {bubbles: true});
 			this.dispatchEvent(e, {type: 'text', oldText: data});
 		}

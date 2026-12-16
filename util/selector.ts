@@ -62,9 +62,11 @@ export const getCondition = <T>(
 	scope?: AstElement,
 	has?: Token,
 ): TokenPredicate<T> => {
-	const cached = conditionCache.get(selector);
-	if (cached) {
-		return cached;
+	if (!has) {
+		const cached = conditionCache.get(selector);
+		if (cached) {
+			return cached;
+		}
 	}
 	const raw = selector;
 	selector = selector.trim();
