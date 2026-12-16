@@ -251,6 +251,10 @@ describe('Performance test', () => {
 			const content = `<references>${'<ref/>'.repeat(N)}</references>`;
 			complex(content, 'ext', 'ext', undefined, N, 'lastChild');
 		});
+		it('duplicate ref', () => {
+			const content = '<ref name=a>a</ref>'.repeat(N);
+			basic(content, 'ext', N);
+		});
 		it('extension parameter line', () => {
 			const content = `<inputbox>${'\ntype = create'.repeat(N)}</inputbox>`;
 			complex(content, 'ext', 'param-line', undefined, N + 1, 'lastChild');
