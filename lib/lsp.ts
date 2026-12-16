@@ -408,6 +408,24 @@ const getFixAll = (root: Token, rule?: string): TextEdit[] => {
 };
 
 /**
+ * restore state before exit
+ * @param running `Shadow.running`
+ * @param isInternal `Shadow.isInternal`
+ */
+const finish = (
+	running: boolean,
+	isInternal: boolean,
+): void => {
+	Shadow.running = running;
+
+	/* PRINT ONLY */
+
+	Shadow.isInternal = isInternal;
+};
+
+const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout;
+
+/**
  * Partially parse wikitext.
  * @param wikitext
  * @param watch function to watch for changes
@@ -420,14 +438,13 @@ const partialParse = async (
 	include: boolean,
 	config = Parser.getConfig(),
 ): Promise<Token> => {
-	const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout,
-		{
-			running,
+	const {
+		running,
 
-			/* PRINT ONLY */
+		/* PRINT ONLY */
 
-			isInternal,
-		} = Shadow;
+		isInternal,
+	} = Shadow;
 	Shadow.running = true;
 
 	/* PRINT ONLY */
@@ -436,14 +453,6 @@ const partialParse = async (
 
 	/* PRINT ONLY END */
 
-	/** restore state before exit */
-	const finish = (): void => {
-		Shadow.running = running;
-
-		/* PRINT ONLY */
-
-		Shadow.isInternal = isInternal;
-	};
 	const token = new Token(tidy(wikitext), config);
 	token.type = 'root';
 	let i = 0;
@@ -470,11 +479,17 @@ const partialParse = async (
 			set(parseOnce, 0);
 		});
 	} catch (e) /* c8 ignore start */ {
-		finish();
+		finish(
+			running,
+			isInternal,
+		);
 		throw e;
 	}
 	/* c8 ignore stop */
-	finish();
+	finish(
+		running,
+		isInternal,
+	);
 	return token;
 };
 
