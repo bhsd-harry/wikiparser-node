@@ -246,6 +246,10 @@ describe('Performance test', () => {
 			const content = `<references>${'<ref/>'.repeat(N)}</references>`;
 			complex(content, 'ext', 'ext', undefined, N, 'lastChild');
 		});
+		it('duplicate ref', () => {
+			const content = '<ref name=a>a</ref>'.repeat(N);
+			basic(content, 'ext', N);
+		});
 	});
 
 	describe('pathological cases', () => {

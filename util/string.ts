@@ -114,17 +114,18 @@ const names = {lt: '<', gt: '>', lbrack: '[', rbrack: ']', lbrace: '{', rbrace: 
 /**
  * Convert a decimal or hexadecimal code to a code point string
  * @param code decimal or hexadecimal code
+ * @param s original string
  */
-const codeToUnit = (code: string): string => {
+const codeToUnit = (code: string, s: string): string => {
 	const [first] = code,
 		cp = first === 'x' || first === 'X' ? parseInt(code.slice(1), 16) : Number(code);
-	return cp <= 0x10_FF_FF ? String.fromCodePoint(cp) : code;
+	return cp <= 0x10_FF_FF ? String.fromCodePoint(cp) : s;
 };
 
 /** decode HTML entities */
 export const decodeHtmlBasic = factory(
 	/&(?:#(\d+|[Xx][\da-fA-F]+)|([lg]t|[LG]T|[lr]brac[ke]|nbsp|amp|AMP|quot|QUOT));/gu,
-	(_, code: string, name: string) => code ? codeToUnit(code) : names[name.toLowerCase() as keyof typeof names],
+	(s, code: string, name: string) => code ? codeToUnit(code, s) : names[name.toLowerCase() as keyof typeof names],
 	s => s.includes('&'),
 );
 
@@ -157,7 +158,7 @@ export const decodeHtml = (str: string): string => {
 /** decode numbered HTML entities */
 export const decodeNumber = factory(
 	/&#(\d+|x[\da-f]+);/giu,
-	(_, code: string) => codeToUnit(code),
+	(s, code: string) => codeToUnit(code, s),
 	s => s.includes('&#'),
 );
 
