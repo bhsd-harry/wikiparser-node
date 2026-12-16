@@ -19,6 +19,12 @@ import {
 	html,
 } from '../../util/html.js';
 
+/**
+ * 过滤需要移出表格的节点
+ * @param token 表格或表格行
+ */
+const filter = (token: TrBaseToken): Token[] => token.childNodes.filter(isToken('table-inter'));
+
 /* NOT FOR BROWSER END */
 
 export type TableTokens = TableToken | TrToken | TdToken;
@@ -83,11 +89,6 @@ export abstract class TableToken extends TrBaseToken {
 
 	/** @ignore */
 	#toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: HtmlOpt): [[string, string, string, string], boolean] {
-		/**
-		 * 过滤需要移出表格的节点
-		 * @param token 表格或表格行
-		 */
-		const filter = (token: TrBaseToken): Token[] => token.childNodes.filter(isToken('table-inter'));
 		const {childNodes} = this,
 			tr = childNodes.filter(isToken('tr')),
 			hasTr = tr.length > 0,

@@ -9,6 +9,20 @@ const firstChars = new Set<string | undefined>([';', ':', '*', '#', '\0']),
 	converterRegex = /-\{|\}-/gu;
 
 /**
+ * 创建`DdToken`
+ * @param syntax `:`
+ * @param index 起点
+ * @param text 文本
+ * @param config
+ * @param accum
+ */
+const dd = (syntax: string, index: number, text: string, config: Config, accum: Token[]): string => {
+	// @ts-expect-error abstract class
+	new DdToken(syntax, config, accum);
+	return `${text.slice(0, index)}\0${accum.length - 1}d\x7F${text.slice(index + syntax.length)}`;
+};
+
+/**
  * 解析列表
  * @param wikitext
  * @param state
@@ -75,17 +89,6 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 		lc = 0;
 
 	/**
-	 * 创建`DdToken`
-	 * @param syntax `:`
-	 * @param index 起点
-	 */
-	const dd = (syntax: string, index: number): string => {
-		// @ts-expect-error abstract class
-		new DdToken(syntax, config, accum);
-		return `${text.slice(0, index)}\0${accum.length - 1}d\x7F${text.slice(index + syntax.length)}`;
-	};
-
-	/**
 	 * 更新 `lt`
 	 * @param closing 是否是闭合标签
 	 */
@@ -131,11 +134,11 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 				}
 			} else if (lt === 0) { // syntax === ':'
 				if (syntax.length >= dt) {
-					return dd(syntax.slice(0, dt), index);
+					return dd(syntax.slice(0, dt), index, text, config, accum);
 				}
 				dt -= syntax.length;
 				regex.lastIndex = index + 3 + String(accum.length).length;
-				text = dd(syntax, index);
+				text = dd(syntax, index, text, config, accum);
 			}
 		}
 		ex = regex.exec(text);
