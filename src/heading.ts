@@ -351,7 +351,8 @@ export abstract class HeadingToken extends Token {
 	@cached()
 	getRenderedId(): string {
 		let id = this.#getId();
-		const lcId = id.toLowerCase(),
+		// MediaWiki's PHP strtolower() folds only ASCII when checking for duplicate heading IDs.
+		const lcId = id.replace(/[A-Z]/gu, c => c.toLowerCase()),
 			headings = states.get(this.getRootNode())?.headings;
 		let i = headings?.get(lcId);
 		if (i) {
