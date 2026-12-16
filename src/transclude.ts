@@ -561,7 +561,7 @@ export abstract class TranscludeToken extends Token {
 				}
 				result.push(item);
 			}
-			return queue;
+			return result;
 		}
 	}
 }
