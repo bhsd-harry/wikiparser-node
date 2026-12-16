@@ -408,6 +408,18 @@ const getFixAll = (root: Token, rule?: string): TextEdit[] => {
 };
 
 /**
+ * restore state before exit
+ * @param running `Shadow.running`
+ */
+const finish = (
+	running: boolean,
+): void => {
+	Shadow.running = running;
+};
+
+const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout;
+
+/**
  * Partially parse wikitext.
  * @param wikitext
  * @param watch function to watch for changes
@@ -420,16 +432,10 @@ const partialParse = async (
 	include: boolean,
 	config = Parser.getConfig(),
 ): Promise<Token> => {
-	const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout,
-		{
-			running,
-		} = Shadow;
+	const {
+		running,
+	} = Shadow;
 	Shadow.running = true;
-
-	/** restore state before exit */
-	const finish = (): void => {
-		Shadow.running = running;
-	};
 	const token = new Token(tidy(wikitext), config);
 	token.type = 'root';
 	let i = 0;
@@ -456,11 +462,15 @@ const partialParse = async (
 			set(parseOnce, 0);
 		});
 	} catch (e) /* c8 ignore start */ {
-		finish();
+		finish(
+			running,
+		);
 		throw e;
 	}
 	/* c8 ignore stop */
-	finish();
+	finish(
+		running,
+	);
 	return token;
 };
 

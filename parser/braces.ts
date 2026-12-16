@@ -74,6 +74,18 @@ const getSymbol = (s: string): string => {
 };
 
 /**
+ * 填入模板内容
+ * @param text wikitext全文
+ * @param parts 模板参数
+ * @param lastIndex 匹配的起始位置
+ * @param index 匹配位置
+ * @param stack 栈
+ */
+const push = (text: string, parts: string[][], lastIndex: number, index: number, stack: string[]): void => {
+	parts[parts.length - 1]!.push(restore(text.slice(lastIndex, index), stack));
+};
+
+/**
  * 解析花括号
  * @param wikitext
  * @param config
@@ -90,17 +102,6 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 		return wikitext;
 	}
 	const linkStack: string[] = [];
-
-	/**
-	 * 填入模板内容
-	 * @param text wikitext全文
-	 * @param parts 模板参数
-	 * @param lastIndex 匹配的起始位置
-	 * @param index 匹配位置
-	 */
-	const push = (text: string, parts: string[][], lastIndex: number, index: number): void => {
-		parts[parts.length - 1]!.push(restore(text.slice(lastIndex, index), linkStack));
-	};
 	let replaced: string | undefined;
 	do {
 		if (replaced !== undefined) {
@@ -187,7 +188,7 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 			}
 		} else if (syntax === '|' || innerEqual) { // 情形3：模板内部，含行首单个'='
 			lastIndex = curIndex + 1;
-			push(wikitext, parts!, topPos!, curIndex);
+			push(wikitext, parts!, topPos!, curIndex, linkStack);
 			if (syntax === '|') {
 				parts!.push([]);
 			}
@@ -199,7 +200,7 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 				rest = open!.length - close.length,
 				{length} = accum;
 			lastIndex = curIndex + close.length; // 这不是最终的lastIndex
-			push(wikitext, parts!, topPos!, curIndex);
+			push(wikitext, parts!, topPos!, curIndex, linkStack);
 			let skip = false,
 				ch = 't';
 			if (close.length === 3) {
