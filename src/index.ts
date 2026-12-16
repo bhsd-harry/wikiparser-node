@@ -670,46 +670,57 @@ export class Token extends AstElement {
 	 */
 	#buildLists(recursive?: boolean): void {
 		LSP: {
-			let batch: AstNodes[] | undefined;
-			for (let i = 0; i < this.length; i++) { // `length`和`childNodes`可能会在循环中改变，所以不能缓存
-				const {childNodes} = this,
-					child = childNodes[i]!;
-				if (child.is('list') || child.is('dd')) {
-					const [range,, end] = child.getRangeInternal(i + 1),
-						/** 当前子节点已被删除 */ deleted = range as Token === this;
-					if (!batch) {
-						if (end === undefined && !deleted) { // 没有变化
+			const stack: [Token, number, AstNodes[] | undefined][] = [[this, 0, undefined]];
+			outer: while (stack.length > 0) {
+				const frame = stack[stack.length - 1]!,
+					[token] = frame;
+				let [, i, batch] = frame,
+					next: Token | undefined;
+				for (; i < token.length; i++) { // `length`和`childNodes`可能会在循环中改变，所以不能缓存
+					const {childNodes} = token,
+						child = childNodes[i]!;
+					if (child.is('list') || child.is('dd')) {
+						const [range,, end] = child.getRangeInternal(i + 1),
+							/** 当前子节点已被删除 */ deleted = range as Token === token;
+						if (!batch) {
+							if (end === undefined && !deleted) { // 没有变化
+								continue;
+							}
+							batch = [];
+							for (let j = 0; j < i; j++) {
+								batch.push(childNodes[j]!);
+							}
+						}
+						if (deleted) {
+							i--;
 							continue;
 						}
-						batch = [];
-						for (let j = 0; j < i; j++) {
-							batch.push(childNodes[j]!);
-						}
-					}
-					if (deleted) {
-						i--;
-						continue;
-					}
-					batch.push(child);
-					if (end !== undefined) {
-						range.setAttribute('previousSibling', child);
-						batch.push(range);
-						i = end - 1;
-						if (recursive) {
-							range.#buildLists(true);
-						}
-					}
-				} else {
-					if (batch) {
 						batch.push(child);
+						if (end !== undefined) {
+							range.setAttribute('previousSibling', child);
+							batch.push(range);
+							i = end - 1;
+							next = range;
+						}
+					} else {
+						if (batch) {
+							batch.push(child);
+						}
+						if (child.type !== 'text') {
+							next = child;
+						}
 					}
-					if (recursive && child.type !== 'text') {
-						child.#buildLists(true);
+					if (recursive && next) {
+						frame[1] = i + 1;
+						frame[2] = batch;
+						stack.push([next, 0, undefined]);
+						continue outer;
 					}
 				}
-			}
-			if (batch) {
-				setChildNodes(this, 0, this.length, batch);
+				if (batch) {
+					setChildNodes(token, 0, token.length, batch);
+				}
+				stack.pop();
 			}
 		}
 	}
