@@ -251,12 +251,9 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const str = super.toString(skip, this.#delimiter);
-		if (this.#bracket) { // eslint-disable-line unicorn/prefer-ternary
-			return `[[${str}]]`;
-		}
-		return str;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		const bracket = this.#bracket;
+		return super.pushToString(stack, skip, this.#delimiter, bracket ? '[[' : '', bracket ? ']]' : '')!;
 	}
 
 	/** @private */

@@ -28,7 +28,7 @@ declare global {
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
 		getAttribute<T extends string>(key: T): TokenAttribute<T>;
-		toString(skip?: boolean, separator?: string): string;
+		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number): LintError[];
 		getAbsoluteIndex(): number;
@@ -57,6 +57,17 @@ declare global {
 		readonly class?: string;
 	}
 
+	type StringFrame = [
+		Token,
+		boolean | undefined,
+		((out: string[]) => string) | string,
+		string,
+		string,
+		((s: string) => string) | undefined,
+		number,
+		string[],
+	];
+
 	/* NOT FOR BROWSER */
 
 	interface ParsingError {
@@ -72,11 +83,12 @@ declare global {
 		dir?: 'ltr' | 'rtl' | undefined;
 		count: number;
 		id: number;
+		index: number;
 	}
 	interface State {
 		headings: Map<string, number>;
 		categories: Set<string>;
-		refs: Map<string, {referencesGroup: RefState[], follows: {content: Token}[]}> & {id: number};
+		refs: Map<string, {referencesGroup: RefState[], follows: Token[], map?: Map<string, RefState>}> & {id: number};
 	}
 
 	/** 注意`nocc`只用于`HeadingToken.id` */

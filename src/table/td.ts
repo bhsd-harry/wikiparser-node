@@ -221,15 +221,14 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		/* NOT FOR BROWSER */
 
 		this.#correct();
 
 		/* NOT FOR BROWSER END */
 
-		const [syntax, attr, inner] = this.childNodes;
-		return syntax.toString(skip) + attr.toString(skip) + this.#innerSyntax + inner.toString(skip);
+		return super.pushToString(stack, skip, out => out[0]! + out[1] + this.#innerSyntax + out[2])!;
 	}
 
 	/** @private */

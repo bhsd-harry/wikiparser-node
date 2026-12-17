@@ -47,6 +47,21 @@ export interface CaretPosition {
 
 export interface AstElement extends AstNode, ElementLike {}
 
+/* NOT FOR BROWSER */
+
+/**
+ * 移除子节点
+ * @param i 移除位置
+ * @param childNodes 子节点列表
+ */
+const remove = (i: number, childNodes: AstNodes[]): void => {
+	childNodes[i]!.setAttribute('parentNode', undefined);
+	childNodes.splice(i, 1);
+	childNodes[i]?.updatePrev(childNodes[i - 1]);
+};
+
+/* NOT FOR BROWSER END */
+
 /**
  * HTMLElement-like
  *
@@ -232,11 +247,6 @@ export abstract class AstElement extends AstNode {
 		throw new RangeError(`The child node at position ${i} is ${oldText.constructor.name}!`);
 	}
 
-	/** @private */
-	override toString(skip?: boolean, separator = ''): string {
-		return this.childNodes.map(child => child.toString(skip)).join(separator);
-	}
-
 	/**
 	 * Get the caret position from the character index
 	 *
@@ -248,7 +258,7 @@ export abstract class AstElement extends AstNode {
 			if (index === undefined) {
 				return undefined;
 			}
-			const {length} = this.toString();
+			const {length} = this.toString(); // eslint-disable-line @typescript-eslint/no-base-to-string
 			if (Math.abs(index) > length) {
 				return undefined;
 			}
@@ -336,7 +346,7 @@ export abstract class AstElement extends AstNode {
 	print(opt: PrintOpt = {}): string {
 		LSP: {
 			const cl = opt.class;
-			return this.toString()
+			return this.toString() // eslint-disable-line @typescript-eslint/no-base-to-string
 				? (
 					cl === ''
 						? ''
@@ -364,6 +374,7 @@ export abstract class AstElement extends AstNode {
 				json = {
 					...this, // eslint-disable-line @typescript-eslint/no-misused-spread
 					type,
+					// eslint-disable-next-line @typescript-eslint/no-base-to-string
 					range: [start, start + this.toString().length],
 					childNodes: [],
 				} as unknown as AST;
@@ -413,27 +424,17 @@ export abstract class AstElement extends AstNode {
 	 */
 	normalize(): void {
 		const childNodes = this.getChildNodes();
-
-		/**
-		 * 移除子节点
-		 * @param i 移除位置
-		 */
-		const remove = (i: number): void => {
-			childNodes[i]!.setAttribute('parentNode', undefined);
-			childNodes.splice(i, 1);
-			childNodes[i]?.updatePrev(childNodes[i - 1]);
-		};
 		for (let i = childNodes.length - 1; i >= 0; i--) {
 			const {type, data} = childNodes[i]!;
 			if (type !== 'text' || childNodes.length === 1 || this.getGaps(i - (i && 1))) {
 				//
 			} else if (data === '') {
-				remove(i);
+				remove(i, childNodes);
 			} else {
 				const prev = childNodes[i - 1];
 				if (prev?.type === 'text') {
 					prev.setAttribute('data', prev.data + data);
-					remove(i);
+					remove(i, childNodes);
 				}
 			}
 		}

@@ -92,8 +92,8 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return this.#pre + super.toString(skip) + this.#post;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, '', this.#pre, this.#post)!;
 	}
 
 	/** @private */

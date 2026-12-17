@@ -125,9 +125,9 @@ export abstract class TrBaseToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		this.#correct();
-		return super.toString(skip);
+		return super.pushToString(stack, skip)!;
 	}
 
 	/** @private */

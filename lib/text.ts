@@ -107,14 +107,6 @@ const errorSyntaxUrl = /* #__PURE__ */ new RegExp(source, 'giu'),
 let TemplateToken: typeof Transclude.TranscludeToken | undefined;
 
 /**
- * Get the last index of `=` or `|`
- * @param data string to be searched
- * @param j start position from the end
- */
-const lastIndexOf = (data: string, j?: number): number =>
-	Math.max(data.lastIndexOf('=', j), data.lastIndexOf('|', j));
-
-/**
  * text node
  *
  * 文本节点
@@ -487,6 +479,15 @@ export class AstText extends AstNode {
 	}
 
 	/**
+	 * Get the last index of `=` or `|`
+	 * @param j start position from the end
+	 */
+	#lastIndexOf(j?: number): number {
+		const {data} = this;
+		return Math.max(data.lastIndexOf('=', j), data.lastIndexOf('|', j));
+	}
+
+	/**
 	 * Escape `=` and `|`
 	 *
 	 * 转义 `=` 和 `|`
@@ -503,11 +504,11 @@ export class AstText extends AstNode {
 			TemplateToken ??= (require('../src/transclude') as typeof Transclude).TranscludeToken;
 			const config = parentNode.getAttribute('config'),
 				index = parentNode.childNodes.indexOf(this) + 1;
-			let i = lastIndexOf(this.data);
+			let i = this.#lastIndexOf();
 			const callback = /** @ignore */ (): TranscludeToken =>
 				// @ts-expect-error abstract class
 				new TemplateToken(this.data[i] === '=' ? '=' : '!', [], config);
-			for (; i >= 0; i = lastIndexOf(this.data, i - 1)) {
+			for (; i >= 0; i = this.#lastIndexOf(i - 1)) {
 				if (i < this.data.length - 1) {
 					this.splitText(i + 1);
 				}

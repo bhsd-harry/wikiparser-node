@@ -55,8 +55,8 @@ export abstract class MultiLineToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return super.toString(skip, '\n');
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, '\n')!;
 	}
 
 	/** @private */

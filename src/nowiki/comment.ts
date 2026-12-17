@@ -70,7 +70,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		/* NOT FOR BROWSER */
 
 		/* c8 ignore start */
@@ -82,7 +82,9 @@ export abstract class CommentToken extends NowikiBaseToken {
 
 		/* NOT FOR BROWSER END */
 
-		return skip ? '' : `<!--${this.innerText}${this.closed ? '-->' : ''}`;
+		return skip
+			? undefined
+			: super.pushToString(stack, skip, '', '<!--', this.closed ? '-->' : '');
 	}
 
 	/** @private */

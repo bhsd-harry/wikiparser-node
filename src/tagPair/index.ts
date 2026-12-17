@@ -95,15 +95,19 @@ export abstract class TagPairToken extends Token {
 		this.closed = closed !== '';
 		this.#selfClosing = closed === undefined;
 		this.append(attr, inner);
-		const index = typeof attr === 'string' ? -1 : accum.indexOf(attr);
-		accum.splice(index === -1 ? Infinity : index, 0, this);
+		const index = typeof attr === 'string' ? -1 : accum.lastIndexOf(attr);
+		if (index === -1) {
+			accum.push(this);
+		} else {
+			accum.splice(index, 0, this);
+		}
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		const {
-				firstChild,
 				lastChild,
+				selfClosing,
 
 				/* NOT FOR BROWSER */
 
@@ -125,9 +129,13 @@ export abstract class TagPairToken extends Token {
 
 		/* NOT FOR BROWSER END */
 
-		return `<${opening}${firstChild.toString(skip)}${
-			this.#selfClosing ? '/>' : `>${lastChild.toString(skip)}${this.closed ? `</${closing}>` : ''}`
-		}`;
+		return super.pushToString(
+			stack,
+			skip,
+			selfClosing ? (out): string => `${out[0]}/>` : '>',
+			`<${opening}`,
+			!selfClosing && this.closed ? `</${closing}>` : '',
+		);
 	}
 
 	/** @private */

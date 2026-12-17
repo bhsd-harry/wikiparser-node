@@ -16,7 +16,6 @@ import {
 } from '../util/constants.js';
 import {
 	generateForSelf,
-	cache,
 	fixByRemove,
 
 	/* PRINT ONLY */
@@ -828,18 +827,60 @@ export class Token extends AstElement {
 
 	/** @private */
 	override toString(skip?: boolean, separator?: string): string {
-		return skip
-			? super.toString(true, separator)
-			: cache<string>(
-				this.#string,
-				() => super.toString(false, separator),
-				value => {
-					const root = this.getRootNode();
-					if (root.type === 'root' && root.#built) {
-						this.#string = value;
-					}
-				},
-			);
+		// eslint-disable-next-line @typescript-eslint/unbound-method
+		return this.toStringWith(this.pushToString, skip, separator);
+	}
+
+	/** @private */
+	toStringWith(push: Token['pushToString'], skip?: boolean, separator?: string): string {
+		const canCache = Parser.viewOnly && this.#built && push === this.pushToString;
+		if (canCache && !skip && this.#string?.[0] === Shadow.rev) {
+			return this.#string[1];
+		}
+		const stack: StringFrame[] = [];
+		push.call(this, stack, skip, separator);
+		while (stack.length > 0) {
+			const frame = stack[stack.length - 1]!,
+				[token, frameSkip, sep, prefix, suffix, post, i, out] = frame,
+				{childNodes, length} = token;
+			if (i >= length) {
+				stack.pop();
+				const joined = prefix + (typeof sep === 'string' ? out.join(sep) : sep(out)) + suffix,
+					result = post ? post(joined) : joined;
+				if (canCache && !frameSkip) {
+					token.#string = [Shadow.rev, result];
+				}
+				if (stack.length === 0) {
+					return result;
+				}
+				stack[stack.length - 1]![7].push(result);
+				continue;
+			}
+			frame[6] = i + 1;
+			const node = childNodes[i]!;
+			if (node.type === 'text') {
+				out.push(node.toString(frameSkip));
+			} else if (canCache && !frameSkip && node.#string?.[0] === Shadow.rev) {
+				out.push(node.#string[1]);
+			} else {
+				node.pushToString(stack, frameSkip);
+			}
+		}
+		return '';
+	}
+
+	/** @private */
+	pushToString(
+		stack: StringFrame[],
+		skip?: boolean,
+		separator: StringFrame[2] = '',
+		prefix = '',
+		suffix = '',
+		post?: StringFrame[5],
+	): StringFrame | undefined {
+		const frame: StringFrame = [this, skip, separator, prefix, suffix, post, 0, []];
+		stack.push(frame);
+		return frame;
 	}
 
 	/* PRINT ONLY */
@@ -852,7 +893,7 @@ export class Token extends AstElement {
 		LSP: {
 			const stack: [Token, number, AstNodes[] | undefined][] = [[this, 0, undefined]];
 			outer: while (stack.length > 0) {
-				const frame = stack[stack.length - 1]!,
+				const frame = stack.at(-1)!,
 					[token] = frame;
 				let [, i, batch] = frame,
 					next: Token | undefined;

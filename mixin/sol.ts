@@ -23,8 +23,10 @@ export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T
 				: '\n';
 		}
 
-		override toString(skip?: boolean): string {
-			return this.#prependNewLine() + super.toString(skip);
+		override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+			const frame = super.pushToString(stack, skip)!;
+			frame[3] = this.#prependNewLine() + frame[3];
+			return frame;
 		}
 
 		override getAttribute<S extends string>(key: S): TokenAttribute<S> {

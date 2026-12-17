@@ -129,8 +129,8 @@ export abstract class ParamLineToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return super.toString(skip, '=');
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, '=')!;
 	}
 
 	/** @private */

@@ -480,7 +480,8 @@ export abstract class AttributesToken extends Token {
 		/* NOT FOR BROWSER */
 
 		if (key === 'padding') {
-			return this.#leadingSpace(super.toString()).length as TokenAttribute<T>;
+			// eslint-disable-next-line @typescript-eslint/unbound-method
+			return this.#leadingSpace(this.toStringWith(super.pushToString)).length as TokenAttribute<T>;
 		}
 
 		/* NOT FOR BROWSER END */
@@ -671,9 +672,8 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const str = super.toString(skip);
-		return this.#leadingSpace(str) + str;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, '', '', '', s => this.#leadingSpace(s) + s)!;
 	}
 
 	/** @private */
