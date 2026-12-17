@@ -116,11 +116,6 @@ export abstract class AstElement extends AstNode {
 		return data;
 	}
 
-	/** @private */
-	override toString(skip?: boolean, separator = ''): string {
-		return this.childNodes.map(child => child.toString(skip)).join(separator);
-	}
-
 	/**
 	 * Get the caret position from the character index
 	 *
@@ -132,7 +127,7 @@ export abstract class AstElement extends AstNode {
 			if (index === undefined) {
 				return undefined;
 			}
-			const {length} = this.toString();
+			const {length} = this.toString(); // eslint-disable-line @typescript-eslint/no-base-to-string
 			if (Math.abs(index) > length) {
 				return undefined;
 			}
@@ -220,7 +215,7 @@ export abstract class AstElement extends AstNode {
 	print(opt: PrintOpt = {}): string {
 		LSP: {
 			const cl = opt.class;
-			return this.toString()
+			return this.toString() // eslint-disable-line @typescript-eslint/no-base-to-string
 				? (
 					cl === ''
 						? ''
@@ -248,6 +243,7 @@ export abstract class AstElement extends AstNode {
 				json = {
 					...this, // eslint-disable-line @typescript-eslint/no-misused-spread
 					type,
+					// eslint-disable-next-line @typescript-eslint/no-base-to-string
 					range: [start, start + this.toString().length],
 					childNodes: [],
 				} as unknown as AST;

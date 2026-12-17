@@ -108,8 +108,8 @@ export abstract class TranslateToken extends TagPairToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return skip ? this.lastChild.toString(true) : super.toString();
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return skip ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack)!;
 	}
 
 	/** @private */

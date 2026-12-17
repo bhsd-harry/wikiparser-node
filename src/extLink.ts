@@ -59,12 +59,12 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (this.length === 1) {
-			return `[${super.toString(skip)}${this.#space}]`;
+			return super.pushToString(stack, skip, '', '[', `${this.#space}]`)!;
 		}
-		return `[${super.toString(skip, this.#space)}]`;
+		return super.pushToString(stack, skip, this.#space, '[', ']')!;
 	}
 
 	/** @private */
