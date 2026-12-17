@@ -114,11 +114,6 @@ export abstract class AstElement extends AstNode {
 		return data;
 	}
 
-	/** @private */
-	override toString(skip?: boolean, separator = ''): string {
-		return this.childNodes.map(child => child.toString(skip)).join(separator);
-	}
-
 	/**
 	 * Get the caret position from the character index
 	 *
@@ -130,7 +125,7 @@ export abstract class AstElement extends AstNode {
 			if (index === undefined) {
 				return undefined;
 			}
-			const {length} = this.toString();
+			const {length} = this.toString(); // eslint-disable-line @typescript-eslint/no-base-to-string
 			if (Math.abs(index) > length) {
 				return undefined;
 			}

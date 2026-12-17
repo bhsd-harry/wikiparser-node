@@ -33,8 +33,8 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override toString(): string {
+	override pushToString(stack: StringFrame[]): StringFrame {
 		const underscore = this.#fullWidth ? '＿＿' : '__';
-		return underscore + this.innerText + underscore;
+		return super.pushToString(stack, false, '', underscore, underscore)!;
 	}
 }

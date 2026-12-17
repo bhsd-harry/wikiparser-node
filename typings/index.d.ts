@@ -1,9 +1,7 @@
 import type {
 	LintError,
 } from '../base';
-import type {
-	AstNodes,
-} from '../internal';
+import type {AstNodes, Token} from '../internal';
 
 declare global {
 	type WikiParserAcceptable = Record<string, Ranges>;
@@ -13,6 +11,7 @@ declare global {
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
 		getAttribute<T extends string>(key: T): TokenAttribute<T>;
+		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number): LintError[];
 		getAbsoluteIndex(): number;
@@ -26,4 +25,15 @@ declare global {
 		readonly sep?: string;
 		readonly class?: string;
 	}
+
+	type StringFrame = [
+		Token,
+		boolean | undefined,
+		((out: string[]) => string) | string,
+		string,
+		string,
+		((s: string) => string) | undefined,
+		number,
+		string[],
+	];
 }

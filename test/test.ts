@@ -44,6 +44,7 @@ describe('API tests', () => {
 				Parser.i18n =
 					'en';
 				Parser.lintConfig = undefined as unknown as LintConfiguration;
+				Parser.viewOnly = false;
 				if (typeof Parser.config === 'object') {
 					Parser.config.capitalLinks = true;
 					Parser.config.articlePath = '/wiki/$1';

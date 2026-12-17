@@ -251,9 +251,12 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const str = super.toString(skip);
-		return this.#syntax ? this.#syntax.replace('$1', () => str) : str;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		const frame = super.pushToString(stack, skip)!;
+		if (this.#syntax) {
+			frame[5] = /** @implements */ (str): string => this.#syntax.replace('$1', () => str);
+		}
+		return frame;
 	}
 
 	/** @private */
@@ -306,7 +309,8 @@ export abstract class ImageParameterToken extends Token {
 					if (s) {
 						const e = generateForSelf(this, {start}, rule, 'invalid-gallery-link', s);
 						if (computeEditInfo) {
-							const rawLink = super.toString(),
+							// eslint-disable-next-line @typescript-eslint/unbound-method
+							const rawLink = this.toStringWith(super.pushToString),
 								index = rawLink.indexOf('|'),
 								before = rawLink.slice(0, index).trim();
 							if (
