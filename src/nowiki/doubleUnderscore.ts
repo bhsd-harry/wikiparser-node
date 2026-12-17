@@ -9,7 +9,7 @@ import type {Token} from '../../internal.js';
  *
  * 状态开关
  */
-@hiddenToken(true, false) @padded('__')
+@hiddenToken(true, false) @padded('__', '__')
 export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	// @ts-expect-error not writable
 	readonly name: string;

@@ -90,15 +90,29 @@ export default async (
 
 	if (!method || method === 'json') {
 		console.time(`json: ${title}`);
-		token.json();
+		const json =
+			token.json();
 		console.timeEnd(`json: ${title}`);
+		if (debug && json.range[1] !== content.length) {
+			error('JSON化过程中错误地记录了节点范围！');
+			return diff(
+				node.toString(),
+				content.slice(
+					obj.range[0],
+					obj
+						.range[1],
+				),
+				pageid,
+			);
+		}
 	}
 
 	/* PRINT ONLY END */
 
 	if (!method || method === 'lint') {
 		console.time(`lint: ${title}`);
-		let errors = token.lint();
+		let errors =
+			token.lint();
 		if (debug) {
 			errors = errors.filter(({rule}) => !ignored.has(rule));
 		}
