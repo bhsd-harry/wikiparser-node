@@ -53,13 +53,16 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
-		const {length, childNodes, name = this.#getName()} = this;
-		return length === 1 ? `{{{${name}}}}` : `{{{${name}|${childNodes[1]!.text()}}}}`;
+	override text(depth = 0): string {
+		const {length, childNodes, name = this.#getName(depth + 1)} = this;
+		return length === 1 ? `{{{${name}}}}` : `{{{${name}|${childNodes[1]!.text(depth + 1)}}}}`;
 	}
 
-	/** 获取name */
-	#getName(): string {
-		return this.firstChild.text().trim();
+	/**
+	 * 获取name
+	 * @param depth 子节点深度
+	 */
+	#getName(depth?: number): string {
+		return this.firstChild.text(depth).trim();
 	}
 }

@@ -246,7 +246,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const {
 			childNodes,
 			length,
@@ -255,9 +255,9 @@ export abstract class TranscludeToken extends Token {
 			type,
 		} = this;
 		const delimiter = type === 'magic-word' ? this.#colon : '|';
-		return `{{${modifier.trim().toLowerCase()}${firstChild.text().trim()}${length === 1 ? '' : delimiter}${
+		return `{{${modifier.trim().toLowerCase()}${firstChild.text(depth + 1).trim()}${length === 1 ? '' : delimiter}${
 			childNodes.slice(1).map(child => {
-				const str = child.text();
+				const str = child.text(depth + 1);
 				return child.type === 'parameter' ? str : str.trim();
 			}).join('|')
 		}}}`;

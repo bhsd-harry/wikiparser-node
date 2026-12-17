@@ -47,13 +47,13 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const {
 				length,
 				firstChild,
 				childNodes,
 			} = this,
-			target = firstChild.text(),
+			target = firstChild.text(depth + 1),
 			str = length === 1
 				? target[
 					// eslint-disable-next-line @typescript-eslint/dot-notation
@@ -64,6 +64,7 @@ export abstract class LinkBaseToken extends Token {
 						childNodes.slice(1)
 							.filter(({type: t, name}) => t !== 'image-parameter' || name !== 'invalid'),
 						'|',
+						depth,
 					)
 				}`;
 		return str;
