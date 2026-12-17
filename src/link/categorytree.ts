@@ -67,7 +67,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({class: this.#lint() ? 'invalid' : 'category'});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {class: this.#lint() ? 'invalid' : 'category'});
 	}
 }

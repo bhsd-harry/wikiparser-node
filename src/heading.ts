@@ -220,10 +220,10 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth?: number): string {
 		LSP: {
 			const equals = this.#getEquals();
-			return super.print({pre: equals, sep: equals});
+			return super.print(depth, {pre: equals, sep: equals});
 		}
 	}
 

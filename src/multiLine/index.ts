@@ -50,7 +50,7 @@ export abstract class MultiLineToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({sep: '\n'});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {sep: '\n'});
 	}
 }

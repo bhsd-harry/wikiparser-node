@@ -39,10 +39,10 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth?: number): string {
 		LSP: {
 			const underscore = this.#fullWidth ? '＿＿' : '__';
-			return super.print({pre: underscore, post: underscore});
+			return super.print(depth, {pre: underscore, post: underscore});
 		}
 	}
 }

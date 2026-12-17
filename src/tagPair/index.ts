@@ -92,10 +92,11 @@ export abstract class TagPairToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth?: number): string {
 		LSP: {
 			const [opening, closing] = this.#tags;
 			return super.print(
+				depth,
 				this.#selfClosing
 					? {pre: `&lt;${opening}`, post: '/&gt;'}
 					: {pre: `&lt;${opening}`, sep: '&gt;', post: this.closed ? `&lt;/${closing}&gt;` : ''},

@@ -585,7 +585,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length, firstChild, modifier, type} = this;
 			return `<span class="wpb-${type}${
@@ -593,11 +593,11 @@ export abstract class TranscludeToken extends Token {
 			}">{{${
 				type === 'magic-word'
 					? escape(modifier)
-					+ firstChild.print()
+					+ firstChild.print(depth + 1)
 					+ (length === 1 ? '' : this.#colon)
-					+ print(childNodes.slice(1), {sep: '|'})
+					+ print(childNodes.slice(1), {sep: '|'}, depth)
 					: (modifier ? `<span class="wpb-magic-word">${escape(modifier)}</span>` : '')
-						+ print(childNodes, {sep: '|'})
+						+ print(childNodes, {sep: '|'}, depth)
 			}}}</span>`;
 		}
 	}

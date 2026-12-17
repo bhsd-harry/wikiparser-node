@@ -1,6 +1,7 @@
 import {
 	text,
 	print,
+	escape,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
 import {
@@ -218,20 +219,23 @@ export abstract class AstElement extends AstNode {
 	}
 
 	/** @private */
-	print(opt: PrintOpt = {}): string {
+	print(depth = 0, opt: PrintOpt = {}): string {
 		LSP: {
+			if (depth > MAX_DEPTH) {
+				return escape(this.toString()); // eslint-disable-line @typescript-eslint/no-base-to-string
+			}
+			const inner = print(this.childNodes, opt, depth);
+			if (!inner) {
+				return '';
+			}
 			const cl = opt.class;
-			return this.toString() // eslint-disable-line @typescript-eslint/no-base-to-string
-				? (
-					cl === ''
-						? ''
-						: `<span class="wpb-${cl ?? this.type}${
-							this.getAttribute('invalid') ? ' wpb-invalid' : ''
-						}">`
-				)
-				+ print(this.childNodes, opt)
-				+ (cl === '' ? '' : '</span>')
-				: '';
+			return (
+				cl === ''
+					? ''
+					: `<span class="wpb-${cl ?? this.type}${this.getAttribute('invalid') ? ' wpb-invalid' : ''}">`
+			)
+			+ inner
+			+ (cl === '' ? '' : '</span>');
 		}
 	}
 
