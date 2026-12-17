@@ -96,12 +96,13 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 	/* NOT FOR BROWSER ONLY */
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const entities = {'\t': '&#9;', '\r': '&#12;', ' ': '&#32;'};
 		return this.childNodes.map(
 			child => child.type === 'text'
 				? child.data
-				: child.innerText!.replaceAll(/[\t\r ]/gu, c => entities[c as '\t' | '\r' | ' ']),
+				: child.lastChild.text(depth + 1)
+					.replaceAll(/[\t\r ]/gu, c => entities[c as '\t' | '\r' | ' ']),
 		).join('').trim().replaceAll(/\n+/gu, ' ');
 	}
 }

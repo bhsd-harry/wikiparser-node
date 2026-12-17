@@ -137,9 +137,9 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const [syntax, attr, inner] = this.childNodes;
-		return syntax.text() + attr.text() + this.#innerSyntax + inner.text();
+		return syntax.text(depth + 1) + attr.text(depth + 1) + this.#innerSyntax + inner.text(depth + 1);
 	}
 
 	/** @private */

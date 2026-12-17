@@ -68,9 +68,9 @@ export abstract class ConverterToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const [flags, ...rules] = this.childNodes;
-		return `-{${flags.text()}|${text(rules, ';')}}-`;
+		return `-{${flags.text(depth + 1)}|${text(rules, ';', depth)}}-`;
 	}
 
 	/** @private */

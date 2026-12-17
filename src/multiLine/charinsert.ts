@@ -100,7 +100,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 	/* NOT FOR BROWSER ONLY */
 
 	/** @private */
-	override text(): string {
-		return text(this.childNodes, '\n').trim();
+	override text(depth?: number): string {
+		return text(this.childNodes, '\n', depth).trim();
 	}
 }
