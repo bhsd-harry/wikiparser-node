@@ -3,6 +3,13 @@ import {
 	print,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
+import {
+	MAX_DEPTH,
+
+	/* NOT FOR BROWSER */
+
+	classes,
+} from '../util/constants.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {
@@ -31,7 +38,6 @@ import type {
 
 import fs from 'fs';
 import path from 'path';
-import {classes} from '../util/constants.js';
 import {getCondition} from '../util/selector.js';
 import {readOnly} from '../mixin/readOnly.js';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
@@ -325,14 +331,17 @@ export abstract class AstElement extends AstNode {
 	}
 
 	/** @private */
-	lint(start = this.getAbsoluteIndex(), re?: RegExp | false): LintError[] {
+	lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp | false): LintError[] {
 		LINT: {
+			if (depth > MAX_DEPTH) {
+				return [];
+			}
 			let errors: LintError[] = [];
 			const {length, childNodes} = this;
 			for (let i = 0, cur = start + this.getAttribute('padding'); i < length; i++) {
 				const child = childNodes[i]!;
 				child.setAttribute('aIndex', cur);
-				const childErrors = child.lint(cur, re);
+				const childErrors = child.lint(cur, depth + 1, re);
 				if (childErrors.length > 0) {
 					errors = [...errors, ...childErrors];
 				}

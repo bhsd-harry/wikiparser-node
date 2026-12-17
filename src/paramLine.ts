@@ -139,7 +139,7 @@ export abstract class ParamLineToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
 				{lintConfig} = Parser,
@@ -177,7 +177,7 @@ export abstract class ParamLineToken extends Token {
 				}
 				return [e];
 			}
-			return super.lint(start, false);
+			return super.lint(start, depth, false);
 		}
 	}
 

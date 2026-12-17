@@ -35,9 +35,9 @@ export abstract class TrBaseToken extends TableBaseToken {
 	abstract override get type(): 'table' | 'tr';
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				inter = this.childNodes.find(({type}) => type === 'table-inter');
 			if (!inter) {
 				return errors;

@@ -88,8 +88,8 @@ export abstract class PreToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
-		LINT: return super.lint(start, /<\s*\/\s*(pre)\b/giu);
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
+		LINT: return super.lint(start, depth, /<\s*\/\s*(pre)\b/giu);
 	}
 
 	/* NOT FOR BROWSER */

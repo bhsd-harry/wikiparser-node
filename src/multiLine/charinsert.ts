@@ -61,7 +61,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const {name, childNodes, length: l} = this,
 				rule = 'no-ignored',
@@ -74,7 +74,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 			const rect = new BoundingRect(this, start),
 				msg = Parser.msg('invalid-space', name),
 				leading: LintError[] = [];
-			let errors = super.lint(start),
+			let errors = super.lint(start, depth),
 				begin = false;
 			for (let i = l - 1; i >= 0; i--) {
 				const child = childNodes[i]!,

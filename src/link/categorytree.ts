@@ -79,13 +79,13 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
 				s = Parser.lintConfig.getSeverity(rule, 'categorytree');
 			return s && this.#lint()
 				? [generateForSelf(this, {start}, rule, 'invalid-category', s)]
-				: super.lint(start, false);
+				: super.lint(start, depth, false);
 		}
 	}
 

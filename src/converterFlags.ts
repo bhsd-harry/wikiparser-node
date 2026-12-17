@@ -142,7 +142,7 @@ export abstract class ConverterFlagsToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const variantFlags = this.getVariantFlags(),
 				unknownFlags = this.getUnknownFlags(),
@@ -151,7 +151,7 @@ export abstract class ConverterFlagsToken extends Token {
 				knownFlagCount = flags.length - unknownFlags.size - emptyFlagCount,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
-				errors = super.lint(start, re);
+				errors = super.lint(start, depth, re);
 			if (
 				variantFlags.size === knownFlagCount
 				|| flags.filter(flag => definedFlags.has(flag)).length === knownFlagCount
