@@ -40,14 +40,6 @@ import {RedirectMap} from './lib/redirectMap.js';
 
 declare interface Parser extends ParserBase {
 
-	/**
-	 * If set to `true`, no AST modification should be made
-	 *
-	 * 如果设置为`true`，则不应进行任何AST修改
-	 * @since v1.9.0
-	 */
-	viewOnly: boolean;
-
 	/* NOT FOR BROWSER */
 
 	conversionTable: Map<string, string>;
@@ -312,7 +304,10 @@ const Parser = {
 		return titleObj;
 	},
 
-	/** @implements */
+	/**
+	 * @implements
+	 * @todo Use an object parameter instead of multiple parameters
+	 */
 	parse(wikitext, includeOrPage, maxStageOrInclude, configOrStage, pageOrConfig) {
 		wikitext = tidy(wikitext);
 		let include: boolean,

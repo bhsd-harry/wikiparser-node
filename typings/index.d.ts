@@ -4,13 +4,7 @@ import type {
 
 	RenderOpt,
 } from '../base';
-import type {
-	AstNodes,
-
-	/* NOT FOR BROWSER */
-
-	Token,
-} from '../internal';
+import type {AstNodes, Token} from '../internal';
 
 declare global {
 	type WikiParserAcceptable = Record<string, Ranges>;
@@ -36,7 +30,7 @@ declare global {
 		string,
 		((s: string) => string) | undefined,
 		number,
-		string[],
+		(string | [Token, string])[],
 	];
 
 	/* NOT FOR BROWSER */
