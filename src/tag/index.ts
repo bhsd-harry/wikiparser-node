@@ -54,8 +54,14 @@ export abstract class TagToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return `<${this.#closing ? '/' : ''}${this.#tag}${super.toString(skip)}${this.selfClosing ? '/' : ''}>`;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(
+			stack,
+			skip,
+			'',
+			`<${this.#closing ? '/' : ''}${this.#tag}`,
+			`${this.selfClosing ? '/' : ''}>`,
+		)!;
 	}
 
 	/** @private */
