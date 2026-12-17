@@ -1,4 +1,10 @@
 /**
+ * 类似PHP的`strtolower`，将字符串中的大写字母转换为小写字母
+ * @param s 字符串
+ */
+export const phpLower = (s: string): string => s.replace(/[A-Z]+/gu, ch => ch.toLowerCase());
+
+/**
  * 使用`String#indexOf`避免正则表达式的回溯
  * @param wikitext 源文本
  * @param start 起始字符串
@@ -15,7 +21,7 @@ export const safeStringReplace = (
 	matched: (inner: string, open: string, close: string) => string,
 	unmatched = (str: string): string => str,
 ): string => {
-	const text = insensitive ? wikitext.replace(/[A-Z]+/gu, ch => ch.toLowerCase()) : wikitext;
+	const text = insensitive ? phpLower(wikitext) : wikitext;
 	let i = text.indexOf(start);
 	if (i === -1) {
 		return unmatched(wikitext);
