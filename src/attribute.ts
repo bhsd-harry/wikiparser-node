@@ -159,9 +159,12 @@ export abstract class AttributeToken extends Token {
 		this.setAttribute('name', trimLc(removeComment(key)));
 	}
 
-	/** 获取name */
-	#getName(): string {
-		return trimLc(this.firstChild.text());
+	/**
+	 * 获取name
+	 * @param depth 子节点深度
+	 */
+	#getName(depth?: number): string {
+		return trimLc(this.firstChild.text(depth));
 	}
 
 	/** 更新name */
@@ -192,10 +195,10 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		// eslint-disable-next-line @typescript-eslint/no-useless-default-assignment
-		const {lastChild, name = this.#getName()} = this;
-		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;
+		const {lastChild, name = this.#getName(depth + 1)} = this;
+		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text(depth + 1)}"` : name;
 	}
 
 	/** @private */

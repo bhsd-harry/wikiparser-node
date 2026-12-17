@@ -209,7 +209,6 @@ export abstract class AttributesToken extends Token {
 	lintRef(): string;
 	/** @private */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
-	/** @private */
 	lintRef(
 		rect?: BoundingRect,
 		severity?: LintError.Severity,
