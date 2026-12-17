@@ -59,15 +59,28 @@ export default async (
 
 	if (!method || method === 'json') {
 		console.time(`json: ${title}`);
-		await wikiparse.json(content, include);
+		const json =
+			await wikiparse.json(content, include);
 		console.timeEnd(`json: ${title}`);
+		if (debug && json.range[1] !== content.length) {
+			error('JSON化过程中错误地记录了节点范围！');
+			return diff(
+				content,
+				content.slice(
+					0,
+					json
+						.range[1]),
+					pageid,
+				);
+		}
 	}
 
 	/* PRINT ONLY END */
 
 	if (!method || method === 'lint') {
 		console.time(`lint: ${title}`);
-		let errors = await wikiparse.lint(content, include);
+		let errors =
+			await wikiparse.lint(content, include);
 		if (debug) {
 			errors = errors.filter(({rule}) => !ignored.has(rule));
 		}

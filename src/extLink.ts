@@ -68,8 +68,8 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
-		return `[${super.text(depth + 1, ' ')}]`;
+	override text(depth?: number): string {
+		return `[${super.text(depth, ' ')}]`;
 	}
 
 	/** @private */
@@ -88,6 +88,16 @@ export abstract class ExtLinkToken extends Token {
 			}
 			return errors;
 		}
+	}
+
+	/* PRINT ONLY */
+
+	/** @private */
+	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		LSP: if (key === 'paddingAfter') {
+			return (this.length === 1 ? this.#space.length + 1 : 1) as TokenAttribute<T>;
+		}
+		return super.getAttribute(key);
 	}
 
 	/** @private */
