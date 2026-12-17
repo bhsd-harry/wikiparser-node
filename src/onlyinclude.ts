@@ -51,8 +51,8 @@ export class OnlyincludeToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {
 			pre: '<span class="wpb-ext">&lt;onlyinclude&gt;</span>',
 			post: '<span class="wpb-ext">&lt;/onlyinclude&gt;</span>',
 		});

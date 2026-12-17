@@ -72,8 +72,8 @@ export abstract class FuncTagToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({sep: '|'});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {sep: '|'});
 	}
 
 	/* NOT FOR BROWSER */

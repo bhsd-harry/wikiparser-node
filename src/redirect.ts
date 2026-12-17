@@ -106,8 +106,8 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({pre: this.#pre, post: this.#post});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {pre: this.#pre, post: this.#post});
 	}
 
 	/* NOT FOR BROWSER */

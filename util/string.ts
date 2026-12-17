@@ -212,10 +212,11 @@ export const escape = /* #__PURE__ */ replaceEntities(/[&<>]/gu);
  * 以HTML格式打印
  * @param childNodes 子节点
  * @param opt 选项
+ * @param depth 深度
  */
-export const print = (childNodes: readonly AstNodes[], opt: PrintOpt = {}): string => {
+export const print = (childNodes: readonly AstNodes[], opt: PrintOpt = {}, depth = 0): string => {
 	const {pre = '', post = '', sep = ''} = opt;
-	return pre + childNodes.map(child => child.print()).join(sep) + post;
+	return pre + childNodes.map(child => child.print(depth + 1)).join(sep) + post;
 };
 
 /* PRINT ONLY END */

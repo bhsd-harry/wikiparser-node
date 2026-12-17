@@ -532,16 +532,16 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth?: number): string {
 		LSP: {
 			return this.#syntax
 				? `<span class="wpb-image-parameter${this.name === 'invalid' ? ' wpb-invalid' : ''}">${
 					this.#syntax.replace(
 						'$1',
-						() => `<span class="wpb-image-caption">${print(this.childNodes)}</span>`,
+						() => `<span class="wpb-image-caption">${print(this.childNodes, undefined, depth)}</span>`,
 					)
 				}</span>`
-				: super.print({class: 'image-caption'});
+				: super.print(depth, {class: 'image-caption'});
 		}
 	}
 

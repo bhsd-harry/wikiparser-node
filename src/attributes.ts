@@ -492,10 +492,11 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth = 0): string {
 		LSP: return this.toString()
 			? `<span class="wpb-${this.type}${this.#lint() ? ' wpb-invalid' : ''}">${
 				this.childNodes.map(child => child.print(
+					depth + 1,
 					child instanceof AtomToken ? {class: child.toString().trim() && 'attr-dirty'} : undefined,
 				)).join('')
 			}</span>`

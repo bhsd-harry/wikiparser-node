@@ -119,12 +119,12 @@ export abstract class ConverterToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth = 0): string {
 		LSP: {
 			const [flags, ...rules] = this.childNodes;
-			return `<span class="wpb-converter">-{${flags.print()}${
+			return `<span class="wpb-converter">-{${flags.print(depth + 1)}${
 				flags.length > 0 ? '|' : ''
-			}${print(rules, {sep: ';'})}}-</span>`;
+			}${print(rules, {sep: ';'}, depth)}}-</span>`;
 		}
 	}
 

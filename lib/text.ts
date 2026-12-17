@@ -519,7 +519,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @private */
-	print(): string {
+	print(_?: number): string {
 		LSP: return escape(this.data);
 	}
 

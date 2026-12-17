@@ -528,10 +528,13 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth?: number): string {
 		LSP: {
 			const [quoteStart = '', quoteEnd = ''] = this.#quotes;
-			return this.#equal ? super.print({sep: escape(this.#equal) + quoteStart, post: quoteEnd}) : super.print();
+			return super.print(
+				depth,
+				this.#equal ? {sep: escape(this.#equal) + quoteStart, post: quoteEnd} : undefined,
+			);
 		}
 	}
 
