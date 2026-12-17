@@ -356,7 +356,10 @@ const Parser = {
 		return titleObj;
 	},
 
-	/** @implements */
+	/**
+	 * @implements
+	 * @todo Use an object parameter instead of multiple parameters
+	 */
 	parse(wikitext, includeOrPage, maxStageOrInclude, configOrStage, pageOrConfig) {
 		wikitext = tidy(wikitext);
 		let include: boolean,
