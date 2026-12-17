@@ -20,6 +20,7 @@ import {
 } from '../util/constants.js';
 import {sanitizeId} from '../util/string.js';
 import {getId, getTocData} from '../util/html.js';
+import {phpLower} from '../util/replace.js';
 import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -124,7 +125,7 @@ export abstract class HeadingToken extends Token {
 	@cached()
 	getRenderedId(): string {
 		let id = this.#getId();
-		const lcId = id.toLowerCase(),
+		const lcId = phpLower(id),
 			headings = states.get(this.getRootNode())?.headings;
 		let i = headings?.get(lcId);
 		if (i) {
