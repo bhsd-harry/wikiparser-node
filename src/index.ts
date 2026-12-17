@@ -508,11 +508,11 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp | false): ExtendedLintError {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp | false): ExtendedLintError {
 		LINT: {
 			const {lintConfig} = Parser,
 				{computeEditInfo, fix: needFix, ignoreDisables, configurationComment} = lintConfig;
-			let errors = super.lint(start, re);
+			let errors = super.lint(start, depth, re);
 			if (this.type === 'root') {
 				const r = 'no-duplicate',
 					s = ['category', 'id', 'indicator'].map(key => lintConfig.getSeverity(r, key)),

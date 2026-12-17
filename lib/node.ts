@@ -83,7 +83,9 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @private */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		if (key === 'padding') { // eslint-disable-line unicorn/prefer-ternary
+		if ( // eslint-disable-line unicorn/prefer-ternary
+			key === 'padding'
+		) {
 			return 0 as TokenAttribute<T>;
 		}
 		/* c8 ignore next */

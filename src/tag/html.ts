@@ -120,9 +120,9 @@ export abstract class HtmlToken extends TagToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				{name, parentNode, closing} = this,
 				rect = new BoundingRect(this, start),
 				{lintConfig} = Parser,

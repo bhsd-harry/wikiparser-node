@@ -172,9 +172,9 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp | false): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp | false): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				{childNodes: [target, linkText], type} = this,
 				{encoded, fragment} = this.#title,
 				{lintConfig} = Parser,

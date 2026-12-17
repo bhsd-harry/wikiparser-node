@@ -257,9 +257,9 @@ export abstract class ExtToken extends TagPairToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				{name} = this,
 				{lintConfig} = Parser,
 				rect = new BoundingRect(this, start);

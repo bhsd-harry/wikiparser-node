@@ -28,9 +28,9 @@ export abstract class LinkToken extends LinkBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				rule = 'nested-link',
 				{lintConfig} = Parser,
 				s = lintConfig.getSeverity(rule);

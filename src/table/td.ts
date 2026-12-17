@@ -151,9 +151,9 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				rect = new BoundingRect(this, start + this.getRelativeIndex(this.length - 1)),
 				rule = 'pipe-like',
 				{lintConfig} = Parser,

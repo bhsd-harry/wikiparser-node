@@ -64,8 +64,8 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 					.filter(([, {length}]) => length > 1);
 			}
 
-			override lint(start = this.getAbsoluteIndex()): LintError[] {
-				let errors = super.lint(start);
+			override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
+				let errors = super.lint(start, depth);
 				const {name, firstChild} = this,
 					rule = 'no-duplicate',
 					{lintConfig} = Parser,
