@@ -1,3 +1,4 @@
+import {MAX_DEPTH} from './constants.js';
 import type {AstNodes, Token} from '../internal';
 
 /* NOT FOR BROWSER ONLY */
@@ -104,12 +105,21 @@ export const removeCommentLine = (str: string, standalone?: boolean): string => 
 };
 
 /**
+ * 子节点过深时，使用`toString(true)`代替`text()`，避免栈溢出
+ * @param child 子节点
+ */
+const textAsString = (child: AstNodes): string => child.toString(true);
+
+/**
  * extract effective wikitext
  * @param childNodes a Token's contents
  * @param separator delimiter between nodes
+ * @param depth depth of the node
  */
-export const text = (childNodes: readonly (string | AstNodes)[], separator = ''): string =>
-	childNodes.map(child => typeof child === 'string' ? child : child.text()).join(separator);
+export const text = (childNodes: readonly (string | AstNodes)[], separator = '', depth = 0): string => {
+	const f = depth < MAX_DEPTH ? (child: AstNodes): string => child.text(depth + 1) : textAsString;
+	return childNodes.map(child => typeof child === 'string' ? child : f(child)).join(separator);
+};
 
 const names = {lt: '<', gt: '>', lbrack: '[', rbrack: ']', lbrace: '{', rbrace: '}', nbsp: ' ', amp: '&', quot: '"'};
 

@@ -132,8 +132,8 @@ export abstract class AstElement extends AstNode {
 	/* NOT FOR BROWSER END */
 
 	/** @private */
-	text(separator?: string): string {
-		return text(this.childNodes, separator);
+	text(depth?: number, separator?: string): string {
+		return text(this.childNodes, separator, depth);
 	}
 
 	/**

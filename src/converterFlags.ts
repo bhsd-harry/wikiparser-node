@@ -86,9 +86,12 @@ export abstract class ConverterFlagsToken extends Token {
 		}
 	}
 
-	/** 获取全部转换类型标记 */
-	#getFlags(): string[] {
-		return this.childNodes.map(child => child.text().trim());
+	/**
+	 * 获取全部转换类型标记
+	 * @param depth 子节点深度
+	 */
+	#getFlags(depth?: number): string[] {
+		return this.childNodes.map(child => child.text(depth).trim());
 	}
 
 	/** @private */
@@ -113,8 +116,8 @@ export abstract class ConverterFlagsToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
-		return (this.#flags ?? this.#getFlags()).join(';');
+	override text(depth = 0): string {
+		return (this.#flags ?? this.#getFlags(depth + 1)).join(';');
 	}
 
 	/**

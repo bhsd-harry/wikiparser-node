@@ -67,8 +67,8 @@ export abstract class FuncTagToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
-		return this.childNodes.map(child => child.text()).filter(Boolean).join('|');
+	override text(depth = 0): string {
+		return this.childNodes.map(child => child.text(depth + 1)).filter(Boolean).join('|');
 	}
 
 	/** @private */

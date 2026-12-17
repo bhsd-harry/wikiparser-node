@@ -119,9 +119,9 @@ export abstract class TrBaseToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth?: number): string {
 		this.#correct();
-		return super.text();
+		return super.text(depth);
 	}
 
 	/** @private */

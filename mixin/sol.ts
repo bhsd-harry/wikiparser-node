@@ -48,8 +48,8 @@ export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T
 				: super.getAttribute(key);
 		}
 
-		override text(): string {
-			return this.#prependNewLine() + super.text();
+		override text(depth?: number): string {
+			return this.#prependNewLine() + super.text(depth);
 		}
 	}
 	mixin(SolToken, constructor);

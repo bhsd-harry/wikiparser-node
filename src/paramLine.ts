@@ -134,8 +134,8 @@ export abstract class ParamLineToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
-		return this.childNodes.map(child => child.text().trim()).join('=');
+	override text(depth = 0): string {
+		return this.childNodes.map(child => child.text(depth + 1).trim()).join('=');
 	}
 
 	/** @private */

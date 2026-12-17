@@ -141,14 +141,14 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		/* NOT FOR BROWSER */
 
 		normalizeSpace(this.childNodes[1]);
 
 		/* NOT FOR BROWSER END */
 
-		return `[${super.text(' ')}]`;
+		return `[${super.text(depth + 1, ' ')}]`;
 	}
 
 	/** @private */
