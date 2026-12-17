@@ -180,8 +180,8 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({sep: this.anon ? '' : '='});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {sep: this.anon ? '' : '='});
 	}
 
 	/** @private */

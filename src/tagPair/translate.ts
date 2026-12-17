@@ -125,13 +125,13 @@ export abstract class TranslateToken extends TagPairToken {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth = 0): string {
 		LSP: return `<span class="wpb-ext">&lt;translate${
 			this.#isNowrap()
 				? '<span class="wpb-ext-attrs"> <span class="wpb-ext-attr">'
 				+ '<span class="wpb-attr-key">nowrap</span>'
 				+ '</span></span>'
 				: ''
-		}&gt;${this.lastChild.print({class: 'ext-inner'})}&lt;/translate&gt;</span>`;
+		}&gt;${this.lastChild.print(depth + 1, {class: 'ext-inner'})}&lt;/translate&gt;</span>`;
 	}
 }

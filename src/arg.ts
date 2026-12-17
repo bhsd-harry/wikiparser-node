@@ -128,8 +128,8 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({pre: '{{{', post: '}}}', sep: '|'});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {pre: '{{{', post: '}}}', sep: '|'});
 	}
 
 	/** @private */

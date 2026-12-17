@@ -57,7 +57,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override print(): string {
-		LSP: return super.print({pre: '&lt;!--', post: this.closed ? '--&gt;' : ''});
+	override print(depth?: number): string {
+		LSP: return super.print(depth, {pre: '&lt;!--', post: this.closed ? '--&gt;' : ''});
 	}
 }

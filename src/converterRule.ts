@@ -104,14 +104,16 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @private */
-	override print(): string {
+	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length} = this;
 			if (length === 3) {
 				const [from, variant, to] = childNodes;
-				return `<span class="wpb-converter-rule">${from.print()}=>${variant!.print()}:${to!.print()}</span>`;
+				return `<span class="wpb-converter-rule">${
+					from.print(depth + 1)
+				}=>${variant!.print(depth + 1)}:${to!.print(depth + 1)}</span>`;
 			}
-			return super.print({sep: ':'});
+			return super.print(depth, {sep: ':'});
 		}
 	}
 
