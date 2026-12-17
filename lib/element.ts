@@ -99,11 +99,6 @@ export abstract class AstElement extends AstNode {
 		return data;
 	}
 
-	/** @private */
-	override toString(skip?: boolean, separator = ''): string {
-		return this.childNodes.map(child => child.toString(skip)).join(separator);
-	}
-
 	/**
 	 * Replace all child nodes
 	 *

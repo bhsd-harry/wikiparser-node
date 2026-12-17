@@ -82,8 +82,8 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return this.anon ? this.lastChild.toString(skip) : super.toString(skip, '=');
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return this.anon ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack, skip, '=')!;
 	}
 
 	override text(): string {

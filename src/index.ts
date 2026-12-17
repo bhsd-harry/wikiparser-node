@@ -275,4 +275,53 @@ export class Token extends AstElement {
 			opt,
 		);
 	}
+
+	/** @private */
+	override toString(skip?: boolean, separator?: string): string {
+		// eslint-disable-next-line @typescript-eslint/unbound-method
+		return this.toStringWith(this.pushToString, skip, separator);
+	}
+
+	/** @private */
+	toStringWith(push: Token['pushToString'], skip?: boolean, separator?: string): string {
+		const stack: StringFrame[] = [];
+		push.call(this, stack, skip, separator);
+		while (stack.length > 0) {
+			const frame = stack[stack.length - 1]!,
+				[token, frameSkip, sep, prefix, suffix, post, i, out] = frame,
+				{childNodes, length} = token;
+			if (i >= length) {
+				stack.pop();
+				const joined = prefix + (typeof sep === 'string' ? out.join(sep) : sep(out)) + suffix,
+					result = post ? post(joined) : joined;
+				if (stack.length === 0) {
+					return result;
+				}
+				stack[stack.length - 1]![7].push(result);
+				continue;
+			}
+			frame[6] = i + 1;
+			const node = childNodes[i]!;
+			if (node.type === 'text') {
+				out.push(node.toString(frameSkip));
+			} else {
+				node.pushToString(stack, frameSkip);
+			}
+		}
+		return '';
+	}
+
+	/** @private */
+	pushToString(
+		stack: StringFrame[],
+		skip?: boolean,
+		separator: StringFrame[2] = '',
+		prefix = '',
+		suffix = '',
+		post?: StringFrame[5],
+	): StringFrame | undefined {
+		const frame: StringFrame = [this, skip, separator, prefix, suffix, post, 0, []];
+		stack.push(frame);
+		return frame;
+	}
 }

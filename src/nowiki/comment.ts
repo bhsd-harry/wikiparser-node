@@ -25,7 +25,10 @@ export abstract class CommentToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return skip ? '' : `<!--${this.innerText}${this.closed ? '-->' : ''}`;
+	/** @private */
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
+		return skip
+			? undefined
+			: super.pushToString(stack, skip, '', '<!--', this.closed ? '-->' : '');
 	}
 }

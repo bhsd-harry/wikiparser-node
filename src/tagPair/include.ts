@@ -31,7 +31,7 @@ export abstract class IncludeToken extends TagPairToken {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return skip ? '' : super.toString();
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
+		return skip ? undefined : super.pushToString(stack);
 	}
 }
