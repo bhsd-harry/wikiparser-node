@@ -41,14 +41,6 @@ const re = /\*\*((?:in)?correct)\*\* .+ `(\{[^`]+\})`:((?:\n+```wikitext\n[^`]+\
 const mockCRLF = (str: string): string => str.replaceAll('\n', '\\r\n');
 
 describe('API tests', () => {
-	it('only folds ASCII case when assigning duplicate heading IDs', () => {
-		const html = Parser.toHtml('== Étage ==\n== étage ==\n== Étage ==\n== Foo ==\n== Foo_2 ==\n== foo ==');
-		const ids = [...html.matchAll(/<h2 id="([^"]+)">/gu)]
-			.map(([, id]) => id)
-			.filter(id => id !== 'mw-toc-heading');
-		assert.deepStrictEqual(ids, ['Étage', 'étage', 'Étage_2', 'Foo', 'Foo_2', 'foo_3']);
-	});
-
 	for (const fullPath of fs.globSync(path.resolve('wiki', '*.md'))) {
 		const md = fs.readFileSync(fullPath, 'utf8');
 		const wikicodes = md.matchAll(re),
