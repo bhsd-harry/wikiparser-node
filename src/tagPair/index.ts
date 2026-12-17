@@ -6,6 +6,8 @@ import type {
 } from '../../base.js';
 import type {AstNodes} from '../../internal.js';
 
+const sep = (out => `${out[0]}/>`) as StringFrame[2];
+
 /**
  * Paired tags
  *
@@ -73,7 +75,7 @@ export abstract class TagPairToken extends Token {
 		return super.pushToString(
 			stack,
 			skip,
-			selfClosing ? (out): string => `${out[0]}/>` : '>',
+			selfClosing ? sep : '>',
 			`<${opening}`,
 			!selfClosing && this.closed ? `</${closing}>` : '',
 		);
