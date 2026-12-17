@@ -150,6 +150,18 @@ export abstract class TagPairToken extends Token {
 
 		/* NOT FOR BROWSER END */
 
+		/* PRINT ONLY */
+
+		LSP: if (key === 'paddingAfter') {
+			if (this.#selfClosing) {
+				return 1 as TokenAttribute<T>;
+			}
+			return (this.closed ? this.#tags[1].length + 3 : 0) as TokenAttribute<T>;
+		}
+
+		/* PRINT ONLY END */
+
+		// eslint-disable-next-line unicorn/prefer-ternary
 		if (key === 'padding') {
 			return this.#tags[0].length + 1 as TokenAttribute<T>;
 		}

@@ -469,6 +469,8 @@ export abstract class TranscludeToken extends Token {
 					this.type === 'magic-word' && this.name === 'invoke'
 					&& (this.length === 2 || !this.#getTitle().valid)
 				) as TokenAttribute<T>;
+			case 'paddingAfter':
+				LSP: return 2 as TokenAttribute<T>;
 
 				/* PRINT ONLY END */
 

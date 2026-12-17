@@ -141,14 +141,14 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(depth?: number): string {
 		/* NOT FOR BROWSER */
 
 		normalizeSpace(this.childNodes[1]);
 
 		/* NOT FOR BROWSER END */
 
-		return `[${super.text(depth + 1, ' ')}]`;
+		return `[${super.text(depth, ' ')}]`;
 	}
 
 	/** @private */
@@ -175,6 +175,16 @@ export abstract class ExtLinkToken extends Token {
 		}
 	}
 
+	/* PRINT ONLY */
+
+	/** @private */
+	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		LSP: if (key === 'paddingAfter') {
+			return (this.length === 1 ? this.#space.length + 1 : 1) as TokenAttribute<T>;
+		}
+		return super.getAttribute(key);
+	}
+
 	/** @private */
 	override print(depth?: number): string {
 		LSP: return super.print(
@@ -182,6 +192,8 @@ export abstract class ExtLinkToken extends Token {
 			this.length === 1 ? {pre: '[', post: `${this.#space}]`} : {pre: '[', sep: this.#space, post: ']'},
 		);
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 

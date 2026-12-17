@@ -381,28 +381,36 @@ export abstract class AstElement extends AstNode {
 	 * @param depth depth of the node / 节点深度
 	 * @param start
 	 */
-	json(file?: string, depth = Infinity, start = this.getAbsoluteIndex()): AST {
+	json(file?: string, depth = MAX_DEPTH, start = this.getAbsoluteIndex()): AST {
 		LSP: {
+			depth = Math.min(depth, MAX_DEPTH);
 			const {type, length: l, childNodes} = this,
 				json = {
 					...this, // eslint-disable-line @typescript-eslint/no-misused-spread
 					type,
-					// eslint-disable-next-line @typescript-eslint/no-base-to-string
-					range: [start, start + this.toString().length],
+					range: [start, 0],
 					childNodes: [],
 				} as unknown as AST;
 			if (depth >= 1) {
-				for (let i = 0, cur = start + this.getAttribute('padding'); i < l; i++) {
-					const child = childNodes[i]!,
-						{length} = child.toString();
+				let cur = start + this.getAttribute('padding');
+				for (let i = 0; i < l; i++) {
+					const child = childNodes[i]!;
 					child.setAttribute('aIndex', cur);
-					json.childNodes!.push(
-						child.type === 'text'
-							? {data: child.data, range: [cur, cur + length]} as unknown as AST
-							: child.json(undefined, depth - 1, cur),
-					);
-					cur += length + this.getGaps(i);
+					let end: number;
+					if (child.type === 'text') {
+						end = cur + child.data.length;
+						json.childNodes!.push({data: child.data, range: [cur, end]} as unknown as AST);
+					} else {
+						const childJson = child.json(undefined, depth - 1, cur);
+						[, end] = childJson.range;
+						json.childNodes!.push(childJson);
+					}
+					cur = end + this.getGaps(i);
 				}
+				json.range[1] = cur + this.getAttribute('paddingAfter') - (l === 0 ? 0 : this.getGaps(l - 1));
+			} else {
+				// eslint-disable-next-line @typescript-eslint/no-base-to-string
+				json.range[1] = start + this.toString().length;
 			}
 
 			/* NOT FOR BROWSER */

@@ -22,7 +22,7 @@ export interface DoubleUnderscoreToken extends SyntaxBase {}
  * 状态开关
  */
 @syntax()
-@hiddenToken(true, false) @padded('__')
+@hiddenToken(true, false) @padded('__', '__')
 export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	// @ts-expect-error not writable
 	readonly name: string;

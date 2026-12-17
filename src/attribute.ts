@@ -521,8 +521,12 @@ export abstract class AttributeToken extends Token {
 
 		/* NOT FOR BROWSER END */
 
-		LSP: if (key === 'invalid') {
-			return Boolean(this.#lint()) as TokenAttribute<T>;
+		LSP: {
+			if (key === 'invalid') {
+				return Boolean(this.#lint()) as TokenAttribute<T>;
+			} else if (key === 'paddingAfter') {
+				return (this.#equal && this.#quotes[1]?.length || 0) as TokenAttribute<T>;
+			}
 		}
 		return super.getAttribute(key);
 	}

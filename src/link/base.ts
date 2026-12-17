@@ -65,7 +65,7 @@ export const textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', Conv
  * 内链
  * @classdesc `{childNodes: [AtomToken, ...Token[]]}`
  */
-@noEscape @padded('[[')
+@noEscape @padded('[[', ']]')
 export abstract class LinkBaseToken extends Token {
 	// @ts-expect-error not writable
 	readonly name: string;

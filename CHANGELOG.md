@@ -6,7 +6,7 @@
 **Fixed**
 
 - Stack overflow in [`Parser.parse`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#parse) when building list items for a deeply nested AST
-- Stack overflow in stringifying a deeply nested AST
+- Stack overflow in `Token#toString`, [`AstElement#text`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#text), [`AstElement#lint`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#lint), [`AstElement#print`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#print), and [`AstElement#json`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#json)
 
 ## v2.3.1
 

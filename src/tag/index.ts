@@ -103,6 +103,14 @@ export abstract class TagToken extends Token {
 
 	/** @private */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		/* PRINT ONLY */
+
+		LSP: if (key === 'paddingAfter') {
+			return (this.selfClosing ? 2 : 1) as TokenAttribute<T>;
+		}
+
+		/* PRINT ONLY END */
+
 		return key === 'padding'
 			? this.#tag.length + (this.#closing ? 2 : 1) as TokenAttribute<T>
 			: super.getAttribute(key);
