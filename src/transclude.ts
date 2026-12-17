@@ -365,9 +365,9 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			let errors = super.lint(start, re);
+			let errors = super.lint(start, depth, re);
 			const {type, childNodes, length: l, name} = this,
 				rect = new BoundingRect(this, start),
 				{lintConfig} = Parser,

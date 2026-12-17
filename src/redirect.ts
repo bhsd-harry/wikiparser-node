@@ -70,11 +70,11 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth = 0): LintError[] {
 		LINT: {
 			const index = start + this.#pre.length + this.firstChild.toString().length;
 			this.lastChild.setAttribute('aIndex', index);
-			return this.lastChild.lint(index);
+			return this.lastChild.lint(index, depth + 1);
 		}
 	}
 

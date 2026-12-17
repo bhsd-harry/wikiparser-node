@@ -46,9 +46,9 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
-			const errors = super.lint(start, false),
+			const errors = super.lint(start, depth, false),
 				rule = 'no-ignored',
 				{lintConfig} = Parser,
 				s = lintConfig.getSeverity(rule, 'redirect');

@@ -38,7 +38,7 @@ export class SyntaxToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
-		LINT: return super.lint(start, false);
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
+		LINT: return super.lint(start, depth, false);
 	}
 }

@@ -127,7 +127,7 @@ export abstract class GalleryToken extends MultiLineToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp): LintError[] {
 		LINT: {
 			const {length: l, childNodes, name} = this,
 				{top, left} = this.getRootNode().posFromIndex(start)!,
@@ -174,7 +174,7 @@ export abstract class GalleryToken extends MultiLineToken {
 						errors.push(e);
 					}
 				} else if (type !== 'noinclude' && type !== 'text') {
-					const childErrors = child.lint(start, re);
+					const childErrors = child.lint(start, depth + 1, re);
 					if (childErrors.length > 0) {
 						errors = [...errors, ...childErrors];
 					}

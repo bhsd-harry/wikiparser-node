@@ -11,8 +11,8 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 			return '';
 		}
 
-		override lint(start?: number): LintError[] {
-			LINT: return linter ? [] : super.lint(start);
+		override lint(start?: number, depth?: number): LintError[] {
+			LINT: return linter ? [] : super.lint(start, depth);
 		}
 	}
 	return AnyHiddenToken;
