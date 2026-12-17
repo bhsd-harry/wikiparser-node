@@ -18,8 +18,8 @@ export class OnlyincludeToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		return `<onlyinclude>${super.toString(skip)}</onlyinclude>`;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, '', '<onlyinclude>', '</onlyinclude>')!;
 	}
 
 	/** @private */

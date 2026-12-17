@@ -268,9 +268,12 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const str = super.toString(skip);
-		return this.#syntax ? this.#syntax.replace('$1', () => str) : str;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		const frame = super.pushToString(stack, skip)!;
+		if (this.#syntax) {
+			frame[5] = /** @implements */ (str): string => this.#syntax.replace('$1', () => str);
+		}
+		return frame;
 	}
 
 	/** @private */

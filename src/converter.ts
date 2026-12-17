@@ -13,6 +13,9 @@ import {Shadow} from '../util/debug.js';
 
 /* NOT FOR BROWSER END */
 
+const sepWithoutFlag = (out => out.slice(1).join(';')) as Exclude<StringFrame[2], string>,
+	sepWithFlag = (out => `${out[0]}|${sepWithoutFlag(out)}`) as StringFrame[2];
+
 /**
  * language conversion
  *
@@ -62,11 +65,14 @@ export abstract class ConverterToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const [flags, ...rules] = this.childNodes;
-		return `-{${flags.toString(skip)}${flags.length > 0 ? '|' : ''}${
-			rules.map(rule => rule.toString(skip)).join(';')
-		}}-`;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(
+			stack,
+			skip,
+			this.firstChild.length > 0 ? sepWithFlag : sepWithoutFlag,
+			'-{',
+			'}-',
+		)!;
 	}
 
 	/** @private */

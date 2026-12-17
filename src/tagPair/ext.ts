@@ -146,20 +146,24 @@ export abstract class ExtToken extends TagPairToken {
 	/** @private */
 	lintRef(
 	): string {
-		const refName = this.getAttr('name'),
-			text = this.innerText?.trim();
-		let msg = '';
-		if (this.closest('ext-inner#references')) {
-			if (!refName) {
-				msg = 'no-named-in-references';
-			} else if (!text) {
-				msg = 'no-empty-in-references';
+		LINT: {
+			const refName = this.getAttr('name'),
+				text = this.innerText?.trim();
+			let msg = '';
+			if (refName && text) {
+				//
+			} else if (this.closest('ext-inner#references')) {
+				if (!refName) {
+					msg = 'no-named-in-references';
+				} else if (!text) {
+					msg = 'no-empty-in-references';
+				}
+			} else if (!refName && !text) {
+				msg = this.hasAttr('details') ? 'ref-details' : 'ref-no-name';
 			}
-		} else if (!refName && !text) {
-			msg = this.hasAttr('details') ? 'ref-details' : 'ref-no-name';
+			return msg
+			;
 		}
-		return msg
-		;
 	}
 
 	/** @private */

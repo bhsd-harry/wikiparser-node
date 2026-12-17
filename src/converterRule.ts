@@ -31,6 +31,8 @@ const getRuleFromTo = (text: string | undefined, type: 'from' | 'to', config: Co
 	return token;
 };
 
+const sep = (out => `${out[0]}=>${out[1]}:${out[2]}`) as StringFrame[2];
+
 /**
  * language conversion rule
  *
@@ -89,11 +91,8 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const {childNodes, firstChild, lastChild, length} = this;
-		return length === 3
-			? `${firstChild.toString(skip)}=>${childNodes[1]!.toString(skip)}:${lastChild.toString(skip)}`
-			: super.toString(skip, ':');
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		return super.pushToString(stack, skip, this.length === 3 ? sep : ':')!;
 	}
 
 	/** @private */

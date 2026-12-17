@@ -217,10 +217,11 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			const text = token.innerText?.trim(),
 				references = token.closest<ExtToken>('ext#references');
 			if (references) {
-				const ref = refs.get(references.getAttr('group') || '')!.referencesGroup
-					.find(({name: n}) => n === refName);
-				if (ref) {
-					updateRef(ref, lastChild, dir);
+				if (refName) {
+					const ref = refs.get(references.getAttr('group') || '')!.map?.get(refName);
+					if (ref) {
+						updateRef(ref, lastChild, dir);
+					}
 				}
 				return '';
 			} else if (text) {
@@ -242,10 +243,10 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 				refGroup = {referencesGroup: [], follows: []};
 				refs.set(group, refGroup);
 			}
-			const {referencesGroup, follows} = refGroup,
+			const {referencesGroup, follows, map} = refGroup,
 				follow = firstChild.getAttr('follow') || '';
 			if (follow) {
-				const ref = referencesGroup.find(({name: n}) => n === follow);
+				const ref = map?.get(follow);
 				if (ref) {
 					if (ref.content) {
 						ref.content.safeAppend([' ', ...lastChild.childNodes]);
@@ -254,35 +255,35 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 					}
 				} else {
 					refs.id++;
-					follows.push({content: lastChild});
+					follows.push(lastChild);
 				}
 				return '';
 			}
-			let i = refName ? referencesGroup.findIndex(({name: n}) => n === refName) : -1,
-				count = 1,
-				ref: RefState;
-			if (i === -1) {
-				i = referencesGroup.length;
+			let ref = refName && map?.get(refName);
+			if (ref) {
+				ref.count++;
+				if (text) {
+					updateRef(ref, lastChild, dir);
+				}
+			} else {
 				ref = {
 					...refName && {name: refName},
 					...text && {content: lastChild},
 					dir,
-					count,
+					count: 1,
 					id: ++refs.id,
+					index: referencesGroup.length,
 				};
 				referencesGroup.push(ref);
-			} else {
-				ref = referencesGroup[i]!;
-				ref.count++;
-				({count} = ref);
-				if (text) {
-					updateRef(ref, lastChild, dir);
+				if (refName) {
+					refGroup.map ??= new Map();
+					refGroup.map.set(refName, ref);
 				}
 			}
-			return `<sup id="${getCiteRefId(ref.id, count, refName)}" class="reference"><a href="#${
+			return `<sup id="${getCiteRefId(ref.id, ref.count, refName)}" class="reference"><a href="#${
 				getCiteNoteId(ref.id, refName)
 			}"><span class="cite-bracket">[</span>${group}${group && ' '}${
-				i + 1
+				ref.index + 1
 			}<span class="cite-bracket">]</span></a></sup>`;
 		}
 		case 'references': {
@@ -308,7 +309,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 				return '';
 			}
 			let ol = `<ol class="references"${group && ` data-mw-group="${sanitizeId(group)}"`}>`;
-			for (const {content} of follows) {
+			for (const content of follows) {
 				ol += `\n<p><span class="reference-text">${content.toHtmlInternal(renderOpt)}</span>\n</p>`;
 			}
 			for (let i = 0; i < referencesGroup.length; i++) {

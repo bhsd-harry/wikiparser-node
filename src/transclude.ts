@@ -293,15 +293,17 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
-		const {childNodes, length, firstChild, modifier, type} = this;
-		return `{{${modifier}${
-			type === 'magic-word'
-				? firstChild.toString(skip)
-				+ (length === 1 ? '' : this.#colon)
-				+ childNodes.slice(1).map(child => child.toString(skip)).join('|')
-				: super.toString(skip, '|')
-		}}}`;
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		const {length, modifier, type} = this;
+		return super.pushToString(
+			stack,
+			skip,
+			type === 'template' || length === 1
+				? '|'
+				: (out): string => out[0] + this.#colon + out.slice(1).join('|'),
+			`{{${modifier}`,
+			'}}',
+		)!;
 	}
 
 	/** @private */

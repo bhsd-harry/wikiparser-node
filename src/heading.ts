@@ -80,9 +80,9 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equals = this.#getEquals();
-		return equals + this.firstChild.toString(skip) + equals + this.lastChild.toString(skip);
+		return super.pushToString(stack, skip, equals, equals)!;
 	}
 
 	/** @private */

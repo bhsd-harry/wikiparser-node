@@ -192,9 +192,13 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @private */
-	override toString(skip?: boolean): string {
+	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
+		const equal = this.#equal;
+		if (!equal) {
+			return this.firstChild.pushToString(stack, skip)!;
+		}
 		const [quoteStart = '', quoteEnd = ''] = this.#quotes;
-		return this.#equal ? super.toString(skip, this.#equal + quoteStart) + quoteEnd : this.firstChild.toString(skip);
+		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;
 	}
 
 	/** @private */

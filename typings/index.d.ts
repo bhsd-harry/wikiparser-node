@@ -17,6 +17,7 @@ declare global {
 
 	type AstConstructor = abstract new (...args: any[]) => {
 		readonly childNodes: readonly AstNodes[];
+		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 
 		/* NOT FOR BROWSER */
@@ -27,6 +28,17 @@ declare global {
 
 	type Cached<T> = [number, T];
 
+	type StringFrame = [
+		Token,
+		boolean | undefined,
+		((out: string[]) => string) | string,
+		string,
+		string,
+		((s: string) => string) | undefined,
+		number,
+		string[],
+	];
+
 	/* NOT FOR BROWSER */
 
 	interface RefState {
@@ -35,10 +47,11 @@ declare global {
 		dir?: 'ltr' | 'rtl' | undefined;
 		count: number;
 		id: number;
+		index: number;
 	}
 	interface State {
 		headings: Map<string, number>;
-		refs: Map<string, {referencesGroup: RefState[], follows: {content: Token}[]}> & {id: number};
+		refs: Map<string, {referencesGroup: RefState[], follows: Token[], map?: Map<string, RefState>}> & {id: number};
 	}
 
 	/** 注意`nocc`只用于`HeadingToken.id` */
