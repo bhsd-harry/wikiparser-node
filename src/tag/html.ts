@@ -69,7 +69,7 @@ export abstract class HtmlToken extends TagToken {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth?: number): string {
 		const {closing, selfClosing, name} = this,
 			[normalTags,, voidTags] = this.getAttribute('config').html;
 		let slash: string;
@@ -81,7 +81,7 @@ export abstract class HtmlToken extends TagToken {
 		} else {
 			slash = selfClosing && !closing && !normalTags.includes(name) ? '/' : '';
 		}
-		return `<${closing && !slash ? '/' : ''}${name}${closing ? '' : super.text()}${slash}>`;
+		return `<${closing && !slash ? '/' : ''}${name}${closing ? '' : super.text(depth)}${slash}>`;
 	}
 
 	/* NOT FOR BROWSER */

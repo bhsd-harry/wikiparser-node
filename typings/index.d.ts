@@ -12,7 +12,7 @@ declare global {
 	type AstConstructor = abstract new (...args: any[]) => {
 		readonly childNodes: readonly AstNodes[];
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
-		text(separator?: string): string;
+		text(depth?: number, separator?: string): string;
 
 		/* NOT FOR BROWSER */
 

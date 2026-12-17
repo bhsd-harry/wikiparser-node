@@ -220,7 +220,6 @@ export class Token extends AstElement {
 	buildFromStr(str: string, type: BuildMethod): string;
 	/** @private */
 	buildFromStr(str: string): AstNodes[];
-	/** @private */
 	buildFromStr(str: string, type?: BuildMethod): string | readonly AstNodes[] {
 		const isString = type === BuildMethod.String,
 			isText = type === BuildMethod.Text,
