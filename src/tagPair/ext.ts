@@ -226,7 +226,6 @@ export abstract class ExtToken extends TagPairToken {
 	lintRef(): string;
 	/** @private */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
-	/** @private */
 	lintRef(
 		rect?: BoundingRect,
 		severity?: LintError.Severity,
@@ -252,9 +251,9 @@ export abstract class ExtToken extends TagPairToken {
 	}
 
 	/** @private */
-	override text(): string {
+	override text(depth = 0): string {
 		const {name, firstChild, lastChild, selfClosing} = this;
-		return `<${name}${firstChild.text()}${selfClosing ? '/>' : `>${lastChild.text()}</${name}>`}`;
+		return `<${name}${firstChild.text(depth + 1)}${selfClosing ? '/>' : `>${lastChild.text(depth + 1)}</${name}>`}`;
 	}
 
 	/** @private */
