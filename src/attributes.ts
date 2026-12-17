@@ -2,6 +2,7 @@ import {
 	removeComment,
 } from '../util/string.js';
 import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import {
 	AttributeToken,
 } from './attribute.js';
@@ -10,11 +11,11 @@ import type {
 } from '../base.js';
 import type {
 	ExtToken,
-	AstText as AtomToken,
 } from '../internal.js';
 import type {AttributeTypes} from './attribute.js';
 
 declare type AttributesTypes = `${AttributeTypes}s`;
+declare type AttributeDirty = `${AttributeTypes}-dirty`;
 declare type Child = AtomToken | AttributeToken;
 
 /**
@@ -23,6 +24,12 @@ declare type Child = AtomToken | AttributeToken;
  */
 export const toAttributeType = (type: AttributesTypes): AttributeTypes =>
 	type.slice(0, -1) as AttributeTypes;
+
+/**
+ * 将属性类型转换为无效属性类型
+ * @param type 属性类型
+ */
+const toDirty = (type: AttributesTypes): AttributeDirty => `${toAttributeType(type)}-dirty`;
 
 const reAttr =
 	/([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
@@ -64,7 +71,12 @@ export abstract class AttributesToken extends Token {
 			const insertDirty = /** 插入无效属性 */ (): void => {
 				if (out) {
 					super.insertAt(
-						out,
+						new AtomToken(
+							out,
+							toDirty(type),
+							config,
+							accum,
+						),
 					);
 					out = '';
 				}

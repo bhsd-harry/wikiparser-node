@@ -5,8 +5,8 @@ import type {
 } from '../../base.js';
 import type {GalleryImageTypes} from '../imageParameter.js';
 import type {
-	AstText as AtomToken,
 	Token,
+	AtomToken,
 } from '../../internal.js';
 
 /**

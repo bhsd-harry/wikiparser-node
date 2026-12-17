@@ -16,7 +16,7 @@ declare global {
 		string,
 		((s: string) => string) | undefined,
 		number,
-		string[],
+		(string | [Token, string])[],
 	];
 }
 

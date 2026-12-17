@@ -3,9 +3,7 @@ import {
 } from '../../util/string.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
-import type {
-	AstText as AtomToken,
-} from '../../internal.js';
+import {AtomToken} from '../atom.js';
 
 /**
  * internal link
@@ -30,9 +28,12 @@ export abstract class LinkBaseToken extends Token {
 			config,
 			accum,
 		);
-		this.insertAt(
+		this.insertAt(new AtomToken(
 			link,
-		);
+			'link-target',
+			config,
+			accum,
+		));
 		this.#delimiter = delimiter;
 	}
 

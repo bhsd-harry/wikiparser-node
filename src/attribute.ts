@@ -2,10 +2,10 @@ import {
 	trimLc,
 } from '../util/string.js';
 import {Token} from './index.js';
+import {AtomToken} from './atom.js';
 import type {
 	Config,
 } from '../base.js';
-import type {AstText as AtomToken} from '../lib/text.js';
 import type {AttributesToken} from '../internal.js';
 
 export type AttributeTypes = 'ext-attr'
@@ -21,14 +21,9 @@ export abstract class AttributeToken extends Token {
 	#equal;
 	#quotes: [string?, string?];
 
-	declare readonly childNodes: readonly [
-		AtomToken,
-		Token
-		| AtomToken,
-	];
+	declare readonly childNodes: readonly [AtomToken, Token];
 	abstract override get firstChild(): AtomToken;
-	abstract override get lastChild(): Token
-		| AtomToken;
+	abstract override get lastChild(): Token;
 	abstract override get parentNode(): AttributesToken | undefined;
 	abstract override get nextSibling(): AtomToken | this | undefined;
 	abstract override get previousSibling(): AtomToken | this | undefined;
@@ -55,10 +50,13 @@ export abstract class AttributeToken extends Token {
 		value?: string,
 		accum: Token[] = [],
 	) {
-		const keyToken =
-			key;
-		let valueToken: Token
-			| string;
+		const keyToken = new AtomToken(
+			key,
+			'attr-key',
+			config,
+			accum,
+		);
+		let valueToken: Token;
 		if (
 			tag === 'gallery' && key === 'caption'
 			|| tag === 'ref' && key === 'details'
@@ -75,8 +73,12 @@ export abstract class AttributeToken extends Token {
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', 1);
 		} else {
-			valueToken =
-				value ?? '';
+			valueToken = new AtomToken(
+				value,
+				'attr-value',
+				config,
+				accum,
+			);
 		}
 		super(undefined, config, accum);
 		this.#type = type;
@@ -94,7 +96,7 @@ export abstract class AttributeToken extends Token {
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equal = this.#equal;
 		if (!equal) {
-			return super.pushToString(stack, skip)!;
+			return this.firstChild.pushToString(stack, skip)!;
 		}
 		const [quoteStart = '', quoteEnd = ''] = this.#quotes;
 		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;

@@ -58,8 +58,8 @@ export const elementLike = <S extends ElementConstructor>(constructor: S): S => 
 			return undefined;
 		}
 
-		querySelector<T = Token>(selector: string): T | undefined {
-			return this.getElementBy(this.#getCondition<T>(selector));
+		querySelector(selector: string): Token | undefined {
+			return this.getElementBy(this.#getCondition(selector));
 		}
 
 		getElementsBy<T>(condition: TokenPredicate<T>): T[] {
@@ -80,8 +80,8 @@ export const elementLike = <S extends ElementConstructor>(constructor: S): S => 
 			return descendants;
 		}
 
-		querySelectorAll<T = Token>(selector: string): T[] {
-			return this.getElementsBy(this.#getCondition<T>(selector));
+		querySelectorAll(selector: string): Token[] {
+			return this.getElementsBy(this.#getCondition(selector));
 		}
 	}
 	return ElementLike;

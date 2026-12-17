@@ -20,7 +20,9 @@ export type TokenTypes = 'root'
 	| 'comment'
 	| 'ext'
 	| 'ext-attrs'
+	| 'ext-attr-dirty'
 	| 'ext-attr'
+	| 'attr-key'
 	| 'attr-value'
 	| 'ext-inner'
 	| 'arg'
@@ -37,6 +39,7 @@ export type TokenTypes = 'root'
 	| 'heading'
 	| 'heading-title'
 	| 'heading-trail'
+	| 'link-target'
 	| 'gallery-image'
 	| 'imagemap-image'
 	| 'image-parameter'
@@ -70,12 +73,7 @@ export interface AstNode {
  */
 interface Token extends AstNode {
 
-	/**
-	 * Get all descendants that match the selector
-	 *
-	 * 符合选择器的所有后代节点
-	 * @param selector selector / 选择器
-	 */
+	/** @private */
 	querySelectorAll<T = Token>(selector: string): T[];
 }
 export type MaxStage = number

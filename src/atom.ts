@@ -3,7 +3,11 @@ import type {Config} from '../base.js';
 
 const atomTypes = [
 	'arg-name',
+	'attr-key',
+	'attr-value',
+	'ext-attr-dirty',
 	'template-name',
+	'link-target',
 	'heading-trail',
 	'magic-word-name',
 ] as const;
