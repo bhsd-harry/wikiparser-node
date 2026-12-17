@@ -67,10 +67,10 @@ describe('API tests', () => {
 				Parser.i18n =
 					'en';
 				Parser.lintConfig = undefined as unknown as LintConfiguration;
+				Parser.viewOnly = false;
 
 				/* NOT FOR BROWSER */
 
-				Parser.viewOnly = false;
 				Parser.conversionTable.clear();
 				Parser.redirects.clear();
 

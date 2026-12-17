@@ -6,13 +6,7 @@ import type {
 	Config,
 	RenderOpt,
 } from '../base';
-import type {
-	AstNodes,
-
-	/* NOT FOR BROWSER */
-
-	Token,
-} from '../internal';
+import type {AstNodes, Token} from '../internal';
 
 /* NOT FOR BROWSER */
 
@@ -65,7 +59,7 @@ declare global {
 		string,
 		((s: string) => string) | undefined,
 		number,
-		string[],
+		(string | [Token, string])[],
 	];
 
 	/* NOT FOR BROWSER */

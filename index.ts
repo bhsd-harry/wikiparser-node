@@ -94,14 +94,6 @@ declare interface Parser extends ParserBase {
 	/** @private */
 	lintConfig: LintConfiguration;
 
-	/**
-	 * If set to `true`, no AST modification should be made
-	 *
-	 * 如果设置为`true`，则不应进行任何AST修改
-	 * @since v1.9.0
-	 */
-	viewOnly: boolean;
-
 	/* NOT FOR BROWSER */
 
 	conversionTable: Map<string, string>;

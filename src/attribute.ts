@@ -111,14 +111,9 @@ export abstract class AttributeToken extends Token {
 	#equal;
 	#quotes: [string?, string?];
 
-	declare readonly childNodes: readonly [
-		AtomToken,
-		Token
-		,
-	];
+	declare readonly childNodes: readonly [AtomToken, Token];
 	abstract override get firstChild(): AtomToken;
-	abstract override get lastChild(): Token
-	;
+	abstract override get lastChild(): Token;
 	abstract override get parentNode(): AttributesToken | undefined;
 	abstract override get nextSibling(): AtomToken | this | undefined;
 	abstract override get previousSibling(): AtomToken | this | undefined;
@@ -185,16 +180,14 @@ export abstract class AttributeToken extends Token {
 		value?: string,
 		accum: Token[] = [],
 	) {
-		const keyToken =
-			new AtomToken(
-				key,
-				'attr-key',
-				config,
-				accum,
-				type === 'ext-attr' ? textOnlyAccepted : stage2Accepted,
-			);
-		let valueToken: Token
-		;
+		const keyToken = new AtomToken(
+			key,
+			'attr-key',
+			config,
+			accum,
+			type === 'ext-attr' ? textOnlyAccepted : stage2Accepted,
+		);
+		let valueToken: Token;
 		if (
 			key === 'title'
 			|| tag === 'img' && key === 'alt'
@@ -226,14 +219,13 @@ export abstract class AttributeToken extends Token {
 			valueToken.type = 'attr-value';
 			valueToken.setAttribute('stage', 1);
 		} else {
-			valueToken =
-				new AtomToken(
-					value,
-					'attr-value',
-					config,
-					accum,
-					accepted.get(type),
-				);
+			valueToken = new AtomToken(
+				value,
+				'attr-value',
+				config,
+				accum,
+				accepted.get(type),
+			);
 		}
 		super(undefined, config, accum);
 		this.#type = type;

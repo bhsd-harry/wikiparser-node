@@ -25,9 +25,6 @@ import {
 import {
 	setChildNodes,
 	isIsolated,
-
-	/* NOT FOR BROWSER */
-
 	Shadow,
 } from '../util/debug.js';
 import Parser from '../index.js';
@@ -336,7 +333,7 @@ export class Token extends AstElement {
 				throw new Error(`Failed to build! Unrecognized token: ${s}`);
 			}).filter(node => node !== '');
 		if (isString) {
-			return nodes.map(String).join('');
+			return nodes.join('');
 		} else if (isText) {
 			return text(nodes);
 		}
@@ -845,7 +842,8 @@ export class Token extends AstElement {
 				{childNodes, length} = token;
 			if (i >= length) {
 				stack.pop();
-				const joined = prefix + (typeof sep === 'string' ? out.join(sep) : sep(out)) + suffix,
+				const outStr = out.map(item => typeof item === 'string' ? item : item[1]),
+					joined = prefix + (typeof sep === 'string' ? outStr.join(sep) : sep(outStr)) + suffix,
 					result = post ? post(joined) : joined;
 				if (canCache && !frameSkip) {
 					token.#string = [Shadow.rev, result];
@@ -853,7 +851,7 @@ export class Token extends AstElement {
 				if (stack.length === 0) {
 					return result;
 				}
-				stack[stack.length - 1]![7].push(result);
+				stack[stack.length - 1]![7].push([token, result]);
 				continue;
 			}
 			frame[6] = i + 1;
@@ -861,7 +859,7 @@ export class Token extends AstElement {
 			if (node.type === 'text') {
 				out.push(node.toString(frameSkip));
 			} else if (canCache && !frameSkip && node.#string?.[0] === Shadow.rev) {
-				out.push(node.#string[1]);
+				out.push([node, node.#string[1]]);
 			} else {
 				node.pushToString(stack, frameSkip);
 			}

@@ -149,15 +149,13 @@ export abstract class LinkBaseToken extends Token {
 			accum,
 			accepted,
 		);
-		this.insertAt(
-			new AtomToken(
-				link,
-				'link-target',
-				config,
-				accum,
-				stage2Accepted,
-			),
-		);
+		this.insertAt(new AtomToken(
+			link,
+			'link-target',
+			config,
+			accum,
+			stage2Accepted,
+		));
 		if (linkText !== undefined) {
 			config.noListConfig ??= config.excludes.includes('list')
 				? config
@@ -253,7 +251,13 @@ export abstract class LinkBaseToken extends Token {
 	/** @private */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const bracket = this.#bracket;
-		return super.pushToString(stack, skip, this.#delimiter, bracket ? '[[' : '', bracket ? ']]' : '')!;
+		return super.pushToString(
+			stack,
+			skip,
+			this.#delimiter,
+			bracket ? '[[' : '',
+			bracket ? ']]' : '',
+		)!;
 	}
 
 	/** @private */

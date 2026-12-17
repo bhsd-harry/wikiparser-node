@@ -595,6 +595,14 @@ export interface Parser {
 	lintConfig: LintConfig;
 
 	/**
+	 * If set to `true`, no AST modification should be made
+	 *
+	 * 如果设置为`true`，则不应进行任何AST修改
+	 * @since v1.9.0
+	 */
+	viewOnly: boolean;
+
+	/**
 	 * Get the current parser configuration
 	 *
 	 * 获取当前的解析设置
