@@ -101,7 +101,7 @@ export abstract class ParamLineToken extends Token {
 			}
 			const children = childNodes.filter(({type}) => !skipTypes.has(type)),
 				i = children.findIndex(({type}) => type !== 'text');
-			let key = children.slice(0, i === -1 ? undefined : i).map(String).join('').trim(),
+			let key = children.slice(0, i === -1 ? undefined : i).join('').trim(),
 				wrong = false;
 			if (childNodes.some(({type}) => type === 'ext') || length === 1 && i === -1 && key) {
 				wrong = true;

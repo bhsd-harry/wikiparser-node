@@ -75,14 +75,12 @@ export abstract class LinkBaseToken extends Token {
 			config,
 			accum,
 		);
-		this.insertAt(
-			new AtomToken(
-				link,
-				'link-target',
-				config,
-				accum,
-			),
-		);
+		this.insertAt(new AtomToken(
+			link,
+			'link-target',
+			config,
+			accum,
+		));
 		if (linkText !== undefined) {
 			config.noListConfig ??= config.excludes.includes('list')
 				? config
