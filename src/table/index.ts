@@ -59,9 +59,9 @@ export abstract class TableToken extends TrBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				rect = new BoundingRect(this, start),
 				rules = ['unclosed-table', 'table-layout'] as const,
 				s = rules.map(rule => Parser.lintConfig.getSeverity(rule));

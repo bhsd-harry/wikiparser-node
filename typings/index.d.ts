@@ -13,7 +13,7 @@ declare global {
 		getAttribute<T extends string>(key: T): TokenAttribute<T>;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(depth?: number, separator?: string): string;
-		lint(start?: number): LintError[];
+		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;
 	};
 

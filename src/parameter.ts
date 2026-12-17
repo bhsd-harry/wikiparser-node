@@ -130,9 +130,9 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex(), re?: RegExp): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
-			const errors = super.lint(start, re),
+			const errors = super.lint(start, depth, re),
 				rule = 'unescaped',
 				{lintConfig} = Parser,
 				s = lintConfig.getSeverity(rule);

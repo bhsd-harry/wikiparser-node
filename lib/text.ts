@@ -99,7 +99,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @private */
-	lint(start = this.getAbsoluteIndex(), errorRegex?: RegExp | false): LintError[] {
+	lint(start = this.getAbsoluteIndex(), _?: number, errorRegex?: RegExp | false): LintError[] {
 		LINT: {
 			if (errorRegex === false) {
 				return [];

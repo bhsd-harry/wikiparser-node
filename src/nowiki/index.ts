@@ -67,7 +67,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override lint(start = this.getAbsoluteIndex()): LintError[] {
+	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const {name, innerText} = this,
 				{lintConfig} = Parser;
@@ -146,7 +146,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 
 			/* NOT FOR BROWSER ONLY END */
 
-			return super.lint(start, getLintRegex(name));
+			return super.lint(start, depth, getLintRegex(name));
 		}
 	}
 
