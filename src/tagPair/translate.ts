@@ -113,8 +113,8 @@ export abstract class TranslateToken extends TagPairToken {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
-		return this.lastChild.text(depth + 1);
+	override text(): string {
+		return this.lastChild.text();
 	}
 
 	/* PRINT ONLY */

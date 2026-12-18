@@ -139,14 +139,14 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		const {
 				length,
 				firstChild,
 				childNodes,
 				type,
 			} = this,
-			target = firstChild.text(depth + 1),
+			target = firstChild.text(),
 			str = length === 1
 				? target[
 					type === 'link' ?
@@ -158,7 +158,6 @@ export abstract class LinkBaseToken extends Token {
 						childNodes.slice(1)
 							.filter(({type: t, name}) => t !== 'image-parameter' || name !== 'invalid'),
 						'|',
-						depth,
 					)
 				}`;
 		if (this.#bracket) { // eslint-disable-line unicorn/prefer-ternary

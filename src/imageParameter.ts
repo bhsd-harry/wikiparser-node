@@ -261,12 +261,12 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @private */
-	override text(depth?: number): string {
+	override text(): string {
 		const {name} = this;
 		if (name === 'invalid') {
 			return '';
 		}
-		let str = super.text(depth);
+		let str = super.text();
 		if (name !== 'caption') {
 			str = str.trim();
 		}
