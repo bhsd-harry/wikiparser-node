@@ -353,6 +353,7 @@ export abstract class AstElement extends AstNode {
 	}
 
 	/** @private */
+	@readOnly(true)
 	print(depth = 0, opt: PrintOpt = {}): string {
 		LSP: {
 			if (depth > MAX_DEPTH) {
@@ -381,6 +382,7 @@ export abstract class AstElement extends AstNode {
 	 * @param depth depth of the node / 节点深度
 	 * @param start
 	 */
+	@readOnly(true)
 	json(file?: string, depth = Infinity, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const {type, length: l, childNodes} = this,
