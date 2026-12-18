@@ -11,12 +11,6 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
-/* PRINT ONLY */
-
-import Parser from '../../index.js';
-
-/* PRINT ONLY END */
-
 declare type Child = AttributesToken | SyntaxToken;
 
 /**
@@ -106,7 +100,6 @@ export abstract class TagToken extends Token {
 					dir = closing ? -1 : 1,
 					frames: [readonly AstNodes[], number][] = [[childNodes, i + dir]],
 					stack = [this];
-				const {viewOnly} = Parser;
 				const {rev} = Shadow;
 				let until: this | undefined;
 				while (frames.length > 0) {
@@ -159,7 +152,6 @@ export abstract class TagToken extends Token {
 						if (type === 'tvar') {
 							return undefined;
 						} else if (
-							viewOnly &&
 							cur.#match?.[0] === rev
 						) {
 							const [, matched] = cur.#match;
@@ -178,16 +170,12 @@ export abstract class TagToken extends Token {
 						if (top === this) {
 							return cur;
 						}
-						if (viewOnly) {
-							top.#match = [rev, cur];
-							cur.#match = [rev, top];
-						}
+						top.#match = [rev, cur];
+						cur.#match = [rev, top];
 					}
 				}
-				if (viewOnly) {
-					for (const token of stack) {
-						token.#match = [rev, undefined];
-					}
+				for (const token of stack) {
+					token.#match = [rev, undefined];
 				}
 				return undefined;
 			},
