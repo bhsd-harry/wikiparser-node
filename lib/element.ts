@@ -219,7 +219,7 @@ export abstract class AstElement extends AstNode {
 	}
 
 	/** @private */
-	print(depth = 0, opt: PrintOpt = {}): string {
+	print(depth = 0, opt?: PrintOpt): string {
 		LSP: {
 			if (depth > MAX_DEPTH) {
 				return escape(this.toString()); // eslint-disable-line @typescript-eslint/no-base-to-string
@@ -228,7 +228,7 @@ export abstract class AstElement extends AstNode {
 			if (!inner) {
 				return '';
 			}
-			const cl = opt.class;
+			const cl = opt?.class;
 			return (
 				cl === ''
 					? ''
