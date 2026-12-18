@@ -5,7 +5,6 @@ import {
 
 	isToken,
 } from '../../util/debug.js';
-import {cached} from '../../mixin/cached.js';
 import {TrBaseToken} from './trBase.js';
 import {SyntaxToken} from '../syntax.js';
 import type {
@@ -18,6 +17,7 @@ import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
 import {
 	html,
 } from '../../util/html.js';
+import {cached} from '../../mixin/cached.js';
 
 /**
  * 过滤需要移出表格的节点
