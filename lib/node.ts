@@ -85,6 +85,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @private */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
