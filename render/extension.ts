@@ -288,8 +288,8 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			const refs = states.get(token.getRootNode())?.refs;
 			if (
 				!refs
-				|| firstChild.childNodes.filter(node => node.is('ext-attr'))
-					.some(({name: key}) => !extAttrs['references']!.has(key))
+				|| firstChild.childNodes
+					.some(({type, name: key}) => type === 'ext-attr' && !extAttrs['references']!.has(key))
 			) {
 				return '';
 			}
