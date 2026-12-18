@@ -16,9 +16,9 @@ const methods = (root: Token): void => {
 	/* NOT FOR BROWSER */
 
 	root.print();
-	root.json();
 	root.toHtml();
 	root.plainText();
+	root.json();
 };
 
 /** @ignore */

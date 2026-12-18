@@ -16,8 +16,8 @@ export const singleLine = <T extends AstConstructor>(constructor: T): T => {
 			return frame;
 		}
 
-		override text(depth?: number): string {
-			return newlineToSpace(super.text(depth));
+		override text(): string {
+			return newlineToSpace(super.text());
 		}
 	}
 	mixin(SingleLineToken, constructor);

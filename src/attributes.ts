@@ -677,8 +677,8 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @private */
-	override text(depth?: number): string {
-		const str = text(this.childNodes.filter(child => child instanceof AttributeToken), ' ', depth);
+	override text(): string {
+		const str = text(this.childNodes.filter(child => child instanceof AttributeToken), ' ');
 		return this.#leadingSpace(str) + str;
 	}
 

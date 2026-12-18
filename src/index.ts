@@ -5,7 +5,6 @@ import {
 
 	isInterwiki,
 	decodeHtml,
-	newlineToSpace,
 } from '../util/string.js';
 import {
 	MAX_STAGE,

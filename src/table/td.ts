@@ -233,7 +233,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		/* NOT FOR BROWSER */
 
 		this.#correct();
@@ -241,7 +241,7 @@ export abstract class TdToken extends TableBaseToken {
 		/* NOT FOR BROWSER END */
 
 		const [syntax, attr, inner] = this.childNodes;
-		return syntax.text(depth + 1) + attr.text(depth + 1) + this.#innerSyntax + inner.text(depth + 1);
+		return syntax.text() + attr.text() + this.#innerSyntax + inner.text();
 	}
 
 	/** @private */

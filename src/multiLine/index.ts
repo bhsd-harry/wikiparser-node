@@ -60,8 +60,8 @@ export abstract class MultiLineToken extends Token {
 	}
 
 	/** @private */
-	override text(depth?: number): string {
-		return super.text(depth, '\n').replace(/\n\s*\n/gu, '\n');
+	override text(): string {
+		return super.text('\n').replace(/\n\s*\n/gu, '\n');
 	}
 
 	/** @private */

@@ -23,7 +23,7 @@ declare global {
 		readonly firstChild: AstNodes | undefined;
 		getAttribute<T extends string>(key: T): TokenAttribute<T>;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
-		text(depth?: number, separator?: string): string;
+		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;
 
