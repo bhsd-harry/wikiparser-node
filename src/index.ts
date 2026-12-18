@@ -642,10 +642,11 @@ export class Token extends AstElement {
 
 	/** @internal */
 	toStringWith(push: Token['pushToString'], skip?: boolean): string {
-		const canCache = Parser.viewOnly && this.#built && push === this.pushToString;
+		const canCache = Parser.viewOnly && this.#built && push === this.pushToString,
+			{rev} = Shadow;
 		if (canCache) {
 			const strCache = skip ? this.#skipString : this.#string;
-			if (strCache?.[0] === Shadow.rev) {
+			if (strCache?.[0] === rev) {
 				return strCache[1];
 			}
 		}
@@ -662,9 +663,9 @@ export class Token extends AstElement {
 					result = post ? post(joined) : joined;
 				if (canCache) {
 					if (frameSkip) {
-						token.#skipString = [Shadow.rev, result];
+						token.#skipString = [rev, result];
 					} else {
-						token.#string = [Shadow.rev, result];
+						token.#string = [rev, result];
 					}
 				}
 				if (stack.length === 0) {
@@ -679,10 +680,10 @@ export class Token extends AstElement {
 				out.push(node.toString(frameSkip));
 				continue;
 			} else if (canCache) {
-				if (frameSkip && node.#skipString?.[0] === Shadow.rev) {
+				if (frameSkip && node.#skipString?.[0] === rev) {
 					out.push([node, node.#skipString[1]]);
 					continue;
-				} else if (!frameSkip && node.#string?.[0] === Shadow.rev) {
+				} else if (!frameSkip && node.#string?.[0] === rev) {
 					out.push([node, node.#string[1]]);
 					continue;
 				}

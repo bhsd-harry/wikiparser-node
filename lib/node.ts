@@ -127,16 +127,30 @@ export abstract class AstNode implements AstNodeBase {
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		return cache<Token | this>(
-			this.#root,
-			() => this.parentNode?.getRootNode() ?? this,
-			value => {
-				const [, root] = value;
-				if (root.type === 'root') {
-					this.#root = value;
-				}
-			},
-		);
+		const path: (Token | this)[] = [],
+			{rev} = Shadow;
+		let cur: Token | this = this, // eslint-disable-line @typescript-eslint/no-this-alias
+			root: Token | this | undefined;
+		while (cur.parentNode) {
+			if (
+				cur.#root?.[0] === rev
+			) {
+				[, root] = cur.#root;
+				break;
+			}
+			path.push(cur);
+			cur = cur.parentNode;
+		}
+		root ??= cur;
+		if (
+			root.type === 'root'
+		) {
+			const rootCache: Cached<Token | this> = [rev, root];
+			for (const node of path) {
+				node.#root = rootCache;
+			}
+		}
+		return root;
 	}
 
 	/**
@@ -213,14 +227,15 @@ export abstract class AstNode implements AstNodeBase {
 			rIndex[j],
 			() => {
 				const {childNodes} = this,
+					{rev} = Shadow,
 					aIndex = this.#aIndex,
-					parentAIndex = aIndex?.[0] === Shadow.rev && aIndex[1],
+					parentAIndex = aIndex?.[0] === rev && aIndex[1],
 					n = j + (j < 0 ? childNodes.length : 0);
 				let acc = this.getAttribute('padding');
 				for (let i = 0; i < n; i++) {
-					rIndex[i] = [Shadow.rev, acc];
+					rIndex[i] = [rev, acc];
 					if (parentAIndex !== false) {
-						childNodes[i]!.#aIndex = [Shadow.rev, parentAIndex + acc];
+						childNodes[i]!.#aIndex = [rev, parentAIndex + acc];
 					}
 					acc += childNodes[i]!.toString().length + this.getGaps(i);
 				}
