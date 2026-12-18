@@ -38,8 +38,8 @@ declare global {
 		constructorError(msg: string): never;
 		seal(key: string, permanent?: boolean): void;
 		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
-		toHtmlInternal(opt?: HtmlOpt): string;
-		plainTextInternal(opt?: PlainOpt): string;
+		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
+		plainTextInternal(opt?: Readonly<PlainOpt>): string;
 	};
 
 	type Cached<T> = [number, T];
@@ -98,5 +98,5 @@ declare global {
 	type Method = 'toHtmlInternal'
 		| 'plainTextInternal';
 
-	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: HtmlOpt) => string;
+	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: Readonly<HtmlOpt>) => string;
 }

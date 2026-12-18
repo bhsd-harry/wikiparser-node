@@ -10,6 +10,7 @@ import type {Token, AtomToken} from '../../internal.js';
 
 import {classes} from '../../util/constants.js';
 import {sanitize} from '../../util/string.js';
+import {nowrapOpt} from '../../util/html.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -86,7 +87,7 @@ export abstract class LinkToken extends LinkBaseToken {
 	@cached()
 	override plainTextInternal(): string {
 		const {length, lastChild} = this;
-		return length === 1 ? sanitize(this.innerText) : lastChild.plainTextInternal({nowrap: true});
+		return length === 1 ? sanitize(this.innerText) : lastChild.plainTextInternal(nowrapOpt);
 	}
 
 	/* c8 ignore start */

@@ -668,13 +668,13 @@ export class AstText extends AstNode {
 
 	/** @private */
 	@cached()
-	toHtmlInternal(opt?: PlainOpt): string {
+	toHtmlInternal(opt?: Readonly<PlainOpt>): string {
 		return sanitize(this.plainTextInternal(opt));
 	}
 
 	/** @private */
 	@cached()
-	plainTextInternal(opt?: PlainOpt): string {
+	plainTextInternal(opt?: Readonly<PlainOpt>): string {
 		this.removeBlankLines();
 		return this.plainText(opt?.nowrap);
 	}

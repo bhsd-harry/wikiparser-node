@@ -85,8 +85,8 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	}
 
 	/** @private */
-	override toHtmlInternal({render}: HtmlOpt = {}): string {
-		return getTocData(this, render);
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+		return getTocData(this, opt?.render?.toc);
 	}
 
 	/** @private */

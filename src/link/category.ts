@@ -96,9 +96,8 @@ export abstract class CategoryToken extends LinkBaseToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal({render = {}}: HtmlOpt = {}): string {
-		const {cats = true} = render;
-		if (cats) {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+		if (opt?.render?.cats ?? true) {
 			states.get(this.getRootNode())?.categories.add(super.toHtmlInternal());
 		}
 		return '';

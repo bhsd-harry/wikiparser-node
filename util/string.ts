@@ -204,10 +204,8 @@ export const escape = /* #__PURE__ */ replaceEntities(/[&<>]/gu);
  * @param opt 选项
  * @param depth 深度
  */
-export const print = (childNodes: readonly AstNodes[], opt: PrintOpt = {}, depth = 0): string => {
-	const {pre = '', post = '', sep = ''} = opt;
-	return pre + childNodes.map(child => child.print(depth + 1)).join(sep) + post;
-};
+export const print = (childNodes: readonly AstNodes[], opt?: PrintOpt, depth = 0): string =>
+	(opt?.pre ?? '') + childNodes.map(child => child.print(depth + 1)).join(opt?.sep ?? '') + (opt?.post ?? '');
 
 /* PRINT ONLY END */
 

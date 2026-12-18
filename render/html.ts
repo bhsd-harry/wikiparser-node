@@ -46,7 +46,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 		categories: new Set(),
 		refs: Object.assign(new Map(), {id: 0}),
 	});
-	const opt: HtmlOpt = {render},
+	const opt: Readonly<HtmlOpt> = {render},
 		{
 			toc = true,
 			cats = true,

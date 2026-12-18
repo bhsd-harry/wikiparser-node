@@ -234,7 +234,7 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override toHtmlOrPlain(_: unknown, method: Method, opt?: HtmlOpt): string {
+	override toHtmlOrPlain(_: unknown, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const {length, lastChild} = this;
 		if (length === 1) {
 			return this.innerText;
@@ -253,7 +253,7 @@ export abstract class ExtLinkToken extends Token {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: HtmlOpt): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		let href = '';
 		try {
 			href = ` href="${this.getUrl().href}"`;

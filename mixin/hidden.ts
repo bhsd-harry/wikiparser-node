@@ -36,7 +36,7 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 		}
 
 		@cached()
-		override toHtmlInternal(opt?: HtmlOpt): string {
+		override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 			return html ? '' : super.toHtmlInternal(opt);
 		}
 

@@ -32,6 +32,7 @@ import type {
 
 import {sanitizeAlt, sanitizeId} from '../../util/string.js';
 import {Shadow} from '../../util/debug.js';
+import {nowrapOpt} from '../../util/html.js';
 import {Title} from '../../lib/title.js';
 import {ClassList} from '../../lib/classList.js';
 import {getAcceptable} from '../../lib/ranges.js';
@@ -678,7 +679,7 @@ export abstract class FileToken extends LinkBaseToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nowrap'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
 			file = this.getAttribute('title'),
 			fr = this.getFrame(),
@@ -687,18 +688,13 @@ export abstract class FileToken extends LinkBaseToken {
 			framed = fr === 'framed',
 			isGallery = type === 'gallery-image',
 			visibleCaption = isThumb || framed || isGallery,
-			caption = this.getArg('caption')?.toHtmlInternal({
-				...opt,
-				nowrap: true,
-			}) ?? '',
+			newOpt: Readonly<HtmlOpt> = opt?.nowrap ? opt : {...opt, nowrap: true},
+			caption = this.getArg('caption')?.toHtmlInternal(newOpt) ?? '',
 			titleFromCaption = visibleCaption && !isGallery ? '' : sanitizeAlt(caption)!,
 			hasLink = manual || link !== file,
 			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link.getTitleAttr() : ''),
 			titleAttr = title && ` title="${title}"`,
-			alt = sanitizeAlt(this.getArg('alt')?.toHtmlInternal({
-				...opt,
-				nowrap: true,
-			})) ?? titleFromCaption,
+			alt = sanitizeAlt(this.getArg('alt')?.toHtmlInternal(newOpt)) ?? titleFromCaption,
 			horiz = this.getHorizAlign() ?? '',
 			vert = this.getVertAlign() ?? '',
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined,
@@ -782,7 +778,7 @@ export abstract class FileToken extends LinkBaseToken {
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined;
 		return (gallery && gallery.hasAttr('showfilename') ? `${this.getAttribute('title').main}\n` : '') + (
 			isGallery || fr === 'thumbnail' || fr === 'framed' || fr instanceof Title || this.getHorizAlign()
-				? this.getArg('caption')?.plainTextInternal({nowrap: true}) ?? ''
+				? this.getArg('caption')?.plainTextInternal(nowrapOpt) ?? ''
 				: ''
 		);
 	}

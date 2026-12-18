@@ -143,7 +143,7 @@ export abstract class ConverterToken extends Token {
 	}
 
 	/** @private */
-	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: HtmlOpt): string {
+	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const flags = this.getEffectiveFlags(),
 			nocc =
 				method === 'toHtmlInternal' &&

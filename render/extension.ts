@@ -4,7 +4,7 @@ import {
 } from '../util/constants';
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
-import {formalize} from '../util/html';
+import {formalize, wrapOpt, nowrapOpt} from '../util/html';
 import Parser from '../index';
 import type * as SyntaxHighlight from './syntaxhighlight';
 import type * as Math from './math';
@@ -62,26 +62,23 @@ const f = (lines: Set<number> | '' | undefined, i: number, close?: boolean): str
  * @param token 扩展标签节点
  * @param opt 渲染选项
  */
-export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): string => {
+export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 	const {name, firstChild, lastChild} = token,
 		render = opt?.render,
-		renderOpt: HtmlOpt = {render};
+		nowrap = opt?.nowrap;
 	switch (name) {
 		case 'nowiki': {
 			const html = lastChild.toHtmlInternal();
 			return token.closest('ext-inner')?.name === 'poem' ? html : newline(html);
 		}
 		case 'pre': {
-			const html = lastChild.toHtmlInternal({
-				...opt,
-				nowrap: false,
-			});
+			const html = lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt);
 			return `<pre${firstChild.toHtmlInternal()}>${
 				token.closest('ext-inner')?.name === 'poem' ? html : newline(html)
 			}</pre>`;
 		}
 		case 'langconvert':
-			return lastChild.toHtmlInternal({...opt, nowrap: true});
+			return lastChild.toHtmlInternal(nowrap ? opt : {...opt, nowrap: true});
 		case 'charinsert':
 			return lastChild.toHtmlInternal();
 		case 'indicator': {
@@ -89,7 +86,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			if (nameAttr) {
 				return render?.indicators
 					? `<div id="mw-indicator-${sanitizeAttr(nameAttr, true)}" class="mw-indicator">${
-						formalize(lastChild.toHtmlInternal(renderOpt))
+						formalize(lastChild.toHtmlInternal({render}))
 					}</div>`
 					: '';
 			}
@@ -101,7 +98,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			const padding = firstChild.hasAttr('compact') ? '' : '\n';
 			firstChild.classList.add('poem');
 			return `<div${firstChild.toHtmlInternal()}>${padding}${
-				lastChild.toHtmlInternal({...opt, nowrap: false})
+				lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt)
 					.replaceAll(/(?<!^|<hr>)\n(?!$)/gu, '<br>\n')
 					.replaceAll(/^ +/gmu, p => '&nbsp;'.repeat(p.length))
 					.trim()
@@ -127,11 +124,11 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			}
 			return `<ul${firstChild.toHtmlInternal()}>\n${
 				caption === undefined ? '' : `\t<li class="gallerycaption">${caption}</li>\n`
-			}${lastChild.toHtmlInternal(renderOpt)}\n</ul>`;
+			}${lastChild.toHtmlInternal({render})}\n</ul>`;
 		}
 		case 'syntaxhighlight':
 		case 'source': {
-			let html = trimNewlines(lastChild.toHtmlInternal(renderOpt)),
+			let html = trimNewlines(lastChild.toHtmlInternal({render})),
 				lexer = firstChild.getAttr('lang');
 			const dir = firstChild.getAttr('dir') === 'rtl' ? 'rtl' : 'ltr',
 				isInline = firstChild.getAttr('enclose') === 'none' || firstChild.hasAttr('inline'),
@@ -339,7 +336,8 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			if (!refs.has(group)) {
 				return '';
 			}
-			const html = lastChild.toHtmlInternal(renderOpt),
+			const renderOpt: Readonly<HtmlOpt> = {render},
+				html = lastChild.toHtmlInternal(renderOpt),
 				refGroup = refs.get(group);
 			if (!refGroup) { // 嵌套的`<ref>`
 				return html;
@@ -484,11 +482,13 @@ export const renderExtPlain = (token: ExtToken): string => {
 	const {name, firstChild, lastChild} = token;
 	switch (name) {
 		case 'nowiki':
-			return lastChild.plainTextInternal({nowrap: token.closest('ext-inner')?.name !== 'poem'});
+			return lastChild.plainTextInternal(
+				token.closest('ext-inner')?.name === 'poem' ? wrapOpt : nowrapOpt,
+			);
 		case 'pre':
 			return lastChild.plainTextInternal();
 		case 'langconvert':
-			return lastChild.plainTextInternal({nowrap: true});
+			return lastChild.plainTextInternal(nowrapOpt);
 		case 'indicator':
 			return firstChild.getAttr('name')
 				? ''
@@ -498,7 +498,7 @@ export const renderExtPlain = (token: ExtToken): string => {
 			return `${padding}${trimNewlines(lastChild.plainTextInternal())}${padding}`;
 		}
 		case 'gallery': {
-			const caption = firstChild.getAttrToken('caption')?.lastChild.plainTextInternal({nowrap: true});
+			const caption = firstChild.getAttrToken('caption')?.lastChild.plainTextInternal(nowrapOpt);
 			return `\n${caption === undefined ? '' : `${caption}\n`}${lastChild.plainTextInternal()}\n`;
 		}
 		case 'syntaxhighlight':

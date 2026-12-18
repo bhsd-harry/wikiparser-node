@@ -131,9 +131,10 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @private */
-	override toHtmlInternal({render = {}}: HtmlOpt = {}): string {
-		const {redirect = true} = render;
-		return redirect ? `<ul class="redirectText"><li>${this.lastChild.toHtmlInternal()}</li></ul>` : '';
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+		return opt?.render?.redirect ?? true
+			? `<ul class="redirectText"><li>${this.lastChild.toHtmlInternal()}</li></ul>`
+			: '';
 	}
 }
 
