@@ -131,16 +131,27 @@ export abstract class AstNode implements AstNodeBase {
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		return cache<Token | this>(
-			this.#root,
-			() => this.parentNode?.getRootNode() ?? this,
-			value => {
-				const [, root] = value;
-				if (root.type === 'root') {
-					this.#root = value;
-				}
-			},
-		);
+		const path: (Token | this)[] = [],
+			{viewOnly} = Parser,
+			{rev} = Shadow;
+		let cur: Token | this = this, // eslint-disable-line @typescript-eslint/no-this-alias
+			root: Token | this | undefined;
+		while (cur.parentNode) {
+			if (viewOnly && cur.#root?.[0] === rev) {
+				[, root] = cur.#root;
+				break;
+			}
+			path.push(cur);
+			cur = cur.parentNode;
+		}
+		root ??= cur;
+		if (viewOnly && root.type === 'root') {
+			const rootCache: Cached<Token | this> = [rev, root];
+			for (const node of path) {
+				node.#root = rootCache;
+			}
+		}
+		return root;
 	}
 
 	/** @internal */

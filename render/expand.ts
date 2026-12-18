@@ -41,13 +41,18 @@ const implicitNewLine = (str: string, prev: string): string =>
 const loadTemplate = (
 	title: string,
 ): string | false => {
+	const {
+			redirects,
+			templates,
+		} = Parser,
+		redirectTarget = redirects.get(title);
 	if (
-		Parser.redirects.has(title)
+		redirectTarget
 	) { // 未循环的重定向拥有最高优先级
 		return loadTemplate(
-			Parser.redirects.get(title)!,
+			redirectTarget,
 		);
-	} else if (Parser.templates.has(title)) { // 可能是循环的重定向
+	} else if (templates.has(title)) { // 可能是循环的重定向
 		return title;
 	}
 	return false;
