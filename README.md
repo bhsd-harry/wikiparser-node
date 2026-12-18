@@ -223,7 +223,7 @@ articles—from short stubs to massive, template-heavy pages—takes about 5 hou
 | Version | Average time per article | Max time per article |
 | :-: | :-: | :-: |
 | WikiParser-Node | 1.0ms | 0.47s |
-| WikiLint | 0.71ms | 0.39s |
+| WikiLint | 0.72ms | 0.36s |
 
 ## Best fit
 

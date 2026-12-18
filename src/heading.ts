@@ -100,7 +100,18 @@ export abstract class HeadingToken extends Token {
 	 * @since v1.12.4
 	 */
 	get id(): string {
-		return this.#getId(true);
+		const headings = new Map(),
+			root = this.getRootNode();
+		if (root === this) {
+			return this.#getId(headings, true);
+		}
+		for (const heading of root.querySelectorAll('heading')) {
+			const id = heading.#getId(headings, true);
+			if (heading === this) {
+				return id;
+			}
+		}
+		return ''; // 不可能执行
 	}
 
 	/* NOT FOR BROWSER END */
@@ -336,36 +347,36 @@ export abstract class HeadingToken extends Token {
 
 	/**
 	 * id属性
+	 * @param headings 已出现过的锚点
 	 * @param expand 是否展开模板
 	 */
 	#getId(
+		headings?: Map<string, number>,
 		expand?: boolean,
 	): string {
-		return getId(this.firstChild[
-			expand
-				? 'expand' :
-				'cloneNode'
-		]());
+		const id = getId(this.firstChild[
+				expand
+					? 'expand' :
+					'cloneNode'
+			]()),
+			lcId = phpLower(id);
+		let i = headings?.get(lcId);
+		if (!i) {
+			headings?.set(lcId, 1);
+			return id;
+		}
+		for (i++; headings!.has(`${lcId}_${i}`); i++) {
+			//
+		}
+		headings!.set(`${lcId}_${i}`, 1);
+		headings!.set(lcId, i);
+		return `${id}_${i}`;
 	}
 
 	/** @private */
 	@cached()
 	getRenderedId(): string {
-		let id = this.#getId();
-		const lcId = phpLower(id),
-			headings = states.get(this.getRootNode())?.headings;
-		let i = headings?.get(lcId);
-		if (i) {
-			for (i++; headings!.has(`${lcId}_${i}`); i++) {
-				//
-			}
-			id += `_${i}`;
-			headings!.set(`${lcId}_${i}`, 1);
-			headings!.set(lcId, i);
-		} else {
-			headings?.set(lcId, 1);
-		}
-		return sanitizeId(id);
+		return sanitizeId(this.#getId(states.get(this.getRootNode())?.headings));
 	}
 
 	/** @private */
