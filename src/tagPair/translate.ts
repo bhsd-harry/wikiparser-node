@@ -138,7 +138,7 @@ export abstract class TranslateToken extends TagPairToken {
 	}
 
 	/** @private */
-	override toHtmlOrPlain(_: unknown, method: Method, opt?: HtmlOpt): string {
+	override toHtmlOrPlain(_: unknown, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const inner = this.lastChild,
 			{firstChild, lastChild} = inner;
 		if (firstChild?.type === 'text' && firstChild.data.startsWith('\n')) {

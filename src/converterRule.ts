@@ -131,7 +131,7 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @private */
-	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: HtmlOpt): string {
+	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const {childNodes, firstChild, lastChild, length} = this;
 		return length === 3
 			? `${firstChild[method](opt)}=>${childNodes[1]!.text()}:${

@@ -779,7 +779,7 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	toHtmlOrPlain(func: HtmlOrPlainFunc, _: Method, opt?: HtmlOpt): string {
+	toHtmlOrPlain(func: HtmlOrPlainFunc, _: Method, opt?: Readonly<HtmlOpt>): string {
 		for (const child of this.childNodes) {
 			if (child.type === 'text') {
 				child.removeBlankLines();
@@ -792,7 +792,7 @@ export class Token extends AstElement {
 
 	/** @private */
 	@cached()
-	toHtmlInternal(opt?: HtmlOpt): string {
+	toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		return this.toHtmlOrPlain(html, 'toHtmlInternal', opt);
 	}
 }

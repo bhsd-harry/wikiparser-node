@@ -38,7 +38,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 		headings: new Map(),
 		refs: Object.assign(new Map(), {id: 0}),
 	});
-	const opt: HtmlOpt = {render},
+	const opt: Readonly<HtmlOpt> = {render},
 		{
 			toc = true,
 		} = render;

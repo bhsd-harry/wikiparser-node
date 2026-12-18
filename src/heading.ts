@@ -148,9 +148,10 @@ export abstract class HeadingToken extends Token {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal({render}: HtmlOpt = {}): string {
-		const {level} = this;
-		return `${getTocData(this, render)}<div class="mw-heading mw-heading${level}"><h${level} id="${
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+		const {level} = this,
+			render = opt?.render;
+		return `${getTocData(this, render?.toc)}<div class="mw-heading mw-heading${level}"><h${level} id="${
 			this.getRenderedId()
 		}">${super.toHtmlInternal({render})}</h${level}></div>`;
 	}

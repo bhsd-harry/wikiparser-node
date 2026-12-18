@@ -88,7 +88,11 @@ export abstract class TableToken extends TrBaseToken {
 	/* NOT FOR BROWSER */
 
 	/** @ignore */
-	#toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: HtmlOpt): [[string, string, string, string], boolean] {
+	#toHtmlOrPlain(
+		func: HtmlOrPlainFunc,
+		method: Method,
+		opt?: Readonly<HtmlOpt>,
+	): [[string, string, string, string], boolean] {
 		const {childNodes} = this,
 			tr = childNodes.filter(isToken('tr')),
 			hasTr = tr.length > 0,
@@ -111,7 +115,7 @@ export abstract class TableToken extends TrBaseToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nocc'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {childNodes} = this,
 			[[inter, newline, firstRow, rows], hasTr] = this.#toHtmlOrPlain(html, 'toHtmlInternal', opt);
 		return `${inter}<table${

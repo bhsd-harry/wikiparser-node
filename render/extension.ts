@@ -52,31 +52,28 @@ const f = (lines: Set<number> | '' | undefined, i: number, close?: boolean): str
  * @param token 扩展标签节点
  * @param opt 渲染选项
  */
-export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): string => {
+export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 	const {name, firstChild, lastChild} = token,
 		render = opt?.render,
-		renderOpt: HtmlOpt = {render};
+		nowrap = opt?.nowrap;
 	switch (name) {
 		case 'nowiki': {
 			const html = lastChild.toHtmlInternal();
 			return token.closest('ext-inner')?.name === 'poem' ? html : newline(html);
 		}
 		case 'pre': {
-			const html = lastChild.toHtmlInternal({
-				...opt,
-				nowrap: false,
-			});
+			const html = lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt);
 			return `<pre${firstChild.toHtmlInternal()}>${
 				token.closest('ext-inner')?.name === 'poem' ? html : newline(html)
 			}</pre>`;
 		}
 		case 'langconvert':
-			return lastChild.toHtmlInternal({...opt, nowrap: true});
+			return lastChild.toHtmlInternal(nowrap ? opt : {...opt, nowrap: true});
 		case 'poem': {
 			const padding = firstChild.hasAttr('compact') ? '' : '\n';
 			firstChild.classList.add('poem');
 			return `<div${firstChild.toHtmlInternal()}>${padding}${
-				lastChild.toHtmlInternal({...opt, nowrap: false})
+				lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt)
 					.replaceAll(/(?<!^|<hr>)\n(?!$)/gu, '<br>\n')
 					.replaceAll(/^ +/gmu, p => '&nbsp;'.repeat(p.length))
 					.trim()
@@ -102,11 +99,11 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			}
 			return `<ul${firstChild.toHtmlInternal()}>\n${
 				caption === undefined ? '' : `\t<li class="gallerycaption">${caption}</li>\n`
-			}${lastChild.toHtmlInternal(renderOpt)}\n</ul>`;
+			}${lastChild.toHtmlInternal({render})}\n</ul>`;
 		}
 		case 'syntaxhighlight':
 		case 'source': {
-			let html = trimNewlines(lastChild.toHtmlInternal(renderOpt)),
+			let html = trimNewlines(lastChild.toHtmlInternal({render})),
 				// eslint-disable-next-line prefer-const
 				lexer = firstChild.getAttr('lang');
 			const dir = firstChild.getAttr('dir') === 'rtl' ? 'rtl' : 'ltr',
@@ -297,7 +294,8 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 			if (!refs.has(group)) {
 				return '';
 			}
-			const html = lastChild.toHtmlInternal(renderOpt),
+			const renderOpt: Readonly<HtmlOpt> = {render},
+				html = lastChild.toHtmlInternal(renderOpt),
 				refGroup = refs.get(group);
 			if (!refGroup) { // 嵌套的`<ref>`
 				return html;

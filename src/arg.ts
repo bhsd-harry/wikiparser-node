@@ -105,7 +105,7 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @private */
-	override toHtmlOrPlain(_: unknown, method: Method, opt?: HtmlOpt): string {
+	override toHtmlOrPlain(_: unknown, method: Method, opt?: Readonly<HtmlOpt>): string {
 		if (this.length === 1) {
 			const html = this.toString();
 			return opt?.nowrap ? newlineToSpace(html) : html;

@@ -117,7 +117,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal({render}: HtmlOpt = {}): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {closing, name, selfClosing} = this;
 		if (!closing && /^h\d$/u.test(name)) {
 			if (!this.id) {
@@ -129,11 +129,12 @@ export abstract class HtmlToken extends TagToken {
 			this.classList.add('mw-html-heading');
 		}
 		const [, selfClosingTags, voidTags] = this.getAttribute('config').html,
+			render = opt?.render,
 			tag = name + (closing ? '' : super.toHtmlInternal({render}));
 		if (voidTags.includes(name)) {
 			return closing && name !== 'br' ? '' : `<${tag}>`;
 		}
-		return `${getTocData(this, render)}<${closing ? '/' : ''}${tag}>${
+		return `${getTocData(this, render?.toc)}<${closing ? '/' : ''}${tag}>${
 			selfClosing && !closing && selfClosingTags.includes(name) ? `</${name}>` : ''
 		}`;
 	}

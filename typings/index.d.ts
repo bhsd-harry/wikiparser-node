@@ -17,7 +17,7 @@ declare global {
 		/* NOT FOR BROWSER */
 
 		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
-		toHtmlInternal(opt?: HtmlOpt): string;
+		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
 	};
 
 	type Cached<T> = [number, T];
@@ -61,5 +61,5 @@ declare global {
 	type Method = 'toHtmlInternal'
 	;
 
-	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: HtmlOpt) => string;
+	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: Readonly<HtmlOpt>) => string;
 }

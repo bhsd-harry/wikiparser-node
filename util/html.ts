@@ -2,7 +2,6 @@
 
 import {decodeHtml, sanitizeAlt} from './string';
 import type * as parse5 from 'parse5';
-import type {RenderOpt} from '../base';
 import type {AstNodes, ListRangeToken, Token} from '../internal';
 
 declare type Prefix = '#' | '*' | ';' | ':';
@@ -117,21 +116,19 @@ const openList = (chars: string, {dt}: State): string => {
  * @param separator delimiter between nodes
  * @param opt options
  */
-export const html = (childNodes: Iterable<AstNodes>, separator: string, opt: HtmlOpt = {}): string => {
+export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Readonly<HtmlOpt>): string => {
 	let lastPrefix = '';
 	const results: string[] = [],
-		{removeBlank} = opt,
-		state: State = {dt: []};
-	if (removeBlank) {
-		opt.removeBlank = false;
-	}
+		removeBlank = opt?.removeBlank,
+		state: State = {dt: []},
+		newOpt: Readonly<HtmlOpt> | undefined = removeBlank ? {...opt, removeBlank: false} : opt;
 	let skip = 0;
 	for (const child of childNodes) {
 		if (skip) {
 			skip--;
 			continue;
 		}
-		let result = child.toHtmlInternal(opt);
+		let result = child.toHtmlInternal(newOpt);
 		if (child.is('list-range')) {
 			const {previousSibling, firstChild, childNodes: chs} = child,
 				{innerText} = previousSibling,
@@ -174,7 +171,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt: Htm
 				let {nextSibling} = child;
 				while (nextSibling?.is('dd')) {
 					const next = nextSibling.nextSibling as ListRangeToken;
-					result += nextItem(':', state) + next.toHtmlInternal(opt).trim();
+					result += nextItem(':', state) + next.toHtmlInternal(newOpt).trim();
 					({nextSibling} = next);
 					skip += 2;
 				}
@@ -196,12 +193,14 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt: Htm
 	return (removeBlank ? results.filter(result => result !== '') : results).join(separator);
 };
 
+const noccOpt: Readonly<HtmlOpt> = {nocc: true};
+
 /**
  * get the id of a section heading
  * @param tokens inner tokens of a section heading
  */
 export const getId = (tokens: Token | string): string => {
-	const content = typeof tokens === 'string' ? tokens : tokens.toHtmlInternal({nocc: true}),
+	const content = typeof tokens === 'string' ? tokens : tokens.toHtmlInternal(noccOpt),
 		id = decodeHtml(sanitizeAlt(content.replaceAll('_', ' '))!)
 			.replaceAll(/[\s_]+/gu, '_');
 	return id.endsWith('_') ? id.slice(0, -1) : id;
@@ -210,11 +209,9 @@ export const getId = (tokens: Token | string): string => {
 /**
  * get the toc data
  * @param token
- * @param opt
- * @param opt.toc whether to render toc data
+ * @param toc whether to render toc data
  */
-export const getTocData = (token: Token & {tocData?: string}, {toc = true}: RenderOpt = {}): string =>
-	toc ? token.tocData ?? '' : '';
+export const getTocData = (token: Token & {tocData?: string}, toc = true): string => toc ? token.tocData ?? '' : '';
 
 const inlineTags = new Set([
 	'a',

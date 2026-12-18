@@ -194,7 +194,7 @@ export abstract class ExtToken extends TagPairToken {
 	}
 
 	/** @ignore */
-	#toHtmlOrPlain(render: typeof Extension.renderExt, opt?: Omit<HtmlOpt, 'nowrap'>): string {
+	#toHtmlOrPlain(render: typeof Extension.renderExt, opt?: Readonly<HtmlOpt>): string {
 		const result =
 			render(this, opt);
 		return result;
@@ -202,7 +202,7 @@ export abstract class ExtToken extends TagPairToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nowrap'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;
 		const {renderExt} = renderExtension;
 		return this.#toHtmlOrPlain(renderExt, opt);

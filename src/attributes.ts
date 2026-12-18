@@ -64,8 +64,9 @@ const reAttr =
  * @param render 渲染设置
  */
 const renderRefs = (token: Token, render?: RenderOpt): void => {
+	const opt: Readonly<HtmlOpt> = {render};
 	for (const ref of token.querySelectorAll<ExtToken>('ext#ref')) {
-		ref.toHtmlInternal({render});
+		ref.toHtmlInternal(opt);
 	}
 };
 
@@ -375,17 +376,17 @@ export abstract class AttributesToken extends Token {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal({render}: HtmlOpt = {}): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const map = new Map<string, AttributeToken>();
 		for (const child of this.childNodes) {
 			if (child instanceof AttributeToken) {
 				const last = map.get(child.name);
 				if (last) {
-					renderRefs(last, render);
+					renderRefs(last, opt?.render);
 				}
 				map.set(child.name, child);
 			} else {
-				renderRefs(child, render);
+				renderRefs(child, opt?.render);
 			}
 		}
 		const output = map.size === 0 ? '' : html(map.values(), ' ', {removeBlank: true});

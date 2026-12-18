@@ -472,7 +472,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @ignore */
-	#toHtmlOrPlain(opt?: Omit<HtmlOpt, 'nocc'>): [string, true?] {
+	#toHtmlOrPlain(opt?: Readonly<HtmlOpt>): [string, true?] {
 		const {type, name} = this;
 		if (type === 'template' && !name.startsWith('Special:')) {
 			if (this.normalizeTitle(name, 0, {halfParsed: true, temporary: true}).valid) {
@@ -486,7 +486,7 @@ export abstract class TranscludeToken extends Token {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nocc'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const [title, missing] = this.#toHtmlOrPlain(opt);
 		return missing
 			? `<a href="${this.#title.getUrl()}?action=edit&redlink=1" class="new" title="${

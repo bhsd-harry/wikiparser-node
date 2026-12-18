@@ -172,7 +172,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @ignore */
-	#toHtmlOrPlain(method: Method, opt?: Omit<HtmlOpt, 'nocc'>): [string, string, string] {
+	#toHtmlOrPlain(method: Method, opt?: Readonly<HtmlOpt>): [string, string, string] {
 		const {lastChild, nextSibling} = this,
 			notEOL = nextSibling?.toString().startsWith('\n') === false,
 			lf = opt?.nowrap ? ' ' : '\n';
@@ -185,7 +185,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nocc'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {subtype, childNodes: [, attr]} = this,
 			[lf, html, lfAfter] = this.#toHtmlOrPlain('toHtmlInternal', opt);
 		return `${lf}<${subtype}${attr.toHtmlInternal({render: opt?.render})}>${

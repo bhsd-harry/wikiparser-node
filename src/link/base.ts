@@ -200,7 +200,7 @@ export abstract class LinkBaseToken extends Token {
 
 	/** @private */
 	@cached()
-	override toHtmlInternal(opt?: Omit<HtmlOpt, 'nowrap'>): string {
+	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		if (
 			this.is('link')
 			|| this.is('redirect-target')
@@ -218,10 +218,7 @@ export abstract class LinkBaseToken extends Token {
 			}
 			return `<a ${attr}>${
 				type === 'link' && length > 1
-					? lastChild.toHtmlInternal({
-						...opt,
-						nowrap: true,
-					})
+					? lastChild.toHtmlInternal(opt?.nowrap ? opt : {...opt, nowrap: true})
 					: sanitize(this.innerText)
 			}</a>`;
 		}
