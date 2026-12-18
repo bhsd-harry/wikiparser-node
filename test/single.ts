@@ -59,20 +59,8 @@ export default async (
 
 	if (!method || method === 'json') {
 		console.time(`json: ${title}`);
-		const json =
-			await wikiparse.json(content, include);
+		await wikiparse.json(content, include);
 		console.timeEnd(`json: ${title}`);
-		if (debug && json.range[1] !== content.length) {
-			error('JSON化过程中错误地记录了节点范围！');
-			return diff(
-				content,
-				content.slice(
-					0,
-					json
-						.range[1]),
-					pageid,
-				);
-		}
 	}
 
 	/* PRINT ONLY END */

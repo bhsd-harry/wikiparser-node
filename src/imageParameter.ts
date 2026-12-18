@@ -282,17 +282,8 @@ export abstract class ImageParameterToken extends Token {
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* PRINT ONLY */
 
-		LSP: {
-			if (key === 'invalid') {
-				return (this.name === 'invalid') as TokenAttribute<T>;
-			} else if (key === 'paddingAfter') {
-				const syntax = this.#syntax;
-				if (!syntax) {
-					return 0 as TokenAttribute<T>;
-				}
-				const i = syntax.indexOf('$1');
-				return syntax.length - (i === -1 ? 0 : i + 2) as TokenAttribute<T>;
-			}
+		LSP: if (key === 'invalid') {
+			return (this.name === 'invalid') as TokenAttribute<T>;
 		}
 
 		/** PRINT ONLY END */

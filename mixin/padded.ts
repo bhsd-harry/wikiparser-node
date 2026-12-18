@@ -2,19 +2,10 @@
  * 给定 padding 的类
  * @param padding padding 字符串
  * @param padding.length
- * @param after 右侧 padding 字符串
  */
-export const padded = ({length}: string, after?: string) => <S extends AstConstructor>(constructor: S): S => {
+export const padded = ({length}: string) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class PaddedToken extends constructor {
 		override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-			/* PRINT ONLY */
-
-			LSP: if (after !== undefined && key === 'paddingAfter') {
-				return after.length as TokenAttribute<T>;
-			}
-
-			/* PRINT ONLY END */
-
 			return key === 'padding' ? length as TokenAttribute<T> : super.getAttribute(key);
 		}
 	}

@@ -90,16 +90,6 @@ export abstract class ExtLinkToken extends Token {
 		}
 	}
 
-	/* PRINT ONLY */
-
-	/** @private */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'paddingAfter') {
-			return (this.length === 1 ? this.#space.length + 1 : 1) as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
-	}
-
 	/** @private */
 	override print(depth?: number): string {
 		LSP: return super.print(
