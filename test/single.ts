@@ -65,7 +65,8 @@ export default async (
 
 	if (!method || method === 'lint') {
 		console.time(`lint: ${title}`);
-		let errors = token.lint();
+		let errors =
+			token.lint();
 		if (debug) {
 			errors = errors.filter(({rule}) => !ignored.has(rule));
 		}

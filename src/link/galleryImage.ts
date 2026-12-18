@@ -22,7 +22,7 @@ const typeMap = new WeakMap<GalleryImageToken, `${GalleryTypes}-image`>();
  *
  * 图库图片
  */
-@padded('')
+@padded('', '')
 export abstract class GalleryImageToken extends FileToken {
 	override get type(): `${GalleryTypes}-image` {
 		return typeMap.get(this)!;

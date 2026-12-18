@@ -15,7 +15,7 @@ import type {
  * `<categorytree>`
  * @classdesc `{childNodes: [AtomToken]}`
  */
-@padded('')
+@padded('', '')
 export abstract class CategorytreeToken extends LinkBaseToken {
 	declare readonly name: 'categorytree';
 

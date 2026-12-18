@@ -18,7 +18,7 @@ import type {
  * `{{{}}}`包裹的参数
  * @classdesc `{childNodes: [AtomToken] | [AtomToken, Token, ...HiddenToken[]]}`
  */
-@noEscape @padded('{{{') @gapped()
+@noEscape @padded('{{{', '}}}') @gapped()
 export abstract class ArgToken extends Token {
 	// @ts-expect-error not writable
 	readonly name: string;
