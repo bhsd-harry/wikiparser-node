@@ -276,15 +276,15 @@ export class Token extends AstElement {
 	}
 
 	/** @private */
-	override toString(skip?: boolean, separator?: string): string {
+	override toString(skip?: boolean): string {
 		// eslint-disable-next-line @typescript-eslint/unbound-method
-		return this.toStringWith(this.pushToString, skip, separator);
+		return this.toStringWith(this.pushToString, skip);
 	}
 
 	/** @private */
-	toStringWith(push: Token['pushToString'], skip?: boolean, separator?: string): string {
+	toStringWith(push: Token['pushToString'], skip?: boolean): string {
 		const stack: StringFrame[] = [];
-		push.call(this, stack, skip, separator);
+		push.call(this, stack, skip);
 		while (stack.length > 0) {
 			const frame = stack[stack.length - 1]!,
 				[token, frameSkip, sep, prefix, suffix, post, i, out] = frame,
