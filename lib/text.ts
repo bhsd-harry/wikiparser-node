@@ -6,6 +6,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitize,
+	newlineToSpace,
 } from '../util/string.js';
 import {getEndPos, fixByUpper, fixBySpace, fixByEscape, fixByInsert} from '../util/lint.js';
 import {
@@ -519,7 +520,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @private */
-	print(_?: number): string {
+	print(): string {
 		LSP: return escape(this.data);
 	}
 
@@ -612,7 +613,7 @@ export class AstText extends AstNode {
 	 */
 	plainText(nowrap?: boolean): string {
 		const {data} = this;
-		return nowrap ? data.replaceAll('\n', ' ') : data;
+		return nowrap ? newlineToSpace(data) : data;
 	}
 
 	/** @private */

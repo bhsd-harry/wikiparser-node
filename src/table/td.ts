@@ -29,6 +29,7 @@ import type {SyntaxToken, AttributesToken, TrToken, TableToken} from '../../inte
 import {Shadow} from '../../util/debug.js';
 import {
 	newline,
+	newlineToSpace,
 	trimLc,
 } from '../../util/string.js';
 import {getAcceptable} from '../../lib/ranges.js';
@@ -493,7 +494,7 @@ export abstract class TdToken extends TableBaseToken {
 	override plainTextInternal(opt?: PlainOpt): string {
 		const [lf, html, lfAfter] = this.#toHtmlOrPlain('plainTextInternal', opt);
 		return lf
-			+ (this.subtype === 'caption' ? html.replaceAll('\n', ' ') : html)
+			+ (this.subtype === 'caption' ? newlineToSpace(html) : html)
 			+ lfAfter;
 	}
 }

@@ -17,6 +17,7 @@ import type {
 
 import {classes, events} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {newlineToSpace} from '../util/string.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
 const accepted = getAcceptable({AtomToken: 0, Token: 1, HiddenToken: '2:'}),
@@ -276,7 +277,7 @@ export abstract class ArgToken extends Token {
 	override toHtmlOrPlain(_: unknown, method: Method, opt?: HtmlOpt): string {
 		if (this.length === 1) {
 			const html = this.toString();
-			return opt?.nowrap ? html.replaceAll('\n', ' ') : html;
+			return opt?.nowrap ? newlineToSpace(html) : html;
 		}
 		return this.childNodes[1]![method](opt);
 	}

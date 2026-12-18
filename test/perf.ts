@@ -18,6 +18,7 @@ const methods = (root: Token): void => {
 	root.print();
 	root.json();
 	root.toHtml();
+	root.plainText();
 };
 
 /** @ignore */

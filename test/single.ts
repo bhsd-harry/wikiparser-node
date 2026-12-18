@@ -160,6 +160,19 @@ export default async (
 		}
 	}
 
+	if (!method || method === 'plain') {
+		console.time(`plain: ${title}`);
+		token.plainText();
+		console.timeEnd(`plain: ${title}`);
+		if (debug) {
+			const reparsed = token.toString();
+			if (reparsed !== content) {
+				error('提取纯文本过程中不可逆地修改了原始文本！');
+				return diff(content, reparsed, pageid);
+			}
+		}
+	}
+
 	/* NOT FOR BROWSER END */
 
 	if (!method || method === 'lint') {

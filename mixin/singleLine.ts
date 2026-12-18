@@ -1,7 +1,6 @@
 import {mixin} from '../util/debug.js';
 import {mixins} from '../util/constants.js';
-
-const post: StringFrame[5] = s => s.replaceAll('\n', ' ');
+import {newlineToSpace} from '../util/string.js';
 
 /**
  * 不可包含换行符的类
@@ -12,13 +11,13 @@ export const singleLine = <T extends AstConstructor>(constructor: T): T => {
 		override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 			const frame = super.pushToString(stack, skip);
 			if (frame) {
-				frame[5] = post;
+				frame[5] = newlineToSpace;
 			}
 			return frame;
 		}
 
 		override text(depth?: number): string {
-			return super.text(depth).replaceAll('\n', ' ');
+			return newlineToSpace(super.text(depth));
 		}
 	}
 	mixin(SingleLineToken, constructor);

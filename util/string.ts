@@ -227,8 +227,11 @@ export const print = (childNodes: readonly AstNodes[], opt: PrintOpt = {}, depth
 // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 export const escapeRegExp = RegExp.escape || factory(/[\\{}()|.?*+^$[\]]/gu, String.raw`\$&`);
 
-/** escape newlines */
-export const noWrap = factory(/\n/gu, String.raw`\n`);
+/**
+ * escape newline with backslash
+ * @param s string
+ */
+export const noWrap = (s: string): string => s.replaceAll('\n', String.raw`\n`);
 
 /** encode URI */
 export const encode = factory(/[<>[\]#|=]+/gu, encodeURIComponent);
@@ -272,8 +275,17 @@ export const sanitizeAlt = (str: string | undefined): string | undefined =>
 	str && safePatternReplace(str, /<\/?[a-z]/gu, '>', () => '').trim()
 		.replaceAll(/\s+|"/gu, m => m === '"' ? '&quot;' : ' ');
 
-/** escape newline */
-export const newline = factory(/\n/gu, '&#10;');
+/**
+ * escape newline with HTML entity
+ * @param s string
+ */
+export const newline = (s: string): string => s.replaceAll('\n', '&#10;');
+
+/**
+ * convert newline to space
+ * @param s string
+ */
+export const newlineToSpace = (s: string): string => s.replaceAll('\n', ' ');
 
 /^(zh|en)\s*:/diu; // eslint-disable-line @typescript-eslint/no-unused-expressions
 const getInterwikiRegex = getRegex<string[]>(

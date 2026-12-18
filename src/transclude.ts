@@ -8,6 +8,7 @@ import {
 
 	noWrap,
 	sanitizeId,
+	newlineToSpace,
 } from '../util/string.js';
 import {generateForChild, generateForSelf, fixByRemove} from '../util/lint.js';
 import {
@@ -1115,7 +1116,7 @@ export abstract class TranscludeToken extends Token {
 				return [name.replaceAll('_', ' '), true];
 			}
 			const str = this.text();
-			return [opt?.nowrap ? str.replaceAll('\n', ' ') : str];
+			return [opt?.nowrap ? newlineToSpace(str) : str];
 		}
 		return [''];
 	}

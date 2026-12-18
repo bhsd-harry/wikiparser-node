@@ -2,7 +2,7 @@ import {
 	states,
 	parsers,
 } from '../util/constants';
-import {newline, sanitizeId, sanitizeAttr, sanitize} from '../util/string';
+import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
 import {formalize} from '../util/html';
 import Parser from '../index';
@@ -234,9 +234,7 @@ export const renderExt = (token: ExtToken, opt?: Omit<HtmlOpt, 'nowrap'>): strin
 				firstChild.getAttrToken(attr)?.asHtmlAttr();
 			}
 			return isInline
-				? `<code${firstChild.toHtmlInternal()}>${
-					html.trim().replaceAll('\n', ' ')
-				}</code>`
+				? `<code${firstChild.toHtmlInternal()}>${newlineToSpace(html.trim())}</code>`
 				: `<div${firstChild.toHtmlInternal()}>${html && `<pre>${newline(html)}</pre>`}</div>`;
 		}
 		case 'ref': {
@@ -507,7 +505,7 @@ export const renderExtPlain = (token: ExtToken): string => {
 		case 'source': {
 			const html = trimNewlines(lastChild.plainTextInternal());
 			return firstChild.getAttr('enclose') === 'none' || firstChild.hasAttr('inline')
-				? html.trim().replaceAll('\n', ' ')
+				? newlineToSpace(html.trim())
 				: html;
 		}
 		default:
