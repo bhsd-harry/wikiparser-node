@@ -88,14 +88,6 @@ export abstract class RedirectToken extends Token {
 
 	/** @private */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* PRINT ONLY */
-
-		LSP: if (key === 'paddingAfter') {
-			return this.#post.length as TokenAttribute<T>;
-		}
-
-		/* PRINT ONLY END */
-
 		return key === 'padding' ? this.#pre.length as TokenAttribute<T> : super.getAttribute(key);
 	}
 

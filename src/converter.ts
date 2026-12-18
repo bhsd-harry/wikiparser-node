@@ -29,7 +29,7 @@ const sepWithoutFlag = (out => out.slice(1).join(';')) as Exclude<StringFrame[2]
  * 转换
  * @classdesc `{childNodes: [ConverterFlagsToken, ConverterRuleToken, ...ConverterRuleToken[]]}`
  */
-@noEscape @padded('-{', '}-')
+@noEscape @padded('-{')
 export abstract class ConverterToken extends Token {
 	declare readonly childNodes: readonly [ConverterFlagsToken, ConverterRuleToken, ...ConverterRuleToken[]];
 	abstract override get firstChild(): ConverterFlagsToken;

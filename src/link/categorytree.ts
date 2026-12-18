@@ -30,7 +30,7 @@ const accepted = getAcceptable({AstText: 0});
  * @classdesc `{childNodes: [AtomToken]}`
  */
 @fixedToken
-@padded('', '')
+@padded('')
 export abstract class CategorytreeToken extends LinkBaseToken {
 	declare readonly name: 'categorytree';
 

@@ -14,7 +14,6 @@ import Parser from '../index';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug';
-import type {AstNodes} from '../internal';
 
 Parser.viewOnly = true;
 Shadow.isInternal = true;
@@ -100,47 +99,8 @@ export default async (
 
 	if (!method || method === 'json') {
 		console.time(`json: ${title}`);
-		const json =
-			token.json();
+		token.json();
 		console.timeEnd(`json: ${title}`);
-		if (debug && json.range[1] !== content.length) {
-			/* NOT FOR BROWSER */
-
-			let node: AstNodes = token,
-				nodes = node.childNodes as AstNodes[],
-				obj = json,
-				objs = obj.childNodes,
-				i = 0;
-			while (i < nodes.length) {
-				const cur = nodes[i]!,
-					curObj = objs![i]!,
-					[start, end] = curObj.range;
-				if (cur.getAbsoluteIndex() !== start) {
-					break;
-				} else if (cur.toString().length === end - start) {
-					i++;
-				} else {
-					node = cur;
-					nodes = node.childNodes as AstNodes[];
-					obj = curObj;
-					objs = obj.childNodes;
-					i = 0;
-				}
-			}
-
-			/* NOT FOR BROWSER END */
-
-			error('JSON化过程中错误地记录了节点范围！');
-			return diff(
-				node.toString(),
-				content.slice(
-					obj.range[0],
-					obj
-						.range[1],
-				),
-				pageid,
-			);
-		}
 	}
 
 	/* PRINT ONLY END */

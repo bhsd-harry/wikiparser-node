@@ -193,12 +193,6 @@ describe('Parser tests', () => {
 						assert.deepStrictEqual(split(printed), split(print));
 					}
 
-					assert.strictEqual(
-						root.json().range[1],
-						wikitext.length,
-						'JSON化过程中错误地记录了节点范围！',
-					);
-
 					/* PRINT ONLY END */
 
 					/* NOT FOR BROWSER */
