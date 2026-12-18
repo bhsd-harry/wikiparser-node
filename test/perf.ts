@@ -75,7 +75,7 @@ describe('Performance test', () => {
 		});
 		it('extension tag attribute', () => {
 			const content = `<pre${' id=1'.repeat(N)}/>`;
-			complex(content, 'ext', 'text', 'ext-attr', N * 2, 'firstChild');
+			complex(content, 'ext', 'ext-attr-dirty', 'ext-attr', N * 2, 'firstChild');
 		});
 		it('argument', () => {
 			const content = '{{{|}}}'.repeat(N);

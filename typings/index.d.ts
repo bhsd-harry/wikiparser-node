@@ -5,7 +5,7 @@ declare global {
 
 	type AstConstructor = abstract new (...args: any[]) => {
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
-		text(depth?: number, separator?: string): string;
+		text(separator?: string): string;
 	};
 
 	type StringFrame = [

@@ -87,12 +87,9 @@ export abstract class AttributeToken extends Token {
 		this.#quotes = [...quotes];
 	}
 
-	/**
-	 * 获取name
-	 * @param depth 子节点深度
-	 */
-	#getName(depth?: number): string {
-		return trimLc(this.firstChild.text(depth));
+	/** 获取name */
+	#getName(): string {
+		return trimLc(this.firstChild.text());
 	}
 
 	/** @private */
@@ -106,8 +103,8 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
-		const {lastChild, name = this.#getName(depth + 1)} = this;
-		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text(depth + 1)}"` : name;
+	override text(): string {
+		const {lastChild, name = this.#getName()} = this;
+		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;
 	}
 }
