@@ -716,8 +716,8 @@ export class LanguageService implements LanguageServiceBase {
 	 */
 	async #queueSignature(text: string): Promise<Token> {
 		text = tidy(text);
-		if (!this.#running2 && this.#checkConfig() && this.#text2 === text) {
-			return this.#done2!;
+		if (this.#done2 && !this.#running2 && this.#checkConfig() && this.#text2 === text) {
+			return this.#done2;
 		}
 		this.#text2 = text;
 		this.#running2 ??= this.#parseSignature(); // 不要提交多个解析任务
@@ -2004,17 +2004,21 @@ export class LanguageService implements LanguageServiceBase {
 		const root = await this.#queueSignature(selected),
 			{viewOnly} = Parser;
 		Parser.viewOnly = false;
-		Shadow.internal(() => {
+		const newText = Shadow.internal(() => {
 			root.escape();
+			return root.toString();
 		});
 		Parser.viewOnly = viewOnly;
+		if (newText !== selected) {
+			this.#done2 = undefined;
+		}
 		return [
 			{
 				title: 'Escape with magic words',
 				kind: 'refactor.rewrite',
 				edit: {
 					changes: {
-						'': [{range, newText: root.toString()}],
+						'': [{range, newText}],
 					},
 				},
 			},

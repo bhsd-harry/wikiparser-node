@@ -552,12 +552,7 @@ export interface Parser {
 	/** @since v1.22.0 */
 	lintConfig: LintConfig;
 
-	/**
-	 * If set to `true`, no AST modification should be made
-	 *
-	 * 如果设置为`true`，则不应进行任何AST修改
-	 * @since v1.9.0
-	 */
+	/** @private */
 	viewOnly: boolean;
 
 	/**

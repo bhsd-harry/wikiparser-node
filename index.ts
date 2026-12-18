@@ -225,9 +225,6 @@ const Parser = {
 	},
 
 	set viewOnly(value) {
-		if (viewOnly && !value) {
-			Shadow.rev++;
-		}
 		viewOnly = value;
 	},
 
@@ -425,7 +422,6 @@ const Parser = {
 		LSP: {
 			LSPModule ??= require('./lib/lsp') as typeof LSP;
 			const {LanguageService: LS, tasks} = LSPModule;
-			this.viewOnly = true;
 			return tasks.get(uri) ?? new LS(uri);
 		}
 	},
