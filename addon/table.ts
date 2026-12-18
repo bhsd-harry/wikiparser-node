@@ -286,7 +286,7 @@ TableToken.prototype.getNthCell =
 TableToken.prototype.printLayout =
 	/** @implements */
 	function(): void {
-		this.getLayout().print();
+		this.getLayoutInternal().print();
 	};
 
 TableToken.prototype.toRenderedCoords =
@@ -325,7 +325,7 @@ TableToken.prototype.getFullRow =
 TableToken.prototype.getFullCol =
 	/** @implements */
 	function(x): Map<TdToken, boolean> {
-		const layout = this.getLayout(),
+		const layout = this.getLayoutInternal(),
 			rows = this.getAllRows();
 		return new Map(layout.map(row => row[x]).filter(coords => coords !== undefined).map(
 			coords => [rows[coords.row]!.getNthCol(coords.column), layout[coords.row]![x - 1] !== coords],
@@ -336,7 +336,8 @@ TableToken.prototype.getEntries =
 	/** @implements */
 	function(): TdToken[][] {
 		const rows = this.getAllRows();
-		return this.getLayout().map(rowLayout => rowLayout.map(({row, column}) => rows[row]!.getNthCol(column)));
+		return this.getLayoutInternal()
+			.map(rowLayout => rowLayout.map(({row, column}) => rows[row]!.getNthCol(column)));
 	};
 
 TableToken.prototype.formatTableRow =

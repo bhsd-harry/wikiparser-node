@@ -135,7 +135,7 @@ export abstract class TableToken extends TrBaseToken {
 				errors.push(generateForChild(this.firstChild, rect, rules[0], 'unclosed-table', s[0]));
 			}
 			if (s[1]) {
-				const layout = this.getLayout(),
+				const layout = this.getLayoutInternal(),
 					{length} = layout;
 				if (length > 1) {
 					let low = 1,
@@ -220,7 +220,6 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param stop.x stop at the row / 中止行
 	 * @param stop.y stop at the column / 中止列
 	 */
-	@cached(false)
 	getLayout(stop?: {row?: number, column?: number, x?: number, y?: number}): Layout {
 		LINT: {
 			const rows = this.getAllRows(),
@@ -281,6 +280,12 @@ export abstract class TableToken extends TrBaseToken {
 			}
 			return layout;
 		}
+	}
+
+	/** @private */
+	@cached(false)
+	getLayoutInternal(): Layout {
+		return this.getLayout();
 	}
 
 	/**
