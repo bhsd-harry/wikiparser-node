@@ -304,9 +304,9 @@ export class Token extends AstElement {
 			const node = childNodes[i]!;
 			if (node.type === 'text') {
 				out.push(node.toString(frameSkip));
-			} else {
-				node.pushToString(stack, frameSkip);
+				continue;
 			}
+			node.pushToString(stack, frameSkip);
 		}
 		return '';
 	}
