@@ -103,10 +103,10 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		return this.anon
-			? this.getValue(depth + 1)
-			: this.childNodes.map(child => child.text(depth + 1).trim()).join('=');
+			? this.getValue()
+			: this.childNodes.map(child => child.text().trim()).join('=');
 	}
 
 	/** @private */
@@ -150,12 +150,9 @@ export abstract class ParameterToken extends Token {
 	 *
 	 * 获取参数值
 	 */
-	getValue(): string;
-	/** @private */
-	getValue(depth: number): string; // eslint-disable-line @typescript-eslint/unified-signatures
-	getValue(depth?: number): string {
+	getValue(): string {
 		const {parentNode, lastChild, anon, name} = this,
-			value = removeCommentLine(lastChild.text(depth));
+			value = removeCommentLine(lastChild.text());
 		return anon && (
 			parentNode?.isTemplate() !== false
 			|| name === '2' && parentNode.type === 'magic-word' && parentNode.name === 'tag'
