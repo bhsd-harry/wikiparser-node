@@ -86,6 +86,7 @@ export class Token extends AstElement {
 	#include?: boolean;
 	#built = false;
 	#string: Cached<string> | undefined;
+	#skipString: Cached<string> | undefined;
 	#pageName: string | undefined;
 
 	override get type(): TokenTypes {
@@ -654,8 +655,11 @@ export class Token extends AstElement {
 	/** @private */
 	toStringWith(push: Token['pushToString'], skip?: boolean, separator?: string): string {
 		const canCache = Parser.viewOnly && this.#built && push === this.pushToString;
-		if (canCache && !skip && this.#string?.[0] === Shadow.rev) {
-			return this.#string[1];
+		if (canCache) {
+			const strCache = skip ? this.#skipString : this.#string;
+			if (strCache?.[0] === Shadow.rev) {
+				return strCache[1];
+			}
 		}
 		const stack: StringFrame[] = [];
 		push.call(this, stack, skip, separator);
@@ -668,8 +672,12 @@ export class Token extends AstElement {
 				const outStr = out.map(item => typeof item === 'string' ? item : item[1]),
 					joined = prefix + (typeof sep === 'string' ? outStr.join(sep) : sep(outStr)) + suffix,
 					result = post ? post(joined) : joined;
-				if (canCache && !frameSkip) {
-					token.#string = [Shadow.rev, result];
+				if (canCache) {
+					if (frameSkip) {
+						token.#skipString = [Shadow.rev, result];
+					} else {
+						token.#string = [Shadow.rev, result];
+					}
 				}
 				if (stack.length === 0) {
 					return result;
@@ -681,11 +689,17 @@ export class Token extends AstElement {
 			const node = childNodes[i]!;
 			if (node.type === 'text') {
 				out.push(node.toString(frameSkip));
-			} else if (canCache && !frameSkip && node.#string?.[0] === Shadow.rev) {
-				out.push([node, node.#string[1]]);
-			} else {
-				node.pushToString(stack, frameSkip);
+				continue;
+			} else if (canCache) {
+				if (frameSkip && node.#skipString?.[0] === Shadow.rev) {
+					out.push([node, node.#skipString[1]]);
+					continue;
+				} else if (!frameSkip && node.#string?.[0] === Shadow.rev) {
+					out.push([node, node.#string[1]]);
+					continue;
+				}
 			}
+			node.pushToString(stack, frameSkip);
 		}
 		return '';
 	}
