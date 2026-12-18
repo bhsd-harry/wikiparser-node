@@ -112,33 +112,33 @@ export abstract class HeadingToken extends Token {
 
 	/**
 	 * id属性
+	 * @param headings 已出现过的锚点
 	 */
 	#getId(
+		headings?: Map<string, number>,
 	): string {
-		return getId(this.firstChild[
-			// eslint-disable-next-line @typescript-eslint/dot-notation
-			'cloneNode'
-		]());
+		const id = getId(this.firstChild[
+				// eslint-disable-next-line @typescript-eslint/dot-notation
+				'cloneNode'
+			]()),
+			lcId = phpLower(id);
+		let i = headings?.get(lcId);
+		if (!i) {
+			headings?.set(lcId, 1);
+			return id;
+		}
+		for (i++; headings!.has(`${lcId}_${i}`); i++) {
+			//
+		}
+		headings!.set(`${lcId}_${i}`, 1);
+		headings!.set(lcId, i);
+		return `${id}_${i}`;
 	}
 
 	/** @private */
 	@cached()
 	getRenderedId(): string {
-		let id = this.#getId();
-		const lcId = phpLower(id),
-			headings = states.get(this.getRootNode())?.headings;
-		let i = headings?.get(lcId);
-		if (i) {
-			for (i++; headings!.has(`${lcId}_${i}`); i++) {
-				//
-			}
-			id += `_${i}`;
-			headings!.set(`${lcId}_${i}`, 1);
-			headings!.set(lcId, i);
-		} else {
-			headings?.set(lcId, 1);
-		}
-		return sanitizeId(id);
+		return sanitizeId(this.#getId(states.get(this.getRootNode())?.headings));
 	}
 
 	/** @private */
