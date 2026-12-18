@@ -255,9 +255,9 @@ export abstract class ExtToken extends TagPairToken {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		const {name, firstChild, lastChild, selfClosing} = this;
-		return `<${name}${firstChild.text(depth + 1)}${selfClosing ? '/>' : `>${lastChild.text(depth + 1)}</${name}>`}`;
+		return `<${name}${firstChild.text()}${selfClosing ? '/>' : `>${lastChild.text()}</${name}>`}`;
 	}
 
 	/** @private */
