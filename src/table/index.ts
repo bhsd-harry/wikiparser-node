@@ -1,4 +1,4 @@
-import {generateForChild} from '../../util/lint.js';
+import {generateForChild, cache} from '../../util/lint.js';
 import {
 	Shadow,
 	isRowEnd,
@@ -9,7 +9,6 @@ import {
 	isToken,
 } from '../../util/debug.js';
 import {BoundingRect} from '../../lib/rect.js';
-import {cached} from '../../mixin/cached.js';
 import Parser from '../../index.js';
 import {TrBaseToken} from './trBase.js';
 import {SyntaxToken} from '../syntax.js';
@@ -30,6 +29,7 @@ import {
 import {classes} from '../../util/constants.js';
 import {noWrap} from '../../util/string.js';
 import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
+import {cached} from '../../mixin/cached.js';
 import type {TdAttrs, TdSubtypes} from './td.js';
 
 export interface TableRenderedCoords {
@@ -77,6 +77,8 @@ export class Layout extends Array<TableCoords[]> {
  * @classdesc `{childNodes: [SyntaxToken, AttributesToken, ...TdToken[], ...TrToken[], SyntaxToken?]}`
  */
 export abstract class TableToken extends TrBaseToken {
+	#layout: Cached<Layout> | undefined;
+
 	declare readonly childNodes: readonly [SyntaxToken, AttributesToken, ...(TdToken | TrToken)[], SyntaxToken]
 		| readonly [SyntaxToken, AttributesToken, ...(TdToken | TrToken)[]];
 	abstract override get lastChild(): AttributesToken | TdToken | TrToken | SyntaxToken;
@@ -135,7 +137,7 @@ export abstract class TableToken extends TrBaseToken {
 				errors.push(generateForChild(this.firstChild, rect, rules[0], 'unclosed-table', s[0]));
 			}
 			if (s[1]) {
-				const layout = this.getLayoutInternal(),
+				const layout = this.getLayout(),
 					{length} = layout;
 				if (length > 1) {
 					let low = 1,
@@ -221,71 +223,73 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param stop.y stop at the column / 中止列
 	 */
 	getLayout(stop?: {row?: number, column?: number, x?: number, y?: number}): Layout {
-		LINT: {
-			const rows = this.getAllRows(),
-				{length} = rows,
-				layout = Layout.from(emptyArray(length, () => []));
-			for (let i = 0; i < layout.length; i++) {
-				/* NOT FOR BROWSER */
+		LINT: return cache<Layout>(
+			this.#layout,
+			() => {
+				const rows = this.getAllRows(),
+					{length} = rows,
+					layout = Layout.from(emptyArray(length, () => []));
+				for (let i = 0; i < layout.length; i++) {
+					/* NOT FOR BROWSER */
 
-				if (i > (stop?.row ?? stop?.y ?? NaN)) {
-					break;
-				}
-
-				/* NOT FOR BROWSER END */
-
-				const rowLayout = layout[i]!;
-				let j = 0,
-					k = 0,
-					last: boolean | undefined;
-				for (const cell of rows[i]!.childNodes.slice(2)) {
-					if (cell.is('td')) {
-						if (cell.isIndependent()) {
-							last = cell.subtype !== 'caption';
-						}
-						if (last) {
-							const coords: TableCoords = {row: i, column: j},
-								{rowspan, colspan} = cell;
-							j++;
-							while (rowLayout[k]) {
-								k++;
-							}
-
-							/* NOT FOR BROWSER */
-
-							if (i === stop?.row && j > stop.column!) {
-								rowLayout[k] = coords;
-								return layout;
-							}
-
-							/* NOT FOR BROWSER END */
-
-							for (let y = i; y < Math.min(i + rowspan, length); y++) {
-								for (let x = k; x < k + colspan; x++) {
-									layout[y]![x] = coords;
-								}
-							}
-							k += colspan;
-
-							/* NOT FOR BROWSER */
-
-							if (i === stop?.y && k > (stop.x ?? NaN)) {
-								return layout;
-							}
-						}
-					} else if (isRowEnd(cell)) {
+					if (i > (stop?.row ?? stop?.y ?? NaN)) {
 						break;
 					}
-				}
-			}
-			return layout;
-		}
-	}
 
-	/** @private */
-	@cached(false)
-	getLayoutInternal(): Layout {
-		return this.getLayout();
+					/* NOT FOR BROWSER END */
+
+					const rowLayout = layout[i]!;
+					let j = 0,
+						k = 0,
+						last: boolean | undefined;
+					for (const cell of rows[i]!.childNodes.slice(2)) {
+						if (cell.is('td')) {
+							if (cell.isIndependent()) {
+								last = cell.subtype !== 'caption';
+							}
+							if (last) {
+								const coords: TableCoords = {row: i, column: j},
+									{rowspan, colspan} = cell;
+								j++;
+								while (rowLayout[k]) {
+									k++;
+								}
+
+								/* NOT FOR BROWSER */
+
+								if (i === stop?.row && j > stop.column!) {
+									rowLayout[k] = coords;
+									return layout;
+								}
+
+								/* NOT FOR BROWSER END */
+
+								for (let y = i; y < Math.min(i + rowspan, length); y++) {
+									for (let x = k; x < k + colspan; x++) {
+										layout[y]![x] = coords;
+									}
+								}
+								k += colspan;
+
+								/* NOT FOR BROWSER */
+
+								if (i === stop?.y && k > (stop.x ?? NaN)) {
+									return layout;
+								}
+							}
+						} else if (isRowEnd(cell)) {
+							break;
+						}
+					}
+				}
+				return layout;
+			},
+			value => {
+				if (!stop) {
+					this.#layout = value;
+				}
+			},
+		);
 	}
 
 	/**
