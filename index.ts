@@ -391,9 +391,14 @@ const Parser = {
 	},
 
 	set viewOnly(value) {
+		/* NOT FOR BROWSER */
+
 		if (viewOnly && !value) {
 			Shadow.rev++;
 		}
+
+		/* NOT FOR BROWSER END */
+
 		viewOnly = value;
 	},
 
