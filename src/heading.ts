@@ -87,9 +87,9 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		const equals = this.#getEquals();
-		return equals + this.firstChild.text(depth + 1).trim() + equals;
+		return equals + this.firstChild.text().trim() + equals;
 	}
 
 	/** @private */

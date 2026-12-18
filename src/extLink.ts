@@ -89,8 +89,8 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @private */
-	override text(depth?: number): string {
-		return `[${super.text(depth, ' ')}]`;
+	override text(): string {
+		return `[${super.text(' ')}]`;
 	}
 
 	/** @private */

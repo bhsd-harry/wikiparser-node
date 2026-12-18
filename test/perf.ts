@@ -263,9 +263,7 @@ describe('Performance test', () => {
 		});
 		it('brace ambiguity', () => {
 			const content = `${'{{{'.repeat(N)}a${'}}}'.repeat(N)}`;
-			throws(() => {
-				complex(content, 'arg', 'arg', undefined, 1, 'firstChild');
-			});
+			complex(content, 'arg', 'arg', undefined, 1, 'firstChild');
 		});
 		it('unclosed external link', () => {
 			const content = '[http://a '.repeat(N);
@@ -279,15 +277,11 @@ describe('Performance test', () => {
 		});
 		it('deeply nested argument', () => {
 			const content = '{{{a|'.repeat(N) + '}}}'.repeat(N);
-			throws(() => {
-				complex(content, 'arg', 'arg', undefined, 1, 'lastChild');
-			});
+			complex(content, 'arg', 'arg', undefined, 1, 'lastChild');
 		});
 		it('deeply nested table', () => {
 			const content = '{|\n|\n'.repeat(N);
-			throws(() => {
-				complex(content, 'table', 'table-syntax', 'td', 3);
-			});
+			complex(content, 'table', 'table-syntax', 'td', 3);
 		});
 		it('deeply nested HTML', () => {
 			const content = '<p>'.repeat(N) + '</p>'.repeat(N);
@@ -327,9 +321,7 @@ describe('Performance test', () => {
 		});
 		it('deeply nested language conversion', () => {
 			const content = `${'-{'.repeat(N)}a${'}-'.repeat(N)}`;
-			throws(() => {
-				complex(content, 'converter', 'converter-flags', 'converter-rule', 2);
-			});
+			complex(content, 'converter', 'converter-flags', 'converter-rule', 2);
 		});
 	});
 });

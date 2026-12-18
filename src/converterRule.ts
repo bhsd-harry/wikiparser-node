@@ -96,13 +96,11 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @private */
-	override text(depth = 0): string {
+	override text(): string {
 		const {childNodes, firstChild, lastChild, length} = this;
 		return length === 3
-			? `${firstChild.text(depth + 1).trim()}=>${
-				childNodes[1]!.text(depth + 1).trim()
-			}:${lastChild.text(depth + 1).trim()}`
-			: childNodes.map(child => child.text(depth + 1).trim()).join(':');
+			? `${firstChild.text().trim()}=>${childNodes[1]!.text().trim()}:${lastChild.text().trim()}`
+			: childNodes.map(child => child.text().trim()).join(':');
 	}
 
 	/** @private */

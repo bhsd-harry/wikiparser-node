@@ -11,8 +11,6 @@ import type {
 export const MAX_STAGE =
 	11;
 
-export const MAX_DEPTH = 500;
-
 export const enum BuildMethod {
 	String,
 	Text,

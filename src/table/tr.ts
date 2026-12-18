@@ -42,8 +42,8 @@ export abstract class TrToken extends TrBaseToken {
 	/* NOT FOR BROWSER */
 
 	/** @private */
-	override text(depth?: number): string {
-		const str = super.text(depth);
+	override text(): string {
+		const str = super.text();
 		return str.trim().includes('\n') ? str : '';
 	}
 }
