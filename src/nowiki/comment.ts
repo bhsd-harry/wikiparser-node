@@ -56,16 +56,6 @@ export abstract class CommentToken extends NowikiBaseToken {
 			: super.pushToString(stack, skip, '', '<!--', this.closed ? '-->' : '');
 	}
 
-	/* PRINT ONLY */
-
-	/** @private */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'paddingAfter') {
-			return (this.closed ? 3 : 0) as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
-	}
-
 	/** @private */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {pre: '&lt;!--', post: this.closed ? '--&gt;' : ''});

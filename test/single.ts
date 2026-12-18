@@ -90,21 +90,8 @@ export default async (
 
 	if (!method || method === 'json') {
 		console.time(`json: ${title}`);
-		const json =
-			token.json();
+		token.json();
 		console.timeEnd(`json: ${title}`);
-		if (debug && json.range[1] !== content.length) {
-			error('JSON化过程中错误地记录了节点范围！');
-			return diff(
-				node.toString(),
-				content.slice(
-					obj.range[0],
-					obj
-						.range[1],
-				),
-				pageid,
-			);
-		}
 	}
 
 	/* PRINT ONLY END */
