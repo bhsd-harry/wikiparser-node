@@ -8,6 +8,7 @@ import type {
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
+import {newlineToSpace} from '../util/string.js';
 
 /* NOT FOR BROWSER END */
 
@@ -110,7 +111,7 @@ export abstract class ArgToken extends Token {
 	override toHtmlOrPlain(_: unknown, method: Method, opt?: HtmlOpt): string {
 		if (this.length === 1) {
 			const html = this.toString();
-			return opt?.nowrap ? html.replaceAll('\n', ' ') : html;
+			return opt?.nowrap ? newlineToSpace(html) : html;
 		}
 		return this.childNodes[1]![method](opt);
 	}

@@ -4,6 +4,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	sanitize,
+	newlineToSpace,
 } from '../util/string.js';
 import {AstNode} from './node.js';
 
@@ -116,7 +117,7 @@ export class AstText extends AstNode {
 	 */
 	plainText(nowrap?: boolean): string {
 		const {data} = this;
-		return nowrap ? data.replaceAll('\n', ' ') : data;
+		return nowrap ? newlineToSpace(data) : data;
 	}
 
 	/** @private */

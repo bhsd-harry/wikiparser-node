@@ -239,5 +239,14 @@ export const sanitizeAlt = (str: string | undefined): string | undefined =>
 	str && safePatternReplace(str, /<\/?[a-z]/gu, '>', () => '').trim()
 		.replaceAll(/\s+|"/gu, m => m === '"' ? '&quot;' : ' ');
 
-/** escape newline */
-export const newline = factory(/\n/gu, '&#10;');
+/**
+ * escape newline with HTML entity
+ * @param s string
+ */
+export const newline = (s: string): string => s.replaceAll('\n', '&#10;');
+
+/**
+ * convert newline to space
+ * @param s string
+ */
+export const newlineToSpace = (s: string): string => s.replaceAll('\n', ' ');
