@@ -58,11 +58,13 @@ export abstract class ExtLinkToken extends Token {
 
 	/** text of the link / 链接显示文字 */
 	get innerText(): string {
-		return this.length > 1
-			? this.lastChild.text()
-			: `[${
-				this.getRootNode().querySelectorAll<this>('ext-link[childElementCount=1]').indexOf(this) + 1
-			}]`;
+		if (this.length > 1) {
+			return this.lastChild.text();
+		}
+		const root = this.getRootNode();
+		return root === this
+			? '[1]'
+			: `[${root.querySelectorAll<this>('ext-link[childElementCount=1]').indexOf(this) + 1}]`;
 	}
 
 	set innerText(text) {
