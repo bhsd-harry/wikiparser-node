@@ -52,32 +52,34 @@ const loadTemplate = (
 	config: Config,
 	seen = new Set<string>(),
 ): string | false => {
-	const isSeen = seen.has(title);
+	const {redirects, templates, templateDir} = Parser,
+		isSeen = seen.has(title),
+		redirectTarget = redirects.get(title);
 	if (
 		!isSeen &&
-		Parser.redirects.has(title)
+		redirectTarget
 	) { // 未循环的重定向拥有最高优先级
 		seen.add(title);
 		return loadTemplate(
-			Parser.redirects.get(title)!,
+			redirectTarget,
 			config,
 			seen,
 		);
-	} else if (Parser.templates.has(title)) { // 可能是循环的重定向
+	} else if (templates.has(title)) { // 可能是循环的重定向
 		return title;
-	} else if (Parser.templateDir === undefined) {
+	} else if (templateDir === undefined) {
 		return false;
-	} else if (!path.isAbsolute(Parser.templateDir)) {
-		Parser.templateDir = path.join(__dirname, '..', '..', Parser.templateDir);
+	} else if (!path.isAbsolute(templateDir)) {
+		Parser.templateDir = path.join(__dirname, '..', '..', templateDir);
 	}
-	const file = fs.readdirSync(Parser.templateDir, {withFileTypes: true, recursive: true})
+	const file = fs.readdirSync(templateDir, {withFileTypes: true, recursive: true})
 		.find(dirent => {
 			if (!dirent.isFile()) {
 				return false;
 			}
 			const {name, parentPath} = dirent,
 				t = path.relative(
-					Parser.templateDir!,
+					templateDir,
 					path.join(parentPath, name.replace(/\.(?:wiki|txt)$/iu, '')),
 				).replaceAll('꞉', ':');
 			try {
@@ -90,7 +92,7 @@ const loadTemplate = (
 		return false;
 	}
 	const content = tidy(fs.readFileSync(path.join(file.parentPath, file.name), 'utf8'));
-	Parser.templates.set(title, content); // 即使是重定向，也记录模板内容
+	templates.set(title, content); // 即使是重定向，也记录模板内容
 	if (isSeen) { // 循环的重定向
 		return title;
 	}
@@ -98,7 +100,7 @@ const loadTemplate = (
 		parsed = Shadow.run(() => parseRedirect(content, config, accum));
 	if (parsed) {
 		const redirect = (accum[0] as RedirectToken).lastChild.getTitle().title;
-		Parser.redirects.set(title, redirect);
+		redirects.set(title, redirect);
 		seen.add(title);
 		return loadTemplate(redirect, config, seen);
 	}
