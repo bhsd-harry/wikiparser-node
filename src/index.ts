@@ -159,7 +159,7 @@ export class Token extends AstElement {
 				if (type === 'root') {
 					const accum = this.#accum;
 					for (const token of accum) {
-						token?.build(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+						(token as Token | undefined)?.build();
 					}
 				}
 			}
