@@ -49,7 +49,7 @@ export abstract class HeadingToken extends Token {
 		this.#level = level;
 		const token = new Token(input[0], config, accum);
 		token.type = 'heading-title';
-		token.setAttribute('stage', 2);
+		token.setStage(2);
 		const trail = new SyntaxToken(
 			input[1],
 			'heading-trail',

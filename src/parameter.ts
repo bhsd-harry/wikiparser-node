@@ -61,9 +61,9 @@ export abstract class ParameterToken extends Token {
 			),
 			token = new Token(value, config, accum);
 		keyToken.type = 'parameter-key';
-		keyToken.setAttribute('stage', 2);
+		keyToken.setStage(2);
 		token.type = 'parameter-value';
-		token.setAttribute('stage', 2);
+		token.setStage(2);
 		this.append(keyToken, token);
 	}
 

@@ -429,6 +429,14 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
+	setStage(stage: number): void {
+		if (this.#stage === 0 && this.type === 'root') {
+			this.#accum.shift();
+		}
+		this.#stage = stage;
+	}
+
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
 			case 'config':
@@ -439,25 +447,8 @@ export class Token extends AstElement {
 				return this.#accum as TokenAttribute<T>;
 			case 'built':
 				return this.#built as TokenAttribute<T>;
-			/* c8 ignore next 2 */
-			case 'stage':
-				return this.#stage as TokenAttribute<T>;
 			default:
 				return super.getAttribute(key);
-		}
-	}
-
-	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'stage':
-				if (this.#stage === 0 && this.type === 'root') {
-					this.#accum.shift();
-				}
-				this.#stage = value as TokenAttribute<'stage'>;
-				break;
-			default:
-				super.setAttribute(key, value);
 		}
 	}
 
@@ -706,5 +697,12 @@ export class Token extends AstElement {
 		const frame: StringFrame = [this, skip, separator, prefix, suffix, post, 0, []];
 		stack.push(frame);
 		return frame;
+	}
+
+	/* NOT FOR BROWSER ONLY */
+
+	/** @internal */
+	getStage(): number {
+		return this.#stage;
 	}
 }

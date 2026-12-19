@@ -380,7 +380,7 @@ const Parser = {
 			} catch (e) /* c8 ignore start */ {
 				if (e instanceof Error) {
 					const file = path.join(__dirname, '..', 'errors', new Date().toISOString()),
-						stage = token.getAttribute('stage'),
+						stage = token.getStage(),
 						isMax = stage === MAX_STAGE;
 					for (const k in config) {
 						if (

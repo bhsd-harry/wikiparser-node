@@ -35,8 +35,7 @@ export abstract class LinkBaseToken extends Token {
 	readonly name: string;
 	#bracket = true;
 	#delimiter;
-	// @ts-expect-error lazy initialization
-	#title: Title;
+	#title: Title | undefined;
 
 	abstract override get type(): 'gallery-image'
 		| 'link'
@@ -51,7 +50,7 @@ export abstract class LinkBaseToken extends Token {
 
 	/** full link / 完整链接 */
 	get link(): string | Title {
-		return this.#title;
+		return this.#title!;
 	}
 
 	/**
@@ -84,7 +83,7 @@ export abstract class LinkBaseToken extends Token {
 				accum,
 			);
 			inner.type = 'link-text';
-			inner.setAttribute('stage', MAX_STAGE - 1);
+			inner.setStage(MAX_STAGE - 1);
 			this.insertAt(inner);
 		}
 		this.#delimiter = delimiter;
@@ -93,7 +92,7 @@ export abstract class LinkBaseToken extends Token {
 	/** 更新name */
 	#setName(): void {
 		if (this.type !== 'ext-inner') {
-			this.setAttribute('name', this.#title.title);
+			this.setAttribute('name', this.#title!.title);
 		}
 	}
 
@@ -175,7 +174,7 @@ export abstract class LinkBaseToken extends Token {
 		LINT: {
 			const errors = super.lint(start, depth, re),
 				{childNodes: [target, linkText], type} = this,
-				{encoded, fragment} = this.#title,
+				{encoded, fragment} = this.#title!,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				rect = new BoundingRect(this, start);
