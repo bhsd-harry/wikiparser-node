@@ -1,4 +1,4 @@
-import {cache} from '../util/lint.js';
+import {Shadow} from '../util/debug.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
 	AstNode as AstNodeBase,
@@ -7,6 +7,12 @@ import type {
 import type {NodeLike} from '../mixin/nodeLike.js';
 import type {AstText, Token} from '../internal.js';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
+
+/* NOT FOR BROWSER */
+
+import Parser from '../index.js';
+
+/* NOT FOR BROWSER END */
 
 export type AstNodes = AstText | Token;
 export interface Font {
@@ -28,6 +34,7 @@ export abstract class AstNode implements AstNodeBase {
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;
+	#docRoot: Token | undefined;
 	#root: Cached<Token | this> | undefined;
 
 	abstract get type(): TokenTypes | 'text';
@@ -125,19 +132,30 @@ export abstract class AstNode implements AstNodeBase {
 		this.#previousSibling = previous;
 	}
 
+	/** @internal */
+	setDocRoot(root: Token): void {
+		this.#docRoot = root;
+	}
+
 	/**
 	 * Get the root node
 	 *
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
+		if (this.#docRoot?.getAttribute('built') === false) {
+			return this.#docRoot;
+		}
 		const path: (Token | this)[] = [],
 			{viewOnly} = Parser,
 			{rev} = Shadow;
 		let cur: Token | this = this, // eslint-disable-line @typescript-eslint/no-this-alias
 			root: Token | this | undefined;
 		while (cur.parentNode) {
-			if (viewOnly && cur.#root?.[0] === rev) {
+			if (
+				viewOnly &&
+				cur.#root?.[0] === rev
+			) {
 				[, root] = cur.#root;
 				break;
 			}
@@ -145,7 +163,10 @@ export abstract class AstNode implements AstNodeBase {
 			cur = cur.parentNode;
 		}
 		root ??= cur;
-		if (viewOnly && root.type === 'root') {
+		if (
+			viewOnly &&
+			root.type === 'root'
+		) {
 			const rootCache: Cached<Token | this> = [rev, root];
 			for (const node of path) {
 				node.#root = rootCache;
