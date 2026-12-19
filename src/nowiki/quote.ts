@@ -21,12 +21,22 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return 'quote';
 	}
 
-	/** whether to be bold / 是否粗体 */
+	/**
+	 * whether to be bold
+	 *
+	 * 是否粗体
+	 * @since v1.3.9
+	 */
 	get bold(): boolean {
 		return this.innerText.length !== 2;
 	}
 
-	/** whether to be italic / 是否斜体 */
+	/**
+	 * whether to be italic
+	 *
+	 * 是否斜体
+	 * @since v1.3.9
+	 */
 	get italic(): boolean {
 		return this.innerText.length !== 3;
 	}
