@@ -12,6 +12,7 @@ import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
 import {AstText} from '../lib/text.js';
 import type {
+	Config,
 	TokenTypes,
 } from '../base.js';
 import type {Title, TitleOptions} from '../lib/title.js';
@@ -222,13 +223,8 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		switch (key) {
-			case 'config':
-				return this.#config as TokenAttribute<T>;
-			default:
-				return super.getAttribute(key);
-		}
+	getConfig(): Config {
+		return this.#config;
 	}
 
 	/**
