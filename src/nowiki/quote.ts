@@ -30,7 +30,7 @@ export interface QuoteToken extends SyntaxBase {}
  */
 @syntax(/^(?:'{5}|'{2,3})$/u)
 export abstract class QuoteToken extends NowikiBaseToken {
-	#closing: Font;
+	#closing: Font | undefined;
 
 	/* NOT FOR BROWSER */
 
@@ -60,8 +60,8 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	 */
 	get closing(): Partial<Font> {
 		LINT: return {
-			...this.bold && {bold: this.#closing.bold},
-			...this.italic && {italic: this.#closing.italic},
+			...this.bold && {bold: this.#closing!.bold},
+			...this.italic && {italic: this.#closing!.italic},
 		};
 	}
 
@@ -153,7 +153,8 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	/* NOT FOR BROWSER */
 
 	override destroy(): void {
-		this.#match = {};
+		this.#closing = undefined;
+		this.#match = undefined as unknown as object;
 		super.destroy();
 	}
 

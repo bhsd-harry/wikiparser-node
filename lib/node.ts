@@ -834,8 +834,13 @@ export abstract class AstNode implements AstNodeBase {
 			}
 			this.setAttribute('childNodes', []);
 		}
-		this.#root = undefined;
 		this.removeAllEventListeners();
+		this.#docRoot = undefined;
+		this.#root = undefined;
+		this.#aIndex = undefined;
+		this.#rIndex = undefined;
+		this.#optional = undefined;
+		this.#events = undefined;
 		Object.setPrototypeOf(this, Destroyed);
 	}
 

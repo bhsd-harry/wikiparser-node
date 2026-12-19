@@ -379,6 +379,11 @@ export abstract class TableToken extends TrBaseToken {
 
 	/* NOT FOR BROWSER */
 
+	override destroy(): void {
+		this.#layout = undefined;
+		super.destroy();
+	}
+
 	/**
 	 * @override
 	 * @param token node to be inserted / 待插入的子节点

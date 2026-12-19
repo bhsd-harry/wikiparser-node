@@ -546,6 +546,14 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
+	setStage(stage: number): void {
+		if (this.#stage === 0 && this.type === 'root') {
+			this.#accum.shift();
+		}
+		this.#stage = stage;
+	}
+
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
 			case 'config':
@@ -556,9 +564,6 @@ export class Token extends AstElement {
 				return this.#accum as TokenAttribute<T>;
 			case 'built':
 				return this.#built as TokenAttribute<T>;
-			/* c8 ignore next 2 */
-			case 'stage':
-				return this.#stage as TokenAttribute<T>;
 
 				/* PRINT ONLY */
 
@@ -576,32 +581,6 @@ export class Token extends AstElement {
 
 			default:
 				return super.getAttribute(key);
-		}
-	}
-
-	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'stage':
-				if (this.#stage === 0 && this.type === 'root') {
-					this.#accum.shift();
-				}
-				this.#stage = value as TokenAttribute<'stage'>;
-				break;
-
-				/* NOT FOR BROWSER */
-
-			case 'acceptable':
-				this.#acceptable = value as WikiParserAcceptable;
-				break;
-			case 'include':
-				this.#include = value as TokenAttribute<'include'>;
-				break;
-
-				/* NOT FOR BROWSER END */
-
-			default:
-				super.setAttribute(key, value);
 		}
 	}
 
@@ -896,6 +875,15 @@ export class Token extends AstElement {
 		return frame;
 	}
 
+	/* NOT FOR BROWSER ONLY */
+
+	/** @internal */
+	getStage(): number {
+		return this.#stage;
+	}
+
+	/* NOT FOR BROWSER ONLY END */
+
 	/* PRINT ONLY */
 
 	/**
@@ -986,8 +974,25 @@ export class Token extends AstElement {
 
 	/* NOT FOR BROWSER */
 
+	/** @internal */
+	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+		switch (key) {
+			case 'acceptable':
+				this.#acceptable = value as WikiParserAcceptable;
+				break;
+			case 'include':
+				this.#include = value as TokenAttribute<'include'>;
+				break;
+			default:
+				super.setAttribute(key, value);
+		}
+	}
+
 	override destroy(): void {
 		this.#acceptable = undefined;
+		this.#protectedChildren = undefined;
+		this.#string = undefined;
+		this.#skipString = undefined;
 		this.#accum = [];
 		super.destroy();
 	}
@@ -1162,8 +1167,8 @@ export class Token extends AstElement {
 			) as this;
 			token.type = this.type;
 			token.pageName = this.pageName;
-			token.setAttribute('stage', this.#stage);
-			token.setAttribute('include', Boolean(this.#include));
+			token.#include = Boolean(this.#include);
+			token.setStage(this.#stage);
 			token.setAttribute('name', this.name!);
 			token.safeAppend(cloned);
 			token.protectChildren(this.#protectedChildren);

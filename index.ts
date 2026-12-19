@@ -617,7 +617,7 @@ const Parser = {
 			} catch (e) /* c8 ignore start */ {
 				if (e instanceof Error) {
 					const file = path.join(__dirname, '..', 'errors', new Date().toISOString()),
-						stage = token.getAttribute('stage'),
+						stage = token.getStage(),
 						isMax = stage === MAX_STAGE;
 					for (const k in config) {
 						if (
@@ -888,7 +888,7 @@ const Parser = {
 			token.type = 'root';
 			token.pageName = page;
 			if (halfParsed) {
-				token.setAttribute('stage', stage);
+				token.setStage(stage);
 				token.parseOnce(stage, include);
 			} else {
 				token.parse(undefined, include);

@@ -79,7 +79,7 @@ export abstract class PreToken extends Token {
 			accum,
 			accepted,
 		);
-		this.setAttribute('stage', MAX_STAGE - 1);
+		this.setStage(MAX_STAGE - 1);
 	}
 
 	/** @internal */

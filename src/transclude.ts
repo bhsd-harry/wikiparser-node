@@ -75,8 +75,7 @@ export abstract class TranscludeToken extends Token {
 	#raw = false;
 	#args: Map<string, Set<ParameterToken>> | undefined;
 	#anonCount = 0;
-	// @ts-expect-error lazy initialization
-	#title: Title;
+	#title: Title | undefined;
 
 	// @ts-expect-error not writable
 	readonly name: string;
@@ -779,7 +778,8 @@ export abstract class TranscludeToken extends Token {
 	/* NOT FOR BROWSER */
 
 	override destroy(): void {
-		this.#args?.clear();
+		this.#args = undefined;
+		this.#title = undefined;
 		super.destroy();
 	}
 
@@ -1124,7 +1124,7 @@ export abstract class TranscludeToken extends Token {
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const [title, missing] = this.#toHtmlOrPlain(opt);
 		return missing
-			? `<a href="${this.#title.getUrl()}?action=edit&redlink=1" class="new" title="${
+			? `<a href="${this.#title!.getUrl()}?action=edit&redlink=1" class="new" title="${
 				sanitizeId(title)
 			} (page does not exist)">${title}</a>`
 			: title;

@@ -143,9 +143,7 @@ export class AstRange {
 	 */
 	destroy(): void {
 		this.#startContainer = undefined;
-		this.#startOffset = undefined;
 		this.#endContainer = undefined;
-		this.#endOffset = undefined;
 		Object.setPrototypeOf(this, Destroyed);
 	}
 
