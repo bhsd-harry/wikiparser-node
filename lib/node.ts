@@ -62,30 +62,6 @@ export abstract class AstNode implements AstNodeBase {
 		return this.#previousSibling;
 	}
 
-	/* NOT FOR BROWSER */
-
-	/**
-	 * next visibling sibling node
-	 *
-	 * 后一个可见的兄弟节点
-	 * @deprecated Use `getNextVisibleSibling()` instead
-	 */
-	get nextVisibleSibling(): AstNodes | undefined {
-		return this.getNextVisibleSibling();
-	}
-
-	/**
-	 * previous visible sibling node
-	 *
-	 * 前一个可见的兄弟节点
-	 * @deprecated Use `getPreviousVisibleSibling()` instead
-	 */
-	get previousVisibleSibling(): AstNodes | undefined {
-		return this.getPreviousVisibleSibling();
-	}
-
-	/* NOT FOR BROWSER END */
-
 	/** @internal */
 	getChildNodes(): AstNodes[] {
 		const {childNodes} = this;

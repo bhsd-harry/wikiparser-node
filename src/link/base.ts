@@ -204,9 +204,9 @@ export abstract class LinkBaseToken extends Token {
 			this.is('link')
 			|| this.is('redirect-target')
 		) {
-			const {link, length, lastChild, type, pageName} = this;
+			const {link, length, lastChild, type} = this;
 			let attr;
-			if (type === 'link' && !link.fragment && link.getTitle() === pageName) {
+			if (type === 'link' && !link.fragment && link.getTitle() === this.getPageName()) {
 				attr = 'class="mw-selflink"';
 			} else {
 				const title = link.getTitleAttr();

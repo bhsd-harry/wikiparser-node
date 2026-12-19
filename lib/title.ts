@@ -106,16 +106,6 @@ export class Title {
 	}
 
 	/**
-	 * full title
-	 *
-	 * 完整标题
-	 * @deprecated Use `getTitle()` instead
-	 */
-	get title(): string {
-		return this.getTitle();
-	}
-
-	/**
 	 * file extension
 	 *
 	 * 扩展名
@@ -136,17 +126,6 @@ export class Title {
 
 	set fragment(fragment) {
 		this.#fragment = undefined;
-	}
-
-	/**
-	 * display title
-	 *
-	 * 用于显示的标题
-	 * @since v1.22.0
-	 * @deprecated Use `getDisplayTitle()` instead
-	 */
-	get displayTitle(): string {
-		return this.getDisplayTitle();
 	}
 
 	/* NOT FOR BROWSER END */

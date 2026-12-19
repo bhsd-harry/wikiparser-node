@@ -102,25 +102,6 @@ export class Token extends AstElement {
 		this.#type = value;
 	}
 
-	/**
-	 * page name
-	 *
-	 * 页面名称
-	 * @since v1.29.0
-	 */
-	get pageName(): string | undefined {
-		return this.getRootNode().#pageName;
-	}
-
-	set pageName(value: string | undefined) {
-		if (value) {
-			const title = this.normalizeTitle(value, 0, {temporary: true, page: ''});
-			this.#pageName = title.valid ? title.getTitle() : undefined;
-		} else {
-			this.#pageName = value === '' ? '' : undefined;
-		}
-	}
-
 	/** @class */
 	constructor(
 		wikitext?: string,
@@ -358,7 +339,9 @@ export class Token extends AstElement {
 	 */
 	#parseLinks(tidy?: boolean): void {
 		parseLinks ??= (require('../parser/links') as typeof LinksParser).parseLinks;
-		this.setText(parseLinks((this.firstChild as AstText).data, this.#config, this.#accum, this.pageName, tidy));
+		this.setText(
+			parseLinks((this.firstChild as AstText).data, this.#config, this.#accum, this.getPageName(), tidy),
+		);
 	}
 
 	/**
@@ -505,8 +488,34 @@ export class Token extends AstElement {
 			defaultNs,
 			this.getAttribute('include'),
 			this.#config,
-			{page: this.pageName, ...opt},
+			{page: this.getPageName(), ...opt},
 		);
+	}
+
+	/**
+	 * Get document's page name
+	 *
+	 * 获取文档对应的页面名称
+	 * @since v2.4.0
+	 */
+	getPageName(): string | undefined {
+		return this.getRootNode().#pageName;
+	}
+
+	/**
+	 * Set document's page name
+	 *
+	 * 设置文档对应的页面名称
+	 * @param value page name / 页面名称
+	 * @since v2.4.0
+	 */
+	setPageName(value: string | undefined): void {
+		if (value) {
+			const title = this.normalizeTitle(value, 0, {temporary: true, page: ''});
+			this.#pageName = title.valid ? title.getTitle() : undefined;
+		} else {
+			this.#pageName = value === '' ? '' : undefined;
+		}
 	}
 
 	/** @internal */
@@ -745,8 +754,8 @@ export class Token extends AstElement {
 				this.#config,
 			) as this;
 			token.type = this.type;
-			token.pageName = this.pageName;
 			token.#include = Boolean(this.#include);
+			token.setPageName(this.getPageName());
 			token.setStage(this.#stage);
 			token.setAttribute('name', this.name!);
 			token.safeAppend(cloned);
