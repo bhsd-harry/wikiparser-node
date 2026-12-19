@@ -103,7 +103,7 @@ const loadTemplate = (
 	const accum: Token[] = [],
 		parsed = Shadow.run(() => parseRedirect(content, config, accum));
 	if (parsed) {
-		const redirect = (accum[0] as RedirectToken).lastChild.getTitle().title;
+		const redirect = (accum[0] as RedirectToken).lastChild.getTitle().getTitle();
 		redirects.set(title, redirect);
 		seen.add(title);
 		return loadTemplate(redirect, config, seen);
@@ -218,14 +218,14 @@ const expand = (
 					const nameToken = isTemplate ? f : args[0]!.lastChild,
 						key = removeComment(nameToken.toString()),
 						fallback = isTemplate ? m : `${prev}⧼${key}⧽`,
-						{title, valid} = Parser.normalizeTitle(
+						title = Parser.normalizeTitle(
 							(isTemplate ? '' : 'MediaWiki:') + key,
 							10,
 							include,
 							config,
 							{halfParsed: true, temporary: true, page},
 						);
-					if (!valid) {
+					if (!title.valid) {
 						clean(accum, nameToken);
 						if (isTemplate) {
 							clean(accum, args);
@@ -234,7 +234,7 @@ const expand = (
 						return fallback;
 					}
 					const dest = loadTemplate(
-						title,
+						title.getTitle(),
 						config,
 					);
 					if (dest === false) {

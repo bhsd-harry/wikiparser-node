@@ -157,7 +157,7 @@ const matches = (
 				case ':local-link':
 					return ['link', 'file', 'gallery-image'].includes(type)
 						&& attributes.link instanceof Title
-						&& !attributes.link.title;
+						&& !attributes.link.getTitle();
 				case ':invalid':
 					return attributes.invalid;
 				case ':valid':

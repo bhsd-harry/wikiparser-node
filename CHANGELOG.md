@@ -1,13 +1,21 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
-## v2.3.2
+## v2.4.0
 
 *2026-12-19*
+
+**Added**
+
+- New methods [`AstNode#getNextVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getnextvisiblesibling), [`AstNode#getPreviousVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getpreviousvisiblesibling), [`Title#getTitle`](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#gettitle) and [`Title#getDisplayTitle`]((https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#getdisplaytitle))
 
 **Fixed**
 
 - Stack overflow in [`Parser.parse`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#parse) when building list items for a deeply nested AST
 - Stack overflow in `Token#toString`, [`AstElement#lint`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#lint), and [`AstElement#print`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#print)
 - [`HeadingToken.id`](https://github.com/bhsd-harry/wikiparser-node/wiki/HeadingToken-%28EN%29#id) now performs deduplication of anchors within the same document
+
+**Changed**
+
+- Following accessors are deprecated in favor of the new methods and will be removed in the next major release: `AstNode.nextVisibleSibling`, `AstNode.previousVisibleSibling`, `Title.title` and `Title.displayTitle`
 
 ## v2.3.1
 

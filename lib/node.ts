@@ -126,22 +126,24 @@ export abstract class AstNode implements AstNodeBase {
 			.findLast((child): child is Token => child.type !== 'text');
 	}
 
-	/** next visibling sibling node / 后一个可见的兄弟节点 */
+	/**
+	 * next visibling sibling node
+	 *
+	 * 后一个可见的兄弟节点
+	 * @deprecated Use `getNextVisibleSibling()` instead
+	 */
 	get nextVisibleSibling(): AstNodes | undefined {
-		let {nextSibling} = this;
-		while (nextSibling?.text() === '') {
-			({nextSibling} = nextSibling);
-		}
-		return nextSibling;
+		return this.getNextVisibleSibling();
 	}
 
-	/** previous visible sibling node / 前一个可见的兄弟节点 */
+	/**
+	 * previous visible sibling node
+	 *
+	 * 前一个可见的兄弟节点
+	 * @deprecated Use `getPreviousVisibleSibling()` instead
+	 */
 	get previousVisibleSibling(): AstNodes | undefined {
-		let {previousSibling} = this;
-		while (previousSibling?.text() === '') {
-			({previousSibling} = previousSibling);
-		}
-		return previousSibling;
+		return this.getPreviousVisibleSibling();
 	}
 
 	/** whether to be connected to a root token / 是否具有根节点 */
@@ -913,6 +915,34 @@ export abstract class AstNode implements AstNodeBase {
 			update(parentNode.parentNode);
 		}
 		return {bold: Boolean(bold), italic: Boolean(italic), b, i};
+	}
+
+	/**
+	 * Get next visibling sibling node
+	 *
+	 * 找到后一个可见的兄弟节点
+	 * @since v2.4.0
+	 */
+	getNextVisibleSibling(): AstNodes | undefined {
+		let {nextSibling} = this;
+		while (nextSibling?.text() === '') {
+			({nextSibling} = nextSibling);
+		}
+		return nextSibling;
+	}
+
+	/**
+	 * Get previous visible sibling node
+	 *
+	 * 找到前一个可见的兄弟节点
+	 * @since v2.4.0
+	 */
+	getPreviousVisibleSibling(): AstNodes | undefined {
+		let {previousSibling} = this;
+		while (previousSibling?.text() === '') {
+			({previousSibling} = previousSibling);
+		}
+		return previousSibling;
 	}
 }
 

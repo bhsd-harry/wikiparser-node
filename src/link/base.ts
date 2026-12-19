@@ -182,7 +182,7 @@ export abstract class LinkBaseToken extends Token {
 	/** 更新name */
 	#setName(): void {
 		if (this.type !== 'ext-inner') {
-			this.setAttribute('name', this.#title!.title);
+			this.setAttribute('name', this.#title!.getTitle());
 		}
 	}
 
@@ -360,7 +360,7 @@ export abstract class LinkBaseToken extends Token {
 		return this.normalizeTitle(
 			this.firstChild.text(),
 			0,
-			{halfParsed, temporary, decode: true, selfLink: true},
+			{halfParsed, temporary, readonly: true, decode: true, selfLink: true},
 		);
 	}
 
@@ -451,7 +451,7 @@ export abstract class LinkBaseToken extends Token {
 		) {
 			const {link, length, lastChild, type, pageName} = this;
 			let attr;
-			if (type === 'link' && link.title === pageName && !link.fragment) {
+			if (type === 'link' && !link.fragment && link.getTitle() === pageName) {
 				attr = 'class="mw-selflink"';
 			} else {
 				const title = link.getTitleAttr();

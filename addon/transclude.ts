@@ -190,7 +190,7 @@ TranscludeToken.prototype.fixDuplication =
 								`Module:${this.childNodes[1].text()}`,
 								828,
 								{temporary: true, page: ''},
-							).title,
+							).getTitle(),
 					)} still has ${remaining} duplicated ${JSON.stringify(key)} parameters:\n${
 						[...this.getArgs(key)].map(arg => {
 							const {top, left} = arg.getBoundingClientRect();

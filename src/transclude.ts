@@ -112,7 +112,7 @@ export abstract class TranscludeToken extends Token {
 	 * @since v1.21.0
 	 */
 	get module(): string | undefined {
-		LSP: return this.type === 'magic-word' && this.name === 'invoke' ? this.#getTitle().title : undefined;
+		LSP: return this.type === 'magic-word' && this.name === 'invoke' ? this.#getTitle().getTitle() : undefined;
 	}
 
 	/**
@@ -359,7 +359,7 @@ export abstract class TranscludeToken extends Token {
 					].text(),
 				),
 				10,
-				{temporary: true, ...!isTemplate && {page: ''}},
+				{temporary: true, readonly: true, ...!isTemplate && {page: ''}},
 			);
 
 		/* NOT FOR BROWSER */
@@ -379,7 +379,7 @@ export abstract class TranscludeToken extends Token {
 		const isTemplate = this.type === 'template';
 		if (isTemplate) {
 			this.#title = this.#getTitle();
-			this.setAttribute('name', this.#title.title);
+			this.setAttribute('name', this.#title.getTitle());
 		}
 		super.afterBuild();
 
@@ -405,7 +405,7 @@ export abstract class TranscludeToken extends Token {
 				}
 				if (isTemplate && prevTarget === this.firstChild) {
 					this.#title = this.#getTitle();
-					this.setAttribute('name', this.#title.title);
+					this.setAttribute('name', this.#title.getTitle());
 				} else if (oldKey !== newKey && prevTarget instanceof ParameterToken) {
 					const oldArgs = this.getArgs(oldKey!, false, false);
 					oldArgs.delete(prevTarget);

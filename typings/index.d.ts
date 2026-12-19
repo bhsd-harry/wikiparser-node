@@ -22,13 +22,13 @@ declare global {
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
 		getPadding(): number;
-		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;
 
 		/* NOT FOR BROWSER */
 
+		readonly type: string;
 		readonly parentNode: Token | undefined;
 		afterBuild(): void;
 		insertAt(token: unknown, i?: number): unknown;
@@ -36,9 +36,10 @@ declare global {
 		dispatchEvent(e: Event, data: unknown): void;
 		safeReplaceChildren(elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
-		seal(key: string, permanent?: boolean): void;
+		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		getConfig(): Config;
 		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
+		getPreviousVisibleSibling(): AstNodes | undefined;
 		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
 		plainTextInternal(opt?: Readonly<PlainOpt>): string;
 	};

@@ -192,7 +192,7 @@ export class Token extends AstElement {
 	set pageName(value: string | undefined) {
 		if (value) {
 			const title = this.normalizeTitle(value, 0, {temporary: true, page: ''});
-			this.#pageName = title.valid ? title.title : undefined;
+			this.#pageName = title.valid ? title.getTitle() : undefined;
 		} else {
 			this.#pageName = value === '' ? '' : undefined;
 		}

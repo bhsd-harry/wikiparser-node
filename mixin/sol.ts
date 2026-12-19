@@ -1,6 +1,5 @@
 import {mixin, isIsolated} from '../util/debug.js';
 import {mixins} from '../util/constants.js';
-import type {Token} from '../internal.js';
 
 const needNewLine = (s: string): string => s.endsWith('\n') ? '' : '\n';
 
@@ -11,7 +10,8 @@ const needNewLine = (s: string): string => s.endsWith('\n') ? '' : '\n';
 export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T): T => {
 	abstract class SolToken extends constructor {
 		#prependNewLine(out?: StringFrame[7]): string {
-			const {previousVisibleSibling, parentNode, type} = this as unknown as Token;
+			const {parentNode, type} = this,
+				previousVisibleSibling = this.getPreviousVisibleSibling();
 			if (previousVisibleSibling) {
 				if (self && previousVisibleSibling.type === type) {
 					return '';

@@ -563,7 +563,8 @@ export abstract class AttributesToken extends Token {
 			token.escape();
 		}
 		super.insertAt(token, i);
-		const {previousVisibleSibling, nextVisibleSibling} = token,
+		const previousVisibleSibling = token.getPreviousVisibleSibling(),
+			nextVisibleSibling = token.getNextVisibleSibling(),
 			dirtyType = toDirty(type),
 			config = this.getConfig();
 		const acceptable = dirtyAccepted.get(type);
