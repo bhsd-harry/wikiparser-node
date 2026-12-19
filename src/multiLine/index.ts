@@ -41,6 +41,6 @@ export abstract class MultiLineToken extends Token {
 	@clone
 	override cloneNode(): this {
 		const C = this.constructor as new (...args: any[]) => this;
-		return new C(undefined, this.getAttribute('config'));
+		return new C(undefined, this.getConfig());
 	}
 }

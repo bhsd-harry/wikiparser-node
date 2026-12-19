@@ -5,7 +5,7 @@ import {ExtToken} from '../src/tagPair/ext';
 Token.prototype.createElement = /** @implements */ function(
 	tagName,
 ): ExtToken {
-	const config = this.getAttribute('config'),
+	const config = this.getConfig(),
 		include = this.getAttribute('include');
 	return Shadow.run(
 		// @ts-expect-error abstract class

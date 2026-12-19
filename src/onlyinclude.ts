@@ -31,6 +31,6 @@ export class OnlyincludeToken extends Token {
 
 	@clone
 	override cloneNode(): this {
-		return new OnlyincludeToken(undefined, this.getAttribute('config')) as this;
+		return new OnlyincludeToken(undefined, this.getConfig()) as this;
 	}
 }

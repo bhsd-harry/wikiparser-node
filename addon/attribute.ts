@@ -37,7 +37,7 @@ AttributesToken.prototype.setAttr =
 			name,
 			key,
 			['"', '"'],
-			this.getAttribute('config'),
+			this.getConfig(),
 			'=',
 			value,
 		));

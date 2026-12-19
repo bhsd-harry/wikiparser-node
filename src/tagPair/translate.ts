@@ -130,7 +130,7 @@ export abstract class TranslateToken extends TagPairToken {
 			const token: this = new TranslateToken(
 				this.firstChild.toString() || undefined,
 				undefined,
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			token.lastChild.safeReplaceWith(inner);
 			return token;

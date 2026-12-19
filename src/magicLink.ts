@@ -164,7 +164,7 @@ export abstract class MagicLinkToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		const token: this = new MagicLinkToken(undefined, this.type, this.getAttribute('config'));
+		const token: this = new MagicLinkToken(undefined, this.type, this.getConfig());
 		token.setAttribute('pattern', this.pattern);
 		return token;
 	}

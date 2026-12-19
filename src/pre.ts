@@ -74,6 +74,6 @@ export abstract class PreToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new PreToken(undefined, this.getAttribute('config'));
+		return new PreToken(undefined, this.getConfig());
 	}
 }

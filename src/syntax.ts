@@ -49,7 +49,7 @@ export class SyntaxToken extends Token {
 		return new SyntaxToken(
 			undefined,
 			this.type,
-			this.getAttribute('config'),
+			this.getConfig(),
 		) as this;
 	}
 }

@@ -223,7 +223,7 @@ export abstract class TranscludeToken extends Token {
 	 * @param modifier transclusion modifier / 引用修饰符
 	 */
 	setModifier(modifier: string): boolean {
-		const [,, raw, subst] = this.getAttribute('config').parserFunction,
+		const [,, raw, subst] = this.getConfig().parserFunction,
 			lcModifier = removeComment(modifier).trim();
 		if (modifier && !lcModifier.endsWith(':')) {
 			return false;
@@ -402,7 +402,7 @@ export abstract class TranscludeToken extends Token {
 			const token: this = new TranscludeToken(
 				this.type === 'template' ? 'T' : first!.text() + (cloned.length === 0 ? '' : this.#colon),
 				[],
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			if (this.#raw) {
 				token.setModifier(this.modifier);

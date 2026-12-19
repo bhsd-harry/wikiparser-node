@@ -160,7 +160,7 @@ export abstract class ParameterToken extends Token {
 			const token: this = new ParameterToken(
 				this.anon ? Number(this.name) : undefined,
 				undefined,
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			token.firstChild.safeReplaceWith(key);
 			token.lastChild.safeReplaceWith(value);

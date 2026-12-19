@@ -283,7 +283,7 @@ export abstract class AttributesToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new AttributesToken(undefined, this.type, this.name, this.getAttribute('config'));
+		return new AttributesToken(undefined, this.type, this.name, this.getConfig());
 	}
 
 	/**
@@ -311,7 +311,7 @@ export abstract class AttributesToken extends Token {
 		super.insertAt(token, i);
 		const {previousVisibleSibling, nextVisibleSibling} = token,
 			dirtyType = toDirty(type),
-			config = this.getAttribute('config');
+			config = this.getConfig();
 		if (nextVisibleSibling && !/^\s/u.test(nextVisibleSibling.toString())) {
 			super.insertAt(
 				Shadow.run(() => new AtomToken(

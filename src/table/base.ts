@@ -63,7 +63,7 @@ export abstract class TableBaseToken extends Token {
 		const [syntax, attr, ...cloned] = this.cloneChildNodes() as [SyntaxToken, AttributesToken, ...Token[]];
 		return Shadow.run(() => {
 			const C = this.constructor as new (...args: any[]) => this,
-				token = new C(undefined, undefined, this.getAttribute('config'));
+				token = new C(undefined, undefined, this.getConfig());
 			token.firstChild.safeReplaceWith(syntax);
 			token.childNodes[1].safeReplaceWith(attr);
 			if (token.is('td')) { // TdToken

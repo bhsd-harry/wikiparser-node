@@ -157,7 +157,7 @@ export abstract class ImageParameterToken extends Token {
 					.filter(({type}) => type !== 'html'),
 			).trim();
 			return Shadow.run((): string | Title | undefined => {
-				const config = this.getAttribute('config'),
+				const config = this.getConfig(),
 					accum: Token[] = [],
 					token = new Token(value, config, accum);
 				token.parseOnce(0, this.getAttribute('include'));
@@ -328,7 +328,7 @@ export abstract class ImageParameterToken extends Token {
 				this.#syntax.replace('$1', '1'),
 				this.#extension,
 				this.parentNode?.type,
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			token.safeReplaceChildren(cloned);
 			return token;

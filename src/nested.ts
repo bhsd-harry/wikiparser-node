@@ -88,6 +88,6 @@ export abstract class NestedToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new NestedToken(undefined, this.#regex, this.#tags, this.getAttribute('config'));
+		return new NestedToken(undefined, this.#regex, this.#tags, this.getConfig());
 	}
 }

@@ -59,7 +59,7 @@ export abstract class IncludeToken extends TagPairToken {
 			data,
 			innerText,
 			selfClosing || !closed ? undefined : tags[1],
-			this.getAttribute('config'),
+			this.getConfig(),
 		));
 	}
 }

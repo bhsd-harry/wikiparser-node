@@ -78,7 +78,7 @@ export abstract class TableToken extends TrBaseToken {
 			const token = new SyntaxToken(
 				syntax,
 				'table-syntax',
-				this.getAttribute('config'),
+				this.getConfig(),
 				this.getAttribute('accum'),
 			);
 			super.insertAt(token);

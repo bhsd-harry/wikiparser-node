@@ -190,7 +190,7 @@ export abstract class LinkBaseToken extends Token {
 		const [link, ...linkText] = this.cloneChildNodes() as [AtomToken, ...Token[]];
 		return Shadow.run(() => {
 			const C = this.constructor as new (...args: any[]) => this,
-				token = new C('', undefined, this.getAttribute('config'));
+				token = new C('', undefined, this.getConfig());
 			token.firstChild.safeReplaceWith(link);
 			token.safeAppend(linkText);
 			return token;

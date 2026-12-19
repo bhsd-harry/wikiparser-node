@@ -121,7 +121,7 @@ export abstract class ConverterRuleToken extends Token {
 			const token: this = new ConverterRuleToken(
 				placeholder,
 				Boolean(placeholder),
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			for (let i = 0; i < cloned.length; i++) {
 				token.childNodes[i]!.safeReplaceWith(cloned[i]!);

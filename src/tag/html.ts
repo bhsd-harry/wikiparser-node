@@ -71,7 +71,7 @@ export abstract class HtmlToken extends TagToken {
 	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
-			[normalTags,, voidTags] = this.getAttribute('config').html;
+			[normalTags,, voidTags] = this.getConfig().html;
 		let slash: string;
 		if (voidTags.includes(name)) {
 			if (closing && name !== 'br') {
@@ -94,7 +94,7 @@ export abstract class HtmlToken extends TagToken {
 			attr,
 			this.closing,
 			this.#selfClosing,
-			this.getAttribute('config'),
+			this.getConfig(),
 		));
 	}
 
@@ -128,7 +128,7 @@ export abstract class HtmlToken extends TagToken {
 			}
 			this.classList.add('mw-html-heading');
 		}
-		const [, selfClosingTags, voidTags] = this.getAttribute('config').html,
+		const [, selfClosingTags, voidTags] = this.getConfig().html,
 			render = opt?.render,
 			tag = name + (closing ? '' : super.toHtmlInternal({render}));
 		if (voidTags.includes(name)) {
