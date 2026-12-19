@@ -80,17 +80,10 @@ export abstract class TagPairToken extends Token {
 		);
 	}
 
+	/* NOT FOR BROWSER */
+
 	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* NOT FOR BROWSER */
-
-		// eslint-disable-next-line unicorn/prefer-ternary
-		if (key === 'tags') {
-			return this.#tags as TokenAttribute<T>;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		return super.getAttribute(key);
+		return key === 'tags' ? this.#tags as TokenAttribute<T> : super.getAttribute(key);
 	}
 }
