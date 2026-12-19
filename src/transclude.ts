@@ -212,7 +212,7 @@ export abstract class TranscludeToken extends Token {
 					0
 				].text(),
 				10,
-				{temporary: true, ...!isTemplate && {page: ''}},
+				{temporary: true, readonly: true, ...!isTemplate && {page: ''}},
 			);
 		return title;
 	}
@@ -225,7 +225,7 @@ export abstract class TranscludeToken extends Token {
 		const isTemplate = this.type === 'template';
 		if (isTemplate) {
 			this.#title = this.#getTitle();
-			this.setAttribute('name', this.#title.title);
+			this.setAttribute('name', this.#title.getTitle());
 		}
 		super.afterBuild();
 	}
@@ -399,6 +399,6 @@ export abstract class TranscludeToken extends Token {
 			format(this);
 		}
 		// @ts-expect-error abstract class
-		this.insertAt(new ParameterToken(String(key), value, this.getAttribute('config')));
+		this.insertAt(new ParameterToken(String(key), value, this.getConfig()));
 	}
 }

@@ -10,7 +10,9 @@ import type {
 
 export interface TitleOptions {
 	temporary?: boolean | undefined;
+	readonly?: boolean | undefined;
 	decode?: boolean | undefined;
+	selfLink?: boolean | undefined;
 	halfParsed?: boolean | undefined;
 	page?: string | undefined;
 	nowiki?: boolean;
@@ -63,9 +65,14 @@ export class Title {
 		return namespace + (namespace && ':');
 	}
 
-	/** full title / 完整标题 */
+	/**
+	 * full title
+	 *
+	 * 完整标题
+	 * @deprecated Use `getTitle()` instead
+	 */
 	get title(): string {
-		return this.getRedirection()[1];
+		return this.getTitle();
 	}
 
 	/**
@@ -76,6 +83,7 @@ export class Title {
 	 * @param config
 	 * @param opt 选项
 	 * @param opt.temporary 是否是临时标题
+	 * @param opt.readonly 是否是只读标题
 	 * @param opt.decode 是否需要解码
 	 * @param opt.selfLink 是否允许selfLink
 	 * @param opt.page 当前页面标题
@@ -85,8 +93,7 @@ export class Title {
 		title: string,
 		defaultNs: number,
 		config: Config,
-		// @ts-expect-error unused property
-		{temporary, decode, selfLink, page, nowiki}: TitleOptions = {},
+		{temporary, readonly, decode, selfLink, page, nowiki}: TitleOptions = {},
 		accum: Token[] = [],
 	) {
 		const trimmed = title.trim(),
@@ -159,8 +166,19 @@ export class Title {
 				prefix,
 			} = this,
 			pre =
-				prefix,
-			result = this.#getTitle(pre);
+				prefix;
+		// eslint-disable-next-line prefer-const
+		let result = this.#getTitle(pre);
 		return result;
+	}
+
+	/**
+	 * Get full title
+	 *
+	 * 获取完整标题
+	 * @since v2.4.0
+	 */
+	getTitle(): string {
+		return this.getRedirection()[1];
 	}
 }

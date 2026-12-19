@@ -109,8 +109,8 @@ param_1.remove();
 - [Title.main](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#main)
 - [Title.ns](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#ns)
 - [Title.prefix](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#prefix)
-- [Title.title](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#title)
 - [Title.valid](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#valid)
+- [Title.getTitle](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#gettitle)
 
 #### [AstNode](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29)
 

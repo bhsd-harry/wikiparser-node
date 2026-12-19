@@ -215,14 +215,6 @@ assert.strictEqual(Parser.normalizeTitle('Wikipedia:A').prefix, 'Project:');
 ```
 
 ```js
-// title
-assert.strictEqual(
-	Parser.normalizeTitle('user talk:a b').title,
-	'User_talk:A_b',
-);
-```
-
-```js
 // valid
 assert.ok(!Parser.normalizeTitle('').valid);
 assert.ok(!Parser.normalizeTitle('#a').valid);
@@ -240,6 +232,14 @@ assert.ok(Parser.normalizeTitle('../a').valid);
 assert.ok(!Parser.normalizeTitle('<nowiki/>a').valid);
 assert.ok(Parser.normalizeTitle('{{a}}').valid);
 assert.ok(!Parser.normalizeTitle('{{!}}').valid);
+```
+
+```js
+// getTitle
+assert.strictEqual(
+	Parser.normalizeTitle('user talk:a b').getTitle(),
+	'User_talk:A_b',
+);
 ```
 
 ## NowikiBaseToken
