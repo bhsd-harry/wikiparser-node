@@ -144,7 +144,7 @@ export abstract class AstElement extends AstNode {
 						{nextSibling} = cur,
 						str = cur.toString(),
 						l = str.length;
-					cur.setAttribute('aIndex', acc);
+					cur.setAbsoluteIndex(acc);
 					acc += l;
 					// 优先选择靠前的非文本兄弟节点，但永不进入假节点
 					if (
@@ -204,7 +204,7 @@ export abstract class AstElement extends AstNode {
 			const {length, childNodes} = this;
 			for (let i = 0, cur = start + this.getPadding(); i < length; i++) {
 				const child = childNodes[i]!;
-				child.setAttribute('aIndex', cur);
+				child.setAbsoluteIndex(cur, true);
 				const childErrors = child.lint(cur, depth + 1, re);
 				if (childErrors.length > 0) {
 					errors = [...errors, ...childErrors];

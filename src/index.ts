@@ -18,6 +18,7 @@ import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
 import {AstText} from '../lib/text.js';
 import type {
+	Config,
 	TokenTypes,
 	LintError,
 } from '../base.js';
@@ -437,10 +438,13 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
+	getConfig(): Config {
+		return this.#config;
+	}
+
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
-			case 'config':
-				return this.#config as TokenAttribute<T>;
 			case 'include':
 				return (this.#include ?? Boolean(this.getRootNode().#include)) as TokenAttribute<T>;
 			case 'accum':
