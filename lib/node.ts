@@ -42,6 +42,7 @@ export abstract class AstNode implements AstNodeBase {
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;
+	#docRoot: Token | undefined;
 	#root: Cached<Token | this> | undefined;
 	#aIndex: Cached<number> | undefined;
 	#rIndex: Record<number, Cached<number>> | undefined;
@@ -121,12 +122,20 @@ export abstract class AstNode implements AstNodeBase {
 		this.#previousSibling = previous;
 	}
 
+	/** @internal */
+	setDocRoot(root: Token): void {
+		this.#docRoot = root;
+	}
+
 	/**
 	 * Get the root node
 	 *
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
+		if (this.#docRoot?.getAttribute('built') === false) {
+			return this.#docRoot;
+		}
 		const path: (Token | this)[] = [],
 			{rev} = Shadow;
 		let cur: Token | this = this, // eslint-disable-line @typescript-eslint/no-this-alias
