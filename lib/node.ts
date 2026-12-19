@@ -107,11 +107,6 @@ export abstract class AstNode implements AstNodeBase {
 			case 'previousSibling':
 				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
 				break;
-			case 'aIndex':
-				LINT: {
-					this.#aIndex = [Shadow.rev, value as TokenAttribute<'aIndex'>];
-				}
-				break;
 			case 'parentNode':
 				this.#parentNode = value as TokenAttribute<'parentNode'>;
 				break;
@@ -285,6 +280,13 @@ export abstract class AstNode implements AstNodeBase {
 				this.#aIndex = value;
 			},
 		);
+	}
+
+	/** @internal */
+	setAbsoluteIndex(value: number, caching?: boolean): void {
+		LINT: if (caching || Parser.viewOnly) {
+			this.#aIndex = [Shadow.rev, value];
+		}
 	}
 
 	/**

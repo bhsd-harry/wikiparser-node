@@ -144,7 +144,7 @@ export abstract class GalleryToken extends MultiLineToken {
 					{type} = child,
 					startLine = top + i,
 					startCol = i ? 0 : left;
-				child.setAttribute('aIndex', start);
+				child.setAbsoluteIndex(start, true);
 				if (type === 'noinclude' && trimmed && !/^<!--.*-->$/u.test(trimmed)) {
 					let [severity] = s;
 					if (trimmed.startsWith('|')) {

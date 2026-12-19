@@ -90,7 +90,7 @@ export abstract class HtmlToken extends TagToken {
 	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
-			[normalTags,, voidTags] = this.getAttribute('config').html;
+			[normalTags,, voidTags] = this.getConfig().html;
 		let slash: string;
 		if (voidTags.includes(name)) {
 			if (closing && name !== 'br') {
@@ -107,7 +107,7 @@ export abstract class HtmlToken extends TagToken {
 	#lint(): false | 0 | 1 | 2 {
 		LINT: {
 			const {name, closing, selfClosing} = this,
-				[, flexibleTags, voidTags] = this.getAttribute('config').html,
+				[, flexibleTags, voidTags] = this.getConfig().html,
 				isVoid = voidTags.includes(name),
 				isFlexible = flexibleTags.includes(name),
 				isNormal = !isVoid && !isFlexible;
