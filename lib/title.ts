@@ -42,10 +42,10 @@ export class Title {
 	#ns;
 	#capitalLinks;
 	#fragment;
-	/** @private */
+	/** @internal */
 	page;
 	readonly valid;
-	/** @private */
+	/** @internal */
 	readonly encoded: boolean = false;
 
 	/** namespace number / 命名空间 */
@@ -217,7 +217,7 @@ export class Title {
 		return result;
 	}
 
-	/** @private */
+	/** @internal */
 	setFragment(fragment: string): void {
 		this.#fragment = fragment;
 	}

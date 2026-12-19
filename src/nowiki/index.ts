@@ -41,7 +41,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const {name, innerText} = this,
@@ -101,7 +101,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;

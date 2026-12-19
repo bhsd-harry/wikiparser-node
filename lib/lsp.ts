@@ -463,10 +463,10 @@ export class LanguageService implements LanguageServiceBase {
 	#completionConfig: [CompletionConfig, Config] | undefined;
 	/** @since v1.17.1 */
 	include = true;
-	/** @private */
+	/** @internal */
 	config?: Config;
 
-	/** @private */
+	/** @internal */
 	static data?: SignatureData;
 
 	/**
@@ -1502,14 +1502,14 @@ export class LanguageService implements LanguageServiceBase {
 		return hints;
 	}
 
-	/** @private */
+	/** @internal */
 	querySelectorAll<K extends SelectedTokenTypes>(selector: K): TokenTypeMap[K][];
 	querySelectorAll<T = Token>(selector: string): T[];
 	querySelectorAll(selector: string): Token[] {
 		return this.#done!.querySelectorAll(selector);
 	}
 
-	/** @private */
+	/** @internal */
 	findStyleTokens(): AttributeToken[] {
 		return this.querySelectorAll<AttributeToken>(cssSelector).filter(({lastChild}) => isAttr(lastChild));
 	}

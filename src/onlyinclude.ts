@@ -14,17 +14,17 @@ export class OnlyincludeToken extends Token {
 		return 'onlyinclude';
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '', '<onlyinclude>', '</onlyinclude>')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override isPlain(): true {
 		return true;
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {
 			pre: '<span class="wpb-ext">&lt;onlyinclude&gt;</span>',

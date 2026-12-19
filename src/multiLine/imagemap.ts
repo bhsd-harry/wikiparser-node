@@ -125,7 +125,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -162,7 +162,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return !this.image as TokenAttribute<T>;

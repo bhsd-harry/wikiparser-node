@@ -51,7 +51,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		this.#closing = closing;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const {previousSibling, bold, closing} = this,
@@ -100,7 +100,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

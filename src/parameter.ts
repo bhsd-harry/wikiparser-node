@@ -82,7 +82,7 @@ export abstract class ParameterToken extends Token {
 		this.append(keyToken, token);
 	}
 
-	/** @private */
+	/** @internal */
 	trimName(
 		name:
 			string |
@@ -100,7 +100,7 @@ export abstract class ParameterToken extends Token {
 		return trimmed;
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (!this.anon) {
 			const {parentNode, firstChild} = this,
@@ -112,24 +112,24 @@ export abstract class ParameterToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return this.anon ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack, skip, '=')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.anon
 			? this.getValue()
 			: this.childNodes.map(child => child.text().trim()).join('=');
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.anon ? 0 : 1;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -176,12 +176,12 @@ export abstract class ParameterToken extends Token {
 			: value.trim();
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {sep: this.anon ? '' : '='});
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

@@ -36,7 +36,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(): Title {
 		return this.normalizeTitle(
 			this.firstChild.toString(),
@@ -45,7 +45,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, false),

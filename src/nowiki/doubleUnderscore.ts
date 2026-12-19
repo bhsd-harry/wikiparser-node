@@ -32,13 +32,13 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 		this.#fullWidth = fullWidth;
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[]): StringFrame {
 		const underscore = this.#fullWidth ? '＿＿' : '__';
 		return super.pushToString(stack, false, '', underscore, underscore)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const underscore = this.#fullWidth ? '＿＿' : '__';

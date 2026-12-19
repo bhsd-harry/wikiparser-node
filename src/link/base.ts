@@ -107,7 +107,7 @@ export abstract class LinkBaseToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		this.#title = this.getTitle();
 		if (this.#delimiter.includes('\0')) {
@@ -117,7 +117,7 @@ export abstract class LinkBaseToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'bracket') {
 			this.#bracket = value as TokenAttribute<'bracket'>;
@@ -126,7 +126,7 @@ export abstract class LinkBaseToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const bracket = this.#bracket;
 		return super.pushToString(
@@ -138,7 +138,7 @@ export abstract class LinkBaseToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {
 				length,
@@ -166,12 +166,12 @@ export abstract class LinkBaseToken extends Token {
 		return str;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		return key === 'title' ? this.#title as TokenAttribute<T> : super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		const gap =
 			i === 0
@@ -180,7 +180,7 @@ export abstract class LinkBaseToken extends Token {
 		return gap;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp | false): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -234,7 +234,7 @@ export abstract class LinkBaseToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	getTitle(temporary?: boolean, halfParsed?: boolean): Title {
 		return this.normalizeTitle(
 			this.firstChild.text(),
@@ -243,7 +243,7 @@ export abstract class LinkBaseToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number, opt?: Pick<PrintOpt, 'class'>): string {
 		LSP: return super.print(
 			depth,
@@ -253,7 +253,7 @@ export abstract class LinkBaseToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start),

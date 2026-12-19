@@ -43,7 +43,7 @@ export abstract class AstElement extends AstNode {
 		return this.childNodes.length;
 	}
 
-	/** @private */
+	/** @internal */
 	text(separator?: string): string {
 		return text(this.childNodes, separator);
 	}
@@ -74,7 +74,7 @@ export abstract class AstElement extends AstNode {
 		return node;
 	}
 
-	/** @private */
+	/** @internal */
 	isInside(type: TokenTypes): boolean {
 		LINT: return this.closest(`${type},ext`)?.type === type;
 	}
@@ -89,14 +89,14 @@ export abstract class AstElement extends AstNode {
 		this.safeAppend(elements);
 	}
 
-	/** @private */
+	/** @internal */
 	safeAppend(elements: readonly (AstNodes | string)[]): void {
 		for (const element of elements) {
 			this.insertAt(element as AstNodes);
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
 		LSP: {
 			for (let i = this.length - 1; i >= 0; i--) {
@@ -197,7 +197,7 @@ export abstract class AstElement extends AstNode {
 		LSP: return this.elementFromIndex(this.indexFromPos(y, x));
 	}
 
-	/** @private */
+	/** @internal */
 	lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp | false): LintError[] {
 		LINT: {
 			if (depth > MAX_DEPTH) {
@@ -218,7 +218,7 @@ export abstract class AstElement extends AstNode {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	print(depth = 0, opt?: PrintOpt): string {
 		LSP: {
 			if (depth > MAX_DEPTH) {

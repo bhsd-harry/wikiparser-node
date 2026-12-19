@@ -48,7 +48,7 @@ export abstract class CommentedToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: return super.lint(start, depth, new RegExp(String.raw`<\s*(?:/\s*)?(${this.name})\b`, 'giu'));
 	}

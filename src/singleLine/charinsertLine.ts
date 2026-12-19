@@ -54,7 +54,7 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',

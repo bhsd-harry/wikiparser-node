@@ -118,7 +118,7 @@ export abstract class FileToken extends LinkBaseToken {
 		));
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -328,7 +328,7 @@ export abstract class FileToken extends LinkBaseToken {
 		LINT: return this.getArg(key)?.getValue();
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start),

@@ -107,12 +107,12 @@ export abstract class TranslateToken extends TagPairToken {
 		this.seal('closed', true);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return skip ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.lastChild.text();
 	}
@@ -124,7 +124,7 @@ export abstract class TranslateToken extends TagPairToken {
 		LSP: return this.firstChild.toString() === ' nowrap';
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: return `<span class="wpb-ext">&lt;translate${
 			this.#isNowrap()

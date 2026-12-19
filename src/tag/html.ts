@@ -87,7 +87,7 @@ export abstract class HtmlToken extends TagToken {
 		this.#selfClosing = selfClosing;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
 			[normalTags,, voidTags] = this.getAttribute('config').html;
@@ -120,7 +120,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -231,7 +231,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return (this.#lint() !== false) as TokenAttribute<T>;
@@ -239,7 +239,7 @@ export abstract class HtmlToken extends TagToken {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
