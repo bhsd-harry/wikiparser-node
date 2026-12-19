@@ -149,12 +149,6 @@ const config = extend(
 				2,
 				{
 					ignoreOverrideMethods: true,
-					exceptMethods: [
-						'escape',
-						'getGaps',
-						'provideColorPresentations',
-						'provideCodeAction',
-					],
 				},
 			],
 			'@typescript-eslint/no-shadow': [
