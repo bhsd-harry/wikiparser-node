@@ -175,7 +175,7 @@ export abstract class AttributeToken extends Token {
 		this.setAttribute('name', this.#getName());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#equal.includes('\0')) {
 			this.#equal = this.buildFromStr(this.#equal, BuildMethod.String);
@@ -187,7 +187,7 @@ export abstract class AttributeToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equal = this.#equal;
 		if (!equal) {
@@ -197,14 +197,14 @@ export abstract class AttributeToken extends Token {
 		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		// eslint-disable-next-line @typescript-eslint/no-useless-default-assignment
 		const {lastChild, name = this.#getName()} = this;
 		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.#equal
 			? this.#equal.length
@@ -340,7 +340,7 @@ export abstract class AttributeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -418,7 +418,7 @@ export abstract class AttributeToken extends Token {
 		return this.#equal ? this.lastChild.text().replace(/[\t\r\n ]+/gu, ' ').trim() : '';
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: if (this.type !== 'ext-attr') {
 			this.#equal = '{{=}}';
@@ -428,7 +428,7 @@ export abstract class AttributeToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return Boolean(this.#lint()) as TokenAttribute<T>;
@@ -436,7 +436,7 @@ export abstract class AttributeToken extends Token {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const [quoteStart = '', quoteEnd = ''] = this.#quotes;
@@ -447,7 +447,7 @@ export abstract class AttributeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

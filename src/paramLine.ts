@@ -79,17 +79,17 @@ export abstract class ParamLineToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '=')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.childNodes.map(child => child.text().trim()).join('=');
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
@@ -150,7 +150,7 @@ export abstract class ParamLineToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {sep: '='});
 	}

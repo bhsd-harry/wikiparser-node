@@ -49,7 +49,7 @@ export abstract class GalleryImageToken extends FileToken {
 		typeMap.set(this, privateType);
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(temporary?: boolean): Title {
 		const imagemap = this.type === 'imagemap-image';
 		return this.normalizeTitle(
@@ -75,7 +75,7 @@ export abstract class GalleryImageToken extends FileToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -95,7 +95,7 @@ export abstract class GalleryImageToken extends FileToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;

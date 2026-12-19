@@ -67,7 +67,7 @@ export abstract class TagPairToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		const {
 				selfClosing,
@@ -82,7 +82,7 @@ export abstract class TagPairToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (key === 'padding') {
@@ -91,7 +91,7 @@ export abstract class TagPairToken extends Token {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const [opening, closing] = this.#tags;
@@ -104,7 +104,7 @@ export abstract class TagPairToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

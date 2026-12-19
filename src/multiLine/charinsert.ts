@@ -40,7 +40,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const {name, childNodes, length: l} = this,
@@ -99,7 +99,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return text(this.childNodes, '\n').trim();
 	}

@@ -38,33 +38,33 @@ export interface Config {
 	variants: string[];
 	articlePath?: string;
 
-	/** @private */
+	/** @internal */
 	readonly excludes: string[];
-	/** @private */
+	/** @internal */
 	inExt?: boolean;
-	/** @private */
+	/** @internal */
 	regexRedirect?: RegExp;
-	/** @private */
+	/** @internal */
 	regexHrAndDoubleUnderscore?: RegExp;
-	/** @private */
+	/** @internal */
 	regexLinks?: RegExp;
-	/** @private */
+	/** @internal */
 	regexExternalLinks?: RegExp;
-	/** @private */
+	/** @internal */
 	regexMagicLinks?: RegExp;
-	/** @private */
+	/** @internal */
 	regexConverter?: RegExp;
-	/** @private */
+	/** @internal */
 	regexImageParam?: [string, string, RegExp][];
-	/** @private */
+	/** @internal */
 	insensitiveDoubleUnderscore?: Set<string>;
-	/** @private */
+	/** @internal */
 	sensitiveDoubleUnderscore?: Set<string>;
-	/** @private */
+	/** @internal */
 	htmlElements?: Set<string>;
-	/** @private */
+	/** @internal */
 	protocols?: Set<string>;
-	/** @private */
+	/** @internal */
 	noListConfig?: Config;
 }
 export type ConfigData = Omit<Config, 'excludes'>;
@@ -299,7 +299,7 @@ export interface AstNode {
 
 	toString(...args: unknown[]): string;
 
-	/** @private */
+	/** @internal */
 	getAttribute(key: string): unknown;
 
 	/** Linter */
@@ -516,10 +516,10 @@ export interface LanguageService {
 	 */
 	provideRefactoringAction(text: string, range?: Range): Promise<CodeAction[]>;
 
-	/** @private */
+	/** @internal */
 	findStyleTokens(): Token[];
 
-	/** @private */
+	/** @internal */
 	querySelectorAll<T = Token>(selector: string): T[];
 
 	/* NOT FOR BROWSER ONLY */
@@ -587,7 +587,7 @@ export interface Parser {
 	/** @since v1.22.0 */
 	lintConfig: LintConfig;
 
-	/** @private */
+	/** @internal */
 	viewOnly: boolean;
 
 	/**

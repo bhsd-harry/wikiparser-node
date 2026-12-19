@@ -126,7 +126,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		).valid;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp): LintError[] {
 		LINT: {
 			const {length: l, childNodes, name} = this,
@@ -199,7 +199,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

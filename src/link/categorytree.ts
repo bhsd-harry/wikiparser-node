@@ -36,7 +36,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		this.setAttribute('bracket', false);
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(): Title {
 		const target = this.firstChild.toString().trim(),
 			opt = {halfParsed: true},
@@ -46,7 +46,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 			: this.normalizeTitle(`Category:${target}`, 0, opt);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
@@ -66,7 +66,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {class: this.#lint() ? 'invalid' : 'category'});
 	}

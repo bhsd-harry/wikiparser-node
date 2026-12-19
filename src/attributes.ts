@@ -144,7 +144,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
@@ -205,9 +205,9 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(): string;
-	/** @private */
+	/** @internal */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
 	lintRef(
 		rect?: BoundingRect,
@@ -237,7 +237,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -349,7 +349,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: if (this.type !== 'ext-attrs') {
 			super.escape();
@@ -358,7 +358,7 @@ export abstract class AttributesToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;
@@ -366,7 +366,7 @@ export abstract class AttributesToken extends Token {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: return this.toString()
 			? `<span class="wpb-${this.type}${this.#lint() ? ' wpb-invalid' : ''}">${

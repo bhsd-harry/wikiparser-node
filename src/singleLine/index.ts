@@ -9,7 +9,7 @@ import type {MultiLineToken} from '../multiLine/index.js';
 export abstract class SingleLineToken extends Token {
 	abstract override get parentNode(): MultiLineToken | undefined;
 
-	/** @private */
+	/** @internal */
 	override isPlain(): boolean {
 		return this.type === 'plain';
 	}
