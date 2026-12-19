@@ -27,7 +27,7 @@ import {
 const getRuleFromTo = (text: string | undefined, type: 'from' | 'to', config: Config, accum?: Token[]): Token => {
 	const token = new Token(text, config, accum);
 	token.type = `converter-rule-${type}`;
-	token.setAttribute('stage', MAX_STAGE);
+	token.setStage(MAX_STAGE);
 	return token;
 };
 

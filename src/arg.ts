@@ -57,7 +57,7 @@ export abstract class ArgToken extends Token {
 			} else {
 				token = new Token(part, config, accum);
 				token.type = 'arg-default';
-				token.setAttribute('stage', 2);
+				token.setStage(2);
 			}
 			super.insertAt(token);
 		}

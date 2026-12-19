@@ -147,13 +147,8 @@ const config = extend(
 				{
 					ignoreOverrideMethods: true,
 					exceptMethods: [
-						'createTextNode',
 						'createRange',
-						'fixed',
-						'escape',
 						'getGaps',
-						'provideColorPresentations',
-						'provideCodeAction',
 					],
 				},
 			],

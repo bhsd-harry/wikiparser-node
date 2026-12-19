@@ -80,7 +80,7 @@ export const parseTable = (
 		if (isTr(topToken)) {
 			const token = new Token(str, config, accum);
 			token.type = 'table-inter';
-			token.setAttribute('stage', 3);
+			token.setStage(3);
 			(topToken as TrToken)
 				.insertAt(token);
 		} else {

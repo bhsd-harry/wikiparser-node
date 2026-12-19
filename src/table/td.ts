@@ -92,7 +92,7 @@ export abstract class TdToken extends TableBaseToken {
 			accum,
 		);
 		innerToken.type = 'td-inner';
-		innerToken.setAttribute('stage', 4);
+		innerToken.setStage(4);
 		this.insertAt(innerToken);
 	}
 

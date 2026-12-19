@@ -18,7 +18,7 @@ import {cached} from '../../mixin/cached.js';
  * `''`和`'''`
  */
 export abstract class QuoteToken extends NowikiBaseToken {
-	#closing: Font;
+	#closing: Font | undefined;
 
 	override get type(): 'quote' {
 		return 'quote';
@@ -44,8 +44,8 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	 */
 	get closing(): Partial<Font> {
 		LINT: return {
-			...this.bold && {bold: this.#closing.bold},
-			...this.italic && {italic: this.#closing.italic},
+			...this.bold && {bold: this.#closing!.bold},
+			...this.italic && {italic: this.#closing!.italic},
 		};
 	}
 

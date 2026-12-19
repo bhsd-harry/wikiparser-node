@@ -76,7 +76,7 @@ export abstract class ExtLinkToken extends Token {
 				accum,
 			);
 			inner.type = 'ext-link-text';
-			inner.setAttribute('stage', MAX_STAGE - 1);
+			inner.setStage(MAX_STAGE - 1);
 			this.insertAt(inner);
 		}
 	}
