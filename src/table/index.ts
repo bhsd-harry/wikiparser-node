@@ -113,7 +113,7 @@ export abstract class TableToken extends TrBaseToken {
 		];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {childNodes} = this,

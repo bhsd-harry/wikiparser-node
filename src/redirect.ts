@@ -63,14 +63,14 @@ export abstract class RedirectToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '', this.#pre, this.#post)!;
 	}
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		return opt?.render?.redirect ?? true
 			? `<ul class="redirectText"><li>${this.lastChild.toHtmlInternal()}</li></ul>`

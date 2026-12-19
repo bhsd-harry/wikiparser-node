@@ -142,7 +142,7 @@ export class Token extends AstElement {
 		accum.push(this);
 	}
 
-	/** @private */
+	/** @internal */
 	parseOnce(n = this.#stage, include = false, tidy?: boolean): boolean {
 		/* c8 ignore start */
 		if (this.#stage >= MAX_STAGE) {
@@ -217,9 +217,9 @@ export class Token extends AstElement {
 		return true;
 	}
 
-	/** @private */
+	/** @internal */
 	buildFromStr(str: string, type: BuildMethod): string;
-	/** @private */
+	/** @internal */
 	buildFromStr(str: string): AstNodes[];
 	buildFromStr(str: string, type?: BuildMethod): string | readonly AstNodes[] {
 		const isString = type === BuildMethod.String,
@@ -249,7 +249,7 @@ export class Token extends AstElement {
 		return nodes as AstNodes[];
 	}
 
-	/** @private */
+	/** @internal */
 	build(): void {
 		this.#stage = MAX_STAGE;
 		const {length, firstChild, type} = this;
@@ -267,7 +267,7 @@ export class Token extends AstElement {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	afterBuild(): void {
 		if (this.type === 'root') {
 			const accum = this.#accum;
@@ -278,7 +278,7 @@ export class Token extends AstElement {
 		this.#built = true;
 	}
 
-	/** @private */
+	/** @internal */
 	parse(n = MAX_STAGE, include?: boolean, tidy?: boolean): this {
 		n = Math.min(n, MAX_STAGE);
 		while (this.#stage < n) {
@@ -438,12 +438,12 @@ export class Token extends AstElement {
 		this.setText(parseConverter((this.firstChild as AstText).data, this.#config, this.#accum));
 	}
 
-	/** @private */
+	/** @internal */
 	isPlain(): boolean {
 		return this.constructor === Token;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
 			case 'config':
@@ -459,7 +459,7 @@ export class Token extends AstElement {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
 			case 'stage':
@@ -519,13 +519,13 @@ export class Token extends AstElement {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override toString(skip?: boolean): string {
 		// eslint-disable-next-line @typescript-eslint/unbound-method
 		return this.toStringWith(this.pushToString, skip);
 	}
 
-	/** @private */
+	/** @internal */
 	toStringWith(push: Token['pushToString'], skip?: boolean): string {
 		const canCache = Parser.viewOnly && this.#built && push === this.pushToString;
 		if (canCache) {
@@ -577,7 +577,7 @@ export class Token extends AstElement {
 		return '';
 	}
 
-	/** @private */
+	/** @internal */
 	pushToString(
 		stack: StringFrame[],
 		skip?: boolean,
@@ -654,12 +654,12 @@ export class Token extends AstElement {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	buildLists(): void {
 		LSP: this.#buildLists(true);
 	}
 
-	/** @private */
+	/** @internal */
 	concatenate(elements: readonly AstNodes[]): void {
 		LSP: {
 			if (elements.length === 0) {
@@ -725,7 +725,7 @@ export class Token extends AstElement {
 		return new AstRange();
 	}
 
-	/** @private */
+	/** @internal */
 	cloneChildNodes(): AstNodes[] {
 		return this.childNodes.map(child => child.cloneNode());
 	}
@@ -778,7 +778,7 @@ export class Token extends AstElement {
 		return this.#toHtmlOrPlain(toHtml, 'toHtmlInternal', opt);
 	}
 
-	/** @private */
+	/** @internal */
 	toHtmlOrPlain(func: HtmlOrPlainFunc, _: Method, opt?: Readonly<HtmlOpt>): string {
 		for (const child of this.childNodes) {
 			if (child.type === 'text') {
@@ -790,7 +790,7 @@ export class Token extends AstElement {
 		return func(this.childNodes, '', opt);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		return this.toHtmlOrPlain(html, 'toHtmlInternal', opt);

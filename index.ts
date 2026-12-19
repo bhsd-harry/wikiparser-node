@@ -58,7 +58,7 @@ declare interface Parser extends ParserBase {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	msg(msg: string, arg?: string): string;
 
 	/**
@@ -70,7 +70,7 @@ declare interface Parser extends ParserBase {
 	 * @param include whether to be transcluded / 是否嵌入
 	 */
 	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): _Title;
-	/** @private */
+	/** @internal */
 	normalizeTitle(
 		title: string,
 		defaultNs?: number,
@@ -83,7 +83,7 @@ declare interface Parser extends ParserBase {
 	parse(wikitext: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData, page?: string): _Token;
 	parse(wikitext: string, page: string, include?: boolean, maxStage?: MaxStage, config?: ConfigData): _Token;
 
-	/** @private */
+	/** @internal */
 	parseWithRef(wikitext: string, ref: _Token, maxStage?: number, include?: boolean): _Token;
 
 	/* NOT FOR BROWSER */

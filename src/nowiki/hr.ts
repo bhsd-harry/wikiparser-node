@@ -8,7 +8,7 @@ export abstract class HrToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlInternal(): string {
 		return '<hr>';
 	}

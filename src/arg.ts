@@ -63,12 +63,12 @@ export abstract class ArgToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '|', '{{{', '}}}')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		// eslint-disable-next-line @typescript-eslint/no-useless-default-assignment
 		const {length, childNodes, name = this.#getName()} = this;
@@ -85,7 +85,7 @@ export abstract class ArgToken extends Token {
 		LSP: this.setAttribute('name', this.#getName());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		LSP: this.#setName();
 		super.afterBuild();
@@ -104,7 +104,7 @@ export abstract class ArgToken extends Token {
 		});
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(_: unknown, method: Method, opt?: Readonly<HtmlOpt>): string {
 		if (this.length === 1) {
 			const html = this.toString();

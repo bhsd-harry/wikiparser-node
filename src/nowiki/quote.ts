@@ -24,13 +24,13 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return 'quote';
 	}
 
-	/** @private */
+	/** @internal */
 	// @ts-expect-error fake override
 	override get bold(): boolean {
 		return this.innerText.length !== 2;
 	}
 
-	/** @private */
+	/** @internal */
 	// @ts-expect-error fake override
 	override get italic(): boolean {
 		return this.innerText.length !== 3;
@@ -57,7 +57,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {parentNode, innerText} = this;
 		return parentNode?.is('image-parameter') && parentNode.name !== 'caption' ? '' : innerText;
@@ -74,7 +74,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(): string {
 		const {bold, italic} = this.closing;

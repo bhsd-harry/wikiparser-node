@@ -117,7 +117,7 @@ export abstract class TdToken extends TableBaseToken {
 		};
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#innerSyntax.includes('\0')) {
 			this.#innerSyntax = this.buildFromStr(this.#innerSyntax, BuildMethod.String);
@@ -125,18 +125,18 @@ export abstract class TdToken extends TableBaseToken {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, out => out[0]! + out[1] + this.#innerSyntax + out[2])!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const [syntax, attr, inner] = this.childNodes;
 		return syntax.text() + attr.text() + this.#innerSyntax + inner.text();
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (i === 1) {
@@ -162,7 +162,7 @@ export abstract class TdToken extends TableBaseToken {
 		return token;
 	}
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'innerSyntax') {
 			this.#innerSyntax = (value ?? '') as string;
@@ -183,7 +183,7 @@ export abstract class TdToken extends TableBaseToken {
 		return [lf, html, notEOL ? '' : lf];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {subtype, childNodes: [, attr]} = this,

@@ -43,7 +43,7 @@ export abstract class IncludeToken extends TagPairToken {
 		super(name, attr, inner ?? '', inner === undefined ? closed : closed ?? '', config, accum);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		return skip ? undefined : super.pushToString(stack);
 	}

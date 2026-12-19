@@ -142,7 +142,7 @@ export abstract class ExtToken extends TagPairToken {
 		super(name, attrToken, innerToken, closed, config, accum);
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(
 	): string {
 		LINT: {
@@ -165,7 +165,7 @@ export abstract class ExtToken extends TagPairToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {name, firstChild, lastChild, selfClosing} = this;
 		return `<${name}${firstChild.text()}${selfClosing ? '/>' : `>${lastChild.text()}</${name}>`}`;
@@ -200,7 +200,7 @@ export abstract class ExtToken extends TagPairToken {
 		return result;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;

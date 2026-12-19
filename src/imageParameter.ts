@@ -259,7 +259,7 @@ export abstract class ImageParameterToken extends Token {
 		this.#extension = extension;
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.parentNode?.is('gallery-image') && !galleryParams.has(this.name)) {
 			this.setAttribute('name', 'invalid');
@@ -267,7 +267,7 @@ export abstract class ImageParameterToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const frame = super.pushToString(stack, skip)!;
 		if (this.#syntax) {
@@ -276,7 +276,7 @@ export abstract class ImageParameterToken extends Token {
 		return frame;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {name} = this;
 		if (name === 'invalid') {
@@ -289,7 +289,7 @@ export abstract class ImageParameterToken extends Token {
 		return this.#syntax ? this.#syntax.replace('$1', () => str).trim() : str;
 	}
 
-	/** @private */
+	/** @internal */
 	override isPlain(): boolean {
 		return this.name === 'caption' || this.name === 'alt';
 	}

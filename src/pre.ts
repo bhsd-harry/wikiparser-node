@@ -64,7 +64,7 @@ export abstract class PreToken extends Token {
 		this.setAttribute('stage', MAX_STAGE - 1);
 	}
 
-	/** @private */
+	/** @internal */
 	override isPlain(): true {
 		return true;
 	}

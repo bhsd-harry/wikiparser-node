@@ -77,19 +77,19 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	getChildNodes(): AstNodes[] {
 		const {childNodes} = this;
 		return childNodes as AstNodes[];
 	}
 
-	/** @private */
+	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
-	/** @private */
+	/** @internal */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
 			case 'nextSibling':
@@ -118,7 +118,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
 		this.#parentNode = parent;
 		this.#nextSibling = next;
@@ -143,7 +143,7 @@ export abstract class AstNode implements AstNodeBase {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	getGaps(_: number): number {
 		return 0;
 	}
@@ -163,7 +163,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	updatePrev(prev: AstNodes | undefined): void {
 		LSP: {
 			this.#previousSibling = prev;
@@ -173,7 +173,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	removeInternal(): number | undefined {
 		LSP: {
 			const {parentNode} = this,
@@ -187,7 +187,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	insertAdjacent(nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
 		const {parentNode} = this;
 		if (!parentNode) {

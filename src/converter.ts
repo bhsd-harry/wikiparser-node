@@ -64,7 +64,7 @@ export abstract class ConverterToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(
 			stack,
@@ -75,13 +75,13 @@ export abstract class ConverterToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const [flags, ...rules] = this.childNodes;
 		return `-{${flags.text()}|${text(rules, ';')}}-`;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		return i || this.firstChild.length > 0 ? 1 : 0;
 	}
@@ -100,7 +100,7 @@ export abstract class ConverterToken extends Token {
 		});
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const flags = this.getEffectiveFlags(),
 			nocc =

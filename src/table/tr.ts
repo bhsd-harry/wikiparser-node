@@ -41,7 +41,7 @@ export abstract class TrToken extends TrBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const str = super.text();
 		return str.trim().includes('\n') ? str : '';

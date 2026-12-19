@@ -26,12 +26,12 @@ export abstract class MultiLineToken extends Token {
 		return 'ext-inner';
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '\n')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return super.text('\n').replace(/\n\s*\n/gu, '\n');
 	}

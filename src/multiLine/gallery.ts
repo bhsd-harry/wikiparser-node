@@ -149,7 +149,7 @@ export abstract class GalleryToken extends MultiLineToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc): string {
 		return func(this.childNodes.filter(isToken('gallery-image')), '\n');
 	}

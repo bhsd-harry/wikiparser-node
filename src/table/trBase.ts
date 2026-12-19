@@ -19,12 +19,12 @@ export abstract class TrBaseToken extends TableBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, _: unknown, opt?: Readonly<HtmlOpt>): string {
 		return func(this.childNodes.filter(isToken('td')), '', opt);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {childNodes, type} = this,

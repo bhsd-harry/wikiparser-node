@@ -41,7 +41,7 @@ export abstract class HeadingToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	declare tocData?: string;
 	abstract override get children(): [Token, SyntaxToken];
 
@@ -80,19 +80,19 @@ export abstract class HeadingToken extends Token {
 		return '='.repeat(this.level);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equals = this.#getEquals();
 		return super.pushToString(stack, skip, equals, equals)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const equals = this.#getEquals();
 		return equals + this.firstChild.text().trim() + equals;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.level;
 	}
@@ -135,18 +135,18 @@ export abstract class HeadingToken extends Token {
 		return `${id}_${i}`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	getRenderedId(): string {
 		return sanitizeId(this.#getId(states.get(this.getRootNode())?.headings));
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(_: unknown, method: Method): string {
 		return this.firstChild[method]().trim();
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {level} = this,

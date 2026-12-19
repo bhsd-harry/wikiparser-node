@@ -59,19 +59,19 @@ export abstract class ConverterFlagsToken extends Token {
 		return this.childNodes.map(child => child.text().trim());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		const flags = this.#getFlags();
 		this.#flags = flags;
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, ';')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return (this.#flags ?? this.#getFlags()).join(';');
 	}

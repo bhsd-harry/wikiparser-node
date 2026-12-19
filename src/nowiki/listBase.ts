@@ -38,7 +38,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 		LSP: return this.innerText.split(':').length - 1;
 	}
 
-	/** @private */
+	/** @internal */
 	getRangeInternal(start: number): [ListRangeToken, number?, number?] {
 		LSP: {
 			let {nextSibling} = this;
@@ -117,7 +117,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlInternal(): string {
 		return '';
 	}

@@ -1,5 +1,5 @@
 export interface SyntaxBase {
-	/** @private */
+	/** @internal */
 	pattern: RegExp;
 }
 

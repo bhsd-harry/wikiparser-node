@@ -86,7 +86,7 @@ export abstract class ParameterToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	trimName(
 		name:
 			string |
@@ -106,7 +106,7 @@ export abstract class ParameterToken extends Token {
 		return trimmed;
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (!this.anon) {
 			const {parentNode, firstChild} = this,
@@ -118,19 +118,19 @@ export abstract class ParameterToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return this.anon ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack, skip, '=')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.anon
 			? this.getValue()
 			: this.childNodes.map(child => child.text().trim()).join('=');
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.anon ? 0 : 1;
 	}

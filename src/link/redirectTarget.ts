@@ -53,7 +53,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(): Title {
 		return this.normalizeTitle(
 			this.firstChild.toString(),

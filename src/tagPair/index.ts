@@ -65,7 +65,7 @@ export abstract class TagPairToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		const {
 				selfClosing,
@@ -80,7 +80,7 @@ export abstract class TagPairToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* NOT FOR BROWSER */
 

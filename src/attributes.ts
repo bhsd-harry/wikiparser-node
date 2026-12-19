@@ -205,7 +205,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
@@ -258,7 +258,7 @@ export abstract class AttributesToken extends Token {
 		return this.getAttrToken(key)?.getValue();
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(
 	): string {
 		const followAttr = this.getAttrToken('follow'),
@@ -363,18 +363,18 @@ export abstract class AttributesToken extends Token {
 		return str && type !== 'table-attrs' && !leadingRegex[type].test(str) ? ' ' : '';
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '', '', '', s => this.#leadingSpace(s) + s)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const str = text(this.childNodes.filter(child => child instanceof AttributeToken), ' ');
 		return this.#leadingSpace(str) + str;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const map = new Map<string, AttributeToken>();

@@ -171,7 +171,7 @@ export abstract class AttributeToken extends Token {
 		this.setAttribute('name', this.#getName());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#equal.includes('\0')) {
 			this.#equal = this.buildFromStr(this.#equal, BuildMethod.String);
@@ -183,7 +183,7 @@ export abstract class AttributeToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equal = this.#equal;
 		if (!equal) {
@@ -193,14 +193,14 @@ export abstract class AttributeToken extends Token {
 		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		// eslint-disable-next-line @typescript-eslint/no-useless-default-assignment
 		const {lastChild, name = this.#getName()} = this;
 		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.#equal
 			? this.#equal.length
@@ -288,7 +288,7 @@ export abstract class AttributeToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* NOT FOR BROWSER */
 
@@ -306,7 +306,7 @@ export abstract class AttributeToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'equal') {
 			this.#equal = value && (this.#equal || value) as TokenAttribute<'equal'>;
@@ -363,12 +363,12 @@ export abstract class AttributeToken extends Token {
 		this.setValue(value);
 	}
 
-	/** @private */
+	/** @internal */
 	asHtmlAttr(): void {
 		this.#type = 'html-attr';
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(): string {
 		const {type, name, tag, lastChild} = this;

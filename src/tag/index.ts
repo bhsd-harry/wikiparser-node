@@ -42,7 +42,7 @@ export abstract class TagToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	get tag(): string {
 		return this.#tag;
 	}
@@ -61,7 +61,7 @@ export abstract class TagToken extends Token {
 		this.#tag = tag;
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(
 			stack,

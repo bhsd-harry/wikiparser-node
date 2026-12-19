@@ -69,7 +69,7 @@ export class AstRange {
 		return [];
 	}
 
-	/** @private */
+	/** @internal */
 	// eslint-disable-next-line @typescript-eslint/class-methods-use-this
 	get parentNode(): Token | undefined {
 		return undefined;

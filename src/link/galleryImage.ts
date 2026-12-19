@@ -55,7 +55,7 @@ export abstract class GalleryImageToken extends FileToken {
 		typeMap.set(this, privateType);
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(temporary?: boolean): Title {
 		return this.normalizeTitle(
 			this.firstChild.text(),

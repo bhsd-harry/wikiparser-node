@@ -169,7 +169,7 @@ export abstract class MagicLinkToken extends Token {
 		return token;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(): string {
 		const {type, innerText, protocol} = this;

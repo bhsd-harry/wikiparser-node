@@ -279,7 +279,7 @@ export abstract class FileToken extends LinkBaseToken {
 		return this.getArgs(key).length > 0;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,

@@ -34,7 +34,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	declare tocData?: string;
 	abstract override get children(): [AttributesToken];
 
@@ -68,7 +68,7 @@ export abstract class HtmlToken extends TagToken {
 		this.#selfClosing = selfClosing;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
 			[normalTags,, voidTags] = this.getAttribute('config').html;
@@ -98,7 +98,7 @@ export abstract class HtmlToken extends TagToken {
 		));
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	getTocLine(): [string, string] | undefined {
 		if (this.closing || !/^h\d$/u.test(this.name)) {
@@ -115,7 +115,7 @@ export abstract class HtmlToken extends TagToken {
 		return [getId(content), content];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {closing, name, selfClosing} = this;
