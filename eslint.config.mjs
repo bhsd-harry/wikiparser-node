@@ -150,6 +150,7 @@ const config = extend(
 					exceptMethods: [
 						'escape',
 						'getGaps',
+						'getPadding',
 						'provideColorPresentations',
 						'provideCodeAction',
 					],

@@ -60,8 +60,8 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'padding' ? this.#pre.length as TokenAttribute<T> : super.getAttribute(key);
+	override getPadding(): number {
+		return this.#pre.length;
 	}
 
 	/** @internal */

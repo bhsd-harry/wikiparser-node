@@ -1452,7 +1452,7 @@ export class LanguageService implements LanguageServiceBase {
 			return undefined;
 		}
 		let j = -1;
-		for (let cur = lastChild.getAbsoluteIndex() + lastChild.getAttribute('padding'); j < n; j++) {
+		for (let cur = lastChild.getAbsoluteIndex() + lastChild.getPadding(); j < n; j++) {
 			cur += childNodes[j + 1]!.toString().length + 1;
 			if (cur > character) {
 				break;

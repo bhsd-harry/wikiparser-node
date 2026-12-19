@@ -78,16 +78,8 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* PRINT ONLY */
-
-		LSP: if (key === 'invalid') {
-			return Boolean(this.#lint()) as TokenAttribute<T>;
-		}
-
-		/* PRINT ONLY END */
-
-		return key === 'padding' ? this.level as TokenAttribute<T> : super.getAttribute(key);
+	override getPadding(): number {
+		return this.level;
 	}
 
 	/** @internal */
@@ -217,6 +209,16 @@ export abstract class HeadingToken extends Token {
 			}
 			return errors;
 		}
+	}
+
+	/* PRINT ONLY */
+
+	/** @internal */
+	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		LSP: if (key === 'invalid') {
+			return Boolean(this.#lint()) as TokenAttribute<T>;
+		}
+		return super.getAttribute(key);
 	}
 
 	/** @internal */

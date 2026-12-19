@@ -8,7 +8,7 @@ import type {
 
 declare global {
 	type TokenAttribute<T extends string> =
-		T extends 'padding' | 'aIndex' ? number :
+		T extends 'aIndex' ? number :
 		T extends 'config' ? Config :
 		T extends 'accum' ? Token[] :
 		T extends 'nextSibling' | 'previousSibling' ? AstNodes | undefined :
