@@ -33,8 +33,7 @@ export abstract class TranscludeToken extends Token {
 	#raw = false;
 	#args: Map<string, Set<ParameterToken>> | undefined;
 	#anonCount = 0;
-	// @ts-expect-error lazy initialization
-	#title: Title;
+	#title: Title | undefined;
 
 	// @ts-expect-error not writable
 	readonly name: string;
