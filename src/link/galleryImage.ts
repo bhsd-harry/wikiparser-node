@@ -161,7 +161,7 @@ export abstract class GalleryImageToken extends FileToken {
 				this.type.slice(0, -6),
 				'',
 				undefined,
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			token.firstChild.safeReplaceWith(link);
 			token.safeAppend(linkText);

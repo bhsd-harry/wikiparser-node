@@ -191,7 +191,7 @@ export abstract class TableToken extends TrBaseToken {
 						syntax,
 					closingPattern,
 					'table-syntax',
-					this.getAttribute('config'),
+					this.getConfig(),
 					this.getAttribute('accum'),
 					transcludeAccepted,
 				);

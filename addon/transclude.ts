@@ -30,7 +30,7 @@ TranscludeToken.prototype.newAnonArg =
 	function(val, newline): ParameterToken {
 		const token = Shadow.run(
 			// @ts-expect-error abstract class
-			(): ParameterToken => new ParameterToken(undefined, undefined, this.getAttribute('config')),
+			(): ParameterToken => new ParameterToken(undefined, undefined, this.getConfig()),
 		);
 		token.lastChild.concatenate(Parser.parseWithRef(val, this).childNodes);
 		if (newline) {
@@ -53,7 +53,7 @@ TranscludeToken.prototype.setValue =
 		}
 		const token = Shadow.run(
 			// @ts-expect-error abstract class
-			(): ParameterToken => new ParameterToken(undefined, undefined, this.getAttribute('config')),
+			(): ParameterToken => new ParameterToken(undefined, undefined, this.getConfig()),
 		);
 		token.firstChild.safeAppend(Parser.parseWithRef(key, this).childNodes);
 		token.lastChild.concatenate(Parser.parseWithRef(value, this).childNodes);
@@ -98,7 +98,7 @@ TranscludeToken.prototype.replaceFunction =
 				Shadow.run(() => new AtomToken(
 					undefined,
 					'invoke-function',
-					this.getAttribute('config'),
+					this.getConfig(),
 					[],
 					stage2Accepted,
 				)),

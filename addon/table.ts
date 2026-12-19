@@ -126,7 +126,7 @@ const getMaxCol = (layout: Layout): number => {
  */
 const prependTableRow = (table: TableToken): TrToken => {
 	// @ts-expect-error abstract class
-	const row = Shadow.run((): TrToken => new TrToken('\n|-', undefined, table.getAttribute('config'))),
+	const row = Shadow.run((): TrToken => new TrToken('\n|-', undefined, table.getConfig())),
 		{childNodes} = table,
 		[,, plain] = childNodes,
 		start = plain?.constructor === Token ? 3 : 2,
@@ -395,7 +395,7 @@ TableToken.prototype.insertTableRow =
 	function(y, attr = {}, inner?: string | Token, subtype = 'td', innerAttr = {}): TrToken {
 		let reference = this.getNthRow(y, false, true);
 		// @ts-expect-error abstract class
-		const token = Shadow.run((): TrToken => new TrToken('\n|-', undefined, this.getAttribute('config')));
+		const token = Shadow.run((): TrToken => new TrToken('\n|-', undefined, this.getConfig()));
 		token.setAttr(attr);
 		if (reference?.is('table')) { // `row === 0`且表格自身是有效行
 			reference = prependTableRow(this);

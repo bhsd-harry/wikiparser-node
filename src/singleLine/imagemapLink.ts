@@ -174,7 +174,7 @@ export abstract class ImagemapLinkToken extends SingleLineToken {
 				this.firstChild.data,
 				link.type === 'link' ? ['', undefined] : ['', undefined, undefined],
 				this.lastChild.toString(),
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			(token.childNodes[1] as LinkToken).safeReplaceWith(link as LinkToken);
 			return token;

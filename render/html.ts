@@ -76,7 +76,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 	}
 
 	// 前处理引用
-	const hasCite = token.getAttribute('config').ext.includes('references');
+	const hasCite = token.getConfig().ext.includes('references');
 	if (hasCite) {
 		token.append(
 			'\n',

@@ -49,7 +49,7 @@ export abstract class ListToken extends ListBaseToken {
 					/^redirect[^\S\n]*(?::[^\S\n]*)?$/iu;
 					const re = new RegExp(
 						String.raw`^(?:${
-							this.getAttribute('config').redirection.join('|')
+							this.getConfig().redirection.join('|')
 						})[^\S\n]*(?::[^\S\n]*)?$`,
 						'iu',
 					);

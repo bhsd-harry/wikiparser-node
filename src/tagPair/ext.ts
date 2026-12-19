@@ -334,7 +334,7 @@ export abstract class ExtToken extends TagPairToken {
 				undefined,
 				undefined,
 				this.selfClosing ? undefined : tags[1],
-				this.getAttribute('config'),
+				this.getConfig(),
 				this.getAttribute('include'),
 			);
 			token.firstChild.safeReplaceWith(attrs);

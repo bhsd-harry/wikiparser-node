@@ -68,7 +68,7 @@ export class SyntaxToken extends Token {
 			undefined,
 			this.pattern,
 			this.type,
-			this.getAttribute('config'),
+			this.getConfig(),
 			[],
 			this.getAcceptable(),
 		) as this;

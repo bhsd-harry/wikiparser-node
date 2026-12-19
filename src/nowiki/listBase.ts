@@ -151,7 +151,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				}
 			}
 			const token = Shadow.run(() => {
-				const t = new Token(undefined, this.getAttribute('config'));
+				const t = new Token(undefined, this.getConfig());
 				t.type = 'list-range';
 				return t;
 			});

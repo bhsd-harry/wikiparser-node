@@ -98,7 +98,7 @@ export abstract class HtmlToken extends TagToken {
 		} else if (this.closing) {
 			throw new Error('This is a closing tag!');
 		}
-		const [tags] = this.getAttribute('config').html;
+		const [tags] = this.getConfig().html;
 		if (tags.includes(this.name)) {
 			throw new Error(`<${this.name}> tag cannot be self-closing!`);
 		}
@@ -116,7 +116,7 @@ export abstract class HtmlToken extends TagToken {
 			if (this.#selfClosing) {
 				throw new Error('This is a self-closing tag!');
 			}
-			const [,, tags] = this.getAttribute('config').html;
+			const [,, tags] = this.getConfig().html;
 			if (tags.includes(this.name)) {
 				throw new Error('This is a void tag!');
 			}
@@ -148,7 +148,7 @@ export abstract class HtmlToken extends TagToken {
 	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
-			[normalTags,, voidTags] = this.getAttribute('config').html;
+			[normalTags,, voidTags] = this.getConfig().html;
 		let slash: string;
 		if (voidTags.includes(name)) {
 			if (closing && name !== 'br') {
@@ -165,7 +165,7 @@ export abstract class HtmlToken extends TagToken {
 	#lint(): false | 0 | 1 | 2 {
 		LINT: {
 			const {name, closing, selfClosing} = this,
-				[, flexibleTags, voidTags] = this.getAttribute('config').html,
+				[, flexibleTags, voidTags] = this.getConfig().html,
 				isVoid = voidTags.includes(name),
 				isFlexible = flexibleTags.includes(name),
 				isNormal = !isVoid && !isFlexible;
@@ -318,7 +318,7 @@ export abstract class HtmlToken extends TagToken {
 			attr,
 			this.closing,
 			this.#selfClosing,
-			this.getAttribute('config'),
+			this.getConfig(),
 		));
 	}
 
@@ -331,7 +331,7 @@ export abstract class HtmlToken extends TagToken {
 	 */
 	replaceTag(tag: string): void {
 		const name = tag.toLowerCase();
-		if (!this.getAttribute('config').html.some(tags => tags.includes(name))) {
+		if (!this.getConfig().html.some(tags => tags.includes(name))) {
 			throw new RangeError(`Invalid HTML tag: ${tag}`);
 		}
 		this.setAttribute('name', name);
@@ -345,7 +345,7 @@ export abstract class HtmlToken extends TagToken {
 	 * @throws `Error` if the invalid self-closing tag cannot be fixed
 	 */
 	fix(): void {
-		const [normalTags] = this.getAttribute('config').html,
+		const [normalTags] = this.getConfig().html,
 			{parentNode, name: tagName, firstChild, selfClosing} = this;
 		if (!parentNode || !selfClosing || !normalTags.includes(tagName)) {
 			return;
@@ -399,7 +399,7 @@ export abstract class HtmlToken extends TagToken {
 			}
 			this.classList.add('mw-html-heading');
 		}
-		const [, selfClosingTags, voidTags] = this.getAttribute('config').html,
+		const [, selfClosingTags, voidTags] = this.getConfig().html,
 			render = opt?.render,
 			tag = name + (closing ? '' : super.toHtmlInternal({render}));
 		if (voidTags.includes(name)) {
@@ -418,7 +418,7 @@ export abstract class HtmlToken extends TagToken {
 	/** @internal */
 	override getRange(): AstRange | undefined {
 		const {selfClosing, name} = this,
-			[, selfClosingTags, voidTags] = this.getAttribute('config').html;
+			[, selfClosingTags, voidTags] = this.getConfig().html;
 		return voidTags.includes(name) || selfClosing && selfClosingTags.includes(name) ? undefined : super.getRange();
 	}
 }

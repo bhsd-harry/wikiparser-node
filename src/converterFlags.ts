@@ -133,7 +133,7 @@ export abstract class ConverterFlagsToken extends Token {
 	 */
 	getVariantFlags(): Set<string> {
 		LINT: {
-			const variants = new Set(toLowerCase(this.getAttribute('config').variants));
+			const variants = new Set(toLowerCase(this.getConfig().variants));
 			return new Set(toLowerCase(this.#flags!).filter(flag => variants.has(flag)));
 		}
 	}
@@ -196,7 +196,7 @@ export abstract class ConverterFlagsToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new ConverterFlagsToken([], this.getAttribute('config'));
+		return new ConverterFlagsToken([], this.getConfig());
 	}
 
 	/**
@@ -319,7 +319,7 @@ export abstract class ConverterFlagsToken extends Token {
 	 * @param flag 转换类型标记
 	 */
 	#newFlag(flag: string): void {
-		this.insertAt(Shadow.run(() => new AtomToken(flag, 'converter-flag', this.getAttribute('config'))));
+		this.insertAt(Shadow.run(() => new AtomToken(flag, 'converter-flag', this.getConfig())));
 	}
 
 	/**

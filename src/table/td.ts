@@ -400,7 +400,7 @@ export abstract class TdToken extends TableBaseToken {
 			if (
 				!str.includes('\n')
 				|| Shadow.run(() => {
-					const token = new Token(str, this.getAttribute('config'));
+					const token = new Token(str, this.getConfig());
 					token.parseOnce(0, this.getAttribute('include'));
 					token.parseOnce();
 					token.parseOnce();
@@ -515,7 +515,7 @@ export const createTd = (
 	attr: TdAttrs = {},
 ): TdToken => {
 	// @ts-expect-error abstract class
-	const token = Shadow.run((): TdToken => new TdToken('\n|', undefined, ref.getAttribute('config')));
+	const token = Shadow.run((): TdToken => new TdToken('\n|', undefined, ref.getConfig()));
 	token.setSyntax(subtype);
 	token.lastChild.safeReplaceWith(typeof inner === 'string' ? Parser.parseWithRef(inner, ref) : inner);
 	token.setAttr(attr);

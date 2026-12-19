@@ -70,7 +70,7 @@ export class AtomToken extends Token {
 		return new AtomToken(
 			undefined,
 			this.type,
-			this.getAttribute('config'),
+			this.getConfig(),
 			[],
 			this.getAcceptable(),
 		) as this;

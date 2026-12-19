@@ -180,7 +180,7 @@ AttributesToken.prototype.setAttr =
 			name,
 			key,
 			['"', '"'],
-			this.getAttribute('config'),
+			this.getConfig(),
 			value === true
 				? '' : // eslint-disable-line @stylistic/operator-linebreak
 				'=',
@@ -218,7 +218,7 @@ AttributesToken.prototype.css =
 				this.name,
 				'style',
 				[],
-				this.getAttribute('config'),
+				this.getConfig(),
 			));
 			attr = this.insertAt(token);
 		}

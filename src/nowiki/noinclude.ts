@@ -85,7 +85,7 @@ export abstract class NoincludeToken extends NowikiBaseToken {
 			const C = this.constructor as new (...args: any[]) => this;
 			return new C(
 				this.innerText,
-				this.getAttribute('config'),
+				this.getConfig(),
 				[],
 				this.#fixed,
 			);

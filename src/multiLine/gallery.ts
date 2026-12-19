@@ -179,7 +179,7 @@ export abstract class GalleryToken extends MultiLineToken {
 					{type} = child,
 					startLine = top + i,
 					startCol = i ? 0 : left;
-				child.setAttribute('aIndex', start);
+				child.setAbsoluteIndex(start, true);
 				if (type === 'noinclude' && trimmed && !/^<!--.*-->$/u.test(trimmed)) {
 					let [severity] = s;
 					if (trimmed.startsWith('|')) {
@@ -260,7 +260,7 @@ export abstract class GalleryToken extends MultiLineToken {
 			const token = Shadow.run(
 				(): GalleryImageToken =>
 					// @ts-expect-error abstract class
-					new GalleryImageToken('gallery', file, undefined, this.getAttribute('config')),
+					new GalleryImageToken('gallery', file, undefined, this.getConfig()),
 			);
 			return this.insertAt(token, i);
 		}

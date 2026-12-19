@@ -97,7 +97,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 	override cloneNode(): this {
 		return Shadow.run(
 			// @ts-expect-error abstract class
-			(): this => new CommentToken(this.innerText, this.closed, this.getAttribute('config')),
+			(): this => new CommentToken(this.innerText, this.closed, this.getConfig()),
 		);
 	}
 

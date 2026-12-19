@@ -187,7 +187,7 @@ export abstract class ArgToken extends Token {
 		const [name, ...cloned] = this.cloneChildNodes() as [AtomToken, ...Token[]];
 		return Shadow.run(() => {
 			// @ts-expect-error abstract class
-			const token: this = new ArgToken([''], this.getAttribute('config'));
+			const token: this = new ArgToken([''], this.getConfig());
 			token.firstChild.safeReplaceWith(name);
 			token.safeAppend(cloned);
 			return token;

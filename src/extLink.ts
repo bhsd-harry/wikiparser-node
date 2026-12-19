@@ -191,7 +191,7 @@ export abstract class ExtLinkToken extends Token {
 		const [url, text] = this.cloneChildNodes() as [MagicLinkToken, Token?];
 		return Shadow.run(() => {
 			// @ts-expect-error abstract class
-			const token: this = new ExtLinkToken(undefined, this.#space, '', this.getAttribute('config'));
+			const token: this = new ExtLinkToken(undefined, this.#space, '', this.getConfig());
 			token.firstChild.safeReplaceWith(url);
 			if (text) {
 				token.insertAt(text);

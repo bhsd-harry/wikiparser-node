@@ -14,7 +14,7 @@ Token.prototype.createComment = /** @implements */ function(data = ''): CommentT
 	return Shadow.run((): CommentToken => new CommentToken(
 		data.replaceAll('-->', '--&gt;'),
 		true,
-		this.getAttribute('config'),
+		this.getConfig(),
 	));
 };
 
@@ -23,7 +23,7 @@ Token.prototype.createElement = /** @implements */ function(
 	{selfClosing, closing} = {},
 ): IncludeToken | ExtToken | HtmlToken {
 	tagName = tagName.toLowerCase();
-	const config = this.getAttribute('config'),
+	const config = this.getConfig(),
 		include = this.getAttribute('include');
 	if (tagName === (include ? 'noinclude' : 'includeonly')) {
 		return Shadow.run(
@@ -97,7 +97,7 @@ Token.prototype.sections = /** @implements */ function(): AstRange[] | undefined
 
 Token.prototype.findEnclosingHtml = /** @implements */ function(tag): AstRange | undefined {
 	tag &&= tag.toLowerCase();
-	const {html} = this.getAttribute('config'),
+	const {html} = this.getConfig(),
 		voidTags = new Set(html[2]);
 	/* c8 ignore next 3 */
 	if (voidTags.has(tag!)) {

@@ -630,7 +630,7 @@ export abstract class FileToken extends LinkBaseToken {
 			token.setValue(value);
 			return;
 		}
-		const config = this.getAttribute('config'),
+		const config = this.getConfig(),
 			syntax =
 				key === 'caption'
 					? '$1' :

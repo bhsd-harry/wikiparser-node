@@ -31,7 +31,7 @@ const getListener = /** @ignore */ (token: ConverterRuleToken): AstListener => (
 	const {childNodes, length} = token;
 	if (length > 1 && childNodes.at(-2) === e.prevTarget) {
 		const {variant} = token;
-		if (!token.getAttribute('config').variants.includes(variant)) {
+		if (!token.getConfig().variants.includes(variant)) {
 			undo(e, data);
 			throw new Error(`Invalid language variant: ${variant}`);
 		}
@@ -239,7 +239,7 @@ export abstract class ConverterRuleToken extends Token {
 			const token: this = new ConverterRuleToken(
 				placeholder,
 				Boolean(placeholder),
-				this.getAttribute('config'),
+				this.getConfig(),
 			);
 			for (let i = 0; i < cloned.length; i++) {
 				token.childNodes[i]!.safeReplaceWith(cloned[i]!);
@@ -303,7 +303,7 @@ export abstract class ConverterRuleToken extends Token {
 		if (this.length === 1) {
 			super.insertAt(
 				Shadow.run(
-					() => new AtomToken(variant, 'converter-rule-variant', this.getAttribute('config')),
+					() => new AtomToken(variant, 'converter-rule-variant', this.getConfig()),
 				),
 				0,
 			);
@@ -325,7 +325,7 @@ export abstract class ConverterRuleToken extends Token {
 			throw new Error('Please specify the language variant first!');
 		} else if (!unidirectional) {
 			super.insertAt(
-				Shadow.run(() => getRuleFromTo(undefined, 'from', this.getAttribute('config'))),
+				Shadow.run(() => getRuleFromTo(undefined, 'from', this.getConfig())),
 				0,
 			);
 		}

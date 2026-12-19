@@ -161,7 +161,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	override cloneNode(): this {
 		return Shadow.run(
 			// @ts-expect-error abstract class
-			(): this => new QuoteToken(this.innerText, this.#closing, this.getAttribute('config')),
+			(): this => new QuoteToken(this.innerText, this.#closing, this.getConfig()),
 		);
 	}
 

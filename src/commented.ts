@@ -80,7 +80,7 @@ export abstract class CommentedToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new CommentedToken(undefined, this.getAttribute('config'));
+		return new CommentedToken(undefined, this.getConfig());
 	}
 }
 

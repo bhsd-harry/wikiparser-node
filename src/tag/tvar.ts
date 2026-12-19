@@ -131,7 +131,7 @@ export abstract class TvarToken extends TagToken {
 			this.tag,
 			this.firstChild.toString(),
 			this.closing,
-			this.getAttribute('config'),
+			this.getConfig(),
 		));
 	}
 

@@ -209,7 +209,7 @@ export abstract class ParamLineToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		const token: this = new ParamLineToken(this.name, '', this.getAttribute('config'));
+		const token: this = new ParamLineToken(this.name, '', this.getConfig());
 		token.removeAt(0);
 		return token;
 	}
@@ -238,7 +238,7 @@ export abstract class ParamLineToken extends Token {
 			this.prepend(Shadow.run(() => new AtomToken(
 				key,
 				'param-line-key',
-				this.getAttribute('config'),
+				this.getConfig(),
 				[],
 				firstChild.getAcceptable(),
 			)));
@@ -261,7 +261,7 @@ export abstract class ParamLineToken extends Token {
 			this.insertAt(Shadow.run(() => new AtomToken(
 				value,
 				'param-line-value',
-				this.getAttribute('config'),
+				this.getConfig(),
 				[],
 				lastChild.getAcceptable(),
 			)));

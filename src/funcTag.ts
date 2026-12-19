@@ -81,7 +81,7 @@ export abstract class FuncTagToken extends Token {
 	@clone
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
-		return new FuncTagToken(undefined, this.getAttribute('config'));
+		return new FuncTagToken(undefined, this.getConfig());
 	}
 }
 

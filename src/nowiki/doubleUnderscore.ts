@@ -80,7 +80,7 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 			this.innerText,
 			this.#sensitive,
 			this.#fullWidth,
-			this.getAttribute('config'),
+			this.getConfig(),
 		));
 	}
 

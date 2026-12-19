@@ -1,5 +1,4 @@
 /* eslint-disable @stylistic/indent */
-import type {Config} from '../base';
 import type {Title} from '../lib/title';
 import type {
 	AstNodes,
@@ -18,8 +17,6 @@ import type {Ranges} from '../lib/ranges';
 
 declare global {
 	type TokenAttribute<T extends string> =
-		T extends 'aIndex' ? number :
-		T extends 'config' ? Config :
 		T extends 'accum' ? Token[] :
 		T extends 'nextSibling' | 'previousSibling' ? AstNodes | undefined :
 		T extends 'childNodes' ? AstNodes[] :

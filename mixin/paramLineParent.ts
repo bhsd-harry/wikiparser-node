@@ -179,7 +179,7 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 					Shadow.run(() => new ParamLineToken(
 						this.name,
 						`${key}=${value}`,
-						this.getAttribute('config'),
+						this.getConfig(),
 					)),
 				) as ParamLineToken;
 			}

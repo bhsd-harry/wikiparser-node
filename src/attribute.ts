@@ -394,7 +394,7 @@ export abstract class AttributeToken extends Token {
 						name === 'href'
 						|| type === 'ext-attr' && tag === 'img' && name === 'src'
 					)
-					&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
+					&& !new RegExp(String.raw`^(?:${this.getConfig().protocol}|//)\S+$`, 'iu')
 						.test(value);
 				if (simple && !valueIssue && type !== 'ext-attr') {
 					const data = provideValues(tag, name),
@@ -569,7 +569,7 @@ export abstract class AttributeToken extends Token {
 				this.tag,
 				k,
 				this.#quotes,
-				this.getAttribute('config'),
+				this.getConfig(),
 				this.#equal,
 				undefined,
 			);

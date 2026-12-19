@@ -37,7 +37,7 @@ declare global {
 		safeReplaceChildren(elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
 		seal(key: string, permanent?: boolean): void;
-		getAttribute<T extends string>(key: T): TokenAttribute<T>;
+		getConfig(): Config;
 		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
 		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
 		plainTextInternal(opt?: Readonly<PlainOpt>): string;

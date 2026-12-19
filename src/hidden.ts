@@ -73,7 +73,7 @@ export class HiddenToken extends Token {
 
 	@clone
 	override cloneNode(): this {
-		return new HiddenToken(undefined, this.getAttribute('config')) as this;
+		return new HiddenToken(undefined, this.getConfig()) as this;
 	}
 }
 

@@ -307,7 +307,7 @@ export const expandToken = (
 		token.toString(),
 		pageName,
 		pageName,
-		token.getAttribute('config'),
+		token.getConfig(),
 		token.getAttribute('include'),
 		context,
 	);

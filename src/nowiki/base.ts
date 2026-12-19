@@ -57,7 +57,7 @@ export abstract class NowikiBaseToken extends Token {
 	override cloneNode(): this {
 		return Shadow.run(() => {
 			const C = this.constructor as new (...args: any[]) => this,
-				token = new C(this.innerText, this.getAttribute('config'));
+				token = new C(this.innerText, this.getConfig());
 			if (this.name && !token.name) {
 				token.setAttribute('name', this.name);
 			}

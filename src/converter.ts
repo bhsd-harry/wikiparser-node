@@ -134,7 +134,7 @@ export abstract class ConverterToken extends Token {
 		const [flags, ...rules] = this.cloneChildNodes() as [ConverterFlagsToken, ...ConverterRuleToken[]];
 		return Shadow.run(() => {
 			// @ts-expect-error abstract class
-			const token: this = new ConverterToken([], [''], this.getAttribute('config'));
+			const token: this = new ConverterToken([], [''], this.getConfig());
 			token.firstChild.safeReplaceWith(flags);
 			token.removeAt(1);
 			token.safeAppend(rules);

@@ -17,7 +17,7 @@ import Parser from '../index.js';
 import {AstNode} from './node.js';
 import type {LintError, TokenTypes, FullLintConfigValue} from '../base.js';
 import type * as Transclude from '../src/transclude.js';
-import type {AttributeToken, TranscludeToken} from '../internal.js';
+import type {AttributeToken, TranscludeToken, Token} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
@@ -200,9 +200,9 @@ export class AstText extends AstNode {
 				nextType = nextSibling?.type,
 				nextName = nextSibling?.name,
 				previousType = previousSibling?.type,
-				root = this.getRootNode(),
+				root = this.getRootNode() as Token,
 				rootStr = root.toString(),
-				{ext, html, variants} = root.getAttribute('config'),
+				{ext, html, variants} = root.getConfig(),
 				{top, left} = root.posFromIndex(start)!,
 				{lintConfig} = Parser,
 				tagLike = lintConfig.rules[rule] as FullLintConfigValue,
@@ -503,7 +503,7 @@ export class AstText extends AstNode {
 				throw new Error('The text node to be escaped has no parent node!');
 			}
 			TemplateToken ??= (require('../src/transclude') as typeof Transclude).TranscludeToken;
-			const config = parentNode.getAttribute('config'),
+			const config = parentNode.getConfig(),
 				index = parentNode.childNodes.indexOf(this) + 1;
 			let i = this.#lastIndexOf();
 			const callback = /** @ignore */ (): TranscludeToken =>

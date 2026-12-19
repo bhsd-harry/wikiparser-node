@@ -16,7 +16,7 @@ LinkBaseToken.prototype.setTarget =
 		const token = Shadow.run(() => new AtomToken(
 			undefined,
 			'link-target',
-			this.getAttribute('config'),
+			this.getConfig(),
 			[],
 			stage2Accepted,
 		));
@@ -41,7 +41,7 @@ LinkBaseToken.prototype.setLinkText =
 			this.childNodes[1]?.removeInternal();
 			return;
 		} else if (this.length === 1) {
-			const config = this.getAttribute('config');
+			const config = this.getConfig();
 			this.insertAt(Shadow.run(() => {
 				const inner = new Token(
 					undefined,
