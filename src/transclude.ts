@@ -267,7 +267,7 @@ export abstract class TranscludeToken extends Token {
 					].text(),
 				),
 				10,
-				{temporary: true, ...!isTemplate && {page: ''}},
+				{temporary: true, readonly: true, ...!isTemplate && {page: ''}},
 			);
 
 		/* NOT FOR BROWSER */
@@ -287,7 +287,7 @@ export abstract class TranscludeToken extends Token {
 		const isTemplate = this.type === 'template';
 		if (isTemplate) {
 			this.#title = this.#getTitle();
-			this.setAttribute('name', this.#title.title);
+			this.setAttribute('name', this.#title.getTitle());
 		}
 		super.afterBuild();
 	}

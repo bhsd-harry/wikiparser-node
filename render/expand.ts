@@ -165,14 +165,14 @@ const expand = (
 					const nameToken = isTemplate ? f : args[0]!.lastChild,
 						key = removeComment(nameToken.toString()),
 						fallback = isTemplate ? m : `${prev}⧼${key}⧽`,
-						{title, valid} = Parser.normalizeTitle(
+						title = Parser.normalizeTitle(
 							(isTemplate ? '' : 'MediaWiki:') + key,
 							10,
 							include,
 							config,
 							{halfParsed: true, temporary: true, page},
 						);
-					if (!valid) {
+					if (!title.valid) {
 						clean(accum, nameToken);
 						if (isTemplate) {
 							clean(accum, args);
@@ -181,7 +181,7 @@ const expand = (
 						return fallback;
 					}
 					const dest = loadTemplate(
-						title,
+						title.getTitle(),
 					);
 					if (dest === false) {
 						if (!isTemplate) {

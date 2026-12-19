@@ -26,7 +26,7 @@ function urlFunction(config: Config, args: string[], local?: true): URL | string
 		0,
 		false,
 		config,
-		{halfParsed: true, decode: true, temporary: true, page: ''},
+		{halfParsed: true, decode: true, temporary: true, readonly: true, page: ''},
 	);
 	if (!title.valid) {
 		return fallback;

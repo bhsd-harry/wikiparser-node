@@ -178,7 +178,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Re
 				if (
 					nextSibling?.type === 'text'
 					&& nextSibling.data === '\n'
-					&& nextSibling.nextVisibleSibling?.is('list')
+					&& nextSibling.getNextVisibleSibling()?.is('list')
 				) {
 					skip += 2;
 					lastPrefix = prefix2;

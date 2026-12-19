@@ -365,7 +365,7 @@ export abstract class FileToken extends LinkBaseToken {
 		}<div class="gallerytext">${
 			gallery?.hasAttr('showfilename')
 				? `<a href="${file.getUrl()}" class="galleryfilename galleryfilename-truncate" title="${
-					sanitizeId(file.title)
+					sanitizeId(file.getTitle())
 				}">${file.main}</a>\n`
 				: ''
 		}${caption}</div>${overlay ? '\n\t\t\t</div>' : ''}\n\t\t</li>`;

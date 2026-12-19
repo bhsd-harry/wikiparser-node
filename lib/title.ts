@@ -21,6 +21,7 @@ import type * as MagicWords from '../render/magicWords.js';
 
 export interface TitleOptions {
 	temporary?: boolean | undefined;
+	readonly?: boolean | undefined;
 	decode?: boolean | undefined;
 	selfLink?: boolean | undefined;
 	halfParsed?: boolean | undefined;
@@ -58,6 +59,8 @@ export class Title {
 	#ns;
 	#capitalLinks;
 	#fragment;
+	#readonly;
+	#redirection: [boolean, string] | undefined;
 	/** @internal */
 	page;
 	readonly valid;
@@ -102,9 +105,14 @@ export class Title {
 		return namespace + (namespace && ':');
 	}
 
-	/** full title / 完整标题 */
+	/**
+	 * full title
+	 *
+	 * 完整标题
+	 * @deprecated Use `getTitle()` instead
+	 */
 	get title(): string {
-		return this.getRedirection()[1];
+		return this.getTitle();
 	}
 
 	/**
@@ -135,9 +143,10 @@ export class Title {
 	 *
 	 * 用于显示的标题
 	 * @since v1.22.0
+	 * @deprecated Use `getDisplayTitle()` instead
 	 */
 	get displayTitle(): string {
-		return this.title.replaceAll('_', ' ');
+		return this.getDisplayTitle();
 	}
 
 	/* NOT FOR BROWSER END */
@@ -150,6 +159,7 @@ export class Title {
 	 * @param config
 	 * @param opt 选项
 	 * @param opt.temporary 是否是临时标题
+	 * @param opt.readonly 是否是只读标题
 	 * @param opt.decode 是否需要解码
 	 * @param opt.selfLink 是否允许selfLink
 	 * @param opt.page 当前页面标题
@@ -159,7 +169,7 @@ export class Title {
 		title: string,
 		defaultNs: number,
 		config: Config,
-		{temporary, decode, selfLink, page, nowiki}: TitleOptions = {},
+		{temporary, readonly, decode, selfLink, page, nowiki}: TitleOptions = {},
 		accum: Token[] = [],
 	) {
 		this.page = page;
@@ -223,6 +233,7 @@ export class Title {
 		this.#capitalLinks = config.capitalLinks !== false;
 		this.main = title;
 		this.#namespaces = config.namespaces;
+		this.#readonly = Boolean(readonly);
 		this.#path = config.articlePath || '/wiki/$1';
 		if (!this.#path.includes('$1')) {
 			this.#path += `${this.#path.endsWith('/') ? '' : '/'}$1`;
@@ -274,6 +285,9 @@ export class Title {
 	 * @since v1.12.2
 	 */
 	getRedirection(): [boolean, string] {
+		if (this.#redirection) {
+			return this.#redirection;
+		}
 		const {
 				prefix,
 
@@ -282,22 +296,34 @@ export class Title {
 				main,
 			} = this,
 			pre =
-				prefix,
-			result = this.#getTitle(pre);
+				prefix;
+		let result = this.#getTitle(pre);
 
 		/* NOT FOR BROWSER */
 
-		if (result[0]) {
-			return result;
-		}
-		this.autoConvert();
-		if (this.main !== main) { // eslint-disable-line unicorn/prefer-ternary
-			return this.#getTitle(pre);
+		if (!result[0]) {
+			this.autoConvert();
+			if (this.main !== main) {
+				result = this.#getTitle(pre);
+			}
 		}
 
 		/* NOT FOR BROWSER END */
 
+		if (this.#readonly) {
+			this.#redirection = result;
+		}
 		return result;
+	}
+
+	/**
+	 * Get full title
+	 *
+	 * 获取完整标题
+	 * @since v2.4.0
+	 */
+	getTitle(): string {
+		return this.getRedirection()[1];
 	}
 
 	/** @internal */
@@ -319,7 +345,8 @@ export class Title {
 					? articlePath
 					: `${articlePath}${articlePath.endsWith('/') ? '' : '/'}$1`;
 			}
-			const {title, fragment} = this;
+			const {fragment} = this,
+				title = this.getTitle();
 			if (title) {
 				const realFragment = fragment
 					|| this.#redirectFragment;
@@ -365,7 +392,7 @@ export class Title {
 	/** @internal */
 	toString(display?: boolean, redirect = true): string {
 		if (redirect) {
-			return (display ? this.displayTitle : this.title) + (
+			return (display ? this.getDisplayTitle() : this.getTitle()) + (
 				this.#fragment === undefined && this.#redirectFragment === undefined
 					? ''
 					: `#${this.#fragment ?? this.#redirectFragment}`
@@ -460,7 +487,17 @@ export class Title {
 
 	/** @internal */
 	getTitleAttr(): string {
-		return this.title.replace(/^Media:/u, '')
+		return this.getTitle().replace(/^Media:/u, '')
 			.replaceAll(/["_]/gu, p => p === '"' ? '&quot;' : ' ');
+	}
+
+	/**
+	 * Get display title
+	 *
+	 * 获取用于显示的标题
+	 * @since v2.4.0
+	 */
+	getDisplayTitle(): string {
+		return this.getTitle().replaceAll('_', ' ');
 	}
 }

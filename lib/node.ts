@@ -64,22 +64,24 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* NOT FOR BROWSER */
 
-	/** next visibling sibling node / 后一个可见的兄弟节点 */
+	/**
+	 * next visibling sibling node
+	 *
+	 * 后一个可见的兄弟节点
+	 * @deprecated Use `getNextVisibleSibling()` instead
+	 */
 	get nextVisibleSibling(): AstNodes | undefined {
-		let {nextSibling} = this;
-		while (nextSibling?.text() === '') {
-			({nextSibling} = nextSibling);
-		}
-		return nextSibling;
+		return this.getNextVisibleSibling();
 	}
 
-	/** previous visible sibling node / 前一个可见的兄弟节点 */
+	/**
+	 * previous visible sibling node
+	 *
+	 * 前一个可见的兄弟节点
+	 * @deprecated Use `getPreviousVisibleSibling()` instead
+	 */
 	get previousVisibleSibling(): AstNodes | undefined {
-		let {previousSibling} = this;
-		while (previousSibling?.text() === '') {
-			({previousSibling} = previousSibling);
-		}
-		return previousSibling;
+		return this.getPreviousVisibleSibling();
 	}
 
 	/* NOT FOR BROWSER END */
@@ -229,5 +231,33 @@ export abstract class AstNode implements AstNodeBase {
 		for (let j = 0; j < nodes.length; j++) {
 			parentNode.insertAt(nodes[j] as string, i + j);
 		}
+	}
+
+	/**
+	 * Get next visibling sibling node
+	 *
+	 * 找到后一个可见的兄弟节点
+	 * @since v2.4.0
+	 */
+	getNextVisibleSibling(): AstNodes | undefined {
+		let {nextSibling} = this;
+		while (nextSibling?.text() === '') {
+			({nextSibling} = nextSibling);
+		}
+		return nextSibling;
+	}
+
+	/**
+	 * Get previous visible sibling node
+	 *
+	 * 找到前一个可见的兄弟节点
+	 * @since v2.4.0
+	 */
+	getPreviousVisibleSibling(): AstNodes | undefined {
+		let {previousSibling} = this;
+		while (previousSibling?.text() === '') {
+			({previousSibling} = previousSibling);
+		}
+		return previousSibling;
 	}
 }

@@ -258,7 +258,7 @@ export abstract class AttributeToken extends Token {
 				&& (
 					name === 'href'
 				)
-				&& !new RegExp(String.raw`^(?:${this.getAttribute('config').protocol}|//)\S+$`, 'iu')
+				&& !new RegExp(String.raw`^(?:${this.getConfig().protocol}|//)\S+$`, 'iu')
 					.test(value);
 			if (simple && !valueIssue && type !== 'ext-attr') {
 				const data = provideValues(tag, name),

@@ -91,7 +91,7 @@ function validate(
 				0,
 				false,
 				config,
-				{halfParsed, temporary, decode: true, selfLink: true, page: '', nowiki: true},
+				{halfParsed, temporary, readonly: true, decode: true, selfLink: true, page: '', nowiki: true},
 				accum,
 			);
 			return title.valid ? title : isGalleryImage;
