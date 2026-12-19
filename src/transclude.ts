@@ -236,7 +236,7 @@ export abstract class TranscludeToken extends Token {
 	 * @param modifier transclusion modifier / 引用修饰符
 	 */
 	setModifier(modifier: string): boolean {
-		const [,, raw, subst] = this.getAttribute('config').parserFunction,
+		const [,, raw, subst] = this.getConfig().parserFunction,
 			lcModifier = removeComment(modifier).trim();
 		if (modifier && !lcModifier.endsWith(':')) {
 			return false;

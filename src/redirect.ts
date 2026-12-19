@@ -73,7 +73,7 @@ export abstract class RedirectToken extends Token {
 	override lint(start = this.getAbsoluteIndex(), depth = 0): LintError[] {
 		LINT: {
 			const index = start + this.#pre.length + this.firstChild.toString().length;
-			this.lastChild.setAttribute('aIndex', index);
+			this.lastChild.setAbsoluteIndex(index, true);
 			return this.lastChild.lint(index, depth + 1);
 		}
 	}

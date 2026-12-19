@@ -82,7 +82,7 @@ export abstract class TagToken extends Token {
 					isVoid = false,
 					isFlexible = false;
 				if (type === 'html') {
-					const [, flexibleTags, voidTags] = this.getAttribute('config').html;
+					const [, flexibleTags, voidTags] = this.getConfig().html;
 					isVoid = voidTags.includes(name!);
 					isFlexible = flexibleTags.includes(name!);
 				}

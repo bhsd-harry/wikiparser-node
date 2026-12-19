@@ -300,7 +300,7 @@ const Parser = {
 
 	/** @implements */
 	parseWithRef(wikitext, ref, maxStage, include = ref.getAttribute('include')) {
-		return this.parse(wikitext, include, maxStage, ref.getAttribute('config'), ref.pageName);
+		return this.parse(wikitext, include, maxStage, ref.getConfig(), ref.pageName);
 	},
 
 	/** @implements */
