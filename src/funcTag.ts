@@ -41,12 +41,12 @@ export abstract class FuncTagToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '|')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.childNodes.map(child => child.text()).filter(Boolean).join('|');
 	}

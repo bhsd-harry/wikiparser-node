@@ -101,7 +101,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		).valid;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp): LintError[] {
 		LINT: {
 			const {length: l, childNodes, name} = this,

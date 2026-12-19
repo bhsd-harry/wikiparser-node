@@ -59,17 +59,17 @@ export abstract class RedirectToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		return key === 'padding' ? this.#pre.length as TokenAttribute<T> : super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '', this.#pre, this.#post)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth = 0): LintError[] {
 		LINT: {
 			const index = start + this.#pre.length + this.firstChild.toString().length;

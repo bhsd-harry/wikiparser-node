@@ -103,12 +103,12 @@ export abstract class TranslateToken extends TagPairToken {
 		super('translate', attrToken, innerToken, 'translate', config, accum);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return skip ? this.lastChild.pushToString(stack, skip)! : super.pushToString(stack)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return this.lastChild.text();
 	}

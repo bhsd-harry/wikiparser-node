@@ -54,7 +54,7 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
@@ -95,7 +95,7 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const entities = {'\t': '&#9;', '\r': '&#12;', ' ': '&#32;'};
 		return this.childNodes.map(

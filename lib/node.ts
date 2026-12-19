@@ -72,7 +72,7 @@ export abstract class AstNode implements AstNodeBase {
 		return this.#previousSibling;
 	}
 
-	/** @private */
+	/** @internal */
 	getChildNodes(): AstNodes[] {
 		const {childNodes} = this;
 		if (Object.isFrozen(childNodes)) { // eslint-disable-line unicorn/prefer-ternary
@@ -81,7 +81,7 @@ export abstract class AstNode implements AstNodeBase {
 		return childNodes as AstNodes[];
 	}
 
-	/** @private */
+	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		if (key === 'padding') { // eslint-disable-line unicorn/prefer-ternary
 			return 0 as TokenAttribute<T>;
@@ -90,7 +90,7 @@ export abstract class AstNode implements AstNodeBase {
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
-	/** @private */
+	/** @internal */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
 			case 'nextSibling':
@@ -114,7 +114,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
 		this.#parentNode = parent;
 		this.#nextSibling = next;
@@ -180,7 +180,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	getDimension(): Dimension {
 		LINT: {
 			const lines = this.getLines(),
@@ -189,7 +189,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	getGaps(_: number): number {
 		return 0;
 	}

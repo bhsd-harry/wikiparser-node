@@ -58,7 +58,7 @@ export abstract class ExtLinkToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (this.length === 1) {
@@ -67,17 +67,17 @@ export abstract class ExtLinkToken extends Token {
 		return super.pushToString(stack, skip, this.#space, '[', ']')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return `[${super.text(' ')}]`;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.#space.length;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

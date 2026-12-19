@@ -86,7 +86,7 @@ export abstract class HtmlToken extends TagToken {
 		this.#selfClosing = selfClosing;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
 			[normalTags,, voidTags] = this.getAttribute('config').html;
@@ -119,7 +119,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

@@ -12,7 +12,7 @@ export const Shadow = {
 
 	/**
 	 * 视同正在解析AST
-	 * @private
+	 * @internal
 	 */
 	run<T>(callback: () => T, internal?: boolean): T {
 		const {running} = this;
@@ -42,7 +42,7 @@ export const Shadow = {
 
 	/**
 	 * 期间产生的AST不会被外部访问到
-	 * @private
+	 * @internal
 	 */
 	internal<T>(callback: () => T): T {
 		return callback();

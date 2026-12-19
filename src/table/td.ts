@@ -122,7 +122,7 @@ export abstract class TdToken extends TableBaseToken {
 		};
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#innerSyntax.includes('\0')) {
 			this.#innerSyntax = this.buildFromStr(this.#innerSyntax, BuildMethod.String);
@@ -130,18 +130,18 @@ export abstract class TdToken extends TableBaseToken {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, out => out[0]! + out[1] + this.#innerSyntax + out[2])!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const [syntax, attr, inner] = this.childNodes;
 		return syntax.text() + attr.text() + this.#innerSyntax + inner.text();
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (i === 1) {
@@ -150,7 +150,7 @@ export abstract class TdToken extends TableBaseToken {
 		return 0;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -209,7 +209,7 @@ export abstract class TdToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: {
 			super.escape();

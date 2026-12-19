@@ -222,9 +222,9 @@ export abstract class ExtToken extends TagPairToken {
 		super(name, attrToken, innerToken, closed, config, accum);
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(): string;
-	/** @private */
+	/** @internal */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
 	lintRef(
 		rect?: BoundingRect,
@@ -250,13 +250,13 @@ export abstract class ExtToken extends TagPairToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {name, firstChild, lastChild, selfClosing} = this;
 		return `<${name}${firstChild.text()}${selfClosing ? '/>' : `>${lastChild.text()}</${name}>`}`;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

@@ -117,7 +117,7 @@ export abstract class FileToken extends LinkBaseToken {
 		));
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);

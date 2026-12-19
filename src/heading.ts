@@ -64,24 +64,24 @@ export abstract class HeadingToken extends Token {
 		return '='.repeat(this.level);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equals = this.#getEquals();
 		return super.pushToString(stack, skip, equals, equals)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const equals = this.#getEquals();
 		return equals + this.firstChild.text().trim() + equals;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		return key === 'padding' ? this.level as TokenAttribute<T> : super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.level;
 	}
@@ -95,7 +95,7 @@ export abstract class HeadingToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

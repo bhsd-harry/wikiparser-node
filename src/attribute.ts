@@ -173,7 +173,7 @@ export abstract class AttributeToken extends Token {
 		this.setAttribute('name', this.#getName());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#equal.includes('\0')) {
 			this.#equal = this.buildFromStr(this.#equal, BuildMethod.String);
@@ -185,7 +185,7 @@ export abstract class AttributeToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equal = this.#equal;
 		if (!equal) {
@@ -195,14 +195,14 @@ export abstract class AttributeToken extends Token {
 		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		// eslint-disable-next-line @typescript-eslint/no-useless-default-assignment
 		const {lastChild, name = this.#getName()} = this;
 		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.#equal
 			? this.#equal.length
@@ -300,7 +300,7 @@ export abstract class AttributeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -378,7 +378,7 @@ export abstract class AttributeToken extends Token {
 		return this.#equal ? this.lastChild.text().replace(/[\t\r\n ]+/gu, ' ').trim() : '';
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: if (this.type !== 'ext-attr') {
 			this.#equal = '{{=}}';

@@ -27,7 +27,7 @@ export abstract class LinkToken extends LinkBaseToken {
 			: rawurldecode(this.firstChild.text().replace(/^\s*:?/u, ''));
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

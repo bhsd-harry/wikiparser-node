@@ -46,7 +46,7 @@ export abstract class TagToken extends Token {
 		this.#tag = tag;
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(
 			stack,
@@ -57,7 +57,7 @@ export abstract class TagToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		return key === 'padding'
 			? this.#tag.length + (this.#closing ? 2 : 1) as TokenAttribute<T>

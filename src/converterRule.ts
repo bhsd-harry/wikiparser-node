@@ -69,12 +69,12 @@ export abstract class ConverterRuleToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, this.length === 3 ? sep : ':')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {childNodes, firstChild, lastChild, length} = this;
 		return length === 3
@@ -82,7 +82,7 @@ export abstract class ConverterRuleToken extends Token {
 			: childNodes.map(child => child.text().trim()).join(':');
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		const gap =
 			i === 0 && this.length === 3

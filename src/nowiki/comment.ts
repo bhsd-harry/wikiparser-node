@@ -28,7 +28,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 		this.closed = closed;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			if (this.closed) {
@@ -49,7 +49,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		return skip
 			? undefined

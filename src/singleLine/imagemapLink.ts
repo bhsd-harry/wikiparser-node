@@ -86,7 +86,7 @@ export abstract class ImagemapLinkToken extends SingleLineToken {
 		return shapes.has(shape) && [shape, area.slice(i).trim()];
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),

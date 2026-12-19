@@ -72,7 +72,7 @@ export class AstText extends AstNode {
 		return 'text';
 	}
 
-	/** @private */
+	/** @internal */
 	// @ts-expect-error override readonly childNodes with a getter
 	get childNodes(): readonly [] { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return [];
@@ -84,7 +84,7 @@ export class AstText extends AstNode {
 		this.data = text;
 	}
 
-	/** @private */
+	/** @internal */
 	override toString(skip?: boolean): string {
 		if (skip && !this.parentNode?.getAttribute('built')) { // eslint-disable-line unicorn/prefer-ternary
 			return removeComment(this.data);
@@ -92,12 +92,12 @@ export class AstText extends AstNode {
 		return this.data;
 	}
 
-	/** @private */
+	/** @internal */
 	text(): string {
 		return this.data;
 	}
 
-	/** @private */
+	/** @internal */
 	lint(start = this.getAbsoluteIndex(), _?: number, errorRegex?: RegExp | false): LintError[] {
 		LINT: {
 			if (errorRegex === false) {

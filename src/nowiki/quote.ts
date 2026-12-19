@@ -50,7 +50,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		this.#closing = closing;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const {previousSibling, bold, closing} = this,
@@ -99,7 +99,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {parentNode, innerText} = this;
 		return parentNode?.is('image-parameter') && parentNode.name !== 'caption' ? '' : innerText;
