@@ -279,18 +279,8 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* PRINT ONLY */
-
-		LSP: if (key === 'invalid') {
-			return (this.name === 'invalid') as TokenAttribute<T>;
-		}
-
-		/** PRINT ONLY END */
-
-		return key === 'padding'
-			? Math.max(0, this.#syntax.indexOf('$1')) as TokenAttribute<T>
-			: super.getAttribute(key);
+	override getPadding(): number {
+		return Math.max(0, this.#syntax.indexOf('$1'));
 	}
 
 	/** @internal */
@@ -403,6 +393,18 @@ export abstract class ImageParameterToken extends Token {
 			return name === 'caption' ? super.text() : this.#isVoid() || super.text().trim();
 		}
 	}
+
+	/* PRINT ONLY */
+
+	/** @internal */
+	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		LSP: if (key === 'invalid') {
+			return (this.name === 'invalid') as TokenAttribute<T>;
+		}
+		return super.getAttribute(key);
+	}
+
+	/** PRINT ONLY END */
 
 	/** @internal */
 	override print(depth?: number): string {

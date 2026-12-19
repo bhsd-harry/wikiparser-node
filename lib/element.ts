@@ -141,7 +141,7 @@ export abstract class AstElement extends AstNode {
 				start = 0;
 			while (self.type !== 'text') {
 				const {childNodes, length: len} = self;
-				acc += self.getAttribute('padding');
+				acc += self.getPadding();
 				for (let i = 0; acc <= index && i < len; i++) {
 					const cur: AstNodes = childNodes[i]!,
 						{nextSibling} = cur,
@@ -205,7 +205,7 @@ export abstract class AstElement extends AstNode {
 			}
 			let errors: LintError[] = [];
 			const {length, childNodes} = this;
-			for (let i = 0, cur = start + this.getAttribute('padding'); i < length; i++) {
+			for (let i = 0, cur = start + this.getPadding(); i < length; i++) {
 				const child = childNodes[i]!;
 				child.setAttribute('aIndex', cur);
 				const childErrors = child.lint(cur, depth + 1, re);
@@ -258,7 +258,7 @@ export abstract class AstElement extends AstNode {
 					childNodes: [],
 				} as unknown as AST;
 			if (depth >= 1) {
-				for (let i = 0, cur = start + this.getAttribute('padding'); i < l; i++) {
+				for (let i = 0, cur = start + this.getPadding(); i < l; i++) {
 					const child = childNodes[i]!,
 						{length} = child.toString();
 					child.setAttribute('aIndex', cur);
