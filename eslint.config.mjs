@@ -151,6 +151,17 @@ const config = extend(
 					ignoreOverrideMethods: true,
 				},
 			],
+			'@typescript-eslint/no-deprecated': [
+				2,
+				{
+					allow: [
+						{
+							from: 'lib',
+							name: ['cancelBubble', 'substr'],
+						},
+					],
+				},
+			],
 			'@typescript-eslint/no-shadow': [
 				2,
 				{
