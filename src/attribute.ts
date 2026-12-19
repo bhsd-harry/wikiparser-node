@@ -92,7 +92,7 @@ export abstract class AttributeToken extends Token {
 		return trimLc(this.firstChild.text());
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equal = this.#equal;
 		if (!equal) {
@@ -102,7 +102,7 @@ export abstract class AttributeToken extends Token {
 		return super.pushToString(stack, skip, equal + quoteStart, '', quoteEnd)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {lastChild, name = this.#getName()} = this;
 		return this.#equal ? `${name}${this.#equal.trim()}"${lastChild.text()}"` : name;

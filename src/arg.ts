@@ -47,12 +47,12 @@ export abstract class ArgToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '|', '{{{', '}}}')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {length, childNodes, name = this.#getName()} = this;
 		return length === 1 ? `{{{${name}}}}` : `{{{${name}|${childNodes[1]!.text()}}}}`;

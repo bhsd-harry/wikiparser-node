@@ -24,8 +24,8 @@ export abstract class CommentToken extends NowikiBaseToken {
 		this.closed = closed;
 	}
 
-	/** @private */
-	/** @private */
+	/** @internal */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		return skip
 			? undefined

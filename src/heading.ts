@@ -53,13 +53,13 @@ export abstract class HeadingToken extends Token {
 		return '='.repeat(this.level);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equals = this.#getEquals();
 		return super.pushToString(stack, skip, equals, equals)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const equals = this.#getEquals();
 		return equals + this.firstChild.text().trim() + equals;

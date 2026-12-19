@@ -36,7 +36,7 @@ declare interface Parser extends ParserBase {
 	 * @param include whether to be transcluded / 是否嵌入
 	 */
 	normalizeTitle(title: string, defaultNs?: number, include?: boolean, config?: ConfigData): _Title;
-	/** @private */
+	/** @internal */
 	normalizeTitle(
 		title: string,
 		defaultNs?: number,

@@ -7,7 +7,7 @@ export interface Config {
 	functionHook: string[];
 	capitalLinks?: boolean;
 
-	/** @private */
+	/** @internal */
 	readonly excludes: string[];
 }
 export type ConfigData = Omit<Config, 'excludes'>;
@@ -62,7 +62,7 @@ export interface AstNode {
 
 	toString(...args: unknown[]): string;
 
-	/** @private */
+	/** @internal */
 	getAttribute(key: string): unknown;
 }
 
@@ -73,7 +73,7 @@ export interface AstNode {
  */
 interface Token extends AstNode {
 
-	/** @private */
+	/** @internal */
 	querySelectorAll<T = Token>(selector: string): T[];
 }
 export type MaxStage = number

@@ -19,7 +19,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 		return 'ext-inner';
 	}
 
-	/** @private */
+	/** @internal */
 	override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.setText('');

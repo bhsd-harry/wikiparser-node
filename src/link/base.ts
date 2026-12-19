@@ -37,7 +37,7 @@ export abstract class LinkBaseToken extends Token {
 		this.#delimiter = delimiter;
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(
 			stack,
@@ -46,7 +46,7 @@ export abstract class LinkBaseToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {
 				length,

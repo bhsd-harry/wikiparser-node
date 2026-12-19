@@ -28,7 +28,7 @@ export abstract class AstElement extends AstNode {
 		return this.childNodes.length;
 	}
 
-	/** @private */
+	/** @internal */
 	text(separator?: string): string {
 		return text(this.childNodes, separator);
 	}
@@ -69,14 +69,14 @@ export abstract class AstElement extends AstNode {
 		this.safeAppend(elements);
 	}
 
-	/** @private */
+	/** @internal */
 	safeAppend(elements: readonly (AstNodes | string)[]): void {
 		for (const element of elements) {
 			this.insertAt(element as AstNodes);
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
 		for (let i = this.length - 1; i >= 0; i--) {
 			this.removeAt(i);

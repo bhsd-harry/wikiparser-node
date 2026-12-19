@@ -5,7 +5,7 @@ export const Shadow = {
 
 	/**
 	 * 视同正在解析AST
-	 * @private
+	 * @internal
 	 */
 	run<T>(callback: () => T, internal?: boolean): T {
 		const result = callback();
