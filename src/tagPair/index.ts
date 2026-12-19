@@ -105,7 +105,7 @@ export abstract class TagPairToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		const {
 				lastChild,
@@ -140,7 +140,7 @@ export abstract class TagPairToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* NOT FOR BROWSER */
 
@@ -156,7 +156,7 @@ export abstract class TagPairToken extends Token {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const [opening, closing] = this.#tags;
@@ -169,7 +169,7 @@ export abstract class TagPairToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -180,7 +180,7 @@ export abstract class TagPairToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		super.afterBuild();
 		if (!Parser.viewOnly && !Shadow.isInternal) {

@@ -66,12 +66,12 @@ export abstract class TagToken extends Token {
 		this.#closing = Boolean(value);
 	}
 
-	/** @private */
+	/** @internal */
 	get tag(): string {
 		return this.#tag;
 	}
 
-	/** @private */
+	/** @internal */
 	set tag(value: string) {
 		this.#tag = value;
 	}
@@ -90,7 +90,7 @@ export abstract class TagToken extends Token {
 		this.#tag = tag;
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(
 			stack,
@@ -101,7 +101,7 @@ export abstract class TagToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		return key === 'padding'
 			? this.#tag.length + (this.#closing ? 2 : 1) as TokenAttribute<T>
@@ -242,7 +242,7 @@ export abstract class TagToken extends Token {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {
 			pre: `&lt;${this.#closing ? '/' : ''}${this.#tag}`,
@@ -250,7 +250,7 @@ export abstract class TagToken extends Token {
 		});
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);

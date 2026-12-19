@@ -372,7 +372,7 @@ export abstract class TranscludeToken extends Token {
 		return title;
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.modifier.includes('\0')) {
 			this.setAttribute('modifier', this.buildFromStr(this.modifier, BuildMethod.String));
@@ -417,7 +417,7 @@ export abstract class TranscludeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const {length, modifier, type} = this;
 		return super.pushToString(
@@ -431,7 +431,7 @@ export abstract class TranscludeToken extends Token {
 		)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {
 			childNodes,
@@ -453,7 +453,7 @@ export abstract class TranscludeToken extends Token {
 		}}}`;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
 			case 'padding':
@@ -478,7 +478,7 @@ export abstract class TranscludeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -758,7 +758,7 @@ export abstract class TranscludeToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length, firstChild, modifier, type} = this;
@@ -1119,7 +1119,7 @@ export abstract class TranscludeToken extends Token {
 		return [''];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const [title, missing] = this.#toHtmlOrPlain(opt);
@@ -1130,7 +1130,7 @@ export abstract class TranscludeToken extends Token {
 			: title;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
 		return this.#toHtmlOrPlain(opt)[0];

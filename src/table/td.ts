@@ -213,7 +213,7 @@ export abstract class TdToken extends TableBaseToken {
 		};
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.#innerSyntax.includes('\0')) {
 			this.#innerSyntax = this.buildFromStr(this.#innerSyntax, BuildMethod.String);
@@ -221,7 +221,7 @@ export abstract class TdToken extends TableBaseToken {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		/* NOT FOR BROWSER */
 
@@ -232,7 +232,7 @@ export abstract class TdToken extends TableBaseToken {
 		return super.pushToString(stack, skip, out => out[0]! + out[1] + this.#innerSyntax + out[2])!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		/* NOT FOR BROWSER */
 
@@ -244,7 +244,7 @@ export abstract class TdToken extends TableBaseToken {
 		return syntax.text() + attr.text() + this.#innerSyntax + inner.text();
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		if (i === 1) {
 			/* NOT FOR BROWSER */
@@ -258,7 +258,7 @@ export abstract class TdToken extends TableBaseToken {
 		return 0;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -323,7 +323,7 @@ export abstract class TdToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: {
 			super.escape();
@@ -336,7 +336,7 @@ export abstract class TdToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: {
 			const [syntax, attr, inner] = this.childNodes;
@@ -346,7 +346,7 @@ export abstract class TdToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start),
@@ -364,7 +364,7 @@ export abstract class TdToken extends TableBaseToken {
 		return token;
 	}
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'innerSyntax') {
 			this.#innerSyntax = (value ?? '') as string;
@@ -373,7 +373,7 @@ export abstract class TdToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	setSyntax(subtype: TdSubtypes, esc?: boolean): void {
 		const aliases: Record<TdSubtypes, string> = {td: '\n|', th: '\n!', caption: '\n|+'},
 			{firstChild} = this;
@@ -479,7 +479,7 @@ export abstract class TdToken extends TableBaseToken {
 		return [lf, html, notEOL ? '' : lf];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {subtype, childNodes: [, attr]} = this,
@@ -489,7 +489,7 @@ export abstract class TdToken extends TableBaseToken {
 		}${lfAfter}</${subtype}>`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
 		const [lf, html, lfAfter] = this.#toHtmlOrPlain('plainTextInternal', opt);

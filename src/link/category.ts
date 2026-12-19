@@ -70,7 +70,7 @@ export abstract class CategoryToken extends LinkBaseToken {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start),
@@ -94,7 +94,7 @@ export abstract class CategoryToken extends LinkBaseToken {
 		this.setLinkText(text);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		if (opt?.render?.cats ?? true) {

@@ -30,7 +30,7 @@ export class HiddenToken extends Token {
 		return 'hidden';
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
@@ -54,7 +54,7 @@ export class HiddenToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return true as TokenAttribute<T>;

@@ -97,7 +97,7 @@ export abstract class TableBaseToken extends Token {
 		this.protectChildren(ranges);
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: for (const child of this.childNodes) {
 			if (child instanceof SyntaxToken) {

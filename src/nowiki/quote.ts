@@ -42,12 +42,12 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return 'quote';
 	}
 
-	/** @private */
+	/** @internal */
 	override get bold(): boolean {
 		return this.innerText.length !== 2;
 	}
 
-	/** @private */
+	/** @internal */
 	override get italic(): boolean {
 		return this.innerText.length !== 3;
 	}
@@ -67,7 +67,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override get font(): Font {
 		return {bold: this.bold, italic: this.italic};
 	}
@@ -80,7 +80,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		this.#closing = closing;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const {previousSibling, bold, closing} = this,
@@ -129,7 +129,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -142,7 +142,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {parentNode, innerText} = this;
 		return parentNode?.is('image-parameter') && parentNode.name !== 'caption' ? '' : innerText;
@@ -164,7 +164,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'bold') {
 			this.#match.bold = value as QuoteToken;
@@ -175,7 +175,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(): string {
 		const {bold, italic} = this.closing;
@@ -183,7 +183,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 			+ (italic === false ? '<i>' : '') + (bold === false ? '<b>' : '');
 	}
 
-	/** @private */
+	/** @internal */
 	override plainTextInternal(): string {
 		return '';
 	}

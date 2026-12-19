@@ -71,7 +71,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	declare tocData?: string;
 	abstract override get children(): [AttributesToken];
 	abstract override get firstElementChild(): AttributesToken;
@@ -105,12 +105,12 @@ export abstract class HtmlToken extends TagToken {
 		this.#selfClosing = true;
 	}
 
-	/** @private */
+	/** @internal */
 	override get closing(): boolean {
 		return super.closing;
 	}
 
-	/** @private */
+	/** @internal */
 	override set closing(value) {
 		if (value) {
 			if (this.#selfClosing) {
@@ -145,7 +145,7 @@ export abstract class HtmlToken extends TagToken {
 		this.#selfClosing = selfClosing;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {closing, selfClosing, name} = this,
 			[normalTags,, voidTags] = this.getAttribute('config').html;
@@ -178,7 +178,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -289,7 +289,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return (this.#lint() !== false) as TokenAttribute<T>;
@@ -297,7 +297,7 @@ export abstract class HtmlToken extends TagToken {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -369,7 +369,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	getTocLine(): [string, string] | undefined {
 		if (this.closing || !/^h\d$/u.test(this.name)) {
@@ -386,7 +386,7 @@ export abstract class HtmlToken extends TagToken {
 		return [getId(content), content];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {closing, name, selfClosing} = this;
@@ -410,12 +410,12 @@ export abstract class HtmlToken extends TagToken {
 		}`;
 	}
 
-	/** @private */
+	/** @internal */
 	override plainTextInternal(): string {
 		return '';
 	}
 
-	/** @private */
+	/** @internal */
 	override getRange(): AstRange | undefined {
 		const {selfClosing, name} = this,
 			[, selfClosingTags, voidTags] = this.getAttribute('config').html;

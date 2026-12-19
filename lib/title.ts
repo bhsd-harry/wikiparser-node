@@ -67,19 +67,19 @@ export class Title {
 	#ns;
 	#capitalLinks;
 	#fragment;
-	/** @private */
+	/** @internal */
 	page;
 	readonly valid;
-	/** @private */
+	/** @internal */
 	readonly encoded: boolean = false;
 
 	/* NOT FOR BROWSER */
 
 	#redirectFragment: string | undefined;
 	interwiki = '';
-	/** @private */
+	/** @internal */
 	conversionTable = new Map<string, string>();
-	/** @private */
+	/** @internal */
 	redirects = new Map<string, string>();
 
 	/* NOT FOR BROWSER END */
@@ -351,7 +351,7 @@ export class Title {
 		return result;
 	}
 
-	/** @private */
+	/** @internal */
 	setFragment(fragment: string): void {
 		this.#fragment = fragment;
 	}
@@ -433,7 +433,7 @@ export class Title {
 		return expandMagicWord('filepath', [main, `${width || ''}${height ? `x${height}` : ''}`]) as string;
 	}
 
-	/** @private */
+	/** @internal */
 	toString(display?: boolean, redirect = true): string {
 		if (redirect) {
 			return (display ? this.displayTitle : this.title) + (
@@ -531,7 +531,7 @@ export class Title {
 		return this;
 	}
 
-	/** @private */
+	/** @internal */
 	getTitleAttr(): string {
 		return this.title.replace(/^Media:/u, '')
 			.replaceAll(/["_]/gu, p => p === '"' ? '&quot;' : ' ');

@@ -261,7 +261,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
@@ -322,9 +322,9 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(): string;
-	/** @private */
+	/** @internal */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
 	lintRef(
 		rect?: BoundingRect,
@@ -354,7 +354,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -466,7 +466,7 @@ export abstract class AttributesToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override escape(): void {
 		LSP: if (this.type !== 'ext-attrs') {
 			super.escape();
@@ -475,7 +475,7 @@ export abstract class AttributesToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* NOT FOR BROWSER */
 
@@ -492,7 +492,7 @@ export abstract class AttributesToken extends Token {
 		return super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: return this.toString()
 			? `<span class="wpb-${this.type}${this.#lint() ? ' wpb-invalid' : ''}">${
@@ -672,18 +672,18 @@ export abstract class AttributesToken extends Token {
 		return str && type !== 'table-attrs' && !leadingRegex[type].test(str) ? ' ' : '';
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, '', '', '', s => this.#leadingSpace(s) + s)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const str = text(this.childNodes.filter(child => child instanceof AttributeToken), ' ');
 		return this.#leadingSpace(str) + str;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const map = new Map<string, AttributeToken>();
@@ -702,7 +702,7 @@ export abstract class AttributesToken extends Token {
 		return output && ` ${output}`;
 	}
 
-	/** @private */
+	/** @internal */
 	override plainTextInternal(): string {
 		return '';
 	}

@@ -183,12 +183,12 @@ export abstract class ConverterRuleToken extends Token {
 		this.protectChildren(ranges);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, this.length === 3 ? sep : ':')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {childNodes, firstChild, lastChild, length} = this;
 		return length === 3
@@ -196,7 +196,7 @@ export abstract class ConverterRuleToken extends Token {
 			: childNodes.map(child => child.text().trim()).join(':');
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(i: number): number {
 		const gap =
 			i === 0 && this.length === 3
@@ -205,7 +205,7 @@ export abstract class ConverterRuleToken extends Token {
 		return gap;
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length} = this;
@@ -219,7 +219,7 @@ export abstract class ConverterRuleToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -248,7 +248,7 @@ export abstract class ConverterRuleToken extends Token {
 		});
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		super.afterBuild();
 		if (!Parser.viewOnly && !Shadow.isInternal) {
@@ -353,7 +353,7 @@ export abstract class ConverterRuleToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const {childNodes, firstChild, lastChild, length} = this;
 		return length === 3

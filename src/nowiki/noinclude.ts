@@ -45,12 +45,12 @@ export abstract class NoincludeToken extends NowikiBaseToken {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		return skip ? undefined : super.pushToString(stack);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			const {lintConfig} = Parser,

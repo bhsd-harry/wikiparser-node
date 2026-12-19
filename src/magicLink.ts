@@ -179,7 +179,7 @@ export abstract class MagicLinkToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -271,7 +271,7 @@ export abstract class MagicLinkToken extends Token {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;
@@ -291,9 +291,9 @@ export abstract class MagicLinkToken extends Token {
 		return token;
 	}
 
-	/** @private */
+	/** @internal */
 	override insertAt(token: string, i?: number): AstText;
-	/** @private */
+	/** @internal */
 	override insertAt<T extends AstNodes>(token: T, i?: number): T;
 	override insertAt<T extends AstNodes>(token: T | string, i?: number): T | AstText {
 		if (typeof token !== 'string') {
@@ -326,7 +326,7 @@ export abstract class MagicLinkToken extends Token {
 		return this.closest('parameter')?.getValue() === this.text();
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(): string {
 		const {type, innerText, protocol} = this;
@@ -343,7 +343,7 @@ export abstract class MagicLinkToken extends Token {
 		return `<a${attrs}>${innerText}</a>`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(): string {
 		return this.innerText;

@@ -67,7 +67,7 @@ export class Range {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	has(i: number, length: number): boolean {
 		let {start, end} = this;
 		start += start < 0 ? length : 0;

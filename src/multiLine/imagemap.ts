@@ -152,7 +152,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -189,7 +189,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		LSP: if (key === 'invalid') {
 			return !this.image as TokenAttribute<T>;
@@ -201,9 +201,9 @@ export abstract class ImagemapToken extends MultiLineToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override insertAt(token: string, i?: number): AstText;
-	/** @private */
+	/** @internal */
 	override insertAt<T extends AstNodes>(token: T, i?: number): T;
 	override insertAt<T extends AstNodes>(token: T | string, i?: number): T | AstText {
 		const {image} = this;
@@ -215,7 +215,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 		return super.insertAt(token as T, i);
 	}
 
-	/** @private */
+	/** @internal */
 	override removeAt(i: number): AstNodes {
 		if (!this.parentNode?.selfClosing && this.childNodes[i]?.is('imagemap-image')) {
 			throw new Error('Do not remove the image in <imagemap>!');

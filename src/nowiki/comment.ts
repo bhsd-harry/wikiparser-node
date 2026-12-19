@@ -48,7 +48,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 		this.closed = closed;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex()): LintError[] {
 		LINT: {
 			if (this.closed) {
@@ -69,7 +69,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined {
 		/* NOT FOR BROWSER */
 
@@ -87,7 +87,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 			: super.pushToString(stack, skip, '', '<!--', this.closed ? '-->' : '');
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {pre: '&lt;!--', post: this.closed ? '--&gt;' : ''});
 	}
@@ -101,7 +101,7 @@ export abstract class CommentToken extends NowikiBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override setText(text: string): string {
 		/* c8 ignore next 3 */
 		if (text.includes('-->')) {

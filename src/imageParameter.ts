@@ -365,7 +365,7 @@ export abstract class ImageParameterToken extends Token {
 		this.#extension = extension;
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		if (this.parentNode?.is('gallery-image') && !galleryParams.has(this.name)) {
 			this.setAttribute('name', 'invalid');
@@ -373,7 +373,7 @@ export abstract class ImageParameterToken extends Token {
 		super.afterBuild();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const frame = super.pushToString(stack, skip)!;
 		if (this.#syntax) {
@@ -382,7 +382,7 @@ export abstract class ImageParameterToken extends Token {
 		return frame;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {name} = this;
 		if (name === 'invalid') {
@@ -395,12 +395,12 @@ export abstract class ImageParameterToken extends Token {
 		return this.#syntax ? this.#syntax.replace('$1', () => str).trim() : str;
 	}
 
-	/** @private */
+	/** @internal */
 	override isPlain(): boolean {
 		return this.name === 'caption' || this.name === 'alt';
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* PRINT ONLY */
 
@@ -415,7 +415,7 @@ export abstract class ImageParameterToken extends Token {
 			: super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -531,7 +531,7 @@ export abstract class ImageParameterToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			return this.#syntax
@@ -562,9 +562,9 @@ export abstract class ImageParameterToken extends Token {
 		});
 	}
 
-	/** @private */
+	/** @internal */
 	override insertAt(token: string, i?: number): AstText;
-	/** @private */
+	/** @internal */
 	override insertAt<T extends AstNodes>(token: T, i?: number): T;
 	override insertAt<T extends AstNodes>(token: T | string, i?: number): T | AstText {
 		if (!Shadow.running && this.#isVoid()) {

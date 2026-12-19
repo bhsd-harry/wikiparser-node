@@ -73,7 +73,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		this.firstChild.setAttribute('acceptable', textOnlyAccepted);
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(): Title {
 		return this.normalizeTitle(
 			this.firstChild.toString(),
@@ -82,7 +82,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, false),
@@ -104,12 +104,12 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override setTarget(link: string): void {
 		this.firstChild.setText(link);
 	}
 
-	/** @private */
+	/** @internal */
 	override setLinkText(linkStr?: string): void {
 		if (!linkStr) {
 			this.childNodes[1]?.removeInternal();

@@ -57,7 +57,7 @@ export abstract class HeadingToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	declare tocData?: string;
 	abstract override get children(): [Token, SyntaxToken];
 	abstract override get firstElementChild(): Token;
@@ -142,19 +142,19 @@ export abstract class HeadingToken extends Token {
 		return '='.repeat(this.level);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		const equals = this.#getEquals();
 		return super.pushToString(stack, skip, equals, equals)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const equals = this.#getEquals();
 		return equals + this.firstChild.text().trim() + equals;
 	}
 
-	/** @private */
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* PRINT ONLY */
 
@@ -167,7 +167,7 @@ export abstract class HeadingToken extends Token {
 		return key === 'padding' ? this.level as TokenAttribute<T> : super.getAttribute(key);
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		return this.level;
 	}
@@ -181,7 +181,7 @@ export abstract class HeadingToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -296,7 +296,7 @@ export abstract class HeadingToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const equals = this.#getEquals();
@@ -304,7 +304,7 @@ export abstract class HeadingToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -373,18 +373,18 @@ export abstract class HeadingToken extends Token {
 		return `${id}_${i}`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	getRenderedId(): string {
 		return sanitizeId(this.#getId(states.get(this.getRootNode())?.headings));
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(_: unknown, method: Method): string {
 		return this.firstChild[method]().trim();
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {level} = this,

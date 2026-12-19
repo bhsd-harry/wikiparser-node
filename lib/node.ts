@@ -185,7 +185,7 @@ export abstract class AstNode implements AstNodeBase {
 		};
 	}
 
-	/** @private */
+	/** @internal */
 	get fixed(): boolean {
 		return false;
 	}
@@ -223,7 +223,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	getChildNodes(): AstNodes[] {
 		const {childNodes} = this;
 		if (Object.isFrozen(childNodes)) { // eslint-disable-line unicorn/prefer-ternary
@@ -232,7 +232,7 @@ export abstract class AstNode implements AstNodeBase {
 		return childNodes as AstNodes[];
 	}
 
-	/** @private */
+	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		if (key === 'padding') { // eslint-disable-line unicorn/prefer-ternary
 			return 0 as TokenAttribute<T>;
@@ -241,7 +241,7 @@ export abstract class AstNode implements AstNodeBase {
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
-	/** @private */
+	/** @internal */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
 			case 'nextSibling':
@@ -300,7 +300,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
 		this.#parentNode = parent;
 		this.#nextSibling = next;
@@ -377,7 +377,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	getDimension(): Dimension {
 		LINT: {
 			const lines = this.getLines(),
@@ -386,7 +386,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	getGaps(_: number): number {
 		return 0;
 	}
@@ -497,7 +497,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* PRINT ONLY */
 
-	/** @private */
+	/** @internal */
 	updatePrev(prev: AstNodes | undefined): void {
 		LSP: {
 			this.#previousSibling = prev;
@@ -507,7 +507,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	removeInternal(): number | undefined {
 		LSP: {
 			const {parentNode} = this,
@@ -517,7 +517,7 @@ export abstract class AstNode implements AstNodeBase {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	seal(key: string, permanent?: boolean): void {
 		LSP: {
 			if (Shadow.isInternal) {
@@ -546,7 +546,7 @@ export abstract class AstNode implements AstNodeBase {
 	/* NOT FOR BROWSER */
 
 	/* c8 ignore start */
-	/** @private */
+	/** @internal */
 	typeError(method: string, ...types: string[]): never {
 		throw new TypeError(
 			`${this.constructor.name}.${method} method only accepts ${
@@ -556,7 +556,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 	/* c8 ignore stop */
 
-	/** @private */
+	/** @internal */
 	constructorError(msg: string): never {
 		throw new Error(`${this.constructor.name} ${msg}!`);
 	}
@@ -581,7 +581,7 @@ export abstract class AstNode implements AstNodeBase {
 		return true;
 	}
 
-	/** @private */
+	/** @internal */
 	insertAdjacent(nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
 		const {parentNode} = this;
 		/* c8 ignore next 3 */
@@ -668,7 +668,7 @@ export abstract class AstNode implements AstNodeBase {
 		return Boolean(parentNode);
 	}
 
-	/** @private */
+	/** @internal */
 	verifyChild(i: number, addition = 0): void {
 		const {length} = this.childNodes;
 		/* c8 ignore next 3 */

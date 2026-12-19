@@ -258,7 +258,7 @@ export abstract class FileToken extends LinkBaseToken {
 		));
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			let errors = super.lint(start, depth, re);
@@ -473,7 +473,7 @@ export abstract class FileToken extends LinkBaseToken {
 		LINT: return this.getArg(key)?.getValue();
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start),
@@ -677,7 +677,7 @@ export abstract class FileToken extends LinkBaseToken {
 	}
 	/* c8 ignore stop */
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
@@ -769,7 +769,7 @@ export abstract class FileToken extends LinkBaseToken {
 		}${caption}</div>${overlay ? '\n\t\t\t</div>' : ''}\n\t\t</li>`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(): string {
 		const {type, parentNode} = this,

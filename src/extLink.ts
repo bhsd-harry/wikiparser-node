@@ -126,7 +126,7 @@ export abstract class ExtLinkToken extends Token {
 		this.protectChildren(ranges);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		if (this.length === 1) {
 			return super.pushToString(stack, skip, '', '[', `${this.#space}]`)!;
@@ -142,7 +142,7 @@ export abstract class ExtLinkToken extends Token {
 		return super.pushToString(stack, skip, this.#space, '[', ']')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		/* NOT FOR BROWSER */
 
@@ -153,7 +153,7 @@ export abstract class ExtLinkToken extends Token {
 		return `[${super.text(' ')}]`;
 	}
 
-	/** @private */
+	/** @internal */
 	override getGaps(): number {
 		/* NOT FOR BROWSER */
 
@@ -164,7 +164,7 @@ export abstract class ExtLinkToken extends Token {
 		return this.#space.length;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -177,7 +177,7 @@ export abstract class ExtLinkToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(
 			depth,
@@ -235,7 +235,7 @@ export abstract class ExtLinkToken extends Token {
 		this.#space ||= ' ';
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(_: unknown, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const {length, lastChild} = this;
 		if (length === 1) {
@@ -253,7 +253,7 @@ export abstract class ExtLinkToken extends Token {
 		return lastChild[method](opt);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		let href = '';

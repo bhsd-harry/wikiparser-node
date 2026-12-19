@@ -63,7 +63,7 @@ export abstract class LinkToken extends LinkBaseToken {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -83,7 +83,7 @@ export abstract class LinkToken extends LinkBaseToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(): string {
 		const {length, lastChild} = this;

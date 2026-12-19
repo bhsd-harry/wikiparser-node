@@ -67,7 +67,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		this.firstChild.setAttribute('acceptable', accepted);
 	}
 
-	/** @private */
+	/** @internal */
 	override getTitle(): Title {
 		const target = this.firstChild.toString().trim(),
 			opt = {halfParsed: true},
@@ -78,7 +78,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 			: this.normalizeTitle(`Category:${target}`, 0, opt);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: {
 			const rule = 'no-ignored',
@@ -99,19 +99,19 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {class: this.#lint() ? 'invalid' : 'category'});
 	}
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override toHtmlInternal(): string {
 		return '';
 	}
 
-	/** @private */
+	/** @internal */
 	override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.firstChild.replaceChildren();
@@ -120,7 +120,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override setTarget(link: string): void {
 		this.firstChild.setText(link);
 	}

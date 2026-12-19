@@ -31,7 +31,7 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	/* NOT FOR BROWSER */
 
 	readonly #sensitive;
-	/** @private */
+	/** @internal */
 	declare tocData?: string;
 
 	/* NOT FOR BROWSER END */
@@ -58,13 +58,13 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 		this.setAttribute('pattern', new RegExp(`^${word}$`, sensitive ? 'u' : 'iu'));
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[]): StringFrame {
 		const underscore = this.#fullWidth ? '＿＿' : '__';
 		return super.pushToString(stack, false, '', underscore, underscore)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: {
 			const underscore = this.#fullWidth ? '＿＿' : '__';
@@ -84,12 +84,12 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 		));
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		return getTocData(this, opt?.render?.toc);
 	}
 
-	/** @private */
+	/** @internal */
 	override plainTextInternal(): string {
 		return '';
 	}

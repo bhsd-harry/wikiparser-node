@@ -91,7 +91,7 @@ export abstract class ConverterFlagsToken extends Token {
 		return this.childNodes.map(child => child.text().trim());
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		const flags = this.#getFlags();
 		this.#flags = flags;
@@ -107,12 +107,12 @@ export abstract class ConverterFlagsToken extends Token {
 		this.addEventListener(events, converterFlagsListener);
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		return super.pushToString(stack, skip, ';')!;
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		return (this.#flags ?? this.#getFlags()).join(';');
 	}
@@ -138,7 +138,7 @@ export abstract class ConverterFlagsToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const variantFlags = this.getVariantFlags(),
@@ -186,7 +186,7 @@ export abstract class ConverterFlagsToken extends Token {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override print(depth?: number): string {
 		LSP: return super.print(depth, {sep: ';'});
 	}

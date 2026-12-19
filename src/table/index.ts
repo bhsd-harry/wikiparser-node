@@ -126,7 +126,7 @@ export abstract class TableToken extends TrBaseToken {
 		);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -368,7 +368,7 @@ export abstract class TableToken extends TrBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -399,7 +399,7 @@ export abstract class TableToken extends TrBaseToken {
 		return super.insertAt(token, i);
 	}
 
-	/** @private */
+	/** @internal */
 	override getRowCount(): number {
 		return super.getRowCount()
 			+ this.childNodes.filter(child => child.is('tr') && child.getRowCount()).length;
@@ -758,7 +758,7 @@ export abstract class TableToken extends TrBaseToken {
 		];
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {childNodes} = this,
@@ -768,7 +768,7 @@ export abstract class TableToken extends TrBaseToken {
 		}>${newline}<tbody>${firstRow}${rows}${hasTr || firstRow ? '' : '<tr><td></td></tr>'}</tbody></table>`;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
 		return this.#toHtmlOrPlain(plainText, 'plainTextInternal', opt)[0].join('');

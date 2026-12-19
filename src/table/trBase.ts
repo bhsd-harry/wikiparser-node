@@ -34,7 +34,7 @@ export interface TableCoords {
 export abstract class TrBaseToken extends TableBaseToken {
 	abstract override get type(): 'table' | 'tr';
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -118,19 +118,19 @@ export abstract class TrBaseToken extends TableBaseToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		this.#correct();
 		return super.text();
 	}
 
-	/** @private */
+	/** @internal */
 	override pushToString(stack: StringFrame[], skip?: boolean): StringFrame {
 		this.#correct();
 		return super.pushToString(stack, skip)!;
 	}
 
-	/** @private */
+	/** @internal */
 	override removeAt(i: number): AstNodes {
 		i += i < 0 ? this.length : 0;
 		const child = this.childNodes[i];
@@ -202,12 +202,12 @@ export abstract class TrBaseToken extends TableBaseToken {
 		return this.insertBefore(createTd(inner, this, subtype, attr), this.getNthCol(column, true));
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, _: unknown, opt?: Readonly<HtmlOpt>): string {
 		return func(this.childNodes.filter(isToken('td')), '', opt);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {childNodes, type} = this,

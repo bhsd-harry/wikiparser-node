@@ -24,7 +24,7 @@ export abstract class SingleLineToken extends Token {
 
 	/* NOT FOR BROWSER END */
 
-	/** @private */
+	/** @internal */
 	override isPlain(): boolean {
 		return this.type === 'plain';
 	}

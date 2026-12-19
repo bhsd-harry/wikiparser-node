@@ -129,7 +129,7 @@ export class AstRange {
 		return this.extractContents();
 	}
 
-	/** @private */
+	/** @internal */
 	get parentNode(): Token | undefined {
 		const {commonAncestorContainer} = this;
 		return commonAncestorContainer.type === 'text' ? commonAncestorContainer.parentNode : commonAncestorContainer;
@@ -597,7 +597,7 @@ export class AstRange {
 		this.#endOffset = this.#startOffset! + nodes.length;
 	}
 
-	/** @private */
+	/** @internal */
 	toString(): string {
 		const {startContainer, startIndex, endIndex} = this;
 		return startContainer.getRootNode().toString().slice(startIndex, endIndex);
@@ -648,7 +648,7 @@ export class AstRange {
 		return this.extractContents().map(node => node.cloneNode());
 	}
 
-	/** @private */
+	/** @internal */
 	getDimension(): Dimension {
 		const lines = this.toString().split('\n');
 		return {height: lines.length, width: lines.at(-1)!.length};

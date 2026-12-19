@@ -5,7 +5,7 @@ import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
 
 export interface SyntaxBase {
-	/** @private */
+	/** @internal */
 	pattern: RegExp;
 }
 

@@ -243,9 +243,9 @@ export abstract class ExtToken extends TagPairToken {
 		this.seal('closed', true);
 	}
 
-	/** @private */
+	/** @internal */
 	lintRef(): string;
-	/** @private */
+	/** @internal */
 	lintRef(rect: BoundingRect, severity: LintError.Severity): LintError | '';
 	lintRef(
 		rect?: BoundingRect,
@@ -271,13 +271,13 @@ export abstract class ExtToken extends TagPairToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override text(): string {
 		const {name, firstChild, lastChild, selfClosing} = this;
 		return `<${name}${firstChild.text()}${selfClosing ? '/>' : `>${lastChild.text()}</${name}>`}`;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
 			const errors = super.lint(start, depth, re),
@@ -354,7 +354,7 @@ export abstract class ExtToken extends TagPairToken {
 		return result;
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;
@@ -362,7 +362,7 @@ export abstract class ExtToken extends TagPairToken {
 		return this.#toHtmlOrPlain(renderExt, opt);
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	override plainTextInternal(): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;

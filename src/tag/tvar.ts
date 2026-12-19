@@ -42,7 +42,7 @@ export abstract class TvarToken extends TagToken {
 
 	/* NOT FOR BROWSER */
 
-	/** @private */
+	/** @internal */
 	override get closing(): boolean {
 		return super.closing;
 	}
@@ -107,7 +107,7 @@ export abstract class TvarToken extends TagToken {
 		this.setAttribute('name', name!);
 	}
 
-	/** @private */
+	/** @internal */
 	override afterBuild(): void {
 		super.afterBuild();
 		if (!this.closing) {

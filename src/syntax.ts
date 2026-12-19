@@ -55,7 +55,7 @@ export class SyntaxToken extends Token {
 		this.setAttribute('pattern', pattern);
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
 		LINT: return super.lint(start, depth, false);
 	}

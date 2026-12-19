@@ -161,7 +161,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		).valid;
 	}
 
-	/** @private */
+	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth = 0, re?: RegExp): LintError[] {
 		LINT: {
 			const {length: l, childNodes, name} = this,
@@ -234,7 +234,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
@@ -267,9 +267,9 @@ export abstract class GalleryToken extends MultiLineToken {
 		throw new SyntaxError(`Invalid file name: ${file}`);
 	}
 
-	/** @private */
+	/** @internal */
 	override insertAt(token: string, i?: number): AstText;
-	/** @private */
+	/** @internal */
 	override insertAt<T extends AstNodes>(token: T, i?: number): T;
 	override insertAt<T extends AstNodes>(token: T | string, i = this.length): T | AstText {
 		if (!Shadow.running && (typeof token === 'string' ? token.trim() : !token.is('gallery-image'))) {
@@ -278,7 +278,7 @@ export abstract class GalleryToken extends MultiLineToken {
 		return super.insertAt(token as T, i);
 	}
 
-	/** @private */
+	/** @internal */
 	override toHtmlOrPlain(func: HtmlOrPlainFunc): string {
 		return func(this.childNodes.filter(isToken('gallery-image')), '\n');
 	}

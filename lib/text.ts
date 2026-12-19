@@ -120,7 +120,7 @@ export class AstText extends AstNode {
 		return 'text';
 	}
 
-	/** @private */
+	/** @internal */
 	// @ts-expect-error override readonly childNodes with a getter
 	get childNodes(): readonly [] { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return [];
@@ -154,7 +154,7 @@ export class AstText extends AstNode {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	override toString(skip?: boolean): string {
 		if (skip && !this.parentNode?.getAttribute('built')) { // eslint-disable-line unicorn/prefer-ternary
 			return removeComment(this.data);
@@ -162,12 +162,12 @@ export class AstText extends AstNode {
 		return this.data;
 	}
 
-	/** @private */
+	/** @internal */
 	text(): string {
 		return this.data;
 	}
 
-	/** @private */
+	/** @internal */
 	lint(start = this.getAbsoluteIndex(), _?: number, errorRegex?: RegExp | false): LintError[] {
 		LINT: {
 			if (errorRegex === false) {
@@ -519,7 +519,7 @@ export class AstText extends AstNode {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	print(): string {
 		LSP: return escape(this.data);
 	}
@@ -581,7 +581,7 @@ export class AstText extends AstNode {
 		return this.data.substr(offset, count);
 	}
 
-	/** @private */
+	/** @internal */
 	override getRelativeIndex(j?: number): number {
 		if (j === undefined) {
 			return super.getRelativeIndex();
@@ -616,7 +616,7 @@ export class AstText extends AstNode {
 		return nowrap ? newlineToSpace(data) : data;
 	}
 
-	/** @private */
+	/** @internal */
 	removeBlankLines(): void {
 		if (/\s$/u.test(this.data)) {
 			const spaces: AstText[] = [],
@@ -666,13 +666,13 @@ export class AstText extends AstNode {
 		}
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	toHtmlInternal(opt?: Readonly<PlainOpt>): string {
 		return sanitize(this.plainTextInternal(opt));
 	}
 
-	/** @private */
+	/** @internal */
 	@cached()
 	plainTextInternal(opt?: Readonly<PlainOpt>): string {
 		this.removeBlankLines();
