@@ -59,6 +59,7 @@ export abstract class GalleryImageToken extends FileToken {
 				6,
 			{
 				halfParsed: true,
+				readonly: true,
 				temporary,
 				decode: !imagemap,
 				page: '',

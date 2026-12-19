@@ -3,7 +3,7 @@ import {padded} from '../../mixin/padded.js';
 import Parser from '../../index.js';
 import {LinkBaseToken} from './base.js';
 import type {Config, LintError} from '../../base.js';
-import type {Title} from '../../lib/title.js';
+import type {Title, TitleOptions} from '../../lib/title.js';
 import type {
 	Token,
 	AtomToken,
@@ -39,7 +39,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	/** @internal */
 	override getTitle(): Title {
 		const target = this.firstChild.toString().trim(),
-			opt = {halfParsed: true},
+			opt: TitleOptions = {halfParsed: true, readonly: true},
 			title = this.normalizeTitle(target, 14, opt);
 		return title.valid && title.ns === 14
 			? title

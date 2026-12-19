@@ -332,6 +332,16 @@ const clone = typeof structuredClone === 'function'
 	? structuredClone
 	: /* c8 ignore next */ <T>(obj: T): T => JSON.parse(JSON.stringify(obj));
 
+const proxyHandler = {
+	set,
+	/* c8 ignore start */
+	/** @ignore */
+	deleteProperty(): boolean {
+		return false;
+	},
+	/* c8 ignore stop */
+};
+
 interface LintRuleConfiguration extends LintRuleConfigurationBase {}
 
 /** 语法规则设置 */
@@ -368,15 +378,7 @@ export class LintConfiguration implements LintConfigurationBase {
 	}
 
 	set rules(config: LintRuleConfig | undefined) {
-		this.#rules = new Proxy(new LintRuleConfiguration(config), {
-			set,
-			/* c8 ignore start */
-			/** @ignore */
-			deleteProperty(): boolean {
-				return false;
-			},
-			/* c8 ignore stop */
-		}) as LintRuleConfiguration;
+		this.#rules = new Proxy(new LintRuleConfiguration(config), proxyHandler) as LintRuleConfiguration;
 	}
 
 	/** @param config 语法检查设置 */
