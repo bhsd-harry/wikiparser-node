@@ -21,7 +21,7 @@ declare global {
 		readonly name?: string | undefined;
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
-		getAttribute<T extends string>(key: T): TokenAttribute<T>;
+		getPadding(): number;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
@@ -37,6 +37,7 @@ declare global {
 		safeReplaceChildren(elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
 		seal(key: string, permanent?: boolean): void;
+		getAttribute<T extends string>(key: T): TokenAttribute<T>;
 		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
 		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
 		plainTextInternal(opt?: Readonly<PlainOpt>): string;

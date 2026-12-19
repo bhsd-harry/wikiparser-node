@@ -96,7 +96,7 @@ const isSimpleToken = <T extends Token>(token: T | false | undefined): token is 
 		return false;
 	}
 	const {firstChild} = token;
-	return token.getAttribute('padding') > 0 || firstChild?.type === 'text' && firstChild.data.length > 1;
+	return token.getPadding() > 0 || firstChild?.type === 'text' && firstChild.data.length > 1;
 };
 
 /* NOT FOR BROWSER ONLY END */

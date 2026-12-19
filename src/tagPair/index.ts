@@ -141,19 +141,8 @@ export abstract class TagPairToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* NOT FOR BROWSER */
-
-		if (key === 'tags') {
-			return this.#tags as TokenAttribute<T>;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		if (key === 'padding') {
-			return this.#tags[0].length + 1 as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override getPadding(): number {
+		return this.#tags[0].length + 1;
 	}
 
 	/** @internal */
@@ -186,6 +175,11 @@ export abstract class TagPairToken extends Token {
 		if (!Parser.viewOnly && !Shadow.isInternal) {
 			this.addEventListener(events, getListener(this));
 		}
+	}
+
+	/** @internal */
+	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+		return key === 'tags' ? this.#tags as TokenAttribute<T> : super.getAttribute(key);
 	}
 }
 

@@ -152,6 +152,7 @@ const config = extend(
 						'fixed',
 						'escape',
 						'getGaps',
+						'getPadding',
 						'provideColorPresentations',
 						'provideCodeAction',
 					],

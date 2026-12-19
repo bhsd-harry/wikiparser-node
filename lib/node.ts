@@ -177,7 +177,7 @@ export abstract class AstNode implements AstNodeBase {
 		return {
 			...this.#getPosition(),
 			...this.getDimension(),
-			padding: this.getAttribute('padding'),
+			padding: this.getPadding(),
 		};
 	}
 
@@ -230,9 +230,6 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		if (key === 'padding') { // eslint-disable-line unicorn/prefer-ternary
-			return 0 as TokenAttribute<T>;
-		}
 		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
@@ -397,6 +394,11 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
+	getPadding(): number {
+		return 0;
+	}
+
+	/** @internal */
 	getGaps(_: number): number {
 		return 0;
 	}
@@ -432,7 +434,7 @@ export abstract class AstNode implements AstNodeBase {
 					aIndex = this.#aIndex,
 					parentAIndex = aIndex?.[0] === rev && aIndex[1],
 					n = j + (j < 0 ? childNodes.length : 0);
-				let acc = this.getAttribute('padding');
+				let acc = this.getPadding();
 				for (let i = 0; i < n; i++) {
 					if (Parser.viewOnly) {
 						rIndex[i] = [rev, acc];

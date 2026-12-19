@@ -17,8 +17,8 @@ import {mixins} from '../util/constants.js';
  */
 export const padded = ({length}: string) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class PaddedToken extends constructor {
-		override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-			return key === 'padding' ? length as TokenAttribute<T> : super.getAttribute(key);
+		override getPadding(): number {
+			return length;
 		}
 	}
 

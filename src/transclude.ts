@@ -453,10 +453,13 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
+	override getPadding(): number {
+		return this.modifier.length + 2;
+	}
+
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
-			case 'padding':
-				return this.modifier.length + 2 as TokenAttribute<T>;
 			case 'title':
 				LSP: return this.#title as TokenAttribute<T>;
 			case 'colon':

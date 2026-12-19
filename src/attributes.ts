@@ -477,15 +477,6 @@ export abstract class AttributesToken extends Token {
 
 	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* NOT FOR BROWSER */
-
-		if (key === 'padding') {
-			// eslint-disable-next-line @typescript-eslint/unbound-method
-			return this.#leadingSpace(this.toStringWith(super.pushToString)).length as TokenAttribute<T>;
-		}
-
-		/* NOT FOR BROWSER END */
-
 		LSP: if (key === 'invalid') {
 			return this.#lint() as TokenAttribute<T>;
 		}
@@ -507,6 +498,12 @@ export abstract class AttributesToken extends Token {
 	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
+
+	/** @internal */
+	override getPadding(): number {
+		// eslint-disable-next-line @typescript-eslint/unbound-method
+		return this.#leadingSpace(this.toStringWith(super.pushToString)).length;
+	}
 
 	override destroy(): void {
 		this.#classList = undefined;

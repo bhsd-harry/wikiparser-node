@@ -42,10 +42,8 @@ export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T
 			return frame;
 		}
 
-		override getAttribute<S extends string>(key: S): TokenAttribute<S> {
-			return key === 'padding'
-				? this.#prependNewLine().length + super.getAttribute('padding') as TokenAttribute<S>
-				: super.getAttribute(key);
+		override getPadding(): number {
+			return this.#prependNewLine().length + super.getPadding();
 		}
 
 		override text(): string {
