@@ -202,7 +202,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * whether to be bold
 	 *
 	 * 是否粗体
-	 * @deprecated Use `getFont()` instead
+	 * @since v.1.8.0
 	 */
 	get bold(): boolean {
 		return this.getFont().bold;
@@ -212,7 +212,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * whether to be italic
 	 *
 	 * 是否斜体
-	 * @deprecated Use `getFont()` instead
+	 * @since v.1.8.0
 	 */
 	get italic(): boolean {
 		return this.getFont().italic;

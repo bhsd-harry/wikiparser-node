@@ -630,7 +630,7 @@ export abstract class AttributesToken extends Token {
 	 * 获取全部属性
 	 */
 	getAttrs(): Record<string, string> {
-		return Object.fromEntries(this.getAttrTokens().map(({name, value}) => [name, value]));
+		return Object.fromEntries(this.getAttrTokens().map(token => [token.name, token.getValue()]));
 	}
 
 	/**

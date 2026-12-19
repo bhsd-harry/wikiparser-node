@@ -118,11 +118,12 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 			declare readonly childNodes: readonly ParamLineToken[];
 
 			getKeys(): Set<string> {
-				return new Set(this.childNodes.map(({key}) => key).filter((key): key is string => key !== undefined));
+				return new Set(this.childNodes.map(child => child.getKey())
+					.filter((key): key is string => key !== undefined));
 			}
 
 			getParams(key: string): ParamLineToken[] {
-				return this.childNodes.filter(({key: k}) => k === key);
+				return this.childNodes.filter(child => child.getKey() === key);
 			}
 
 			getDuplicatedParams(): [string, ParamLineToken[]][] {
@@ -160,7 +161,7 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 			/* NOT FOR BROWSER */
 
 			hasParam(key: string): boolean {
-				return this.childNodes.some(({key: k}) => k === key);
+				return this.childNodes.some(child => child.getKey() === key);
 			}
 
 			removeParams(key: string): void {
@@ -170,7 +171,7 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 			}
 
 			getValues(key: string): string[] {
-				return this.getParams(key).map(({value}) => value!);
+				return this.getParams(key).map(param => param.getValue()!);
 			}
 
 			newParam(key: string, value: string): ParamLineToken {
@@ -196,7 +197,7 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 			}
 
 			hasDuplicatedParams(): number {
-				return this.childNodes.filter(({key}) => key !== undefined).length - this.getKeys().size;
+				return this.childNodes.filter(child => child.getKey() !== undefined).length - this.getKeys().size;
 			}
 		}
 

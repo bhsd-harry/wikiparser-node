@@ -147,7 +147,7 @@ const expand = (
 	const n = accum.length,
 		token = new Token(wikitext, {...config, inExt: true}, accum);
 	token.type = 'root';
-	token.pageName = page;
+	token.setPageName(page);
 	token.parseOnce(0, include);
 	if (context !== false) {
 		for (const plain of [...accum.slice(n), token]) {
@@ -270,7 +270,10 @@ const expand = (
 				try {
 					const result = expandMagicWord(
 						name,
-						args.map(({anon, name: key, value}) => anon ? value : `${key}=${value}`),
+						args.map(arg => {
+							const value = arg.getValue();
+							return arg.anon ? value : `${arg.name}=${value}`;
+						}),
 						callPage,
 						config,
 						accum,
@@ -302,7 +305,7 @@ export const expandToken = (
 	token: Token,
 	context?: false,
 ): Token => {
-	const {pageName} = token;
+	const pageName = token.getPageName();
 	return expand(
 		token.toString(),
 		pageName,

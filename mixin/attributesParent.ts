@@ -114,7 +114,7 @@ export const attributesParent = (i = 0) => <T extends AstConstructor>(constructo
 			/* NOT FOR BROWSER */
 
 			get attributes(): Record<string, string> {
-				return this.#getAttributesChild().attributes;
+				return this.getAttrs();
 			}
 
 			set attributes(attributes: Record<string, string | true>) {

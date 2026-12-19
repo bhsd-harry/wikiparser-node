@@ -535,7 +535,7 @@ const Parser = {
 			titleObj = Shadow.run(() => {
 				const root = new Token!(title, config, accum);
 				root.type = 'root';
-				root.pageName = opt?.page;
+				root.setPageName(opt?.page);
 				root.parseOnce(0, include);
 				root.parseOnce();
 				const t = new TitleObj!(root.firstChild!.toString(), defaultNs, config, opt, accum);
@@ -599,7 +599,7 @@ const Parser = {
 		const root = Shadow.run(() => {
 			const token = new Token!(wikitext, config);
 			token.type = 'root';
-			token.pageName = page;
+			token.setPageName(page);
 			try {
 				token.parse(maxStage, include);
 
@@ -680,7 +680,7 @@ const Parser = {
 
 	/** @implements */
 	parseWithRef(wikitext, ref, maxStage, include = ref.getAttribute('include')) {
-		return this.parse(wikitext, include, maxStage, ref.getConfig(), ref.pageName);
+		return this.parse(wikitext, include, maxStage, ref.getConfig(), ref.getPageName());
 	},
 
 	/** @implements */
@@ -886,7 +886,7 @@ const Parser = {
 			const halfParsed = stage < MAX_STAGE,
 				token = new Token!(halfParsed ? wikitext : tidy(wikitext), config);
 			token.type = 'root';
-			token.pageName = page;
+			token.setPageName(page);
 			if (halfParsed) {
 				token.setStage(stage);
 				token.parseOnce(stage, include);
