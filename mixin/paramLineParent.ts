@@ -44,11 +44,12 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 			declare readonly childNodes: readonly ParamLineToken[];
 
 			getKeys(): Set<string> {
-				return new Set(this.childNodes.map(({key}) => key).filter((key): key is string => key !== undefined));
+				return new Set(this.childNodes.map(child => child.getKey())
+					.filter((key): key is string => key !== undefined));
 			}
 
 			getParams(key: string): ParamLineToken[] {
-				return this.childNodes.filter(({key: k}) => k === key);
+				return this.childNodes.filter(child => child.getKey() === key);
 			}
 
 			getDuplicatedParams(): [string, ParamLineToken[]][] {
