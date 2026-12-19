@@ -11,7 +11,6 @@ declare global {
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
 		getPadding(): number;
-		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;

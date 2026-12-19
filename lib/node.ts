@@ -284,9 +284,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/** @internal */
 	setAbsoluteIndex(value: number, caching?: boolean): void {
-		LINT: if (caching || Parser.viewOnly) {
-			this.#aIndex = [Shadow.rev, value];
-		}
+		this.#aIndex = [Shadow.rev, value];
 	}
 
 	/**
