@@ -5,7 +5,7 @@
 
 **Added**
 
-- New methods [`AstNode#getNextVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getnextvisiblesibling), [`AstNode#getPreviousVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getpreviousvisiblesibling), [`Title#getTitle`](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#gettitle) and [`Title#getDisplayTitle`]((https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#getdisplaytitle))
+- New methods [`AstNode#getNextVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getnextvisiblesibling), [`AstNode#getPreviousVisibleSibling`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getpreviousvisiblesibling), [`AstNode#getFont`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstNode-%28EN%29#getfont), [`Title#getTitle`](https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#gettitle), [`Title#getDisplayTitle`]((https://github.com/bhsd-harry/wikiparser-node/wiki/Title-%28EN%29#getdisplaytitle)), [`AstRange#getStartIndex`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstRange-%28EN%29#getstartindex), [`AstRange#getStartPos`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstRange-%28EN%29#getstartpos), [`AstRange#getEndIndex`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstRange-%28EN%29#getendindex), [`AstRange#getEndPos`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstRange-%28EN%29#getendpos)
 
 **Fixed**
 
@@ -15,7 +15,7 @@
 
 **Changed**
 
-- Following accessors are deprecated in favor of the new methods and will be removed in the next major release: `AstNode.nextVisibleSibling`, `AstNode.previousVisibleSibling`, `Title.title` and `Title.displayTitle`
+- Following accessors are deprecated in favor of the new methods and will be removed in the next major release: `AstNode.nextVisibleSibling`, `AstNode.previousVisibleSibling`, `AstNode.font`, `AstNode.bold`, `AstNode.italic`, `Title.title` and `Title.displayTitle`, `AstRange.startIndex`, `AstRange.startPos`, `AstRange.endIndex`, `AstRange.endPos`
 
 ## v2.3.1
 

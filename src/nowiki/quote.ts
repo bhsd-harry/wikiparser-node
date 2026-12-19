@@ -42,12 +42,22 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return 'quote';
 	}
 
-	/** @internal */
+	/**
+	 * whether to be bold
+	 *
+	 * 是否粗体
+	 * @since v1.3.9
+	 */
 	override get bold(): boolean {
 		return this.innerText.length !== 2;
 	}
 
-	/** @internal */
+	/**
+	 * whether to be italic
+	 *
+	 * 是否斜体
+	 * @since v1.3.9
+	 */
 	override get italic(): boolean {
 		return this.innerText.length !== 3;
 	}
@@ -64,15 +74,6 @@ export abstract class QuoteToken extends NowikiBaseToken {
 			...this.italic && {italic: this.#closing!.italic},
 		};
 	}
-
-	/* NOT FOR BROWSER */
-
-	/** @internal */
-	override get font(): Font {
-		return {bold: this.bold, italic: this.italic};
-	}
-
-	/* NOT FOR BROWSER END */
 
 	/** @param closing 是否闭合 */
 	constructor(wikitext: string, closing: Font, config?: Config, accum?: Token[]) {
@@ -234,6 +235,11 @@ export abstract class QuoteToken extends NowikiBaseToken {
 			return range;
 		}
 		return undefined;
+	}
+
+	/** @internal */
+	override getFont(): Font {
+		return {bold: this.bold, italic: this.italic};
 	}
 }
 

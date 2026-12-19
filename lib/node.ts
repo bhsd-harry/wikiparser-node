@@ -192,31 +192,30 @@ export abstract class AstNode implements AstNodeBase {
 	 * font weigth and style
 	 *
 	 * 字体样式
-	 * @since v.1.8.0
+	 * @deprecated Use `getFont()` instead
 	 */
 	get font(): Font {
-		const {bold, italic, b = 0, i = 0} = this.#getFont();
-		return {bold: bold && b >= 0, italic: italic && i >= 0};
+		return this.getFont();
 	}
 
 	/**
 	 * whether to be bold
 	 *
 	 * 是否粗体
-	 * @since v.1.8.0
+	 * @deprecated Use `getFont()` instead
 	 */
 	get bold(): boolean {
-		return this.font.bold;
+		return this.getFont().bold;
 	}
 
 	/**
 	 * whether to be italic
 	 *
 	 * 是否斜体
-	 * @since v.1.8.0
+	 * @deprecated Use `getFont()` instead
 	 */
 	get italic(): boolean {
-		return this.font.italic;
+		return this.getFont().italic;
 	}
 
 	/* NOT FOR BROWSER END */
@@ -915,6 +914,17 @@ export abstract class AstNode implements AstNodeBase {
 			update(parentNode.parentNode);
 		}
 		return {bold: Boolean(bold), italic: Boolean(italic), b, i};
+	}
+
+	/**
+	 * Get font weigth and style
+	 *
+	 * 获取字体样式
+	 * @since v2.4.0
+	 */
+	getFont(): Font {
+		const {bold, italic, b = 0, i = 0} = this.#getFont();
+		return {bold: bold && b >= 0, italic: italic && i >= 0};
 	}
 
 	/**

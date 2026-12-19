@@ -72,14 +72,24 @@ export class AstRange {
 			?? /* c8 ignore next */ notInit(true);
 	}
 
-	/** start character index / 起点绝对位置 */
+	/**
+	 * start character index
+	 *
+	 * 起点绝对位置
+	 * @deprecated Use `getStartIndex()` instead
+	 */
 	get startIndex(): number {
-		return getIndex(this.startContainer, this.startOffset);
+		return this.getStartIndex();
 	}
 
-	/** start position / 起点行列位置 */
+	/**
+	 * start position
+	 *
+	 * 起点行列位置
+	 * @deprecated Use `getStartPos()` instead
+	 */
 	get startPos(): Position {
-		return this.startContainer.getRootNode().posFromIndex(this.startIndex)!;
+		return this.getStartPos();
 	}
 
 	/** end container / 终点容器 */
@@ -94,15 +104,24 @@ export class AstRange {
 			?? /* c8 ignore next */ notInit(false);
 	}
 
-	/** end character index / 终点绝对位置 */
+	/**
+	 * end character index
+	 *
+	 * 终点绝对位置
+	 * @deprecated Use `getEndIndex()` instead
+	 */
 	get endIndex(): number {
-		const {endContainer, endOffset} = this;
-		return getIndex(endContainer, endOffset, this.#startContainer ? !this.collapsed : endOffset > 0);
+		return this.getEndIndex();
 	}
 
-	/** end position / 终点行列位置 */
+	/**
+	 * end position
+	 *
+	 * 终点行列位置
+	 * @deprecated Use `getEndPos()` instead
+	 */
 	get endPos(): Position {
-		return this.endContainer.getRootNode().posFromIndex(this.endIndex)!;
+		return this.getEndPos();
 	}
 
 	/** whether the start and end positions are identical / 起始和终止位置是否重合 */
@@ -356,6 +375,47 @@ export class AstRange {
 	}
 
 	/**
+	 * Get start character index
+	 *
+	 * 获取起点绝对位置
+	 * @since v2.4.0
+	 */
+	getStartIndex(): number {
+		return getIndex(this.startContainer, this.startOffset);
+	}
+
+	/**
+	 * Get start position
+	 *
+	 * 获取起点行列位置
+	 * @since v2.4.0
+	 */
+	getStartPos(): Position {
+		return this.startContainer.getRootNode().posFromIndex(this.getStartIndex())!;
+	}
+
+	/**
+	 * Get end character index
+	 *
+	 * 获取终点绝对位置
+	 * @since v2.4.0
+	 */
+	getEndIndex(): number {
+		const {endContainer, endOffset} = this;
+		return getIndex(endContainer, endOffset, this.#startContainer ? !this.collapsed : endOffset > 0);
+	}
+
+	/**
+	 * Get end position
+	 *
+	 * 获取终点行列位置
+	 * @since v2.4.0
+	 */
+	getEndPos(): Position {
+		return this.endContainer.getRootNode().posFromIndex(this.getEndIndex())!;
+	}
+
+	/**
 	 * Compare the relative position of a point with the Range
 	 *
 	 * 比较端点和Range的位置
@@ -364,15 +424,17 @@ export class AstRange {
 	 * @throws `RangeError` if the point is not in the same document
 	 */
 	comparePoint(referenceNode: AstNodes, offset: number): -1 | 0 | 1 {
-		const {startContainer, startIndex, endContainer, endIndex} = this;
+		const {startContainer, endContainer} = this;
 		/* c8 ignore next 3 */
 		if (startContainer.getRootNode() !== referenceNode.getRootNode()) {
 			throw new RangeError('The point to be compared is not in the same document!');
 		}
-		const index = getIndex(referenceNode, offset);
+		const index = getIndex(referenceNode, offset),
+			startIndex = this.getStartIndex();
 		if (index < startIndex || index === startIndex && !startContainer.contains(referenceNode)) {
 			return -1;
 		}
+		const endIndex = this.getEndIndex();
 		return index < endIndex || index === endIndex && endContainer.contains(referenceNode) ? 0 : 1;
 	}
 
@@ -458,7 +520,8 @@ export class AstRange {
 	 * 获取行列位置和大小
 	 */
 	getBoundingClientRect(): Dimension & Position {
-		const {startPos: {top, left}, endPos: {top: bottom, left: right}} = this;
+		const {top, left} = this.getStartPos(),
+			{top: bottom, left: right} = this.getEndPos();
 		return {top, left, height: bottom - top + 1, width: bottom === top ? right - left : right};
 	}
 
@@ -597,8 +660,7 @@ export class AstRange {
 
 	/** @internal */
 	toString(): string {
-		const {startContainer, startIndex, endIndex} = this;
-		return startContainer.getRootNode().toString().slice(startIndex, endIndex);
+		return this.startContainer.getRootNode().toString().slice(this.getStartIndex(), this.getEndIndex());
 	}
 
 	/**
