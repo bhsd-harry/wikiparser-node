@@ -124,7 +124,7 @@ export abstract class AttributeToken extends Token {
 				accum,
 			);
 			valueToken.type = 'attr-value';
-			valueToken.setAttribute('stage', MAX_STAGE - 1);
+			valueToken.setStage(MAX_STAGE - 1);
 		} else if (
 			tag === 'gallery' && key === 'caption'
 			|| tag === 'ref' && key === 'details'
@@ -141,7 +141,7 @@ export abstract class AttributeToken extends Token {
 				accum,
 			);
 			valueToken.type = 'attr-value';
-			valueToken.setAttribute('stage', 1);
+			valueToken.setStage(1);
 		} else {
 			valueToken = new AtomToken(
 				value,
