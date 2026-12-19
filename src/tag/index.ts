@@ -11,18 +11,13 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
-/* PRINT ONLY */
-
-import Parser from '../../index.js';
-
-/* PRINT ONLY END */
-
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
 import {cannotSetRange} from '../../lib/range.js';
 import {fixedToken} from '../../mixin/fixed.js';
 import type {AstRange} from '../../lib/range.js';
+import Parser from '../../index.js';
 
 /* NOT FOR BROWSER END */
 

@@ -52,7 +52,11 @@ const loadTemplate = (
 	config: Config,
 	seen = new Set<string>(),
 ): string | false => {
-	const {redirects, templates, templateDir} = Parser,
+	const {
+			redirects,
+			templates,
+			templateDir,
+		} = Parser,
 		isSeen = seen.has(title),
 		redirectTarget = redirects.get(title);
 	if (
