@@ -278,10 +278,8 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'padding'
-			? Math.max(0, this.#syntax.indexOf('$1')) as TokenAttribute<T>
-			: super.getAttribute(key);
+	override getPadding(): number {
+		return Math.max(0, this.#syntax.indexOf('$1'));
 	}
 
 	/** @internal */

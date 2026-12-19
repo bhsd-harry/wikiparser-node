@@ -77,8 +77,8 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'padding' ? this.level as TokenAttribute<T> : super.getAttribute(key);
+	override getPadding(): number {
+		return this.level;
 	}
 
 	/** @internal */

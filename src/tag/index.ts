@@ -58,10 +58,8 @@ export abstract class TagToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'padding'
-			? this.#tag.length + (this.#closing ? 2 : 1) as TokenAttribute<T>
-			: super.getAttribute(key);
+	override getPadding(): number {
+		return this.#tag.length + (this.#closing ? 2 : 1);
 	}
 
 	/**

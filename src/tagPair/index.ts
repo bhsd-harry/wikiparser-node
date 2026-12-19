@@ -82,11 +82,7 @@ export abstract class TagPairToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		// eslint-disable-next-line unicorn/prefer-ternary
-		if (key === 'padding') {
-			return this.#tags[0].length + 1 as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override getPadding(): number {
+		return this.#tags[0].length + 1;
 	}
 }

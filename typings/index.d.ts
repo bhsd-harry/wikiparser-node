@@ -10,7 +10,7 @@ declare global {
 		readonly name?: string | undefined;
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
-		getAttribute<T extends string>(key: T): TokenAttribute<T>;
+		getPadding(): number;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
