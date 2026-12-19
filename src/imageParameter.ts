@@ -224,7 +224,7 @@ export abstract class ImageParameterToken extends Token {
 			}
 			this.setAttribute('name', param[1]);
 			if (param[1] === 'alt') {
-				this.setAttribute('stage', MAX_STAGE - 1);
+				this.setStage(MAX_STAGE - 1);
 			}
 		} else {
 			config.noListConfig ??= config.excludes.includes('list')
@@ -239,7 +239,7 @@ export abstract class ImageParameterToken extends Token {
 				accum,
 			);
 			this.setAttribute('name', 'caption');
-			this.setAttribute('stage', 7);
+			this.setStage(7);
 		}
 	}
 
