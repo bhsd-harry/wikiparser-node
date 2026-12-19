@@ -24,15 +24,23 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return 'quote';
 	}
 
-	/** @internal */
-	// @ts-expect-error fake override
-	override get bold(): boolean {
+	/**
+	 * whether to be bold
+	 *
+	 * 是否粗体
+	 * @since v1.3.9
+	 */
+	get bold(): boolean {
 		return this.innerText.length !== 2;
 	}
 
-	/** @internal */
-	// @ts-expect-error fake override
-	override get italic(): boolean {
+	/**
+	 * whether to be italic
+	 *
+	 * 是否斜体
+	 * @since v1.3.9
+	 */
+	get italic(): boolean {
 		return this.innerText.length !== 3;
 	}
 
