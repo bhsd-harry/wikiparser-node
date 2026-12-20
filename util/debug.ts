@@ -21,14 +21,14 @@ export const Shadow = {
 		try {
 			BaseToken ??= (require('../src/index') as typeof Src).Token;
 			const result = callback();
-			if (result instanceof BaseToken && !result.getAttribute('built')) {
+			if (result instanceof BaseToken && !result.isBuilt()) {
 				const stack: Token[] = [result];
 				while (stack.length > 0) {
 					const token = stack.pop()!,
 						{childNodes} = token;
 					token.afterBuild();
 					for (const child of childNodes) {
-						if (child.type !== 'text' && !child.getAttribute('built')) {
+						if (child.type !== 'text' && !child.isBuilt()) {
 							stack.push(child);
 						}
 					}

@@ -283,7 +283,7 @@ export abstract class FileToken extends LinkBaseToken {
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
-			file = this.getAttribute('title'),
+			file = this.getTitleInternal(),
 			fr = this.getFrame(),
 			manual = fr instanceof Title,
 			isThumb = manual || fr === 'thumbnail',

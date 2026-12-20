@@ -454,15 +454,13 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		switch (key) {
-			case 'include':
-				return (this.#include ?? Boolean(this.getRootNode().#include)) as TokenAttribute<T>;
-			case 'built':
-				return this.#built as TokenAttribute<T>;
-			default:
-				return super.getAttribute(key);
-		}
+	isInclude(): boolean {
+		return this.#include ?? Boolean(this.getRootNode().#include);
+	}
+
+	/** @internal */
+	isBuilt(): boolean {
+		return this.#built;
 	}
 
 	/**
@@ -499,7 +497,7 @@ export class Token extends AstElement {
 		return Parser.normalizeTitle(
 			title,
 			defaultNs,
-			this.getAttribute('include'),
+			this.isInclude(),
 			this.#config,
 			{page: this.getPageName(), ...opt},
 		);
@@ -693,18 +691,6 @@ export class Token extends AstElement {
 	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
-
-	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'include':
-				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-				this.#include = value as TokenAttribute<'include'>;
-				break;
-			default:
-				super.setAttribute(key, value);
-		}
-	}
 
 	/**
 	 * Replace with a token of the same type

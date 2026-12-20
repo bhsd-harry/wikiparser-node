@@ -63,12 +63,6 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* c8 ignore next */
-		return this[key as keyof this] as TokenAttribute<T>;
-	}
-
-	/** @internal */
 	setNextSibling(node?: AstNodes): void {
 		this.#nextSibling = node;
 	}
@@ -91,8 +85,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+	setAttribute(key: string, value: string): void {
 		this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	}
 
@@ -114,7 +107,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		if (this.#docRoot?.getAttribute('built') === false) {
+		if (this.#docRoot?.isBuilt() === false) {
 			return this.#docRoot;
 		}
 		const path: (Token | this)[] = [],

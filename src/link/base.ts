@@ -160,8 +160,8 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'title' ? this.#title as TokenAttribute<T> : super.getAttribute(key);
+	getTitleInternal(): Title {
+		LINT: return this.#title!;
 	}
 
 	/** @internal */

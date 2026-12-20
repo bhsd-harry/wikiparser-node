@@ -6,7 +6,7 @@ Token.prototype.createElement = /** @implements */ function(
 	tagName,
 ): ExtToken {
 	const config = this.getConfig(),
-		include = this.getAttribute('include');
+		include = this.isInclude();
 	return Shadow.run(
 		// @ts-expect-error abstract class
 		(): ExtToken => new ExtToken(

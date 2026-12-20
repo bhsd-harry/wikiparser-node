@@ -163,10 +163,10 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+	override setAttribute(key: string, value: string): void {
 		if (key === 'innerSyntax') {
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-			this.#innerSyntax = (value ?? '') as string;
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+			this.#innerSyntax = value ?? '';
 		} else {
 			super.setAttribute(key, value);
 		}

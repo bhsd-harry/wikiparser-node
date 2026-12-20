@@ -250,6 +250,6 @@ export const expandToken = (
 		pageName,
 		pageName,
 		token.getConfig(),
-		token.getAttribute('include'),
+		token.isInclude(),
 	);
 };
