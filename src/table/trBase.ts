@@ -34,6 +34,30 @@ export interface TableCoords {
 export abstract class TrBaseToken extends TableBaseToken {
 	abstract override get type(): 'table' | 'tr';
 
+	/* NOT FOR BROWSER */
+
+	/**
+	 * numbr of rows
+	 *
+	 * 行数
+	 * @since v2.4.0
+	 */
+	get rowCount(): number {
+		return this.getRowCount();
+	}
+
+	/**
+	 * numbr of columns
+	 *
+	 * 列数
+	 * @since v2.4.0
+	 */
+	get colCount(): number {
+		return this.getColCount();
+	}
+
+	/* NOT FOR BROWSER END */
+
 	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp): LintError[] {
 		LINT: {
