@@ -8,7 +8,6 @@ declare global {
 
 		/* NOT FOR BROWSER */
 
-		T extends 'pattern' ? RegExp :
 		T extends 'tags' | 'quotes' ? [string, string] :
 		T extends 'bold' | 'italic' ? QuoteToken :
 
