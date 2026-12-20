@@ -51,7 +51,7 @@ export abstract class GalleryImageToken extends FileToken {
 		}
 		const privateType: `${GalleryTypes}-image` = `${type}-image`;
 		super(link, token?.firstChild!.toString(), config, accum, undefined, privateType);
-		this.setAttribute('bracket', false);
+		this.noBracket();
 		typeMap.set(this, privateType);
 	}
 
