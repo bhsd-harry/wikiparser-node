@@ -434,7 +434,7 @@ const Parser = {
 	},
 
 	/** @implements */
-	parseWithRef(wikitext, ref, maxStage, include = ref.getAttribute('include')) {
+	parseWithRef(wikitext, ref, maxStage, include = ref.isInclude()) {
 		return this.parse(wikitext, include, maxStage, ref.getConfig(), ref.getPageName());
 	},
 

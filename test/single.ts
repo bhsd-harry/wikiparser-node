@@ -57,7 +57,7 @@ export default async (
 	if (debug && method === undefined) {
 		const set = new Set<string>();
 		for (const t of token.querySelectorAll('')) {
-			if (!t.getAttribute('built')) {
+			if (!t.isBuilt()) {
 				set.add(`${t.type}#${t.name ?? ''}`);
 			}
 		}

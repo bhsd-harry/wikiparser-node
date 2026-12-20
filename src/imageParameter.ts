@@ -159,7 +159,7 @@ export abstract class ImageParameterToken extends Token {
 				const config = this.getConfig(),
 					accum: Token[] = [],
 					token = new Token(value, config, accum);
-				token.parseOnce(0, this.getAttribute('include'));
+				token.parseOnce(0, this.isInclude());
 				token.parseOnce();
 				if (/^\0\d+m\x7F/u.test(token.firstChild!.toString())) {
 					return value;

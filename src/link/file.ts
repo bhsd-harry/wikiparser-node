@@ -86,7 +86,7 @@ export abstract class FileToken extends LinkBaseToken {
 	 * @since v1.5.3
 	 */
 	get extension(): string | undefined {
-		LSP: return this.getAttribute('title').extension;
+		LSP: return this.getTitleInternal().extension;
 	}
 
 	/**
@@ -135,7 +135,7 @@ export abstract class FileToken extends LinkBaseToken {
 				{
 					ns,
 					extension,
-				} = this.getAttribute('title'),
+				} = this.getTitleInternal(),
 				{firstChild} = this;
 			let rule: LintError.Rule = 'nested-link',
 				s = lintConfig.getSeverity(rule, 'file');
