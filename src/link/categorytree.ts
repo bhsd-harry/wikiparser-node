@@ -64,7 +64,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 		/* NOT FOR BROWSER */
 
 		// @ts-expect-error abstract getter override
-		this.firstChild.setAttribute('acceptable', accepted);
+		this.firstChild.setAcceptable(accepted);
 	}
 
 	/** @internal */

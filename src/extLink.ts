@@ -227,7 +227,7 @@ export abstract class ExtLinkToken extends Token {
 			root = Parser.parseWithRef(str, this, 7);
 		if (length === 1) {
 			root.type = 'ext-link-text';
-			root.setAttribute('acceptable', stage7Accepted);
+			root.setAcceptable(stage7Accepted);
 			this.insertAt(root);
 		} else {
 			lastChild.safeReplaceChildren(root.childNodes);

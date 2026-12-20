@@ -68,9 +68,9 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 
 		/* NOT FOR BROWSER */
 
-		this.setAttribute('acceptable', accepted);
+		this.setAcceptable(accepted);
 		// @ts-expect-error abstract getter
-		this.firstChild.setAttribute('acceptable', textOnlyAccepted);
+		this.firstChild.setAcceptable(textOnlyAccepted);
 	}
 
 	/** @internal */

@@ -233,13 +233,6 @@ export abstract class TranscludeToken extends Token {
 				}
 				// @ts-expect-error already assigned
 				if (this.name === 'invoke') {
-					/* NOT FOR BROWSER */
-
-					this.setAttribute('acceptable', invokeAccepted);
-					this.protectChildren(invokeRanges);
-
-					/* NOT FOR BROWSER END */
-
 					for (let i = 0; i < 2; i++) {
 						const part = parts.shift();
 						if (!part) {
@@ -254,6 +247,11 @@ export abstract class TranscludeToken extends Token {
 						);
 						super.insertAt(invoke);
 					}
+
+					/* NOT FOR BROWSER */
+
+					this.setAcceptable(invokeAccepted);
+					this.protectChildren(invokeRanges);
 				}
 			}
 		}

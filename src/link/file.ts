@@ -236,13 +236,6 @@ export abstract class FileToken extends LinkBaseToken {
 		type?: GalleryImageTypes,
 	) {
 		super(link, undefined, config, accum, delimiter);
-
-		/* NOT FOR BROWSER */
-
-		this.setAttribute('acceptable', accepted);
-
-		/* NOT FOR BROWSER END */
-
 		const {extension} = this.getTitle(true, true);
 		/-\{|\}-|\|/gu; // eslint-disable-line @typescript-eslint/no-unused-expressions
 		this.safeAppend(explode(text).map(
@@ -256,6 +249,10 @@ export abstract class FileToken extends LinkBaseToken {
 					accum,
 				),
 		));
+
+		/* NOT FOR BROWSER */
+
+		this.setAcceptable(accepted);
 	}
 
 	/** @internal */

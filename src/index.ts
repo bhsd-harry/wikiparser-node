@@ -217,7 +217,7 @@ export class Token extends AstElement {
 		/* NOT FOR BROWSER */
 
 		if (acceptable) {
-			this.setAttribute('acceptable', acceptable);
+			this.setAcceptable(acceptable);
 		}
 	}
 
@@ -603,13 +603,6 @@ export class Token extends AstElement {
 				LSP: return (this.type === 'table-inter' && isFostered(this) === 2) as TokenAttribute<T>;
 
 				/* PRINT ONLY END */
-
-				/* NOT FOR BROWSER */
-
-			case 'protectedChildren':
-				return this.#protectedChildren as TokenAttribute<T>;
-
-				/* NOT FOR BROWSER END */
 
 			default:
 				return super.getAttribute(key);
@@ -1060,9 +1053,6 @@ export class Token extends AstElement {
 	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		switch (key) {
-			case 'acceptable':
-				this.#acceptable = value as WikiParserAcceptable;
-				break;
 			case 'include':
 				this.#include = value as TokenAttribute<'include'>;
 				break;
@@ -1086,10 +1076,20 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
+	setAcceptable(acceptable: WikiParserAcceptable): void {
+		this.#acceptable = acceptable;
+	}
+
+	/** @internal */
 	override dispatchEvent(e: Event, data: unknown): void {
 		if (this.#built) {
 			super.dispatchEvent(e, data);
 		}
+	}
+
+	/** @internal */
+	getProtectedChildren(): Ranges | undefined {
+		return this.#protectedChildren;
 	}
 
 	/** @internal */
