@@ -326,7 +326,7 @@ export abstract class ExtToken extends TagPairToken {
 	override cloneNode(): this {
 		const attrs = this.firstChild.cloneNode(),
 			inner = this.lastChild.cloneNode(),
-			tags = this.getAttribute('tags');
+			tags = this.getTags();
 		return Shadow.run(() => {
 			// @ts-expect-error abstract class
 			const token: this = new ExtToken(

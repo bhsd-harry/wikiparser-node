@@ -103,7 +103,7 @@ export abstract class IncludeToken extends TagPairToken {
 	/* NOT FOR BROWSER */
 
 	override cloneNode(): this {
-		const tags = this.getAttribute('tags'),
+		const tags = this.getTags(),
 			{innerText, firstChild: {data}, selfClosing, closed} = this;
 		// @ts-expect-error abstract class
 		return Shadow.run((): this => new IncludeToken(
