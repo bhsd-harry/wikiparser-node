@@ -205,7 +205,7 @@ describe('Performance test', () => {
 			complex(content, 'file', 'link-target', 'image-parameter', N + 1);
 		});
 		it('quote', () => {
-			const content = "'' ".repeat(N);
+			const content = `'' `.repeat(N);
 			basic(content, 'quote', N * 2);
 		});
 		it('external link', () => {
