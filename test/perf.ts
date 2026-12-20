@@ -42,11 +42,6 @@ const complex = (
 	assert.strictEqual(length, n);
 };
 
-/** @ignore */
-const throws = (fn: () => void): void => {
-	assert.throws(fn, new RangeError('Maximum call stack size exceeded'));
-};
-
 describe('Performance test', () => {
 	describe('repeated tokens', () => {
 		it('<onlyinclude>', () => {

@@ -47,11 +47,12 @@
 		"size": "echo \"\n$(( $(gzip -c bundle/bundle.min.js | wc -c) / 1024 )) kB\""
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.3.0",
+		"@bhsd/browser": "^2.4.1",
+		"@bhsd/code-standard": "^5.4.0",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.5.0",
-		"@bhsd/test-util": "^3.4.1",
-		"diff2html-cli": "^5.2.15",
+		"@bhsd/test-util": "^3.4.2",
+		"diff2html-cli": "^6.2.4",
 		"esbuild": "^0.28.2",
 		"eslint": "^10.17.0",
 		"typescript": "^6.0.3"
