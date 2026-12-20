@@ -22,7 +22,8 @@ const arrToObj = ({articlePath, ...obj}: ConfigData): Record<string, unknown> =>
 	for (const k in obj) {
 		const v = obj[k as keyof typeof obj];
 		if (Array.isArray(v) && v.every(x => typeof x === 'string')) {
-			Object.assign(obj, {[k]: Object.fromEntries(v.map(x => [x, true]))});
+			// @ts-expect-error malformed config data
+			obj[k as keyof typeof obj] = Object.fromEntries(v.map(x => [x, true]));
 		}
 	}
 	return obj;
