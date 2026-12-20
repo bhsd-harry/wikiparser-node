@@ -24,7 +24,7 @@ Token.prototype.createElement = /** @implements */ function(
 ): IncludeToken | ExtToken | HtmlToken {
 	tagName = tagName.toLowerCase();
 	const config = this.getConfig(),
-		include = this.getAttribute('include');
+		include = this.isInclude();
 	if (tagName === (include ? 'noinclude' : 'includeonly')) {
 		return Shadow.run(
 			// @ts-expect-error abstract class

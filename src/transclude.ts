@@ -456,12 +456,15 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
+	override getTitleInternal(): Title {
+		LSP: return this.#title!;
+	}
+
+	/** @internal */
+	override getAttribute(key: string): string {
 		switch (key) {
-			case 'title':
-				LSP: return this.#title as TokenAttribute<T>;
 			case 'colon':
-				LSP: return this.#colon as TokenAttribute<T>;
+				LSP: return this.#colon;
 			default:
 				return super.getAttribute(key);
 		}

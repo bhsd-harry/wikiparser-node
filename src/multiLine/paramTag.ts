@@ -74,7 +74,7 @@ export abstract class ParamTagToken extends MultiLineToken {
 	@clone
 	override cloneNode(): this {
 		const C = this.constructor as new (...args: any[]) => this;
-		return new C(this.name, this.getAttribute('include'), undefined, this.getConfig());
+		return new C(this.name, this.isInclude(), undefined, this.getConfig());
 	}
 }
 

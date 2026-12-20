@@ -134,7 +134,7 @@ export abstract class FileToken extends LinkBaseToken {
 	 * @since v1.5.3
 	 */
 	get extension(): string | undefined {
-		LSP: return this.getAttribute('title').extension;
+		LSP: return this.getTitleInternal().extension;
 	}
 
 	/* NOT FOR BROWSER */
@@ -276,7 +276,7 @@ export abstract class FileToken extends LinkBaseToken {
 					/* NOT FOR BROWSER */
 
 					interwiki,
-				} = this.getAttribute('title'),
+				} = this.getTitleInternal(),
 				{firstChild} = this;
 			let rule: LintError.Rule = 'nested-link',
 				s = lintConfig.getSeverity(rule, 'file');
@@ -678,7 +678,7 @@ export abstract class FileToken extends LinkBaseToken {
 	@cached()
 	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
-			file = this.getAttribute('title'),
+			file = this.getTitleInternal(),
 			fr = this.getFrame(),
 			manual = fr instanceof Title,
 			isThumb = manual || fr === 'thumbnail',
@@ -773,7 +773,7 @@ export abstract class FileToken extends LinkBaseToken {
 			fr = this.getFrame(),
 			isGallery = type === 'gallery-image',
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined;
-		return (gallery && gallery.hasAttr('showfilename') ? `${this.getAttribute('title').main}\n` : '') + (
+		return (gallery && gallery.hasAttr('showfilename') ? `${this.getTitleInternal().main}\n` : '') + (
 			isGallery || fr === 'thumbnail' || fr === 'framed' || fr instanceof Title || this.getHorizAlign()
 				? this.getArg('caption')?.plainTextInternal(nowrapOpt) ?? ''
 				: ''

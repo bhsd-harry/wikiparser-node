@@ -371,9 +371,10 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+	override setAttribute(key: string, value: string): void {
 		if (key === 'innerSyntax') {
-			this.#innerSyntax = (value ?? '') as string;
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+			this.#innerSyntax = value ?? '';
 		} else {
 			super.setAttribute(key, value);
 		}
@@ -407,7 +408,7 @@ export abstract class TdToken extends TableBaseToken {
 				!str.includes('\n')
 				|| Shadow.run(() => {
 					const token = new Token(str, this.getConfig());
-					token.parseOnce(0, this.getAttribute('include'));
+					token.parseOnce(0, this.isInclude());
 					token.parseOnce();
 					token.parseOnce();
 					return !token.firstChild!.toString().includes('\n');

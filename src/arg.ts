@@ -147,7 +147,7 @@ export abstract class ArgToken extends Token {
 				rect = new BoundingRect(this, start);
 			let rule: LintError.Rule = 'no-arg',
 				s = lintConfig.getSeverity(rule);
-			if (s && !this.getAttribute('include')) {
+			if (s && !this.isInclude()) {
 				const e = generateForSelf(this, rect, rule, 'unexpected-argument', s),
 					[, argDefault] = this.childNodes;
 				if (argDefault && lintConfig.computeEditInfo) {

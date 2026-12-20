@@ -221,9 +221,9 @@ export abstract class AstNode implements AstNodeBase {
 	/* NOT FOR BROWSER END */
 
 	/** @internal */
-	getAttribute<T extends string>(key: T): TokenAttribute<T> {
+	getAttribute(key: string): string {
 		/* c8 ignore next */
-		return this[key as keyof this] as TokenAttribute<T>;
+		return this[key as keyof this] as string;
 	}
 
 	/** @internal */
@@ -249,7 +249,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+	setAttribute(key: string, value: string): void {
 		/* NOT FOR BROWSER */
 
 		const oldValue = this[key as keyof this];
@@ -295,7 +295,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		if (this.#docRoot?.getAttribute('built') === false) {
+		if (this.#docRoot?.isBuilt() === false) {
 			return this.#docRoot;
 		}
 		const path: (Token | this)[] = [],

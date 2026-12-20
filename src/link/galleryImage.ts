@@ -100,7 +100,7 @@ export abstract class GalleryImageToken extends FileToken {
 	/** 判定无效的图片 */
 	#lint(): boolean {
 		LINT: {
-			const title = this.getAttribute('title');
+			const title = this.getTitleInternal();
 			return title.ns !== 6
 				|| Boolean(title.interwiki);
 		}

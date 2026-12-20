@@ -156,7 +156,7 @@ export class AstText extends AstNode {
 
 	/** @internal */
 	override toString(skip?: boolean): string {
-		if (skip && !this.parentNode?.getAttribute('built')) { // eslint-disable-line unicorn/prefer-ternary
+		if (skip && !this.parentNode?.isBuilt()) { // eslint-disable-line unicorn/prefer-ternary
 			return removeComment(this.data);
 		}
 		return this.data;
@@ -431,7 +431,7 @@ export class AstText extends AstNode {
 
 		/* NOT FOR BROWSER */
 
-		if (data !== text && this.parentNode?.getAttribute('built')) {
+		if (data !== text && this.parentNode?.isBuilt()) {
 			const e = new Event('text', {bubbles: true});
 			this.dispatchEvent(e, {type: 'text', oldText: data});
 		}

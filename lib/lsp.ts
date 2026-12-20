@@ -70,6 +70,7 @@ import type {
 	LintConfigValue,
 } from '../base.js';
 import type {CaretPosition} from '../lib/element.js';
+import type {LinkBaseToken} from '../src/link/base.js';
 import type {
 	AstText,
 	AttributeToken,
@@ -999,7 +1000,7 @@ export class LanguageService implements LanguageServiceBase {
 							if (colon) {
 								return name;
 							}
-							const {ns} = token.getAttribute('title');
+							const {ns} = token.getTitleInternal();
 							if (ns === 0) {
 								return `:${name}`;
 							}
@@ -1568,7 +1569,7 @@ export class LanguageService implements LanguageServiceBase {
 						}
 						target = parentNode.link.getUrl(articlePath);
 					} else if (type === 'link-target' || type === 'template-name') {
-						target = parentNode!.getAttribute('title').getUrl(articlePath);
+						target = (parentNode as LinkBaseToken | TranscludeToken).getTitleInternal().getUrl(articlePath);
 					} else if (
 						['invoke-module', 'parameter-value'].includes(type)
 						|| type === 'attr-value' && (
