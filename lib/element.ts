@@ -62,7 +62,7 @@ export interface AstElement extends AstNode, ElementLike {}
  * @param childNodes 子节点列表
  */
 const remove = (i: number, childNodes: AstNodes[]): void => {
-	childNodes[i]!.setAttribute('parentNode', undefined);
+	childNodes[i]!.setParentNode();
 	childNodes.splice(i, 1);
 	childNodes[i]?.updatePrev(childNodes[i - 1]);
 };
@@ -438,7 +438,7 @@ export abstract class AstElement extends AstNode {
 	 * 合并相邻的文本子节点
 	 */
 	normalize(): void {
-		const childNodes = this.getChildNodes();
+		const childNodes = (this as AstElement as Token).getChildNodes();
 		for (let i = childNodes.length - 1; i >= 0; i--) {
 			const {type, data} = childNodes[i]!;
 			if (type !== 'text' || childNodes.length === 1 || this.getGaps(i - (i && 1))) {
@@ -453,7 +453,7 @@ export abstract class AstElement extends AstNode {
 				}
 			}
 		}
-		this.setAttribute('childNodes', childNodes);
+		(this as AstElement as Token).setChildNodes(childNodes);
 	}
 
 	/**

@@ -146,7 +146,7 @@ export const setChildNodes = (
 
 	for (const node of removed) {
 		if (node.parentNode === parent) {
-			node.setAttribute('parentNode', undefined);
+			node.setParentNode();
 		}
 	}
 
@@ -155,12 +155,12 @@ export const setChildNodes = (
 	for (let i = 0; i < inserted.length; i++) {
 		inserted[i]!.update(parent, nodes[position + i + 1], nodes[position + i - 1]);
 	}
-	parent.setAttribute('childNodes', nodes);
+	parent.setChildNodes(nodes);
 	if (nodes === inserted) {
 		//
 	} else {
-		nodes[position - 1]?.setAttribute('nextSibling', nodes[position]);
-		nodes[position + inserted.length]?.setAttribute('previousSibling', nodes[position + inserted.length - 1]);
+		nodes[position - 1]?.setNextSibling(nodes[position]);
+		nodes[position + inserted.length]?.setPreviousSibling(nodes[position + inserted.length - 1]);
 	}
 };
 

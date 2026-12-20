@@ -3,11 +3,8 @@ import {error} from '../util/diff.js';
 
 /** 模拟Python的Range对象。除`step`至少为`1`外，允许负数、小数或`end < start`的情形。 */
 export class Range {
-	// @ts-expect-error lazy initialization
 	readonly start: number;
-	// @ts-expect-error lazy initialization
 	readonly end: number;
-	// @ts-expect-error lazy initialization
 	readonly step: number;
 
 	/**
@@ -17,9 +14,13 @@ export class Range {
 	constructor(str: string) {
 		str = str.trim();
 		if (str === 'odd') {
-			Object.assign(this, {start: 1, end: Infinity, step: 2});
+			this.start = 1;
+			this.end = Infinity;
+			this.step = 2;
 		} else if (str === 'even') {
-			Object.assign(this, {start: 0, end: Infinity, step: 2});
+			this.start = 0;
+			this.end = Infinity;
+			this.step = 2;
 		} else if (str.includes(':')) {
 			const [start, end, step = '1'] = str
 				.split(':', 3) as [string, string | undefined, string | undefined];

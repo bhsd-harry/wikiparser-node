@@ -137,7 +137,7 @@ export const parseTable = (
 			}
 			top.close(
 				`\n${spaces}${closing}`,
-				true,
+				accum,
 			);
 			push(attr, stack[stack.length - 1]);
 		} else if (row) {

@@ -259,7 +259,10 @@ export abstract class ParameterToken extends Token {
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
-			Object.assign(json, {anon: this.anon}, this.duplicated && {duplicated: true});
+			json['anon'] = this.anon;
+			if (this.duplicated) {
+				json['duplicated'] = true;
+			}
 			return json;
 		}
 	}

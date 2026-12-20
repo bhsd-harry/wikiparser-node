@@ -1,3 +1,4 @@
+import type {ConfigData} from '../base';
 import type ParserBase from '../index';
 
 const redirects: Record<string, string> = {
@@ -18,8 +19,6 @@ export const prepare = (Parser: ParserBase): void => {
 	Parser.templateDir = './test/templates';
 	Parser.redirects = Object.entries(redirects) as Iterable<[string, string]> as Map<string, string>;
 	Parser.getConfig();
-	Object.assign(Parser.config, {
-		articlePath: '/wiki/$1',
-		server: '//example.org',
-	});
+	(Parser.config as ConfigData).articlePath = '/wiki/$1';
+	(Parser.config as ConfigData).server = '//example.org';
 };

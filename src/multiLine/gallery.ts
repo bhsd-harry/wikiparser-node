@@ -238,7 +238,8 @@ export abstract class GalleryToken extends MultiLineToken {
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
-			Object.assign(json, {widths: this.widths, heights: this.heights});
+			json['widths'] = this.widths;
+			json['heights'] = this.heights;
 			return json;
 		}
 	}

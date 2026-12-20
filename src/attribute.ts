@@ -571,7 +571,6 @@ export abstract class AttributeToken extends Token {
 				this.#quotes,
 				this.getConfig(),
 				this.#equal,
-				undefined,
 			);
 			token.firstChild.safeReplaceWith(key);
 			token.lastChild.safeReplaceWith(value);

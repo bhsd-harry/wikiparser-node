@@ -221,70 +221,60 @@ export abstract class AstNode implements AstNodeBase {
 	/* NOT FOR BROWSER END */
 
 	/** @internal */
-	getChildNodes(): AstNodes[] {
-		const {childNodes} = this;
-		if (Object.isFrozen(childNodes)) { // eslint-disable-line unicorn/prefer-ternary
-			return [...childNodes];
-		}
-		return childNodes as AstNodes[];
-	}
-
-	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
 	/** @internal */
+	setNextSibling(node?: AstNodes): void {
+		this.#nextSibling = node;
+	}
+
+	/** @internal */
+	setPreviousSibling(node?: AstNodes): void {
+		this.#previousSibling = node;
+	}
+
+	/** @internal */
+	setParentNode(node?: Token): void {
+		this.#parentNode = node;
+
+		/* NOT FOR BROWSER */
+
+		if (!node) {
+			this.#nextSibling = undefined;
+			this.#previousSibling = undefined;
+		}
+	}
+
+	/** @internal */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'nextSibling':
-				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
-				break;
-			case 'previousSibling':
-				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
-				break;
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
+		/* NOT FOR BROWSER */
 
-				/* NOT FOR BROWSER */
-
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
-
-				/* NOT FOR BROWSER END */
-
-				break;
-			default: {
-				/* NOT FOR BROWSER */
-
-				const oldValue = this[key as keyof this];
-				if (oldValue === value) {
-					return;
-				} else if (Object.hasOwn(this, key)) {
-					const descriptor = Object.getOwnPropertyDescriptor(this, key)!,
-						bool = Boolean(value),
-						optional = this.#optional?.has(key) && descriptor.enumerable !== bool;
-					if (optional) {
-						descriptor.enumerable = bool;
-					}
-					if (typeof value === 'object' && typeof oldValue === 'object' && Object.isFrozen(oldValue)) {
-						Object.freeze(value);
-					}
-					if (optional || !descriptor.writable) {
-						descriptor.value = value;
-						Object.defineProperty(this, key, descriptor);
-						return;
-					}
-				}
-
-				/* NOT FOR BROWSER END */
-
-				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
+		const oldValue = this[key as keyof this];
+		if (oldValue === value) {
+			return;
+		} else if (Object.hasOwn(this, key)) {
+			const descriptor = Object.getOwnPropertyDescriptor(this, key)!,
+				bool = Boolean(value),
+				optional = this.#optional?.has(key) && descriptor.enumerable !== bool;
+			if (optional) {
+				descriptor.enumerable = bool;
+			}
+			if (typeof value === 'object' && typeof oldValue === 'object' && Object.isFrozen(oldValue)) {
+				Object.freeze(value);
+			}
+			if (optional || !descriptor.writable) {
+				descriptor.value = value;
+				Object.defineProperty(this, key, descriptor);
+				return;
 			}
 		}
+
+		/* NOT FOR BROWSER END */
+
+		this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	}
 
 	/** @internal */
@@ -764,14 +754,13 @@ export abstract class AstNode implements AstNodeBase {
 	 * @param e event object / 事件对象
 	 * @param data event data / 事件数据
 	 */
-	dispatchEvent(e: Event, data: unknown): void {
+	dispatchEvent(e: Event & {prevTarget?: AstNodes}, data: unknown): void {
 		if (!e.target) { // 初始化
 			Object.defineProperty(e, 'target', {value: this, enumerable: true});
 		}
-		Object.defineProperties(e, { // 每次bubble更新
-			prevTarget: {value: e.currentTarget, enumerable: true, configurable: true},
-			currentTarget: {value: this, enumerable: true, configurable: true},
-		});
+		// 每次bubble更新
+		e.prevTarget = e.currentTarget as unknown as AstNodes;
+		Object.defineProperty(e, 'currentTarget', {value: this, enumerable: true, configurable: true});
 		this.#events?.emit(e.type, e, data);
 		if (e.bubbles && !e.cancelBubble && this.parentNode) {
 			this.parentNode.dispatchEvent(e, data);
@@ -833,9 +822,9 @@ export abstract class AstNode implements AstNodeBase {
 		this.parentNode?.destroy();
 		if (this.type !== 'text') {
 			for (const child of this.childNodes) {
-				child.setAttribute('parentNode', undefined);
+				child.setParentNode();
 			}
-			this.setAttribute('childNodes', []);
+			(this as AstNode as Token).setChildNodes([]); // eslint-disable-line unicorn/no-undeclared-class-members
 		}
 		this.removeAllEventListeners();
 		this.#docRoot = undefined;

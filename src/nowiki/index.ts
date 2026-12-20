@@ -154,7 +154,10 @@ export abstract class NowikiToken extends NowikiBaseToken {
 							const {message, location} = result.error,
 								[endIndex, endLine, endCol] = updateLocation(e, location.end, n);
 							[e.startIndex, e.startLine, e.startCol] = updateLocation(e, location.start, n);
-							Object.assign(e, {endIndex, endLine, endCol, message});
+							e.endIndex = endIndex;
+							e.endLine = endLine;
+							e.endCol = endCol;
+							e.message = message;
 						}
 						return [e];
 					}

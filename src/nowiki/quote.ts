@@ -134,7 +134,8 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	override json(_?: string, depth?: number, start = this.getAbsoluteIndex()): AST {
 		LSP: {
 			const json = super.json(undefined, depth, start);
-			Object.assign(json, {bold: this.bold, italic: this.italic});
+			json['bold'] = this.bold;
+			json['italic'] = this.italic;
 			return json;
 		}
 	}

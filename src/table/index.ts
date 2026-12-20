@@ -172,34 +172,33 @@ export abstract class TableToken extends TrBaseToken {
 		}
 	}
 
-	// eslint-disable-next-line jsdoc/require-param
 	/**
 	 * Close the table syntax
 	 *
 	 * 闭合表格语法
 	 * @param syntax syntax of the table end / 表格结尾语法
 	 */
-	close(
-		syntax = '\n|}',
-		halfParsed?: boolean,
-	): void {
+	close(syntax?: string): void;
+	/** @internal */
+	close(syntax: string, accum: Token[]): void; // eslint-disable-line @typescript-eslint/unified-signatures
+	close(syntax = '\n|}', accum?: Token[]): void {
 		if (!this.lastChild.is('table-syntax')) {
 			Shadow.run(() => {
 				const token = new SyntaxToken(
-					!halfParsed // eslint-disable-line unicorn/no-negated-condition
+					!accum // eslint-disable-line unicorn/no-negated-condition
 						? undefined :
 						syntax,
 					closingPattern,
 					'table-syntax',
 					this.getConfig(),
-					this.getAttribute('accum'),
+					accum,
 					transcludeAccepted,
 				);
 				super.insertAt(token);
 
 				/* NOT FOR BROWSER */
 
-				if (!halfParsed) {
+				if (!accum) {
 					token.afterBuild();
 				}
 			});
@@ -207,7 +206,7 @@ export abstract class TableToken extends TrBaseToken {
 
 		/* NOT FOR BROWSER */
 
-		if (!halfParsed) {
+		if (!accum) {
 			this.lastChild.safeReplaceChildren(Parser.parseWithRef(syntax, this, 2).childNodes);
 		}
 	}

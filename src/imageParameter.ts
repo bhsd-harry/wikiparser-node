@@ -326,7 +326,7 @@ export abstract class ImageParameterToken extends Token {
 					) !== false
 				);
 		});
-		// @ts-expect-error mt already assigned
+		// @ts-expect-error already assigned
 		if (param && mt) {
 			if (mt.length === 3) {
 				super(undefined, config, accum);
