@@ -286,33 +286,23 @@ export abstract class AttributeToken extends Token {
 		return this.#equal ? this.lastChild.text().replace(/[\t\r\n ]+/gu, ' ').trim() : '';
 	}
 
-	/* PRINT ONLY */
+	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* NOT FOR BROWSER */
-
-		// eslint-disable-next-line unicorn/prefer-ternary
-		if (key === 'quotes') {
-			return this.#quotes as TokenAttribute<T>;
-		}
-
-		/* NOT FOR BROWSER END */
-
-		return super.getAttribute(key);
+	getQuote(): string | undefined {
+		return this.#quotes[0];
 	}
 
-	/* PRINT ONLY END */
-
-	/* NOT FOR BROWSER */
+	/** @internal */
+	setQuote(quote: string): void {
+		this.#quotes = [quote, quote];
+	}
 
 	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'equal') {
 			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 			this.#equal = value && (this.#equal || value) as TokenAttribute<'equal'>;
-		} else if (key === 'quotes') {
-			this.#quotes = value as TokenAttribute<'quotes'>;
 		} else {
 			super.setAttribute(key, value);
 		}

@@ -8,8 +8,7 @@ declare global {
 
 		/* NOT FOR BROWSER */
 
-		T extends 'tags' | 'quotes' ? [string, string] :
-		T extends 'bold' | 'italic' ? QuoteToken :
+		T extends 'tags' ? [string, string] :
 
 		/* NOT FOR BROWSER END */
 
