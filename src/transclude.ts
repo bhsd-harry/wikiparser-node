@@ -350,17 +350,6 @@ export abstract class TranscludeToken extends Token {
 				LSP: return this.#title as TokenAttribute<T>;
 			case 'colon':
 				LSP: return this.#colon as TokenAttribute<T>;
-
-				/* PRINT ONLY */
-
-			case 'invalid':
-				LSP: return (
-					this.type === 'magic-word' && this.name === 'invoke'
-					&& (this.length === 2 || !this.#getTitle().valid)
-				) as TokenAttribute<T>;
-
-				/* PRINT ONLY END */
-
 			default:
 				return super.getAttribute(key);
 		}
@@ -586,13 +575,19 @@ export abstract class TranscludeToken extends Token {
 		}
 	}
 
+	/* PRINT ONLY */
+
+	/** @internal */
+	override isInvalid(): boolean {
+		LSP: return this.type === 'magic-word' && this.name === 'invoke'
+		&& (this.length === 2 || !this.#getTitle().valid);
+	}
+
 	/** @internal */
 	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length, firstChild, modifier, type} = this;
-			return `<span class="wpb-${type}${
-				this.getAttribute('invalid') ? ' wpb-invalid' : ''
-			}">{{${
+			return `<span class="wpb-${type}${this.isInvalid() ? ' wpb-invalid' : ''}">{{${
 				type === 'magic-word'
 					? escape(modifier)
 					+ firstChild.print(depth + 1)
