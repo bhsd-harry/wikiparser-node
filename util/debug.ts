@@ -1,6 +1,9 @@
 import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
-import type {AstNodes, Token} from '../internal';
+import type {
+	AstNodes,
+	Token,
+} from '../internal';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 
 let BaseToken: typeof Src.Token | undefined;

@@ -162,17 +162,12 @@ export abstract class AttributeToken extends Token {
 		this.#equal = equal;
 		this.#quotes = [...quotes];
 		this.#tag = tag;
-		this.setAttribute('name', trimLc(removeComment(key)));
+		this.name = trimLc(removeComment(key));
 	}
 
 	/** 获取name */
 	#getName(): string {
 		return trimLc(this.firstChild.text());
-	}
-
-	/** 更新name */
-	#setName(): void {
-		this.setAttribute('name', this.#getName());
 	}
 
 	/** @internal */
@@ -183,7 +178,8 @@ export abstract class AttributeToken extends Token {
 		if (this.parentNode) {
 			this.#tag = this.parentNode.name;
 		}
-		this.#setName();
+		// @ts-expect-error not readonly yet
+		this.name = this.#getName();
 		super.afterBuild();
 	}
 

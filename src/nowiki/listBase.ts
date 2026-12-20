@@ -99,7 +99,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 						text.updatePrev(previousSibling);
 					}
 					contents.push(text);
-					nextSibling.setAttribute('data', data.slice(offset));
+					nextSibling.writeData(data.slice(offset));
 				} else {
 					contents = childNodes.slice(start);
 				}
