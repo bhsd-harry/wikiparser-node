@@ -97,6 +97,7 @@ export abstract class NestedToken extends Token {
 					re.lastIndex = i + 1;
 					const m = re.exec(wikitext);
 					if (m) {
+						attr = wikitext.slice(lastIndex, i);
 						inner = wikitext.slice(i + 1, m.index);
 						[, closing] = m;
 						({lastIndex} = re);
