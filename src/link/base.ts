@@ -179,20 +179,16 @@ export abstract class LinkBaseToken extends Token {
 		this.protectChildren(ranges);
 	}
 
-	/** 更新name */
-	#setName(): void {
-		if (this.type !== 'ext-inner') {
-			this.setAttribute('name', this.#title!.getTitle());
-		}
-	}
-
 	/** @internal */
 	override afterBuild(): void {
 		this.#title = this.getTitle();
 		if (this.#delimiter.includes('\0')) {
 			this.#delimiter = this.buildFromStr(this.#delimiter, BuildMethod.String);
 		}
-		this.#setName();
+		if (this.type !== 'ext-inner') {
+			// @ts-expect-error not reaonly yet
+			this.name = this.#title.getTitle();
+		}
 		super.afterBuild();
 
 		/* NOT FOR BROWSER */
@@ -232,7 +228,9 @@ export abstract class LinkBaseToken extends Token {
 					}
 				}
 				this.#title = titleObj;
-				this.#setName();
+				if (this.type !== 'ext-inner') {
+					this.setAttribute('name', this.#title.getTitle());
+				}
 			}
 		};
 		this.addEventListener(events, linkListener);

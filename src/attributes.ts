@@ -205,7 +205,7 @@ export abstract class AttributesToken extends Token {
 			accepted,
 		);
 		this.#type = type;
-		this.setAttribute('name', name);
+		this.name = name;
 		if (attr) {
 			let out = '';
 			const insertDirty = /** 插入无效属性 */ (): void => {
@@ -265,7 +265,8 @@ export abstract class AttributesToken extends Token {
 	override afterBuild(): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
-			this.setAttribute('name', parentNode.subtype);
+			// @ts-expect-error not reaonly yet
+			this.name = parentNode.subtype;
 		}
 		super.afterBuild();
 	}

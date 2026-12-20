@@ -14,7 +14,8 @@ export const clone = (method: (this: Token) => Token) => function(this: Token): 
 		const newToken = method.call(this);
 		newToken.safeAppend(cloned);
 		if (type === 'ext-inner' && name) {
-			newToken.setAttribute('name', name);
+			// @ts-expect-error not readonly yet
+			newToken.name = name;
 		}
 		return newToken;
 	});

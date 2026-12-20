@@ -233,17 +233,12 @@ export abstract class AttributeToken extends Token {
 		this.#equal = equal;
 		this.#quotes = [...quotes];
 		this.#tag = tag;
-		this.setAttribute('name', trimLc(removeComment(key)));
+		this.name = trimLc(removeComment(key));
 	}
 
 	/** 获取name */
 	#getName(): string {
 		return trimLc(this.firstChild.text());
-	}
-
-	/** 更新name */
-	#setName(): void {
-		this.setAttribute('name', this.#getName());
 	}
 
 	/** @internal */
@@ -254,14 +249,15 @@ export abstract class AttributeToken extends Token {
 		if (this.parentNode) {
 			this.#tag = this.parentNode.name;
 		}
-		this.#setName();
+		// @ts-expect-error not readonly yet
+		this.name = this.#getName();
 		super.afterBuild();
 
 		/* NOT FOR BROWSER */
 
 		const /** @implements */ attributeListener: AstListener = ({prevTarget}) => {
 			if (prevTarget === this.firstChild) {
-				this.#setName();
+				this.setAttribute('name', this.#getName());
 			}
 		};
 		this.addEventListener(events, attributeListener);
@@ -548,12 +544,8 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @internal */
-	override setAttribute(key: string, value: string): void {
-		if (key === 'equal') {
-			this.#equal = value && (this.#equal || value);
-		} else {
-			super.setAttribute(key, value);
-		}
+	setEqual(value: string): void {
+		this.#equal = value && (this.#equal || value);
 	}
 
 	override cloneNode(): this {

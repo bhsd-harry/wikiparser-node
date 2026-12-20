@@ -119,21 +119,17 @@ export abstract class ArgToken extends Token {
 		return this.firstChild.text().trim();
 	}
 
-	/** 更新name */
-	#setName(): void {
-		LSP: this.setAttribute('name', this.#getName());
-	}
-
 	/** @internal */
 	override afterBuild(): void {
-		LSP: this.#setName();
+		// @ts-expect-error not readonly yet
+		LSP: this.name = this.#getName();
 		super.afterBuild();
 
 		/* NOT FOR BROWSER */
 
 		const /** @implements */ argListener: AstListener = ({prevTarget}) => {
 			if (prevTarget === this.firstChild) {
-				this.#setName();
+				this.setAttribute('name', this.#getName());
 			}
 		};
 		this.addEventListener(events, argListener);

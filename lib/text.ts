@@ -116,6 +116,12 @@ export class AstText extends AstNode {
 	declare readonly name: undefined;
 	declare readonly data: string;
 
+	/* NOT FOR BROWSER */
+
+	#writable = true;
+
+	/* NOT FOR BROWSER END */
+
 	override get type(): 'text' {
 		return 'text';
 	}
@@ -149,6 +155,7 @@ export class AstText extends AstNode {
 
 			/* NOT FOR BROWSER */
 		} else {
+			this.#writable = false;
 			dataDescriptor.value = text;
 			Object.defineProperty(this, 'data', dataDescriptor);
 		}
@@ -415,6 +422,17 @@ export class AstText extends AstNode {
 		}
 	}
 
+	/** @internal */
+	writeData(text: string): void {
+		if (this.#writable) {
+			// @ts-expect-error not readonly
+			this.data = text;
+		} else {
+			dataDescriptor.value = text;
+			Object.defineProperty(this, 'data', dataDescriptor);
+		}
+	}
+
 	/**
 	 * 修改内容
 	 * @param text 新内容
@@ -427,7 +445,7 @@ export class AstText extends AstNode {
 
 		/* NOT FOR BROWSER END */
 
-		this.setAttribute('data', text);
+		this.writeData(text);
 
 		/* NOT FOR BROWSER */
 
@@ -474,7 +492,7 @@ export class AstText extends AstNode {
 			const newText = new AstText(data.slice(offset)),
 				target = parentNode;
 			setChildNodes(target, target.childNodes.indexOf(this) + 1, 0, [newText]);
-			this.setAttribute('data', data.slice(0, offset));
+			this.writeData(data.slice(0, offset));
 			return newText;
 		}
 	}

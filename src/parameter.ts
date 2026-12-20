@@ -281,7 +281,8 @@ export abstract class ParameterToken extends Token {
 			token.firstChild.safeReplaceWith(key);
 			token.lastChild.safeReplaceWith(value);
 			if (this.anon) {
-				token.setAttribute('name', this.name);
+				// @ts-expect-error not reaonly yet
+				token.name = this.name;
 			}
 			return token;
 		});

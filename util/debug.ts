@@ -1,6 +1,13 @@
 import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
-import type {AstNodes, Token} from '../internal';
+import type {
+	AstNodes,
+	Token,
+
+	/* NOT FOR BROWSER */
+
+	AstText,
+} from '../internal';
 import type {TokenTypeMap, SelectedTokenTypes} from '../map';
 
 let BaseToken: typeof Src.Token | undefined;
@@ -227,7 +234,7 @@ export const undo: AstListener = (e, data): void => {
 			setChildNodes(target.parentNode!, data.position, 1, [data.oldToken]);
 			break;
 		case 'text':
-			target.setAttribute('data', data.oldText);
+			(target as AstText).writeData(data.oldText);
 			break;
 		/* c8 ignore next 2 */
 		default:

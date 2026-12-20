@@ -34,7 +34,7 @@ AttributeToken.prototype.setValue =
 			this.removeInternal();
 			return;
 		} else if (value === true) {
-			this.setAttribute('equal', '');
+			this.setEqual('');
 			return;
 		}
 		const {type, lastChild} = this;
@@ -46,7 +46,7 @@ AttributeToken.prototype.setValue =
 			throw new RangeError('Attribute values cannot contain single and double quotes simultaneously!');
 		}
 		lastChild.safeReplaceChildren(Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
-		this.setAttribute('equal', this.isInside('parameter') ? '{{=}}' : '=');
+		this.setEqual(this.isInside('parameter') ? '{{=}}' : '=');
 		if (value.includes('"')) {
 			this.setQuote(`'`);
 		} else if (value.includes(`'`) || !this.getQuote()) {

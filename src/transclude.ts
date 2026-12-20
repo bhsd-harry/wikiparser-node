@@ -189,7 +189,7 @@ export abstract class TranscludeToken extends Token {
 		const {parserFunction, variable, functionHook} = config,
 			argSubst = title.includes('s\x7F') && /^(?:\s|\0\d+[cn]\x7F)*\0\d+s\x7F/u.exec(title)?.[0];
 		if (argSubst) {
-			this.setAttribute('modifier', argSubst);
+			this.modifier = argSubst;
 			title = title.slice(argSubst.length);
 		} else {
 			const colon = title.indexOf(':');
@@ -213,7 +213,7 @@ export abstract class TranscludeToken extends Token {
 				isFunc = !('functionHook' in config) || functionHook.includes(canonicalName as string),
 				isVar = variable.includes(canonicalName as string);
 			if (isFunction ? canonicalName && isFunc : isVar) {
-				this.setAttribute('name', canonicalName as string);
+				this.name = canonicalName as string;
 				this.#type = 'magic-word';
 				if (fullWidth) {
 					this.#colon = '：';
@@ -231,7 +231,6 @@ export abstract class TranscludeToken extends Token {
 				if (arg !== false) {
 					parts.unshift([arg]);
 				}
-				// @ts-expect-error already assigned
 				if (this.name === 'invoke') {
 					for (let i = 0; i < 2; i++) {
 						const part = parts.shift();
@@ -372,12 +371,14 @@ export abstract class TranscludeToken extends Token {
 	/** @internal */
 	override afterBuild(): void {
 		if (this.modifier.includes('\0')) {
-			this.setAttribute('modifier', this.buildFromStr(this.modifier, BuildMethod.String));
+			// @ts-expect-error not readonly yet
+			this.modifier = this.buildFromStr(this.modifier, BuildMethod.String);
 		}
 		const isTemplate = this.type === 'template';
 		if (isTemplate) {
 			this.#title = this.#getTitle();
-			this.setAttribute('name', this.#title.getTitle());
+			// @ts-expect-error not reaonly yet
+			this.name = this.#title.getTitle();
 		}
 		super.afterBuild();
 
@@ -791,7 +792,8 @@ export abstract class TranscludeToken extends Token {
 			if (this.#raw) {
 				token.setModifier(this.modifier);
 			} else {
-				token.setAttribute('modifier', this.modifier);
+				// @ts-expect-error not readonly yet
+				token.modifier = this.modifier;
 			}
 			token.firstChild.safeReplaceWith(first as never);
 			if (token.length > 1) {

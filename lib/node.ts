@@ -249,21 +249,12 @@ export abstract class AstNode implements AstNodeBase {
 		const oldValue = this[key as keyof this];
 		if (oldValue === value) {
 			return;
-		} else if (Object.hasOwn(this, key)) {
-			const descriptor = Object.getOwnPropertyDescriptor(this, key)!,
-				bool = Boolean(value),
-				optional = this.#optional?.has(key) && descriptor.enumerable !== bool;
-			if (optional) {
-				descriptor.enumerable = bool;
-			}
-			if (typeof value === 'object' && typeof oldValue === 'object' && Object.isFrozen(oldValue)) {
-				Object.freeze(value);
-			}
-			if (optional || !descriptor.writable) {
-				descriptor.value = value;
-				Object.defineProperty(this, key, descriptor);
-				return;
-			}
+		} else if (this.#optional?.has(key)) {
+			const descriptor = Object.getOwnPropertyDescriptor(this, key)!;
+			descriptor.enumerable = Boolean(value);
+			descriptor.value = value;
+			Object.defineProperty(this, key, descriptor);
+			return;
 		}
 
 		/* NOT FOR BROWSER END */
