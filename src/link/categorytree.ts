@@ -59,7 +59,7 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	/** @param link 链接标题 */
 	constructor(link: string, linkText?: undefined, config?: Config, accum: Token[] = []) {
 		super(link, linkText, config, accum);
-		this.setAttribute('bracket', false);
+		this.noBracket();
 
 		/* NOT FOR BROWSER */
 

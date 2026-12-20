@@ -35,6 +35,12 @@ import type {
 	TranscludeToken,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {isFostered} from '../util/lint.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import fs from 'fs';
@@ -352,6 +358,13 @@ export abstract class AstElement extends AstNode {
 		}
 	}
 
+	/* PRINT ONLY */
+
+	/** @internal */
+	isInvalid(): boolean {
+		LSP: return this.type === 'table-inter' && isFostered(this as AstElement as Token) === 2;
+	}
+
 	/** @internal */
 	@readOnly(true)
 	print(depth = 0, opt?: PrintOpt): string {
@@ -367,7 +380,7 @@ export abstract class AstElement extends AstNode {
 			return (
 				cl === ''
 					? ''
-					: `<span class="wpb-${cl ?? this.type}${this.getAttribute('invalid') ? ' wpb-invalid' : ''}">`
+					: `<span class="wpb-${cl ?? this.type}${this.isInvalid() ? ' wpb-invalid' : ''}">`
 			)
 			+ inner
 			+ (cl === '' ? '' : '</span>');
@@ -429,6 +442,8 @@ export abstract class AstElement extends AstNode {
 			return json;
 		}
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 

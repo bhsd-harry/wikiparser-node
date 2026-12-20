@@ -239,12 +239,8 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		if (key === 'bracket') {
-			this.#bracket = value as TokenAttribute<'bracket'>;
-		} else {
-			super.setAttribute(key, value);
-		}
+	noBracket(): void {
+		this.#bracket = false;
 	}
 
 	/** @internal */

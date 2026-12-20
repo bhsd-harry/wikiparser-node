@@ -26,7 +26,7 @@ export class Attributes {
 	}
 
 	get invalid(): boolean {
-		this.#invalid ??= this.token.getAttribute('invalid');
+		this.#invalid ??= this.token.isInvalid();
 		return this.#invalid;
 	}
 

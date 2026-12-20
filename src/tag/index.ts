@@ -151,7 +151,7 @@ export abstract class TagToken extends Token {
 
 						/* PRINT ONLY */
 
-						if (frames.length === 0 && parentNode.is('list-range') && parentNode.parentNode) {
+						LSP: if (frames.length === 0 && parentNode.is('list-range') && parentNode.parentNode) {
 							const parent: Token = parentNode.parentNode,
 								ch = parent.childNodes;
 							frames.push([ch, ch.indexOf(parentNode) + dir]);
@@ -167,7 +167,7 @@ export abstract class TagToken extends Token {
 
 					/* PRINT ONLY */
 
-					if (cur.is('list-range')) {
+					LSP: if (cur.is('list-range')) {
 						const ch = cur.childNodes;
 						if (ch.length > 0) {
 							frames.push([ch, closing ? ch.length - 1 : 0]);

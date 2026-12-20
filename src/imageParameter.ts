@@ -524,11 +524,8 @@ export abstract class ImageParameterToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'invalid') {
-			return (this.name === 'invalid') as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override isInvalid(): boolean {
+		LSP: return this.name === 'invalid';
 	}
 
 	/** PRINT ONLY END */
