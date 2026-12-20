@@ -50,34 +50,29 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getChildNodes(): AstNodes[] {
-		const {childNodes} = this;
-		return childNodes as AstNodes[];
-	}
-
-	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
 	/** @internal */
+	setNextSibling(node?: AstNodes): void {
+		this.#nextSibling = node;
+	}
+
+	/** @internal */
+	setPreviousSibling(node?: AstNodes): void {
+		this.#previousSibling = node;
+	}
+
+	/** @internal */
+	setParentNode(node?: Token): void {
+		this.#parentNode = node;
+	}
+
+	/** @internal */
 	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'nextSibling':
-				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
-				break;
-			case 'previousSibling':
-				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
-				break;
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
-				break;
-			// eslint-disable-next-line unicorn/switch-case-braces
-			default: {
-				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
-			}
-		}
+		this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	}
 
 	/** @internal */

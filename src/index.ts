@@ -61,7 +61,7 @@ export class Token extends AstElement {
 			const t = new AstText(wikitext);
 			// @ts-expect-error not readonly yet
 			this.childNodes = [t];
-			t.setAttribute('parentNode', this);
+			t.setParentNode(this);
 		} else {
 			// @ts-expect-error not readonly yet
 			this.childNodes = [];
@@ -227,6 +227,18 @@ export class Token extends AstElement {
 		return this.#config;
 	}
 
+	/** @internal */
+	getChildNodes(): AstNodes[] {
+		const {childNodes} = this;
+		return childNodes as AstNodes[];
+	}
+
+	/** @internal */
+	setChildNodes(nodes: AstNodes[]): void {
+		// @ts-expect-error not readonly yet
+		this.childNodes = nodes;
+	}
+
 	/**
 	 * @override
 	 * @param child node to be inserted / 待插入的子节点
@@ -247,7 +259,6 @@ export class Token extends AstElement {
 		return token;
 	}
 
-	// eslint-disable-next-line jsdoc/require-param
 	/**
 	 * Normalize page title
 	 *
@@ -255,6 +266,10 @@ export class Token extends AstElement {
 	 * @param title title (with or without the namespace prefix) / 标题（含或不含命名空间前缀）
 	 * @param defaultNs default namespace number / 命名空间
 	 */
+	normalizeTitle(title: string, defaultNs?: number): Title;
+	/** @internal */
+	// eslint-disable-next-line @typescript-eslint/unified-signatures
+	normalizeTitle(title: string, defaultNs?: number, opt?: TitleOptions): Title;
 	normalizeTitle(title: string, defaultNs = 0, opt?: TitleOptions): Title {
 		return Parser.normalizeTitle(
 			title,

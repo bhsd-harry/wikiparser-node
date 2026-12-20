@@ -39,10 +39,10 @@ export const setChildNodes = (
 		inserted[i]!.update(parent, nodes[position + i + 1], nodes[position + i - 1]);
 	}
 	if (nodes === inserted) {
-		parent.setAttribute('childNodes', nodes);
+		parent.setChildNodes(nodes);
 	} else {
-		nodes[position - 1]?.setAttribute('nextSibling', nodes[position]);
-		nodes[position + inserted.length]?.setAttribute('previousSibling', nodes[position + inserted.length - 1]);
+		nodes[position - 1]?.setNextSibling(nodes[position]);
+		nodes[position + inserted.length]?.setPreviousSibling(nodes[position + inserted.length - 1]);
 	}
 };
 
