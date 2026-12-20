@@ -45,10 +45,10 @@ export const cmd = (command: string, args: readonly string[]): Promise<string | 
 				r(shell!.killed ? undefined : '');
 			});
 			shell.on('error', () => {
-				r(undefined);
+				r();
 			});
 		} catch /* c8 ignore start */ {
-			r(undefined);
+			r();
 		}
 		/* c8 ignore stop */
 	}

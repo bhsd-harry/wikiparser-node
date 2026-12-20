@@ -309,6 +309,7 @@ export abstract class AttributeToken extends Token {
 	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'equal') {
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 			this.#equal = value && (this.#equal || value) as TokenAttribute<'equal'>;
 		} else if (key === 'quotes') {
 			this.#quotes = value as TokenAttribute<'quotes'>;

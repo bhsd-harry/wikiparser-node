@@ -34,9 +34,11 @@ const closeRegex = new RegExp(
  * @param render 渲染选项
  */
 export const toHtml = (token: Token, render: RenderOpt = {}): string => {
+	const refs = new Map() as State['refs'];
+	refs.id = 0;
 	states.set(token, {
 		headings: new Map(),
-		refs: Object.assign(new Map(), {id: 0}),
+		refs,
 	});
 	const opt: Readonly<HtmlOpt> = {render},
 		{

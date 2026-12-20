@@ -65,21 +65,14 @@ export abstract class TableToken extends TrBaseToken {
 		);
 	}
 
-	/**
-	 * Close the table syntax
-	 *
-	 * 闭合表格语法
-	 * @param syntax syntax of the table end / 表格结尾语法
-	 */
-	close(
-		syntax = '\n|}',
-	): void {
+	/** @internal */
+	close(syntax = '\n|}', accum?: Token[]): void {
 		Shadow.run(() => {
 			const token = new SyntaxToken(
 				syntax,
 				'table-syntax',
 				this.getConfig(),
-				this.getAttribute('accum'),
+				accum,
 			);
 			super.insertAt(token);
 		});

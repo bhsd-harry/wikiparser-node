@@ -17,6 +17,7 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 
 		override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 			if (key === 'pattern') {
+				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 				patternMap.set(this, value as TokenAttribute<'pattern'>);
 			} else {
 				super.setAttribute(key, value);

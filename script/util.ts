@@ -19,8 +19,8 @@ export const prepare = (Parser: ParserBase): void => {
 	Parser.now = new Date(Date.UTC(1970, 0, 1, 0, 2, 3));
 	Parser.redirects = Object.entries(redirects) as Iterable<[string, string]> as Map<string, string>;
 	Parser.getConfig();
-	Object.assign(Parser.config, {
-		articlePath: '/wiki/$1',
-		server: '//example.org',
-	});
+	/* eslint-disable @typescript-eslint/no-unnecessary-type-assertion */
+	(Parser.config as ConfigData).articlePath = '/wiki/$1';
+	(Parser.config as ConfigData).server = '//example.org';
+	/* eslint-enable @typescript-eslint/no-unnecessary-type-assertion */
 };

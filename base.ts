@@ -144,9 +144,6 @@ export interface AstNode {
 	type: string;
 
 	toString(...args: unknown[]): string;
-
-	/** @internal */
-	getAttribute(key: string): unknown;
 }
 
 /**

@@ -63,44 +63,37 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getChildNodes(): AstNodes[] {
-		const {childNodes} = this;
-		return childNodes as AstNodes[];
-	}
-
-	/** @internal */
 	getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		/* c8 ignore next */
 		return this[key as keyof this] as TokenAttribute<T>;
 	}
 
 	/** @internal */
-	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		switch (key) {
-			case 'nextSibling':
-				this.#nextSibling = value as TokenAttribute<'nextSibling'>;
-				break;
-			case 'previousSibling':
-				this.#previousSibling = value as TokenAttribute<'previousSibling'>;
-				break;
-			case 'parentNode':
-				this.#parentNode = value as TokenAttribute<'parentNode'>;
+	setNextSibling(node?: AstNodes): void {
+		this.#nextSibling = node;
+	}
 
-				/* NOT FOR BROWSER */
+	/** @internal */
+	setPreviousSibling(node?: AstNodes): void {
+		this.#previousSibling = node;
+	}
 
-				if (!value) {
-					this.#nextSibling = undefined;
-					this.#previousSibling = undefined;
-				}
+	/** @internal */
+	setParentNode(node?: Token): void {
+		this.#parentNode = node;
 
-				/* NOT FOR BROWSER END */
+		/* NOT FOR BROWSER */
 
-				break;
-			// eslint-disable-next-line unicorn/switch-case-braces
-			default: {
-				this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
-			}
+		if (!node) {
+			this.#nextSibling = undefined;
+			this.#previousSibling = undefined;
 		}
+	}
+
+	/** @internal */
+	setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
+		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+		this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	}
 
 	/** @internal */
