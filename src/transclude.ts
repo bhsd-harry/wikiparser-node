@@ -343,13 +343,8 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
-	override getAttribute(key: string): string {
-		switch (key) {
-			case 'colon':
-				LSP: return this.#colon;
-			default:
-				return super.getAttribute(key);
-		}
+	getColon(): string {
+		LSP: return this.#colon;
 	}
 
 	/** @internal */

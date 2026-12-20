@@ -74,12 +74,6 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getAttribute(key: string): string {
-		/* c8 ignore next */
-		return this[key as keyof this] as string;
-	}
-
-	/** @internal */
 	setNextSibling(node?: AstNodes): void {
 		this.#nextSibling = node;
 	}
