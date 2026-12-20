@@ -457,7 +457,7 @@ export class LanguageService implements LanguageServiceBase {
 	#done: Token | undefined;
 	#done2: Token | undefined;
 	// @ts-expect-error lazy initialization
-	#config: Config | string;
+	#config: Config;
 	// @ts-expect-error lazy initialization
 	#include: boolean;
 	#completionConfig: [CompletionConfig, Config] | undefined;

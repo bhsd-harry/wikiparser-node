@@ -353,5 +353,5 @@ const repaint = (
 		});
 	}
 
-	Object.assign(globalThis, {Parser});
+	(globalThis as typeof globalThis & {Parser?: unknown}).Parser = Parser;
 })();

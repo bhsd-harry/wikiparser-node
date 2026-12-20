@@ -80,7 +80,7 @@ const workerJS = (): void => {
 			case 'setConfig':
 				Parser.config = qid;
 				for (const lsp of lsps.values()) {
-					Object.assign(lsp, {config: Parser.getConfig()});
+					lsp.config = Parser.getConfig();
 				}
 				delete last.wikitext;
 				break;
@@ -561,4 +561,4 @@ const wikiparse: Wikiparse = {
 	lineNumbers,
 	provide,
 };
-Object.assign(globalThis, {wikiparse});
+(globalThis as typeof globalThis & {wikiparse?: Wikiparse}).wikiparse ??= wikiparse;

@@ -362,7 +362,7 @@ for (const key in Parser) {
 	}
 }
 Object.defineProperties(Parser, def);
-Object.assign(globalThis, {Parser});
+(globalThis as typeof globalThis & {Parser?: Parser}).Parser ??= Parser;
 
 export default Parser;
 export type LanguageService = _LanguageService;

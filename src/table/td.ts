@@ -238,7 +238,13 @@ export abstract class TdToken extends TableBaseToken {
 		LSP: {
 			const json = super.json(undefined, depth, start),
 				{rowspan, colspan} = this;
-			Object.assign(json, {subtype: this.subtype}, rowspan !== 1 && {rowspan}, colspan !== 1 && {colspan});
+			json['subtype'] = this.subtype;
+			if (rowspan !== 1) {
+				json['rowspan'] = rowspan;
+			}
+			if (colspan !== 1) {
+				json['colspan'] = colspan;
+			}
 			return json;
 		}
 	}

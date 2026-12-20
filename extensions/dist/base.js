@@ -1,5 +1,7 @@
 (() => {
 var _a;
+var _b;
+var _c;
 const version = '2.3.1', src = (_a = document.currentScript) === null || _a === void 0 ? void 0 : _a.src, file = /\/extensions\/dist\/base\.(?:min\.)?js$/u, CDN = src && file.test(src)
     ? src.replace(file, '')
     : `https://fastly.jsdelivr.net/npm/wikiparser-node@${version}`;
@@ -42,7 +44,7 @@ const workerJS = () => {
             case 'setConfig':
                 Parser.config = qid;
                 for (const lsp of lsps.values()) {
-                    Object.assign(lsp, { config: Parser.getConfig() });
+                    lsp.config = Parser.getConfig();
                 }
                 delete last.wikitext;
                 break;
@@ -381,5 +383,5 @@ const wikiparse = {
     lineNumbers,
     provide,
 };
-Object.assign(globalThis, { wikiparse });
+(_b = (_c = globalThis).wikiparse) !== null && _b !== void 0 ? _b : (_c.wikiparse = wikiparse);
 })();

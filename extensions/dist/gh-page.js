@@ -4,7 +4,7 @@ import Parser from '/wikiparser-node/bundle/bundle-html.min.js';
 const transform = (type) => type && type.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('');
 const keys = new Set(['type', 'childNodes', 'range']), noInput = new Set(['highlighter', 'renderer']);
 (async () => {
-    Object.assign(globalThis, { CodeJar });
+    globalThis.CodeJar = CodeJar;
     await import('/wikiparser-node/extensions/dist/codejar.js');
     const textbox = document.querySelector('#wpTextbox1'), textbox2 = document.querySelector('#wpTextbox2'), monacoContainer = document.getElementById('monaco-container'), input = document.querySelector('#wpInclude'), field = input.closest('.fieldLayout'), input2 = document.querySelector('#wpHighlight'), api = document.querySelector('#wpAPI'), fetchBtn = document.querySelector('#wpFetch'), h2 = document.querySelector('h2'), buttons = [...document.querySelectorAll('.tab > button')], tabcontents = document.querySelectorAll('.tabcontent'), astContainer = document.getElementById('ast'), highlighters = document.getElementById('highlighter').children, pres = [...document.getElementsByClassName('highlight')], frame = document.querySelector('.frame');
     const syncConfig = (config) => {

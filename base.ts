@@ -286,9 +286,6 @@ export interface AstNode {
 
 	toString(...args: unknown[]): string;
 
-	/** @internal */
-	getAttribute(key: string): unknown;
-
 	/** Linter */
 	lint(): LintError[];
 
@@ -339,6 +336,9 @@ export type CompletionItem = Omit<CompletionItemBase, 'kind'> & {
 export interface LanguageService {
 	/** @since v1.17.1 */
 	include: boolean;
+
+	/** @internal */
+	config?: Config;
 
 	/**
 	 * Destroy the instance

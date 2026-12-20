@@ -28,7 +28,7 @@ class Linter {
             return __classPrivateFieldGet(this, _Linter_done, "f");
         }
         __classPrivateFieldSet(this, _Linter_wikitext, wikitext, "f");
-        __classPrivateFieldSet(this, _Linter_running, (_a = __classPrivateFieldGet(this, _Linter_running, "f")) !== null && _a !== void 0 ? _a : __classPrivateFieldGet(this, _Linter_instances, "m", _Linter_lint).call(this, wikitext), "f");
+        (_a = __classPrivateFieldGet(this, _Linter_running, "f")) !== null && _a !== void 0 ? _a : __classPrivateFieldSet(this, _Linter_running, __classPrivateFieldGet(this, _Linter_instances, "m", _Linter_lint).call(this, wikitext), "f");
         return __classPrivateFieldGet(this, _Linter_running, "f");
     }
     async codemirror(wikitext) {

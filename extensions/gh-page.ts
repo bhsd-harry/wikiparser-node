@@ -18,7 +18,7 @@ const keys = new Set(['type', 'childNodes', 'range']),
 	noInput = new Set(['highlighter', 'renderer']);
 
 (async () => {
-	Object.assign(globalThis, {CodeJar});
+	(globalThis as typeof globalThis & {CodeJar?: typeof CodeJar}).CodeJar = CodeJar;
 	await import('/wikiparser-node/extensions/dist/codejar.js');
 
 	// DOM元素
