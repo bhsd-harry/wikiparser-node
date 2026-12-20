@@ -1373,14 +1373,14 @@ export class LanguageService implements LanguageServiceBase {
 		} else if (type === 'magic-word-name') {
 			info = LanguageService.#getParserFunction(parentNode!.name!);
 			f = offsetNode.text().trim();
-			colon = parentNode!.getAttribute('colon');
+			colon = (parentNode as TranscludeToken).getColon();
 		} else if (
 			length === 1 && offsetNode.is('magic-word') && !offsetNode.modifier
 			&& (offset > 0 || root.posFromIndex(offsetNode.getAbsoluteIndex())!.left === position.character)
 		) {
 			info = LanguageService.#getParserFunction(name!);
 			f = firstChild!.text().trim();
-			colon = offsetNode.getAttribute('colon');
+			colon = offsetNode.getColon();
 		} else if (
 			(offsetNode.is('magic-word') || offsetNode.is('template'))
 			&& offsetNode.modifier && offset >= 2 && offsetNode.getRelativeIndex(0) > offset
@@ -1460,7 +1460,7 @@ export class LanguageService implements LanguageServiceBase {
 			}
 		}
 		const f = firstChild.text().trim(),
-			colon = lastChild.getAttribute('colon');
+			colon = lastChild.getColon();
 		return {
 			signatures: candidates.map((params): SignatureInformation => ({
 				label: `{{${f}${params.length === 0 ? '' : colon}${
