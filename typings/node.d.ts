@@ -4,7 +4,6 @@ import type {Title} from '../lib/title';
 /* NOT FOR BROWSER */
 
 import type {Ranges} from '../lib/ranges';
-import type {QuoteToken} from '../internal';
 
 /* NOT FOR BROWSER END */
 
@@ -15,10 +14,9 @@ declare global {
 
 		/* NOT FOR BROWSER */
 
-		T extends 'tags' | 'quotes' ? [string, string] :
+		T extends 'tags' ? [string, string] :
 		T extends 'protectedChildren' ? Ranges | undefined :
 		T extends 'acceptable' ? WikiParserAcceptable | undefined :
-		T extends 'bold' | 'italic' ? QuoteToken :
 
 		/* NOT FOR BROWSER END */
 

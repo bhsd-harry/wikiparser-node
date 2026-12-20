@@ -48,9 +48,9 @@ AttributeToken.prototype.setValue =
 		lastChild.safeReplaceChildren(Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
 		this.setAttribute('equal', this.isInside('parameter') ? '{{=}}' : '=');
 		if (value.includes('"')) {
-			this.setAttribute('quotes', [`'`, `'`] as const);
-		} else if (value.includes(`'`) || !this.getAttribute('quotes')[0]) {
-			this.setAttribute('quotes', ['"', '"'] as const);
+			this.setQuote(`'`);
+		} else if (value.includes(`'`) || !this.getQuote()) {
+			this.setQuote('"');
 		} else {
 			this.close();
 		}
@@ -109,7 +109,7 @@ AttributeToken.prototype.css =
 			return undefined;
 		}
 		const hasQuote = value.includes('"'),
-			[quot] = this.getAttribute('quotes');
+			quot = this.getQuote();
 		/* c8 ignore start */
 		if (quot && value.includes(quot) || hasQuote && value.includes(`'`)) {
 			const quote = quot || '"';

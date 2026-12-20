@@ -152,11 +152,11 @@ export abstract class TvarToken extends TagToken {
 		}
 		if (firstChild.pattern === legacyPattern) {
 			firstChild.replaceChildren(`|${name}`);
-		} else if (name.includes('"') && name.includes("'")) {
+		} else if (name.includes('"') && name.includes(`'`)) {
 			/* c8 ignore next */
 			throw new SyntaxError('Tvar name cannot contain both single and double quotes');
 		} else {
-			const quote = name.includes('"') ? "'" : '"';
+			const quote = name.includes('"') ? `'` : '"';
 			firstChild.replaceChildren(` name=${quote}${name}${quote}`);
 		}
 	}

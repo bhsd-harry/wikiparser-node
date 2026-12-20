@@ -83,8 +83,8 @@ export const parseQuotes = (wikitext: string, config: Config, accum: Token[], ti
 			/* NOT FOR BROWSER */
 
 			if (!tidy && bold) {
-				bold.setAttribute('bold', token);
-				token.setAttribute('bold', bold);
+				bold.setMatch('bold', token);
+				token.setMatch('bold', bold);
 			}
 
 			/* NOT FOR BROWSER END */
@@ -95,8 +95,8 @@ export const parseQuotes = (wikitext: string, config: Config, accum: Token[], ti
 			/* NOT FOR BROWSER */
 
 			if (!tidy && italic) {
-				italic.setAttribute('italic', token);
-				token.setAttribute('italic', italic);
+				italic.setMatch('italic', token);
+				token.setMatch('italic', italic);
 			}
 
 			/* NOT FOR BROWSER END */

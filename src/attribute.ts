@@ -510,14 +510,6 @@ export abstract class AttributeToken extends Token {
 
 	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		/* NOT FOR BROWSER */
-
-		if (key === 'quotes') {
-			return this.#quotes as TokenAttribute<T>;
-		}
-
-		/* NOT FOR BROWSER END */
-
 		LSP: if (key === 'invalid') {
 			return Boolean(this.#lint()) as TokenAttribute<T>;
 		}
@@ -549,11 +541,19 @@ export abstract class AttributeToken extends Token {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
+	getQuote(): string | undefined {
+		return this.#quotes[0];
+	}
+
+	/** @internal */
+	setQuote(quote: string): void {
+		this.#quotes = [quote, quote];
+	}
+
+	/** @internal */
 	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
 		if (key === 'equal') {
 			this.#equal = value && (this.#equal || value) as TokenAttribute<'equal'>;
-		} else if (key === 'quotes') {
-			this.#quotes = value as TokenAttribute<'quotes'>;
 		} else {
 			super.setAttribute(key, value);
 		}

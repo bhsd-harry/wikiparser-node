@@ -168,14 +168,8 @@ export abstract class QuoteToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void {
-		if (key === 'bold') {
-			this.#match.bold = value as QuoteToken;
-		} else if (key === 'italic') {
-			this.#match.italic = value as QuoteToken;
-		} else {
-			super.setAttribute(key, value);
-		}
+	setMatch(key: 'bold' | 'italic', token: QuoteToken): void {
+		this.#match[key] = token;
 	}
 
 	/** @internal */
@@ -203,7 +197,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		if (type) {
 			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 			if (type !== 'bold' && type !== 'italic') {
-				this.typeError('findMatchingQuote', "'bold'", "'italic'");
+				this.typeError('findMatchingQuote', `'bold'`, `'italic'`);
 			} else if (!this[type]) {
 				throw new RangeError(`Not ${type} apostrophes!`);
 			}
