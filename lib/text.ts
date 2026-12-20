@@ -53,13 +53,19 @@ export class AstText extends AstNode {
 		return this.data;
 	}
 
+	/** @internal */
+	writeData(text: string): void {
+		// @ts-expect-error not readonly
+		this.data = text;
+	}
+
 	/**
 	 * 修改内容
 	 * @param text 新内容
 	 */
 	@readOnly()
 	#setData(text: string): void {
-		this.setAttribute('data', text);
+		this.writeData(text);
 	}
 
 	/**

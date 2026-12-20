@@ -10,7 +10,7 @@ AttributeToken.prototype.setValue =
 	function(value): void {
 		const {type, lastChild} = this;
 		lastChild.safeReplaceChildren(Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
-		this.setAttribute('equal', this.isInside('parameter') ? '{{=}}' : '=');
+		this.setEqual(this.isInside('parameter') ? '{{=}}' : '=');
 		if (value.includes('"')) {
 			this.setQuote(`'`);
 		} else if (value.includes(`'`) || !this.getQuote()) {

@@ -158,18 +158,8 @@ export abstract class TdToken extends TableBaseToken {
 
 	override cloneNode(): this {
 		const token = super.cloneNode();
-		token.setAttribute('innerSyntax', this.#innerSyntax);
+		token.#innerSyntax = this.#innerSyntax;
 		return token;
-	}
-
-	/** @internal */
-	override setAttribute(key: string, value: string): void {
-		if (key === 'innerSyntax') {
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-			this.#innerSyntax = value ?? '';
-		} else {
-			super.setAttribute(key, value);
-		}
 	}
 
 	/** @ignore */

@@ -52,7 +52,7 @@ export abstract class TagPairToken extends Token {
 		accum: Token[] = [],
 	) {
 		super(undefined, config);
-		this.setAttribute('name', name.toLowerCase());
+		this.name = name.toLowerCase();
 		this.#tags = [name, closed || name];
 		this.closed = closed !== '';
 		this.#selfClosing = closed === undefined;

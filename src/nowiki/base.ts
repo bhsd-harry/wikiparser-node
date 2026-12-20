@@ -52,7 +52,8 @@ export abstract class NowikiBaseToken extends Token {
 			const C = this.constructor as new (...args: any[]) => this,
 				token = new C(this.innerText, this.getConfig());
 			if (this.name && !token.name) {
-				token.setAttribute('name', this.name);
+				// @ts-expect-error not readonly yet
+				token.name = this.name;
 			}
 			return token;
 		});

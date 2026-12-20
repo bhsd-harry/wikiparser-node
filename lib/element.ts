@@ -158,7 +158,7 @@ export abstract class AstElement extends AstNode {
 			} else {
 				const prev = childNodes[i - 1];
 				if (prev?.type === 'text') {
-					prev.setAttribute('data', prev.data + data);
+					prev.writeData(prev.data + data);
 					remove(i, childNodes);
 				}
 			}

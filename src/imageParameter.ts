@@ -234,7 +234,7 @@ export abstract class ImageParameterToken extends Token {
 				);
 				this.#syntax = mt[1] + param[0] + mt[3]!;
 			}
-			this.setAttribute('name', param[1]);
+			[, this.name] = param;
 			if (param[1] === 'alt') {
 				this.setStage(MAX_STAGE - 1);
 			}
@@ -250,7 +250,7 @@ export abstract class ImageParameterToken extends Token {
 				config.noListConfig,
 				accum,
 			);
-			this.setAttribute('name', 'caption');
+			this.name = 'caption';
 			this.setStage(7);
 		}
 
@@ -262,7 +262,8 @@ export abstract class ImageParameterToken extends Token {
 	/** @internal */
 	override afterBuild(): void {
 		if (this.parentNode?.is('gallery-image') && !galleryParams.has(this.name)) {
-			this.setAttribute('name', 'invalid');
+			// @ts-expect-error not reaonly yet
+			this.name = 'invalid';
 		}
 		super.afterBuild();
 	}

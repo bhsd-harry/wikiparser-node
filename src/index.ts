@@ -757,7 +757,8 @@ export class Token extends AstElement {
 			token.#include = Boolean(this.#include);
 			token.setPageName(this.getPageName());
 			token.setStage(this.#stage);
-			token.setAttribute('name', this.name!);
+			// @ts-expect-error not reaonly yet
+			token.name = this.name;
 			token.safeAppend(cloned);
 			return token;
 		});

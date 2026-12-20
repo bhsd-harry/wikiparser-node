@@ -64,7 +64,7 @@ export abstract class HtmlToken extends TagToken {
 		accum?: Token[],
 	) {
 		super(name, attr, closing, config, accum);
-		this.setAttribute('name', name.toLowerCase());
+		this.name = name.toLowerCase();
 		this.#selfClosing = selfClosing;
 	}
 
