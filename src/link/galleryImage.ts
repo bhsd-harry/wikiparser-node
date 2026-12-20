@@ -45,7 +45,7 @@ export abstract class GalleryImageToken extends FileToken {
 		}
 		const privateType: `${GalleryTypes}-image` = `${type}-image`;
 		super(link, token?.firstChild!.toString(), config, accum, undefined, privateType);
-		this.setAttribute('bracket', false);
+		this.noBracket();
 		typeMap.set(this, privateType);
 	}
 
@@ -97,10 +97,7 @@ export abstract class GalleryImageToken extends FileToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'invalid') {
-			return this.#lint() as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override isInvalid(): boolean {
+		LSP: return this.#lint();
 	}
 }

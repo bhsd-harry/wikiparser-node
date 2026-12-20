@@ -102,10 +102,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'invalid') {
-			return this.#lint() as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override isInvalid(): boolean {
+		LSP: return this.#lint();
 	}
 }

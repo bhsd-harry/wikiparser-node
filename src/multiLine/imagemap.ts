@@ -163,10 +163,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		LSP: if (key === 'invalid') {
-			return !this.image as TokenAttribute<T>;
-		}
-		return super.getAttribute(key);
+	override isInvalid(): boolean {
+		LSP: return !this.image;
 	}
 }

@@ -5,14 +5,7 @@ import {
 	MAX_STAGE,
 	BuildMethod,
 } from '../util/constants.js';
-import {
-	generateForSelf,
-	fixByRemove,
-
-	/* PRINT ONLY */
-
-	isFostered,
-} from '../util/lint.js';
+import {generateForSelf, fixByRemove} from '../util/lint.js';
 import {
 	setChildNodes,
 	isIsolated,
@@ -462,14 +455,6 @@ export class Token extends AstElement {
 				return (this.#include ?? Boolean(this.getRootNode().#include)) as TokenAttribute<T>;
 			case 'built':
 				return this.#built as TokenAttribute<T>;
-
-				/* PRINT ONLY */
-
-			case 'invalid':
-				LSP: return (this.type === 'table-inter' && isFostered(this) === 2) as TokenAttribute<T>;
-
-				/* PRINT ONLY END */
-
 			default:
 				return super.getAttribute(key);
 		}
