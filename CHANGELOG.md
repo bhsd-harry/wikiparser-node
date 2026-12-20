@@ -1,7 +1,7 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
 ## v2.4.0
 
-*2026-12-19*
+*2026-12-21*
 
 **Added**
 
@@ -13,6 +13,7 @@
 - Stack overflow in [`Parser.parse`](https://github.com/bhsd-harry/wikiparser-node/wiki/Parser-%28EN%29#parse) when building list items for a deeply nested AST
 - Stack overflow in `Token#toString`, [`AstElement#lint`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#lint), and [`AstElement#print`](https://github.com/bhsd-harry/wikiparser-node/wiki/AstElement-%28EN%29#print)
 - [`HeadingToken.id`](https://github.com/bhsd-harry/wikiparser-node/wiki/HeadingToken-%28EN%29#id) now performs deduplication of anchors within the same document
+- Parsing of nested extension tags with attributes, such as `<option weight>` inside `<choose>`, since [v2.1.0](#v210)
 
 **Changed**
 

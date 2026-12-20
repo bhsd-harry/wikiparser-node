@@ -427,6 +427,8 @@ export class AstText extends AstNode {
 		if (this.#writable) {
 			// @ts-expect-error not readonly
 			this.data = text;
+
+			/* NOT FOR BROWSER */
 		} else {
 			dataDescriptor.value = text;
 			Object.defineProperty(this, 'data', dataDescriptor);
