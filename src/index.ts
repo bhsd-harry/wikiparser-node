@@ -5,10 +5,7 @@ import {
 	MAX_STAGE,
 	BuildMethod,
 } from '../util/constants.js';
-import {
-	generateForSelf,
-	fixByRemove,
-} from '../util/lint.js';
+import {generateForSelf, fixByRemove} from '../util/lint.js';
 import {
 	setChildNodes,
 	isIsolated,
