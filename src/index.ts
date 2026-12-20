@@ -120,7 +120,7 @@ export class Token extends AstElement {
 			const t = new AstText(wikitext);
 			// @ts-expect-error not readonly yet
 			this.childNodes = [t];
-			t.setAttribute('parentNode', this);
+			t.setParentNode(this);
 		} else {
 			// @ts-expect-error not readonly yet
 			this.childNodes = [];
@@ -440,12 +440,22 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
+	getChildNodes(): AstNodes[] {
+		const {childNodes} = this;
+		return childNodes as AstNodes[];
+	}
+
+	/** @internal */
+	setChildNodes(nodes: AstNodes[]): void {
+		// @ts-expect-error not readonly yet
+		this.childNodes = nodes;
+	}
+
+	/** @internal */
 	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
 		switch (key) {
 			case 'include':
 				return (this.#include ?? Boolean(this.getRootNode().#include)) as TokenAttribute<T>;
-			case 'accum':
-				return this.#accum as TokenAttribute<T>;
 			case 'built':
 				return this.#built as TokenAttribute<T>;
 			default:
@@ -472,7 +482,6 @@ export class Token extends AstElement {
 		return token;
 	}
 
-	// eslint-disable-next-line jsdoc/require-param
 	/**
 	 * Normalize page title
 	 *
@@ -480,6 +489,10 @@ export class Token extends AstElement {
 	 * @param title title (with or without the namespace prefix) / 标题（含或不含命名空间前缀）
 	 * @param defaultNs default namespace number / 命名空间
 	 */
+	normalizeTitle(title: string, defaultNs?: number): Title;
+	/** @internal */
+	// eslint-disable-next-line @typescript-eslint/unified-signatures
+	normalizeTitle(title: string, defaultNs?: number, opt?: TitleOptions): Title;
 	normalizeTitle(title: string, defaultNs = 0, opt?: TitleOptions): Title {
 		return Parser.normalizeTitle(
 			title,
@@ -532,7 +545,7 @@ export class Token extends AstElement {
 		LINT: {
 			const {lintConfig} = Parser,
 				{computeEditInfo, fix: needFix, ignoreDisables, configurationComment} = lintConfig;
-			let errors = super.lint(start, depth, re);
+			let errors: ExtendedLintError = super.lint(start, depth, re);
 			if (this.type === 'root') {
 				const r = 'no-duplicate',
 					s = ['category', 'id', 'indicator'].map(key => lintConfig.getSeverity(r, key)),
@@ -640,7 +653,7 @@ export class Token extends AstElement {
 							i = from;
 						}
 					}
-					Object.assign(errors, {output});
+					errors.output = output;
 				}
 				if (!computeEditInfo) {
 					for (const e of errors) {
