@@ -83,7 +83,7 @@ export abstract class TagPairToken extends Token {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override getAttribute<T extends string>(key: T): TokenAttribute<T> {
-		return key === 'tags' ? this.#tags as TokenAttribute<T> : super.getAttribute(key);
+	getTags(): [string, string] {
+		return this.#tags;
 	}
 }
