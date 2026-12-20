@@ -38,7 +38,6 @@ declare global {
 		constructorError(msg: string): never;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		getConfig(): Config;
-		setAttribute<T extends string>(key: T, value: TokenAttribute<T>): void;
 		getPreviousVisibleSibling(): AstNodes | undefined;
 		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
 		plainTextInternal(opt?: Readonly<PlainOpt>): string;

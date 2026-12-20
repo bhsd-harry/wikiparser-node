@@ -55,7 +55,7 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 		/* NOT FOR BROWSER */
 
 		this.#sensitive = sensitive;
-		this.setAttribute('pattern', new RegExp(`^${word}$`, sensitive ? 'u' : 'iu'));
+		this.pattern = new RegExp(`^${word}$`, sensitive ? 'u' : 'iu');
 	}
 
 	/** @internal */

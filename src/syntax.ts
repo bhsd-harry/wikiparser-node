@@ -52,7 +52,7 @@ export class SyntaxToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		this.setAttribute('pattern', pattern);
+		this.pattern = pattern;
 	}
 
 	/** @internal */

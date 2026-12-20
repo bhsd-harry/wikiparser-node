@@ -151,13 +151,11 @@ export abstract class MagicLinkToken extends Token {
 
 		/* NOT FOR BROWSER */
 
-		let pattern;
 		if (type === 'magic-link') {
-			pattern = url?.startsWith('ISBN') ? isbnPattern : rfcPattern;
+			this.pattern = url?.startsWith('ISBN') ? isbnPattern : rfcPattern;
 		} else {
-			pattern = getUrlRegex(config.protocol + (type === 'ext-link-url' ? '|//' : ''));
+			this.pattern = getUrlRegex(config.protocol + (type === 'ext-link-url' ? '|//' : ''));
 		}
-		this.setAttribute('pattern', pattern);
 	}
 
 	/** 判定无效的ISBN */
@@ -287,7 +285,7 @@ export abstract class MagicLinkToken extends Token {
 	override cloneNode(): this {
 		// @ts-expect-error abstract class
 		const token: this = new MagicLinkToken(undefined, this.type, this.getConfig());
-		token.setAttribute('pattern', this.pattern);
+		token.pattern = this.pattern;
 		return token;
 	}
 
