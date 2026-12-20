@@ -306,9 +306,7 @@ describe('Performance test', () => {
 		});
 		it('deeply nested template', () => {
 			const content = '{{a|'.repeat(N) + '}}'.repeat(N);
-			throws(() => {
-				complex(content, 'template', 'template-name', 'parameter', 2);
-			});
+			complex(content, 'template', 'template-name', 'parameter', 2);
 		});
 		it('deeply nested argument', () => {
 			const content = '{{{a|'.repeat(N) + '}}}'.repeat(N);

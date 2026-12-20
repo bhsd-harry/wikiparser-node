@@ -52,7 +52,7 @@ export abstract class ParamLineToken extends Token {
 			config,
 			accum,
 		);
-		this.setAttribute('name', name);
+		this.name = name;
 		const equal = wikitext.indexOf('=');
 		if (equal === -1) {
 			this.insertAt(new AtomToken(

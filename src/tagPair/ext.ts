@@ -215,7 +215,8 @@ export abstract class ExtToken extends TagPairToken {
 				// @ts-expect-error abstract class
 				innerToken = new NowikiToken(inner, newConfig, accum);
 		}
-		innerToken.setAttribute('name', lcName);
+		// @ts-expect-error not readonly yet
+		innerToken.name = lcName;
 		if (innerToken.type === 'plain') {
 			innerToken.type = 'ext-inner';
 		}

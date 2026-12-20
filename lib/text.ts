@@ -345,12 +345,18 @@ export class AstText extends AstNode {
 		}
 	}
 
+	/** @internal */
+	writeData(text: string): void {
+		// @ts-expect-error not readonly
+		this.data = text;
+	}
+
 	/**
 	 * 修改内容
 	 * @param text 新内容
 	 */
 	#setData(text: string): void {
-		this.setAttribute('data', text);
+		this.writeData(text);
 	}
 
 	/**
@@ -380,7 +386,7 @@ export class AstText extends AstNode {
 			const newText = new AstText(data.slice(offset)),
 				target = parentNode;
 			setChildNodes(target, target.childNodes.indexOf(this) + 1, 0, [newText]);
-			this.setAttribute('data', data.slice(0, offset));
+			this.writeData(data.slice(0, offset));
 			return newText;
 		}
 	}
