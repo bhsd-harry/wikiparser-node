@@ -1324,19 +1324,24 @@ export class Token extends AstElement {
 		const {viewOnly} = Parser;
 		return Shadow.internal(() => {
 			let output: string;
-			if (this.type === 'root') {
-				expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
-				Parser.viewOnly = true;
-				const expanded = Shadow.run(() => expandToken!(this).parse(undefined, false, true));
-				const e = new Event('expand');
-				this.dispatchEvent(e, {type: 'expand', token: expanded});
-				Parser.viewOnly = false;
-				output = func(expanded, render);
-			} else {
-				Parser.viewOnly = false;
-				output = this.cloneNode()[method]({render});
+			try {
+				if (this.type === 'root') {
+					expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
+					Parser.viewOnly = true;
+					const expanded = Shadow.run(
+						() => expandToken!(this).parse(undefined, false, true),
+					);
+					const e = new Event('expand');
+					this.dispatchEvent(e, {type: 'expand', token: expanded});
+					Parser.viewOnly = false;
+					output = func(expanded, render);
+				} else {
+					Parser.viewOnly = false;
+					output = this.cloneNode()[method]({render});
+				}
+			} finally {
+				Parser.viewOnly = viewOnly;
 			}
-			Parser.viewOnly = viewOnly;
 			return output;
 		});
 	}

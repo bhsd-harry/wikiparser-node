@@ -152,11 +152,9 @@ export abstract class NowikiToken extends NowikiBaseToken {
 						if (result.status !== 'C') {
 							/** @todo native MathML supports more macros than texvcjs */
 							const {message, location} = result.error,
-								[endIndex, endLine, endCol] = updateLocation(e, location.end, n);
+								end = updateLocation(e, location.end, n);
 							[e.startIndex, e.startLine, e.startCol] = updateLocation(e, location.start, n);
-							e.endIndex = endIndex;
-							e.endLine = endLine;
-							e.endCol = endCol;
+							[e.endIndex, e.endLine, e.endCol] = end;
 							e.message = message;
 						}
 						return [e];

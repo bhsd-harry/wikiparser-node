@@ -171,7 +171,7 @@ WikiParser-Node 优先考虑语法准确性和规范性，而不是追求合成�
 
 | 版本 | 条目平均用时 | 条目最大用时 |
 | :-: | :-: | :-: |
-| WikiParser-Node | 1.0ms | 0.45s |
+| WikiParser-Node | 0.96ms | 0.43s |
 | WikiLint | 0.71ms | 0.32s |
 
 ## 最佳适用场景
