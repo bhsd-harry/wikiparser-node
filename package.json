@@ -1,6 +1,6 @@
 {
 	"name": "wikiparser-node",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"description": "A Node.js parser for MediaWiki markup with AST",
 	"keywords": [
 		"mediawiki",
@@ -40,11 +40,12 @@
 	"scripts": {
 		"ls": "npm i --package-lock-only && npm ls --package-lock-only -a --omit=dev",
 		"prepublishOnly": "npm run build:core",
-		"build:core": "bash build.sh",
+		"build:core": "bash build.sh && npm run lint:dist",
 		"build:define": "bash sed.sh -i \"s/pkg = \\$PKG/pkg = '$(npm pkg get name)'/; s/version = \\$VERSION/version = '$(npm pkg get version)'/\" dist/bin/config.js",
 		"build": "npm run build:core && LC_ALL=en.UTF-8 node dist/script/parserTests.js",
 		"diff": "bash diff.sh",
 		"diff:stat": "f() { git diff --stat -w --color=always $1 $2 -- . | grep '\\.ts'; }; f",
+		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
 		"lint:ts:base": "[ ! -f dist/bin/config.js ] && npm run build:core; tsc --noEmit",
 		"lint:ts": "npm run lint:ts:base && eslint --cache .",
 		"lint:redos": "npm run lint:ts:base && eslint -c eslint.redos.mjs .",
