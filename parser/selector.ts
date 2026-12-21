@@ -148,7 +148,7 @@ const matches = (
 				case ':hidden':
 					return !token.text();
 				case ':visible':
-					return Boolean(token.text());
+					return token.text();
 				case ':only-whitespace':
 					return !token.text().trim();
 				case ':any-link':
