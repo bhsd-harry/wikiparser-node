@@ -408,16 +408,6 @@ const getFixAll = (root: Token, rule?: string): TextEdit[] => {
 		];
 };
 
-/**
- * restore state before exit
- * @param running `Shadow.running`
- */
-const finish = (
-	running: boolean,
-): void => {
-	Shadow.running = running;
-};
-
 const set = typeof setImmediate === 'function' ? setImmediate<[number]> : /* c8 ignore next */ setTimeout;
 
 /**
@@ -462,16 +452,9 @@ const partialParse = async (
 				};
 			set(parseOnce, 0);
 		});
-	} catch (e) /* c8 ignore start */ {
-		finish(
-			running,
-		);
-		throw e;
+	} finally {
+		Shadow.running = running;
 	}
-	/* c8 ignore stop */
-	finish(
-		running,
-	);
 	return token;
 };
 
@@ -2005,25 +1988,28 @@ export class LanguageService implements LanguageServiceBase {
 		const root = await this.#queueSignature(selected),
 			{viewOnly} = Parser;
 		Parser.viewOnly = false;
-		const newText = Shadow.internal(() => {
-			root.escape();
-			return root.toString();
-		});
-		Parser.viewOnly = viewOnly;
-		if (newText !== selected) {
-			this.#done2 = undefined;
-		}
-		return [
-			{
-				title: 'Escape with magic words',
-				kind: 'refactor.rewrite',
-				edit: {
-					changes: {
-						'': [{range, newText}],
+		try {
+			const newText = Shadow.internal(() => {
+				root.escape();
+				return root.toString();
+			});
+			if (newText !== selected) {
+				this.#done2 = undefined;
+			}
+			return [
+				{
+					title: 'Escape with magic words',
+					kind: 'refactor.rewrite',
+					edit: {
+						changes: {
+							'': [{range, newText}],
+						},
 					},
 				},
-			},
-		];
+			];
+		} finally {
+			Parser.viewOnly = viewOnly;
+		}
 	}
 
 	/* NOT FOR BROWSER ONLY */
