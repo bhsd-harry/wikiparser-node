@@ -1,6 +1,6 @@
 {
 	"name": "wikiparser-template",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"description": "A light-weight template parser for MediaWiki markup",
 	"keywords": [
 		"mediawiki",
@@ -28,11 +28,12 @@
 	},
 	"scripts": {
 		"prepublishOnly": "npm run build:core",
-		"build:core": "bash build.sh && npm run size && eslint --no-config-lookup -c eslint.browser.mjs bundle/bundle.min.js",
-		"build:test": "tsc -p tsconfig.dist.json && gsed -i 's|../config|../../config|' dist/util/constants.js",
+		"build:core": "bash build.sh && npm run lint:dist && npm run size && eslint --no-config-lookup -c eslint.browser.mjs bundle/bundle.min.js",
+		"build:test": "tsc -p tsconfig.test.json && gsed -i 's|../config|../../config|' dist/util/constants.js",
 		"build": "npm run build:core && npm run build:test",
 		"diff": "bash diff.sh",
 		"diff:stat": "f() { git diff --stat -w --color=always $1 $2 -- . | grep '\\.ts'; }; f",
+		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
 		"lint:ts:base": "tsc --noEmit",
 		"lint:ts": "npm run lint:ts:base && eslint --cache .",
 		"lint:redos": "npm run lint:ts:base && eslint -c eslint.redos.mjs .",

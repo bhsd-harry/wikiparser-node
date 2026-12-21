@@ -1,11 +1,9 @@
 {
-	"extends": "./tsconfig.json",
 	"include": [
-		"test/**/*",
-		"typings/**/*"
+		"dist/**/*.d.ts"
 	],
 	"compilerOptions": {
-		"declaration": false,
-		"emitDeclarationOnly": false
+		"noEmit": true,
+		"skipLibCheck": true
 	}
 }

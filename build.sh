@@ -4,7 +4,8 @@ rm -rf dist/
 tsc && \
 esbuild index.ts --charset=utf8 --bundle --format=cjs --outfile=build/bundle-template.js && \
 esbuild index.ts --charset=utf8 --bundle --minify --target=es2019 --format=cjs --outfile=bundle/bundle.min.js
-if [[ $? -eq 0 ]]
+status=$?
+if [[ $status -eq 0 ]]
 then
 	rm dist/[abprtuv]*/*.d.ts
 	grep -rl --include='*.d.ts' '/util/' dist/ | xargs bash sed.sh -i -E '/^import .+\/util\//d'
@@ -16,5 +17,5 @@ then
 		echo 'declare global { type WikiParserAcceptable = Record<string, any>; }'
 	} >> dist/index.d.ts
 else
-	exit $?
+	exit $status
 fi
