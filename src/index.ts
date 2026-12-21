@@ -768,13 +768,17 @@ export class Token extends AstElement {
 	#toHtmlOrPlain(func: (expanded: Token, opt?: RenderOpt) => string, method: Method, render?: RenderOpt): string {
 		const {viewOnly} = Parser;
 		let output: string;
-		expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
-		Parser.viewOnly = true;
-		const expanded = Shadow.run(() => expandToken!(this).parse(undefined, false, true));
-		Parser.viewOnly = false;
-		// eslint-disable-next-line prefer-const
-		output = func(expanded, render);
-		Parser.viewOnly = viewOnly;
+		try {
+			expandToken ??= (require('../render/expand') as typeof Expand).expandToken;
+			Parser.viewOnly = true;
+			const expanded = Shadow.run(
+				() => expandToken!(this).parse(undefined, false, true),
+			);
+			Parser.viewOnly = false;
+			output = func(expanded, render);
+		} finally {
+			Parser.viewOnly = viewOnly;
+		}
 		return output;
 	}
 
