@@ -204,10 +204,10 @@ describe('#expr evaluation', () => {
 describe('#expr error messages', () => {
 	for (const [message, expression] of throws) {
 		it(expression, () => {
-			const result = expr(expression) as string;
-			assert.strictEqual(typeof result, 'string', String(result as unknown as number));
-			assert.ok(/^<strong class="error">.+<\/strong>$/u.test(result), result);
-			const sliced = result.slice(22, -9),
+			const result = expr(expression);
+			assert.strictEqual(typeof result, 'string', String(result));
+			assert.ok(/^<strong class="error">.+<\/strong>$/u.test(result as string), result as string);
+			const sliced = (result as string).slice(22, -9),
 				converted = convert(message);
 			if (converted.startsWith('Invalid argument for ')) {
 				assert.ok(sliced.startsWith(converted), sliced);
