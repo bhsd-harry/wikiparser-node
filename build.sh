@@ -2,7 +2,8 @@
 
 rm -rf dist/
 tsc
-if [[ $? -eq 0 ]]
+status=$?
+if [[ $status -eq 0 ]]
 then
 	rm dist/internal.js dist/[abprtuv]*/*.d.ts dist/script/*.d.ts
 	grep -rl --include='*.d.ts' '/util/' dist/ | xargs bash sed.sh -i -E '/^import .+\/util\//d'
@@ -13,13 +14,6 @@ then
 	{
 		echo 'declare global { type WikiParserAcceptable = Record<string, any>; }'
 	} >> dist/index.d.ts
-
-	err=$(tsc -p tsconfig.dist.json 2>&1)
-	if [[ -n $err ]]
-	then
-		echo "$err"
-		exit 1
-	fi
 else
-	exit $?
+	exit $status
 fi

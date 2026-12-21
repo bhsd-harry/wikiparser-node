@@ -4,6 +4,7 @@ declare type BasicCondition = (type: string, name?: string) => boolean;
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const conditionCache = new Map<string, TokenPredicate<any>>();
+const universalCondition = (() => true) as unknown as TokenPredicate<any>;
 /* eslint-enable @typescript-eslint/no-explicit-any */
 
 /**
@@ -58,6 +59,10 @@ export const getCondition = <T>(
 
 	/* NOT FOR BROWSER END */
 
+	/* c8 ignore next 3 */
+	if (!selector) {
+		return setCache(raw, universalCondition);
+	}
 	const parts = selector.split(',').map(str => str.trim()).filter(str => str !== '').map(basic);
 	if (parts.length > 1) {
 		return setCache(

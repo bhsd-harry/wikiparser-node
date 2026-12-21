@@ -1,6 +1,6 @@
 {
 	"name": "wikiparser-html",
-	"version": "2.3.1",
+	"version": "2.4.0",
 	"description": "A browser parser that renders MediaWiki markup to HTML",
 	"keywords": [
 		"mediawiki",
@@ -35,10 +35,11 @@
 		"prepublishOnly": "npm run build:core && gsed -i '/\\/\\/# sourceMappingURL=/d' bundle/bundle-html.min.js",
 		"bundle": "esbuild index.ts --charset=utf8 --bundle --format=cjs --external:entities --external:parse5 --outfile=build/bundle-html.js",
 		"build:core": "npm run bundle && esbuild index.ts --charset=utf8 --bundle --minify --target=es2019 --format=esm --drop-labels=NPM --sourcemap --outfile=bundle/bundle-html.min.js && npm run size && eslint --no-config-lookup -c eslint.browser.mjs bundle/bundle-html.min.js",
-		"build:test": "bash build.sh",
+		"build:test": "bash build.sh && npm run lint:dist",
 		"build": "npm run build:core && npm run build:test",
 		"diff": "bash diff.sh",
 		"diff:stat": "f() { git diff --stat -w --color=always $1 $2 -- . | grep '\\.ts'; }; f",
+		"lint:dist": "tsc -p tsconfig.dist.json && tsc -p tsconfig.dist.json --module nodenext",
 		"lint:ts:base": "tsc --noEmit",
 		"lint:ts": "npm run lint:ts:base && eslint --cache .",
 		"lint:redos": "npm run lint:ts:base && eslint -c eslint.redos.mjs .",
