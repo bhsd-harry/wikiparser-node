@@ -126,6 +126,7 @@ for (const file in configs) {
 			}
 
 			// html/parserFunction
+			// eslint-disable-next-line unicorn/no-two-element-array-literal-loop
 			for (const key of ['html', 'parserFunction'] as const) {
 				it(`arrays of ${key}`, () => {
 					for (let i = 0; i < config[key].length; i++) {
@@ -164,6 +165,7 @@ for (const file in configs) {
 			}
 
 			// parserFunction/doubleUnderscore
+			// eslint-disable-next-line unicorn/no-two-element-array-literal-loop
 			for (const key of ['parserFunction', 'doubleUnderscore'] as const) {
 				it(`objects of ${key}`, () => {
 					for (let i = 0; i < config[key].length; i++) {

@@ -45,7 +45,6 @@ const env = /** @ignore */ (): void => {
 			},
 		},
 		config: {
-			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 			values: {} as {extCodeMirrorConfig?: MwConfig},
 			/** @ignore */
 			set({extCodeMirrorConfig}: {extCodeMirrorConfig: MwConfig}): void {
