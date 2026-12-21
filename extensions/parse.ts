@@ -6,9 +6,7 @@ const getCondition = (selector: string): (node: ExtendedASTClass) => boolean => 
 	return (node: ExtendedASTClass): boolean => types.has(node.type);
 };
 
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-class ExtendedASTClass implements ExtendedAST {
+class ExtendedASTClass {
 	declare parentNode;
 	declare childNodes: this[];
 	declare data?: string;

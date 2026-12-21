@@ -29,7 +29,7 @@ import type {
 // 必须写在一行内
 // eslint-disable-next-line @stylistic/max-len
 import type {Config, ConfigData, LintConfig, LintError, AST, LanguageService, SignatureData, TokenTypes, CompletionItem, Parser} from '../base';
-import type {} from './modules.js';
+import './modules.js';
 
 /* NOT EXPORTED */
 
@@ -126,7 +126,11 @@ export type codejar = (textbox: HTMLTextAreaElement, include?: boolean, linenums
 
 export interface LanguageServiceBase extends Omit<
 	LanguageService,
-	'provideDocumentSymbols' | 'provideCodeAction' | 'resolveCompletionItem'
+	'provideDocumentSymbols'
+	| 'provideCodeAction'
+	| 'resolveCodeAction'
+	| 'resolveCompletionItem'
+	| 'provideColorPresentations'
 > {
 	data?: SignatureData;
 	provideDocumentColors(text: string): Promise<ColorInformation[]>;
@@ -137,20 +141,20 @@ export interface LanguageServiceBase extends Omit<
 	findTemplateTokens(): Promise<AST[]>;
 }
 
-export interface ExtendedAST extends AST {
-	parentNode: this | undefined;
-	nextSibling: this | undefined;
-	previousSibling: this | undefined;
-	firstChild: this | undefined;
-	lastChild: this | undefined;
-	childNodes: this[];
+export type ExtendedAST = AST & {
+	parentNode: ExtendedAST | undefined;
+	nextSibling: ExtendedAST | undefined;
+	previousSibling: ExtendedAST | undefined;
+	firstChild: ExtendedAST | undefined;
+	lastChild: ExtendedAST | undefined;
+	childNodes: ExtendedAST[];
 	length: number;
-	getRootNode(): this;
+	getRootNode(): ExtendedAST;
 	is(type: TokenTypes): boolean;
-	closest(selector: string): this | undefined;
-	querySelector(selector: string): this | undefined;
-	querySelectorAll(selector: string): this[];
-}
+	closest(selector: string): ExtendedAST | undefined;
+	querySelector(selector: string): ExtendedAST | undefined;
+	querySelectorAll(selector: string): ExtendedAST[];
+};
 
 /* eslint-disable @typescript-eslint/method-signature-style */
 export interface wikiparse {
