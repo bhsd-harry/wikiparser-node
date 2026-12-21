@@ -92,7 +92,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 							// @ts-expect-error abstract class
 							super.insertAt(new ImagemapLinkToken(
 								line.slice(0, i),
-								mtIn.slice(1) as [string, string | undefined],
+								mtIn.slice(1),
 								substr.slice(substr.indexOf(']]') + 2),
 								config,
 								accum,
@@ -110,7 +110,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 							// @ts-expect-error abstract class
 							super.insertAt(new ImagemapLinkToken(
 								line.slice(0, i),
-								mtEx.slice(1) as [string, string | undefined, string | undefined],
+								mtEx.slice(1),
 								substr.slice(substr.indexOf(']') + 1),
 								config,
 								accum,
