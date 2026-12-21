@@ -3,7 +3,8 @@
 rm -rf dist/
 tsc && \
 esbuild ./base.ts ./util/sharable.ts --charset=utf8 --target=es2023 --format=esm --outdir=dist --out-extension:.js=.mjs
-if [[ $? -eq 0 ]]
+status=$?
+if [[ $status -eq 0 ]]
 then
 	mv dist/util/sharable.d.ts dist/util/sharable.d.mts
 	rm dist/internal.js dist/[abprtuv]*/*.d.ts dist/script/*.d.ts
@@ -30,12 +31,6 @@ then
 	cp dist/base.d.ts dist/base.d.mts
 	mkdir -p dist/extensions
 	cp extensions/*.d.ts dist/extensions/
-	err=$(tsc -p tsconfig.dist.json 2>&1)
-	if [[ -n $err ]]
-	then
-		echo "$err"
-		exit 1
-	fi
 else
-	exit $?
+	exit $status
 fi

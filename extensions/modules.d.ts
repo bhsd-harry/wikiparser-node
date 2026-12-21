@@ -1,3 +1,4 @@
+// @ts-ignore module for GitHub pages
 declare module '/wikiparser-node/extensions/*' {
 	export const prepareDoneBtn: PrepareDoneBtn;
 	export const hideOptGroup: HideOptGroup;

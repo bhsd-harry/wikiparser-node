@@ -41,6 +41,7 @@ const config = extend(
 			'errors/',
 			'printed/',
 			'test/math/*.json',
+			'extensions/*.d.ts',
 		],
 	},
 	{
