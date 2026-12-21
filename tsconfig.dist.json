@@ -1,10 +1,13 @@
 {
-	"extends": "./tsconfig.json",
 	"include": [
 		"dist/**/*.d.ts"
 	],
-	"exclude": [],
 	"compilerOptions": {
-		"noEmit": true
+		"lib": [
+			"esnext",
+			"dom"
+		],
+		"noEmit": true,
+		"skipLibCheck": true
 	}
 }

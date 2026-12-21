@@ -12,6 +12,7 @@ else
 		gsed -i -E "s/additional_dependencies: \[\"wikilint@.+\"\]/additional_dependencies: \[\"wikilint@$version\"\]/" README.md
 		rm package-lock.json
 		npm i --package-lock-only --min-release-age=0
+		npm audit fix --package-lock-only --min-release-age=0
 		git add -A
 		git commit -m "chore: bump version to v$1-m"
 		git push
