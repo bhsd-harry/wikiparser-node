@@ -14,6 +14,7 @@ import {
 import {
 	isInside,
 	setParentNode,
+	setDocRoot,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -242,7 +243,7 @@ export class Token extends AstElement {
 					const accum = this.#accum;
 					for (const token of accum) {
 						(token as Token | undefined)?.build();
-						(token as Token | undefined)?.setDocRoot(this);
+						(token as Token | undefined)?.[setDocRoot](this);
 					}
 				}
 			}
