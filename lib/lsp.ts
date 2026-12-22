@@ -21,6 +21,7 @@ import {
 	/* NOT FOR BROWSER ONLY */
 
 	mathTags,
+	jsonTags,
 } from '../util/constants.js';
 import Parser from '../index.js';
 import {Token} from '../src/index.js';
@@ -90,7 +91,6 @@ import {execFile} from 'child_process';
 import {createHash} from 'crypto';
 import {colorsNamed, rgba as rgbaCulori} from '@bhsd/common/color';
 import findIndex from '../vendor/search.js';
-import {jsonTags} from '../util/constants.js';
 import {
 	EmbeddedJSONDocument,
 	EmbeddedCSSDocument,
@@ -595,13 +595,12 @@ export class LanguageService implements LanguageServiceBase {
 	#done2: Token | undefined;
 	// @ts-expect-error lazy initialization
 	#config: Config;
+	#publicConfig?: Config;
 	// @ts-expect-error lazy initialization
 	#include: boolean;
 	#completionConfig: [CompletionConfig, Config] | undefined;
 	/** @since v1.17.1 */
 	include = true;
-	/** @internal */
-	config?: Config;
 
 	/** @internal */
 	static data?: SignatureData;
@@ -642,6 +641,11 @@ export class LanguageService implements LanguageServiceBase {
 	}
 
 	/** @implements */
+	setConfig(config: Config): void {
+		this.#publicConfig = config;
+	}
+
+	/** @implements */
 	async destroy(): Promise<void> {
 		this.#running = undefined;
 		this.#running2 = undefined;
@@ -661,7 +665,7 @@ export class LanguageService implements LanguageServiceBase {
 
 	/** 检查解析设置有无更新 */
 	#checkConfig(): boolean {
-		return this.#config === this.config && this.#include === this.include;
+		return this.#config === this.#publicConfig && this.#include === this.include;
 	}
 
 	/**
@@ -689,11 +693,11 @@ export class LanguageService implements LanguageServiceBase {
 	 * - 总是返回最新的解析结果
 	 */
 	async #parse(): Promise<Token> {
-		this.config ??= Parser.getConfig();
-		this.#config = this.config;
+		this.#publicConfig ??= Parser.getConfig();
+		this.#config = this.#publicConfig;
 		this.#include = this.include;
 		const text = this.#text,
-			root = await partialParse(text, () => this.#text, this.include, this.config);
+			root = await partialParse(text, () => this.#text, this.include, this.#config);
 		if (this.#checkConfig() && this.#text === text) {
 			this.#done = root;
 			this.#running = undefined;
@@ -730,11 +734,11 @@ export class LanguageService implements LanguageServiceBase {
 	 * - 总是返回最新的解析结果
 	 */
 	async #parseSignature(): Promise<Token> {
-		this.config ??= Parser.getConfig();
-		this.#config = this.config;
+		this.#publicConfig ??= Parser.getConfig();
+		this.#config = this.#publicConfig;
 		this.#include = this.include;
 		const text = this.#text2,
-			root = await partialParse(text, () => this.#text2, this.include, this.config);
+			root = await partialParse(text, () => this.#text2, this.include, this.#config);
 		if (this.#checkConfig() && this.#text2 === text) {
 			this.#done2 = root;
 			this.#running2 = undefined;
@@ -835,8 +839,8 @@ export class LanguageService implements LanguageServiceBase {
 
 	/** 准备自动补全设置 */
 	#prepareCompletionConfig(): CompletionConfig {
-		if (!this.#completionConfig || this.#completionConfig[1] !== this.config) {
-			this.config ??= Parser.getConfig();
+		if (!this.#completionConfig || this.#completionConfig[1] !== this.#publicConfig) {
+			this.#publicConfig ??= Parser.getConfig();
 			const {
 					nsid,
 					ext,
@@ -845,7 +849,7 @@ export class LanguageService implements LanguageServiceBase {
 					doubleUnderscore,
 					protocol,
 					img,
-				} = this.config,
+				} = this.#publicConfig,
 				tags = new Set([ext, html].flat(2));
 			const re = new RegExp(
 					'(?:' // eslint-disable-line prefer-template
@@ -883,7 +887,7 @@ export class LanguageService implements LanguageServiceBase {
 						.filter(k => k.endsWith('$1') || !k.includes('$1'))
 						.map(k => k.replace(/\$1$/u, '')),
 				},
-				this.config,
+				this.#publicConfig,
 			];
 		}
 		return this.#completionConfig[0];
@@ -1133,20 +1137,20 @@ export class LanguageService implements LanguageServiceBase {
 		if (!LanguageService.data) {
 			return item;
 		}
-		this.config ??= Parser.getConfig();
+		this.#publicConfig ??= Parser.getConfig();
 		const {kind} = item,
 			Constant: typeof CompletionItemKind.Constant = 21,
 			Function: typeof CompletionItemKind.Function = 3;
 		let {label} = item,
 			doc: SignatureInfo | undefined;
 		if (kind === 'Constant' || kind === Constant) {
-			const [,, insensitive, sensitive] = this.config.doubleUnderscore;
+			const [,, insensitive, sensitive] = this.#publicConfig.doubleUnderscore;
 			if (label.endsWith('_')) {
 				label = label.slice(2, -2);
 			}
 			doc = LanguageService.#getBehaviorSwitch(normalizeMagicWord(label, insensitive, sensitive));
 		} else if ((kind === 'Function' || kind === Function) && !label.startsWith('/')) {
-			const [insensitive, sensitive] = this.config.parserFunction;
+			const [insensitive, sensitive] = this.#publicConfig.parserFunction;
 			doc = LanguageService.#getParserFunction(normalizeMagicWord(label, insensitive, sensitive));
 		}
 		if (doc?.description) {
@@ -1481,8 +1485,8 @@ export class LanguageService implements LanguageServiceBase {
 	 * @param text source Wikitext / 源代码
 	 */
 	async provideLinks(text: string): Promise<DocumentLink[]> {
-		this.config ??= Parser.getConfig();
-		const {articlePath, protocol} = this.config,
+		this.#publicConfig ??= Parser.getConfig();
+		const {articlePath, protocol} = this.#publicConfig,
 			absolute = articlePath?.includes('//'),
 			protocolRegex = getLinkRegex(protocol);
 		return (await this.#queue(text))
@@ -1566,7 +1570,7 @@ export class LanguageService implements LanguageServiceBase {
 							target,
 							type === 'attr-value' ? 10 : 0,
 							false,
-							this.config,
+							this.#config,
 							{temporary: true},
 						);
 						if (!title.valid) {
@@ -2135,11 +2139,11 @@ export class LanguageService implements LanguageServiceBase {
 		const [site, host] = Parser.getWMFSite(wiki);
 		try {
 			const config: ConfigData = require(path.join('..', '..', 'config', `${site}.json`));
-			this.config = Parser.getConfig(config);
+			this.#publicConfig = Parser.getConfig(config);
 		} catch {
-			this.config = await Parser.fetchConfig(site, `${host}/w`, user);
+			this.#publicConfig = await Parser.fetchConfig(site, `${host}/w`, user);
 		}
-		this.config.articlePath = `${host}/wiki/`;
+		this.#publicConfig.articlePath = `${host}/wiki/`;
 	}
 
 	/** @implements */

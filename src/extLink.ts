@@ -2,6 +2,9 @@ import {
 	MAX_STAGE,
 } from '../util/constants.js';
 import {generateForSelf} from '../util/lint.js';
+import {
+	isInside,
+} from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -83,7 +86,7 @@ export abstract class ExtLinkToken extends Token {
 			const errors = super.lint(start, depth, re),
 				rule = 'var-anchor',
 				s = Parser.lintConfig.getSeverity(rule, 'extLink');
-			if (s && this.length === 1 && this.isInside('heading-title')) {
+			if (s && this.length === 1 && this[isInside]('heading-title')) {
 				errors.push(generateForSelf(this, {start}, rule, 'variable-anchor', s));
 			}
 			return errors;

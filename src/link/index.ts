@@ -1,5 +1,6 @@
 import {rawurldecode} from '@bhsd/common';
 import {generateForSelf, fixBy} from '../../util/lint.js';
+import {isInside} from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {LinkBaseToken} from './base.js';
 import type {LintError} from '../../base.js';
@@ -34,7 +35,7 @@ export abstract class LinkToken extends LinkBaseToken {
 				rule = 'nested-link',
 				{lintConfig} = Parser,
 				s = lintConfig.getSeverity(rule);
-			if (s && this.isInside('ext-link-text')) {
+			if (s && this[isInside]('ext-link-text')) {
 				const e = generateForSelf(this, {start}, rule, 'link-in-extlink', s);
 				if (lintConfig.computeEditInfo || lintConfig.fix) {
 					e.fix = fixBy(e, 'delink', this.innerText);
