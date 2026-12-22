@@ -14,6 +14,7 @@ import {
 } from '../util/constants.js';
 import {
 	setAttribute,
+	getPadding,
 
 	/* PRINT ONLY */
 
@@ -347,7 +348,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.modifier.length + 2;
 	}
 

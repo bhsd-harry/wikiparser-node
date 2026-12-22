@@ -2,6 +2,9 @@ import {generateForChild, fixBy, fixByPipe} from '../../util/lint.js';
 import {
 	BuildMethod,
 } from '../../util/constants.js';
+import {
+	getGaps,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {cached} from '../../mixin/cached.js';
 import Parser from '../../index.js';
@@ -143,7 +146,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (i === 1) {
 			return this.#innerSyntax.length;

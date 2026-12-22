@@ -149,8 +149,6 @@ const config = extend(
 					ignoreOverrideMethods: true,
 					exceptMethods: [
 						'escape',
-						'getGaps',
-						'getPadding',
 						'provideColorPresentations',
 						'provideCodeAction',
 					],

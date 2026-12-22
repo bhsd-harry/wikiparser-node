@@ -4,6 +4,7 @@ import {
 import {generateForSelf} from '../util/lint.js';
 import {
 	isInside,
+	getGaps,
 } from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import Parser from '../index.js';
@@ -76,7 +77,7 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.#space.length;
 	}
 

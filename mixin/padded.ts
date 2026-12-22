@@ -1,3 +1,5 @@
+import {getPadding} from '../util/symbols.js';
+
 /**
  * 给定 padding 的类
  * @param padding padding 字符串
@@ -5,7 +7,7 @@
  */
 export const padded = ({length}: string) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class PaddedToken extends constructor {
-		override getPadding(): number {
+		override [getPadding](): number {
 			return length;
 		}
 	}

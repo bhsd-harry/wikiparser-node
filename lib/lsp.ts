@@ -15,6 +15,7 @@ import {Shadow} from '../util/debug.js';
 import {
 	MAX_STAGE,
 } from '../util/constants.js';
+import {getPadding} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from '../src/index.js';
 import type {
@@ -1436,7 +1437,7 @@ export class LanguageService implements LanguageServiceBase {
 			return undefined;
 		}
 		let j = -1;
-		for (let cur = lastChild.getAbsoluteIndex() + lastChild.getPadding(); j < n; j++) {
+		for (let cur = lastChild.getAbsoluteIndex() + lastChild[getPadding](); j < n; j++) {
 			cur += childNodes[j + 1]!.toString().length + 1;
 			if (cur > character) {
 				break;

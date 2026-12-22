@@ -6,6 +6,7 @@ import {
 import {generateForChild, fixByEscape} from '../util/lint.js';
 import {
 	setAttribute,
+	getGaps,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -128,7 +129,7 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.anon ? 0 : 1;
 	}
 
