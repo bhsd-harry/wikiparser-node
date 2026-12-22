@@ -15,6 +15,13 @@ import {
 
 	sanitize,
 } from '../../util/string.js';
+import {
+	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+} from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
 import {AtomToken} from '../atom.js';
@@ -22,9 +29,6 @@ import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER */
 
-import {
-	safeAppend,
-} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -164,7 +168,7 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			1;
 		return gap;

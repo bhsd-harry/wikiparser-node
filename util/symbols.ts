@@ -1,6 +1,5 @@
 export const isInside = Symbol('isInside'),
-	isInvalid = Symbol('isInvalid'),
-	getDimension = Symbol('getDimension'),
+	getGaps = Symbol('getGaps'),
 	safeAppend = Symbol('safeAppend'),
 	safeReplaceChildren = Symbol('safeReplaceChildren'),
 	setNextSibling = Symbol('setNextSibling'),

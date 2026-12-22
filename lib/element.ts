@@ -6,6 +6,7 @@ import {
 	isInside,
 	safeAppend,
 	safeReplaceChildren,
+	getGaps,
 
 	/* NOT FOR BROWSER */
 
@@ -160,7 +161,7 @@ export abstract class AstElement extends AstNode {
 		const childNodes = (this as AstElement as Token).getChildNodes();
 		for (let i = childNodes.length - 1; i >= 0; i--) {
 			const {type, data} = childNodes[i]!;
-			if (type !== 'text' || childNodes.length === 1 || this.getGaps(i - (i && 1))) {
+			if (type !== 'text' || childNodes.length === 1 || this[getGaps](i - (i && 1))) {
 				//
 			} else if (data === '') {
 				remove(i, childNodes);

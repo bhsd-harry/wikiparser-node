@@ -6,6 +6,7 @@ import {
 	setAttribute,
 	updateTree,
 	setDocRoot,
+	getGaps,
 } from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -148,7 +149,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getGaps(_: number): number {
+	[getGaps](_: number): number { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return 0;
 	}
 

@@ -1,6 +1,9 @@
 import {
 	BuildMethod,
 } from '../../util/constants.js';
+import {
+	getGaps,
+} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 import {Token} from '../index.js';
 import {
@@ -137,7 +140,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		// eslint-disable-next-line unicorn/prefer-ternary
 		if (i === 1) {
 			return this.#innerSyntax.length;

@@ -3,6 +3,7 @@ import {
 } from '../util/string.js';
 import {
 	setAttribute,
+	getGaps,
 } from '../util/symbols.js';
 import {Token} from './index.js';
 import type {
@@ -134,7 +135,7 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.anon ? 0 : 1;
 	}
 

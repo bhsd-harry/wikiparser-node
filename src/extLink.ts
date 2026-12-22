@@ -1,6 +1,9 @@
 import {
 	MAX_STAGE,
 } from '../util/constants.js';
+import {
+	getGaps,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {MagicLinkToken} from './magicLink.js';
 import type {
@@ -96,7 +99,7 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.#space.length;
 	}
 

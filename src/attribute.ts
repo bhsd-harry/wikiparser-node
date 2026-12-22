@@ -18,6 +18,9 @@ import {
 	extAttrs,
 	htmlAttrs,
 } from '../util/sharable.js';
+import {
+	getGaps,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
 import type {
@@ -197,7 +200,7 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.#equal
 			? this.#equal.length
 			: 0;

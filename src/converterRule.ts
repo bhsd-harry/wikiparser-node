@@ -1,6 +1,9 @@
 import {
 	MAX_STAGE,
 } from '../util/constants.js';
+import {
+	getGaps,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
@@ -104,7 +107,7 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			1;
 		return gap;

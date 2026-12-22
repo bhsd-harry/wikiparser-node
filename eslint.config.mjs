@@ -148,7 +148,6 @@ const config = extend(
 					ignoreOverrideMethods: true,
 					exceptMethods: [
 						'createRange',
-						'getGaps',
 					],
 				},
 			],

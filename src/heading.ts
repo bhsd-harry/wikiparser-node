@@ -4,6 +4,9 @@ import {
 
 	Shadow,
 } from '../util/debug.js';
+import {
+	getGaps,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {SyntaxToken} from './syntax.js';
 import type {
@@ -93,7 +96,7 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.level;
 	}
 
