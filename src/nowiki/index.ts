@@ -4,8 +4,9 @@ import type {
 	ExtToken,
 	AstNodes,
 } from '../../internal.js';
-
-import {safeReplaceChildren} from '../../util/symbols.js';
+import {
+	safeReplaceChildren,
+} from '../../util/symbols.js';
 
 /**
  * text-only token inside an extension tag

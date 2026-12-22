@@ -7,6 +7,9 @@ import {
 import {
 	BuildMethod,
 } from '../util/constants.js';
+import {
+	setAttribute,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {ParameterToken} from './parameter.js';
 import {AtomToken} from './atom.js';
@@ -187,7 +190,7 @@ export abstract class TranscludeToken extends Token {
 		if (
 			isRaw || isSubst || !modifier
 		) {
-			this.setAttribute('modifier', modifier);
+			this[setAttribute]('modifier', modifier);
 			this.#raw = isRaw;
 			return Boolean(modifier);
 		}
@@ -282,7 +285,7 @@ export abstract class TranscludeToken extends Token {
 				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 				addedToken as ParameterToken,
 			newName = String(i + 1);
-		token.setAttribute('name', newName);
+		token[setAttribute]('name', newName);
 		this.getArgs(newName, false, false).add(token);
 	}
 

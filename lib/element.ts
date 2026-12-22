@@ -2,7 +2,10 @@ import {
 	text,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
-import {isInside, safeAppend, safeReplaceChildren} from '../util/symbols.js';
+import {
+	safeAppend,
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {ElementLike} from '../mixin/elementLike.js';

@@ -1,3 +1,7 @@
+import {
+	setNextSibling,
+	setPreviousSibling,
+} from './symbols';
 import type {TokenTypes, Config} from '../base';
 import type {
 	AstNodes,
@@ -44,8 +48,8 @@ export const setChildNodes = (
 	if (nodes === inserted) {
 		parent.setChildNodes(nodes);
 	} else {
-		nodes[position - 1]?.setNextSibling(nodes[position]);
-		nodes[position + inserted.length]?.setPreviousSibling(nodes[position + inserted.length - 1]);
+		nodes[position - 1]?.[setNextSibling](nodes[position]);
+		nodes[position + inserted.length]?.[setPreviousSibling](nodes[position + inserted.length - 1]);
 	}
 };
 
