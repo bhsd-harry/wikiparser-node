@@ -1,4 +1,5 @@
 import {generateForSelf, fixByRemove, fixByClose, fixByOpen} from '../../util/lint.js';
+import {isInside} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import Parser from '../../index.js';
@@ -153,7 +154,7 @@ export abstract class HtmlToken extends TagToken {
 			}
 			rule = 'bold-header';
 			s = lintConfig.getSeverity(rule, name);
-			if (s && (name === 'b' || name === 'strong') && this.isInside('heading-title')) {
+			if (s && (name === 'b' || name === 'strong') && this[isInside]('heading-title')) {
 				const e = generateForSelf(this, rect, rule, 'bold-in-header', s);
 				if (computeEditInfo) {
 					e.suggestions = [fixByRemove(e)];
@@ -213,7 +214,7 @@ export abstract class HtmlToken extends TagToken {
 						) {
 							error.suggestions = [fixByClose(start + 1, '/')];
 						}
-						if (this.isInside('heading-title')) {
+						if (this[isInside]('heading-title')) {
 							error.rule = 'format-leakage';
 							s = lintConfig.getSeverity('format-leakage', name);
 						}

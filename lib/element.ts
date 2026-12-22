@@ -5,6 +5,7 @@ import {setChildNodes} from '../util/debug.js';
 import {
 	MAX_DEPTH,
 } from '../util/constants.js';
+import {isInside, safeAppend, safeReplaceChildren} from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {
@@ -72,7 +73,7 @@ export abstract class AstElement extends AstNode {
 	}
 
 	/** @internal */
-	isInside(type: TokenTypes): boolean {
+	[isInside](type: TokenTypes): boolean {
 		LINT: return this.closest(`${type},ext`)?.type === type;
 	}
 
@@ -83,23 +84,23 @@ export abstract class AstElement extends AstNode {
 	 * @param elements nodes to be inserted / 插入节点
 	 */
 	append(...elements: (AstNodes | string)[]): void {
-		this.safeAppend(elements);
+		this[safeAppend](elements);
 	}
 
 	/** @internal */
-	safeAppend(elements: readonly (AstNodes | string)[]): void {
+	[safeAppend](elements: readonly (AstNodes | string)[]): void {
 		for (const element of elements) {
 			this.insertAt(element as AstNodes);
 		}
 	}
 
 	/** @internal */
-	safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
+	[safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
 		LSP: {
 			for (let i = this.length - 1; i >= 0; i--) {
 				this.removeAt(i);
 			}
-			this.safeAppend([...elements]);
+			this[safeAppend]([...elements]);
 		}
 	}
 

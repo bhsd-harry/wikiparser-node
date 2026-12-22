@@ -2,6 +2,7 @@ import {
 	text,
 	removeComment,
 } from '../util/string.js';
+import {safeAppend} from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
@@ -46,7 +47,7 @@ export abstract class ConverterToken extends Token {
 				new ConverterRuleToken(rules.join(';'), false, config, accum) as ConverterRuleToken,
 			);
 		} else {
-			this.safeAppend([
+			this[safeAppend]([
 				firstRuleToken,
 				...rules.slice(1)
 					// @ts-expect-error abstract class
