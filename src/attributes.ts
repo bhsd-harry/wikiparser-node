@@ -44,6 +44,7 @@ import {
 
 	isInside,
 	getPadding,
+	remove,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -461,13 +462,13 @@ export abstract class AttributesToken extends Token {
 								severity,
 							);
 						if (computeEditInfo || fix) {
-							const remove = fixByRemove(e);
+							const removing = fixByRemove(e);
 							if (!value || values.has(value)) {
-								e.fix = remove;
+								e.fix = removing;
 							} else {
 								values.add(value);
 								if (computeEditInfo) {
-									e.suggestions = [remove];
+									e.suggestions = [removing];
 								}
 							}
 						}
@@ -652,7 +653,7 @@ export abstract class AttributesToken extends Token {
 	 */
 	removeAttr(key: string): void {
 		for (const attr of this.getAttrTokens(key)) {
-			attr.removeInternal();
+			attr[remove]();
 		}
 	}
 

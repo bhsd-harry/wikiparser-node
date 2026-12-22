@@ -12,7 +12,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import Parser from '../index.js';
@@ -238,7 +238,7 @@ export abstract class ExtLinkToken extends Token {
 			root.setAcceptable(stage7Accepted);
 			this.insertAt(root);
 		} else {
-			lastChild[safeReplaceChildren](root.childNodes);
+			lastChild[replaceChildren](root.childNodes);
 		}
 		this.#space ||= ' ';
 	}

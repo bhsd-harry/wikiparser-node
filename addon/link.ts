@@ -3,7 +3,7 @@
 import {classes, MAX_STAGE} from '../util/constants';
 import {Shadow, isLink} from '../util/debug';
 import {encode} from '../util/string';
-import {safeReplaceChildren} from '../util/symbols';
+import {replaceChildren, remove} from '../util/symbols';
 import {stage2Accepted} from '../lib/ranges';
 import Parser from '../index';
 import {Token} from '../src/index';
@@ -39,7 +39,7 @@ LinkBaseToken.prototype.setLinkText =
 	/** @implements */
 	function(linkStr): void {
 		if (linkStr === undefined) {
-			this.childNodes[1]?.removeInternal();
+			this.childNodes[1]?.[remove]();
 			return;
 		} else if (this.length === 1) {
 			const config = this.getConfig();
@@ -54,7 +54,7 @@ LinkBaseToken.prototype.setLinkText =
 				return inner;
 			}));
 		}
-		this.lastChild[safeReplaceChildren](Parser.parseWithRef(linkStr, this.lastChild, MAX_STAGE).childNodes);
+		this.lastChild[replaceChildren](Parser.parseWithRef(linkStr, this.lastChild, MAX_STAGE).childNodes);
 	};
 
 LinkToken.prototype.setLangLink =

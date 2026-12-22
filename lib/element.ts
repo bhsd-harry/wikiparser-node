@@ -13,10 +13,11 @@ import {
 } from '../util/constants.js';
 import {
 	isInside,
-	safeAppend,
-	safeReplaceChildren,
+	append,
+	replaceChildren,
 	getPadding,
 	getGaps,
+	setAbsoluteIndex,
 
 	/* PRINT ONLY */
 
@@ -27,6 +28,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	setParentNode,
+	updatePrev,
 } from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
@@ -87,7 +89,7 @@ export interface AstElement extends AstNode, ElementLike {}
 const remove = (i: number, childNodes: AstNodes[]): void => {
 	childNodes[i]![setParentNode]();
 	childNodes.splice(i, 1);
-	childNodes[i]?.updatePrev(childNodes[i - 1]);
+	childNodes[i]?.[updatePrev](childNodes[i - 1]);
 };
 
 /* NOT FOR BROWSER END */
@@ -228,23 +230,23 @@ export abstract class AstElement extends AstNode {
 	 * @param elements nodes to be inserted / 插入节点
 	 */
 	append(...elements: (AstNodes | string)[]): void {
-		this[safeAppend](elements);
+		this[append](elements);
 	}
 
 	/** @internal */
-	[safeAppend](elements: readonly (AstNodes | string)[]): void {
+	[append](elements: readonly (AstNodes | string)[]): void {
 		for (const element of elements) {
 			this.insertAt(element as AstNodes);
 		}
 	}
 
 	/** @internal */
-	[safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
+	[replaceChildren](elements: readonly (AstNodes | string)[]): void {
 		LSP: {
 			for (let i = this.length - 1; i >= 0; i--) {
 				this.removeAt(i);
 			}
-			this[safeAppend]([...elements]);
+			this[append]([...elements]);
 		}
 	}
 
@@ -304,7 +306,7 @@ export abstract class AstElement extends AstNode {
 						{nextSibling} = cur,
 						str = cur.toString(),
 						l = str.length;
-					cur.setAbsoluteIndex(acc);
+					cur[setAbsoluteIndex](acc);
 					acc += l;
 					// 优先选择靠前的非文本兄弟节点，但永不进入假节点
 					if (
@@ -364,7 +366,7 @@ export abstract class AstElement extends AstNode {
 			const {length, childNodes} = this;
 			for (let i = 0, cur = start + this[getPadding](); i < length; i++) {
 				const child = childNodes[i]!;
-				child.setAbsoluteIndex(cur, true);
+				child[setAbsoluteIndex](cur, true);
 				const childErrors = child.lint(cur, depth + 1, re);
 				if (childErrors.length > 0) {
 					errors = [...errors, ...childErrors];
@@ -427,7 +429,7 @@ export abstract class AstElement extends AstNode {
 				for (let i = 0, cur = start + this[getPadding](); i < l; i++) {
 					const child = childNodes[i]!,
 						{length} = child.toString();
-					child.setAbsoluteIndex(cur, true);
+					child[setAbsoluteIndex](cur, true);
 					json.childNodes!.push(
 						child.type === 'text'
 							? {data: child.data, range: [cur, cur + length]} as unknown as AST
@@ -545,7 +547,7 @@ export abstract class AstElement extends AstNode {
 	 * @param elements nodes to be inserted / 新的子节点
 	 */
 	replaceChildren(...elements: (AstNodes | string)[]): void {
-		this[safeReplaceChildren](elements);
+		this[replaceChildren](elements);
 	}
 
 	/**

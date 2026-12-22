@@ -12,6 +12,7 @@ import type {Token, AtomToken} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {remove} from '../../util/symbols.js';
 import {textOnlyAccepted, getAcceptable} from '../../lib/ranges.js';
 
 const accepted = getAcceptable({AtomToken: 0, NoincludeToken: 1});
@@ -112,7 +113,7 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 	/** @internal */
 	override setLinkText(linkStr?: string): void {
 		if (!linkStr) {
-			this.childNodes[1]?.removeInternal();
+			this.childNodes[1]?.[remove]();
 		}
 	}
 }

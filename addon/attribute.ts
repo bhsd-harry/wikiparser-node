@@ -3,7 +3,11 @@
 import {classes} from '../util/constants';
 import {Shadow} from '../util/debug';
 import {trimLc} from '../util/string';
-import {isInside, safeReplaceChildren} from '../util/symbols';
+import {
+	isInside,
+	replaceChildren,
+	remove,
+} from '../util/symbols';
 import Parser from '../index';
 import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document';
 import {AttributeToken, stages} from '../src/attribute';
@@ -32,7 +36,7 @@ AttributeToken.prototype.setValue =
 	/** @implements */
 	function(value): void {
 		if (value === false) {
-			this.removeInternal();
+			this[remove]();
 			return;
 		} else if (value === true) {
 			this.setEqual('');
@@ -46,7 +50,7 @@ AttributeToken.prototype.setValue =
 		if (value.includes('"') && value.includes(`'`)) {
 			throw new RangeError('Attribute values cannot contain single and double quotes simultaneously!');
 		}
-		lastChild[safeReplaceChildren](Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
+		lastChild[replaceChildren](Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
 		this.setEqual(this[isInside]('parameter') ? '{{=}}' : '=');
 		if (value.includes('"')) {
 			this.setQuote(`'`);
@@ -65,7 +69,7 @@ AttributeToken.prototype.rename =
 		if (!(lastChild instanceof AtomToken)) {
 			throw new Error(`${name} attribute cannot be renamed!`);
 		}
-		firstChild[safeReplaceChildren](Parser.parseWithRef(key, this, stages[type] + 1).childNodes);
+		firstChild[replaceChildren](Parser.parseWithRef(key, this, stages[type] + 1).childNodes);
 	};
 
 AttributeToken.prototype.css =

@@ -11,7 +11,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -297,7 +297,7 @@ export abstract class ConverterRuleToken extends Token {
 	 * @param to target of language conversion / 转换目标
 	 */
 	setTo(to: string): void {
-		this.lastChild[safeReplaceChildren](Parser.parseWithRef(to, this).childNodes);
+		this.lastChild[replaceChildren](Parser.parseWithRef(to, this).childNodes);
 	}
 
 	/**
@@ -336,7 +336,7 @@ export abstract class ConverterRuleToken extends Token {
 				0,
 			);
 		}
-		this.firstChild[safeReplaceChildren](Parser.parseWithRef(from, this).childNodes);
+		this.firstChild[replaceChildren](Parser.parseWithRef(from, this).childNodes);
 	}
 
 	/**

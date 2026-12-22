@@ -10,7 +10,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -308,7 +308,7 @@ export abstract class ParameterToken extends Token {
 	 * @param value parameter value / 参数值
 	 */
 	setValue(value: string): void {
-		this.lastChild[safeReplaceChildren](Parser.parseWithRef(value, this).childNodes);
+		this.lastChild[replaceChildren](Parser.parseWithRef(value, this).childNodes);
 	}
 
 	/**
@@ -339,7 +339,7 @@ export abstract class ParameterToken extends Token {
 				throw new RangeError(`Parameter renaming causes duplicated parameters: ${name}`);
 			}
 		}
-		this.firstChild[safeReplaceChildren](root.childNodes);
+		this.firstChild[replaceChildren](root.childNodes);
 	}
 }
 

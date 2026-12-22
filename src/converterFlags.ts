@@ -16,6 +16,7 @@ import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 
 import {Shadow} from '../util/debug.js';
 import {classes, events} from '../util/constants.js';
+import {remove} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -310,7 +311,7 @@ export abstract class ConverterFlagsToken extends Token {
 	 */
 	removeFlag(flag: string): void {
 		for (const token of this.getFlagTokens(flag)) {
-			token.removeInternal();
+			token[remove]();
 		}
 	}
 

@@ -11,7 +11,7 @@ import type {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
@@ -41,7 +41,7 @@ declare global {
 		insertAt(token: unknown, i?: number): unknown;
 		addEventListener(events: string | string[], listener: (...args: any[]) => void): void;
 		dispatchEvent(e: Event, data: unknown): void;
-		[safeReplaceChildren](elements: readonly (AstNodes | string)[]): void;
+		[replaceChildren](elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		getConfig(): Config;

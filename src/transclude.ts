@@ -35,7 +35,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
@@ -553,14 +553,14 @@ export abstract class TranscludeToken extends Token {
 	/**
 	 * 处理匿名参数更改
 	 * @param addedToken 新增的参数
-	 * @param append 是否在末尾新增参数
+	 * @param appending 是否在末尾新增参数
 	 */
-	#handleAnonArgChange(addedToken: ParameterToken, append?: boolean): void;
+	#handleAnonArgChange(addedToken: ParameterToken, appending?: boolean): void;
 	#handleAnonArgChange(addedToken: number): void;
 	#handleAnonArgChange(
 		addedToken: ParameterToken
 			| number,
-		append?: boolean,
+		appending?: boolean,
 	): void {
 		/* NOT FOR BROWSER */
 
@@ -581,7 +581,7 @@ export abstract class TranscludeToken extends Token {
 
 		let i: number;
 		const {anonCount} = this;
-		if (append) {
+		if (appending) {
 			i = anonCount - 1;
 
 			/* NOT FOR BROWSER */
@@ -593,7 +593,7 @@ export abstract class TranscludeToken extends Token {
 			/* NOT FOR BROWSER END */
 
 			const token =
-					!append ? // eslint-disable-line unicorn/no-negated-condition
+					!appending ? // eslint-disable-line unicorn/no-negated-condition
 						args![i]! :
 						addedToken as ParameterToken,
 				{name} = token,
@@ -813,7 +813,7 @@ export abstract class TranscludeToken extends Token {
 			if (token.length > 1) {
 				token.removeAt(1);
 			}
-			token[safeAppend](cloned);
+			token[append](cloned);
 			return token;
 		});
 	}

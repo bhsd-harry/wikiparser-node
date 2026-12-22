@@ -4,6 +4,7 @@ import {
 } from '../util/constants';
 import {sanitizeAttr} from '../util/string';
 import {formalize} from '../util/html';
+import {remove} from '../util/symbols';
 import type {RenderOpt} from '../base';
 import type {
 	Token,
@@ -73,7 +74,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 				.join('');
 		}
 		for (const indicator of indicatorList) {
-			indicator.removeInternal();
+			indicator[remove]();
 		}
 	}
 

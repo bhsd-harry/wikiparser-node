@@ -34,7 +34,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -237,11 +237,11 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
+	override [replaceChildren](elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.setText('');
 		} else {
-			super[safeReplaceChildren](elements);
+			super[replaceChildren](elements);
 		}
 	}
 }

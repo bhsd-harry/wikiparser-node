@@ -5,7 +5,7 @@ import {Token} from './index.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants.js';
-import {safeReplaceChildren} from '../util/symbols.js';
+import {replaceChildren} from '../util/symbols.js';
 import {clone} from '../mixin/clone.js';
 import Parser from '../index.js';
 
@@ -36,7 +36,7 @@ export class OnlyincludeToken extends Token {
 		if (text.includes('</onlyinclude>')) {
 			throw new RangeError('"</onlyinclude>" is not allowed in the text!');
 		}
-		this[safeReplaceChildren](Parser.parseWithRef(text, this, undefined, true).childNodes);
+		this[replaceChildren](Parser.parseWithRef(text, this, undefined, true).childNodes);
 	}
 
 	/* NOT FOR BROWSER END */

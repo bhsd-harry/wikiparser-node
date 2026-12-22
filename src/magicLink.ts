@@ -23,7 +23,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -321,7 +321,7 @@ export abstract class MagicLinkToken extends Token {
 	 * @param url URL containing the protocol / 含协议的网址
 	 */
 	setTarget(url: string): void {
-		this[safeReplaceChildren](Parser.parseWithRef(url, this, 2).childNodes);
+		this[replaceChildren](Parser.parseWithRef(url, this, 2).childNodes);
 	}
 
 	/**

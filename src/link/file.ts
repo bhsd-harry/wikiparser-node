@@ -9,11 +9,11 @@ import {
 } from '../../util/constants.js';
 import {
 	isInside,
-	safeAppend,
+	append,
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -246,7 +246,7 @@ export abstract class FileToken extends LinkBaseToken {
 		super(link, undefined, config, accum, delimiter);
 		const {extension} = this.getTitle(true, true);
 		/-\{|\}-|\|/gu; // eslint-disable-line @typescript-eslint/no-unused-expressions
-		this[safeAppend](explode(text).map(
+		this[append](explode(text).map(
 			(part): ImageParameterToken =>
 				// @ts-expect-error abstract class
 				new ImageParameterToken(
@@ -667,7 +667,7 @@ export abstract class FileToken extends LinkBaseToken {
 				),
 		);
 		if (free) {
-			parameter[safeReplaceChildren](Parser.parseWithRef(value as string, this, MAX_STAGE).childNodes);
+			parameter[replaceChildren](Parser.parseWithRef(value as string, this, MAX_STAGE).childNodes);
 		}
 		this.insertAt(parameter);
 	}

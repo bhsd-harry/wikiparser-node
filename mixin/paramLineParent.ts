@@ -20,6 +20,7 @@ import {
 /* NOT FOR BROWSER */
 
 import {mixins} from '../util/constants.js';
+import {remove} from '../util/symbols.js';
 
 /* NOT FOR BROWSER END */
 
@@ -166,7 +167,7 @@ export const paramLineParent = <T extends AstConstructor>(constructor: T): T => 
 
 			removeParams(key: string): void {
 				for (const param of this.getParams(key)) {
-					param.removeInternal();
+					param[remove]();
 				}
 			}
 

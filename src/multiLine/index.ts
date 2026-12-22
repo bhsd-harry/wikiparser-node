@@ -1,4 +1,4 @@
-import {safeAppend} from '../../util/symbols.js';
+import {append} from '../../util/symbols.js';
 import {gapped} from '../../mixin/gapped.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
@@ -51,7 +51,7 @@ export abstract class MultiLineToken extends Token {
 				? config
 				: {...config, excludes: [...config.excludes, 'list']};
 			// @ts-expect-error abstract class
-			this[safeAppend](wikitext.split('\n').map(line => new SingleLineToken(line, newConfig, accum)));
+			this[append](wikitext.split('\n').map(line => new SingleLineToken(line, newConfig, accum)));
 		}
 	}
 

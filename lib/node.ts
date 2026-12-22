@@ -13,6 +13,12 @@ import {
 	getDimension,
 	getPadding,
 	getGaps,
+	setAbsoluteIndex,
+
+	/* PRINT ONLY */
+
+	updatePrev,
+	remove,
 } from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
@@ -452,7 +458,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setAbsoluteIndex(value: number, caching?: boolean): void {
+	[setAbsoluteIndex](value: number, caching?: boolean): void {
 		LINT: if (caching || Parser.viewOnly) {
 			this.#aIndex = [Shadow.rev, value];
 		}
@@ -497,7 +503,7 @@ export abstract class AstNode implements AstNodeBase {
 	/* PRINT ONLY */
 
 	/** @internal */
-	updatePrev(prev: AstNodes | undefined): void {
+	[updatePrev](prev: AstNodes | undefined): void {
 		LSP: {
 			this.#previousSibling = prev;
 			if (prev) {
@@ -507,7 +513,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	removeInternal(): number | undefined {
+	[remove](): number | undefined {
 		LSP: {
 			const {parentNode} = this,
 				i = parentNode?.childNodes.indexOf(this as AstNode as AstNodes);
@@ -623,7 +629,7 @@ export abstract class AstNode implements AstNodeBase {
 	 */
 	remove(ownLine?: boolean): void {
 		const {parentNode, nextSibling, previousSibling} = this,
-			i = this.removeInternal();
+			i = this[remove]();
 		if (
 			ownLine
 			&& i !== undefined
@@ -650,7 +656,7 @@ export abstract class AstNode implements AstNodeBase {
 	 */
 	replaceWith(...nodes: (AstNodes | string)[]): void {
 		this.insertAdjacent(nodes, 1);
-		this.removeInternal();
+		this[remove]();
 	}
 
 	/**

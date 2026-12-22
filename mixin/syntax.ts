@@ -1,7 +1,7 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
 import {mixins, events} from '../util/constants.js';
 import {text} from '../util/string.js';
-import {safeReplaceChildren} from '../util/symbols.js';
+import {replaceChildren} from '../util/symbols.js';
 import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
 
@@ -40,10 +40,10 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 			}
 		}
 
-		override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
+		override [replaceChildren](elements: readonly (AstNodes | string)[]): void {
 			if (Shadow.running || this.pattern.test(text(elements))) {
 				Shadow.run(() => {
-					super[safeReplaceChildren](elements);
+					super[replaceChildren](elements);
 				});
 			}
 		}

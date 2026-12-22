@@ -28,7 +28,7 @@ import {
 } from '../../util/html.js';
 import {classes} from '../../util/constants.js';
 import {noWrap} from '../../util/string.js';
-import {isInside, safeReplaceChildren} from '../../util/symbols.js';
+import {isInside, replaceChildren} from '../../util/symbols.js';
 import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 import type {TdAttrs, TdSubtypes} from './td.js';
@@ -208,7 +208,7 @@ export abstract class TableToken extends TrBaseToken {
 		/* NOT FOR BROWSER */
 
 		if (!accum) {
-			this.lastChild[safeReplaceChildren](Parser.parseWithRef(syntax, this, 2).childNodes);
+			this.lastChild[replaceChildren](Parser.parseWithRef(syntax, this, 2).childNodes);
 		}
 	}
 

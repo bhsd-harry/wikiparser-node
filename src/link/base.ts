@@ -28,7 +28,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 	setAttribute,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
@@ -401,7 +401,7 @@ export abstract class LinkBaseToken extends Token {
 			const C = this.constructor as new (...args: any[]) => this,
 				token = new C('', undefined, this.getConfig());
 			token.firstChild.safeReplaceWith(link);
-			token[safeAppend](linkText);
+			token[append](linkText);
 			return token;
 		});
 	}

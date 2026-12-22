@@ -1,9 +1,9 @@
 /* eslint @stylistic/operator-linebreak: [2, "before", {overrides: {"=": "after"}}] */
 
 import {classes} from '../util/constants';
-import {safeAppend, safeReplaceChildren} from '../util/symbols';
 import {Shadow} from '../util/debug';
 import {escapeRegExp} from '../util/string';
+import {append, replaceChildren, remove} from '../util/symbols';
 import {stage2Accepted} from '../lib/ranges';
 import Parser from '../index';
 import {Token} from '../src/index';
@@ -56,7 +56,7 @@ TranscludeToken.prototype.setValue =
 			// @ts-expect-error abstract class
 			(): ParameterToken => new ParameterToken(undefined, undefined, this.getConfig()),
 		);
-		token.firstChild[safeAppend](Parser.parseWithRef(key, this).childNodes);
+		token.firstChild[append](Parser.parseWithRef(key, this).childNodes);
 		token.lastChild.concatenate(Parser.parseWithRef(value, this).childNodes);
 		if (newline) {
 			format(this);
@@ -72,7 +72,7 @@ TranscludeToken.prototype.replaceTemplate =
 		if (type === 'magic-word') {
 			throw new Error('TranscludeToken.replaceTemplate method is only for templates!');
 		}
-		firstChild[safeReplaceChildren](Parser.parseWithRef(title, this, 2).childNodes);
+		firstChild[replaceChildren](Parser.parseWithRef(title, this, 2).childNodes);
 	};
 
 TranscludeToken.prototype.replaceModule =
@@ -83,7 +83,7 @@ TranscludeToken.prototype.replaceModule =
 		if (type !== 'magic-word' || name !== 'invoke') {
 			throw new Error('TranscludeToken.replaceModule method is only for modules!');
 		}
-		mod[safeReplaceChildren](Parser.parseWithRef(title, this, 2).childNodes);
+		mod[replaceChildren](Parser.parseWithRef(title, this, 2).childNodes);
 	};
 
 TranscludeToken.prototype.replaceFunction =
@@ -105,7 +105,7 @@ TranscludeToken.prototype.replaceFunction =
 				)),
 			);
 		}
-		this.childNodes[2][safeReplaceChildren](Parser.parseWithRef(func, this, 2).childNodes);
+		this.childNodes[2][replaceChildren](Parser.parseWithRef(func, this, 2).childNodes);
 	};
 
 TranscludeToken.prototype.fixDuplication =
@@ -152,7 +152,7 @@ TranscludeToken.prototype.fixDuplication =
 				anonCount = 0;
 			}
 			for (const arg of badArgs) {
-				arg.removeInternal();
+				arg[remove]();
 			}
 			let remaining = args.length - badArgs.length;
 			if (remaining === 1) {

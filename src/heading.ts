@@ -19,7 +19,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -104,7 +104,7 @@ export abstract class HeadingToken extends Token {
 		if (text.length > 1 && text.startsWith('=') && text.endsWith('=')) {
 			throw new Error('Please use HeadingToken.setLevel method to change the level of the heading!');
 		}
-		this.firstChild[safeReplaceChildren](Parser.parseWithRef(text, this, MAX_STAGE).childNodes);
+		this.firstChild[replaceChildren](Parser.parseWithRef(text, this, MAX_STAGE).childNodes);
 	}
 
 	/**

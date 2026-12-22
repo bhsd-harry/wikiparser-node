@@ -3,6 +3,7 @@
 import assert from 'assert/strict';
 import {Shadow, isRowEnd, emptyArray} from '../util/debug';
 import {classes} from '../util/constants';
+import {remove} from '../util/symbols';
 import {Token} from '../src/index';
 import {TrToken} from '../src/table/tr';
 import {TableToken, Layout} from '../src/table/index';
@@ -492,7 +493,7 @@ TableToken.prototype.removeTableRow =
 		}
 		const row = rows[y]!,
 			rowToken = row.is('tr') ? row : prependTableRow(this);
-		rowToken.removeInternal();
+		rowToken[remove]();
 		return rowToken;
 	};
 
@@ -504,10 +505,10 @@ TableToken.prototype.removeTableCol =
 			if (colspan > 1) {
 				token.colspan = colspan - 1;
 				if (start) {
-					lastChild.replaceChildren();
+					lastChild[remove]();
 				}
 			} else {
-				token.removeInternal();
+				token[remove]();
 			}
 		}
 	};
@@ -533,7 +534,7 @@ TableToken.prototype.mergeCells =
 		cornerCell.colspan = xmax - xmin;
 		set.delete(corner);
 		for (const {row, column} of set) {
-			rows[row]!.getNthCol(column).removeInternal();
+			rows[row]!.getNthCol(column)[remove]();
 		}
 		return cornerCell;
 	};

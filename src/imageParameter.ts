@@ -28,7 +28,8 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
+	remove,
 } from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -570,7 +571,7 @@ export abstract class ImageParameterToken extends Token {
 				this.parentNode?.type,
 				this.getConfig(),
 			);
-			token[safeReplaceChildren](cloned);
+			token[replaceChildren](cloned);
 			return token;
 		});
 	}
@@ -596,7 +597,7 @@ export abstract class ImageParameterToken extends Token {
 	setValue(value: string | boolean = false): void {
 		const {name} = this;
 		if (value === false) {
-			this.removeInternal();
+			this[remove]();
 			return;
 		} else if (name === 'invalid') {
 			throw new Error('Invalid image parameter!');
@@ -605,7 +606,7 @@ export abstract class ImageParameterToken extends Token {
 		if (typeof value !== type.toLowerCase()) { // eslint-disable-line valid-typeof
 			this.typeError('setValue', type);
 		} else if (value !== true) {
-			this[safeReplaceChildren](Parser.parseWithRef(value, this, name === 'caption' ? MAX_STAGE : 5).childNodes);
+			this[replaceChildren](Parser.parseWithRef(value, this, name === 'caption' ? MAX_STAGE : 5).childNodes);
 		}
 	}
 

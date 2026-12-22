@@ -11,7 +11,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {cached} from '../../mixin/cached.js';
@@ -141,7 +141,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	set innerText(text) {
-		this.lastChild[safeReplaceChildren](
+		this.lastChild[replaceChildren](
 			Parser.parseWithRef(text, this, undefined, true).childNodes,
 		);
 	}
