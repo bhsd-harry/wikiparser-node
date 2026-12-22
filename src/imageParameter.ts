@@ -19,9 +19,18 @@ import type {
 	FileToken,
 } from '../internal.js';
 
-export type GalleryImageTypes = 'gallery-image';
+/* PRINT ONLY */
 
-import {safeReplaceChildren} from '../util/symbols.js';
+import {
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
+export type GalleryImageTypes = 'gallery-image';
 
 const getUrlLikeRegex = getRegex(protocol => new RegExp(String.raw`^(?:${protocol}|//|\0\d+m\x7F)`, 'iu'));
 const getUrlRegex = getRegex(

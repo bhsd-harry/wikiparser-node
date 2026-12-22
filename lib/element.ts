@@ -2,7 +2,15 @@ import {
 	text,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
-import {isInside, safeAppend, safeReplaceChildren} from '../util/symbols.js';
+import {
+	isInside,
+	safeAppend,
+	safeReplaceChildren,
+
+	/* NOT FOR BROWSER */
+
+	setParentNode,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {
@@ -31,7 +39,7 @@ export interface AstElement extends AstNode, ElementLike {}
  * @param childNodes 子节点列表
  */
 const remove = (i: number, childNodes: AstNodes[]): void => {
-	childNodes[i]!.setParentNode();
+	childNodes[i]![setParentNode]();
 	childNodes.splice(i, 1);
 	childNodes[i]?.updatePrev(childNodes[i - 1]);
 };

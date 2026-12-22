@@ -22,7 +22,9 @@ import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER */
 
-import {safeAppend} from '../../util/symbols.js';
+import {
+	safeAppend,
+} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */

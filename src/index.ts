@@ -11,6 +11,14 @@ import {
 	Shadow,
 } from '../util/debug.js';
 import {
+	setParentNode,
+
+	/* PRINT ONLY */
+
+	setNextSibling,
+	setPreviousSibling,
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 
@@ -120,7 +128,7 @@ export class Token extends AstElement {
 			const t = new AstText(wikitext);
 			// @ts-expect-error not readonly yet
 			this.childNodes = [t];
-			t.setParentNode(this);
+			t[setParentNode](this);
 		} else {
 			// @ts-expect-error not readonly yet
 			this.childNodes = [];
@@ -643,7 +651,7 @@ export class Token extends AstElement {
 						}
 						batch.push(child);
 						if (end !== undefined) {
-							range.setPreviousSibling(child);
+							range[setPreviousSibling](child);
 							batch.push(range);
 							i = end - 1;
 							next = range;
@@ -686,10 +694,10 @@ export class Token extends AstElement {
 				first = elements[0]!,
 				last = elements.at(-1)!;
 			for (const element of elements) {
-				element.setParentNode(this);
+				element[setParentNode](this);
 			}
 			first.updatePrev(lastChild);
-			last.setNextSibling();
+			last[setNextSibling]();
 			this.setChildNodes([...childNodes, ...elements]);
 		}
 	}

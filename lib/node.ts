@@ -1,4 +1,5 @@
 import {Shadow} from '../util/debug.js';
+import {setNextSibling, setPreviousSibling, setParentNode, setAttribute} from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
 	AstNode as AstNodeBase,
@@ -63,17 +64,17 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setNextSibling(node?: AstNodes): void {
+	[setNextSibling](node?: AstNodes): void {
 		this.#nextSibling = node;
 	}
 
 	/** @internal */
-	setPreviousSibling(node?: AstNodes): void {
+	[setPreviousSibling](node?: AstNodes): void {
 		this.#previousSibling = node;
 	}
 
 	/** @internal */
-	setParentNode(node?: Token): void {
+	[setParentNode](node?: Token): void {
 		this.#parentNode = node;
 
 		/* NOT FOR BROWSER */
@@ -85,7 +86,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setAttribute(key: string, value: string): void {
+	[setAttribute](key: string, value: string): void {
 		this[key as keyof this] = value as any; // eslint-disable-line @typescript-eslint/no-explicit-any
 	}
 

@@ -12,10 +12,21 @@ import type {
 	Config,
 } from '../../base.js';
 
+/* PRINT ONLY */
+
+import {
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+	setAttribute,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {safeAppend} from '../../util/symbols.js';
 import type {AtomToken, ImageParameterToken} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
@@ -83,7 +94,7 @@ export abstract class GalleryImageToken extends FileToken {
 			child.is('image-parameter')
 			&& !galleryParams.has(child.name)
 		) {
-			child.setAttribute('name', 'invalid');
+			child[setAttribute]('name', 'invalid');
 		}
 		return super.insertAt(child, i);
 	}

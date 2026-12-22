@@ -1,6 +1,9 @@
 import {
 	removeCommentLine,
 } from '../util/string.js';
+import {
+	setAttribute,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import type {
 	Config,
@@ -101,7 +104,7 @@ export abstract class ParameterToken extends Token {
 			)
 				.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
 		if (set) {
-			this.setAttribute('name', trimmed);
+			this[setAttribute]('name', trimmed);
 		}
 		return trimmed;
 	}
