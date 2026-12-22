@@ -1,9 +1,10 @@
+import {getDimension} from '../util/symbols.js';
 import type {Dimension} from '../lib/node.js';
 import type {AstNodes} from '../internal.js';
 
 declare type NodeConstructor = abstract new (...args: any[]) => {
 	readonly childNodes: readonly AstNodes[];
-	getDimension(): Dimension;
+	[getDimension](): Dimension;
 };
 
 export interface NodeLike {
@@ -33,11 +34,11 @@ export const nodeLike = <S extends NodeConstructor>(constructor: S): S => {
 		}
 
 		get offsetHeight(): number {
-			LINT: return this.getDimension().height;
+			LINT: return this[getDimension]().height;
 		}
 
 		get offsetWidth(): number {
-			LINT: return this.getDimension().width;
+			LINT: return this[getDimension]().width;
 		}
 	}
 	return NodeLike;

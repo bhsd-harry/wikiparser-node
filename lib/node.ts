@@ -3,7 +3,15 @@ import {splitLines} from 'jsonc-linter/util';
 import findIndex from '../vendor/search.js';
 import {cache} from '../util/lint.js';
 import {Shadow} from '../util/debug.js';
-import {setNextSibling, setPreviousSibling, setParentNode, setAttribute} from '../util/symbols.js';
+import {
+	setNextSibling,
+	setPreviousSibling,
+	setParentNode,
+	setAttribute,
+	updateTree,
+	setDocRoot,
+	getDimension,
+} from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -105,14 +113,14 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+	[updateTree](parent: Token, next?: AstNodes, previous?: AstNodes): void {
 		this.#parentNode = parent;
 		this.#nextSibling = next;
 		this.#previousSibling = previous;
 	}
 
 	/** @internal */
-	setDocRoot(root: Token): void {
+	[setDocRoot](root: Token): void {
 		this.#docRoot = root;
 	}
 
@@ -193,7 +201,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getDimension(): Dimension {
+	[getDimension](): Dimension {
 		LINT: {
 			const lines = this.getLines(),
 				last = lines[lines.length - 1]!;
@@ -281,7 +289,7 @@ export abstract class AstNode implements AstNodeBase {
 	 */
 	getBoundingClientRect(): Dimension & Position {
 		LSP: return {
-			...this.getDimension(),
+			...this[getDimension](),
 			...this.getRootNode().posFromIndex(this.getAbsoluteIndex())!,
 		};
 	}
