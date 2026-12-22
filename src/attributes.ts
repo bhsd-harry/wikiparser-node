@@ -22,6 +22,14 @@ import type {
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 declare type AttributesTypes = `${AttributeTypes}s`;
 declare type AttributeDirty = `${AttributeTypes}-dirty`;
 declare type Child = AtomToken | AttributeToken;
@@ -360,7 +368,7 @@ export abstract class AttributesToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 

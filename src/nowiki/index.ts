@@ -13,6 +13,14 @@ import type {
 	ExtToken,
 } from '../../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 const getLintRegex = /* #__PURE__ */ getRegex(
 	name => new RegExp(String.raw`<\s*(?:/\s*)${name === 'nowiki' ? '' : '?'}(${name})\b`, 'giu'),
 );
@@ -104,7 +112,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 }

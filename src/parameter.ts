@@ -4,6 +4,9 @@ import {
 	removeCommentLine,
 } from '../util/string.js';
 import {generateForChild, fixByEscape} from '../util/lint.js';
+import {
+	setAttribute,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import type {
@@ -96,7 +99,7 @@ export abstract class ParameterToken extends Token {
 					name.toString(true)
 			)
 				.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
-		this.setAttribute('name', trimmed);
+		this[setAttribute]('name', trimmed);
 		return trimmed;
 	}
 

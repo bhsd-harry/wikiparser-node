@@ -23,6 +23,14 @@ import type {
 	FileToken,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 export type GalleryImageTypes = 'gallery-image' | 'imagemap-image';
 
 const getUrlLikeRegex = getRegex(protocol => new RegExp(String.raw`^(?:${protocol}|//|\0\d+m\x7F)`, 'iu'));
@@ -398,11 +406,9 @@ export abstract class ImageParameterToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.name === 'invalid';
 	}
-
-	/** PRINT ONLY END */
 
 	/** @internal */
 	override print(depth?: number): string {

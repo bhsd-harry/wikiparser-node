@@ -1,5 +1,11 @@
 import {generateForSelf, fixByRemove, fixByClose, fixByOpen} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import Parser from '../../index.js';
@@ -233,7 +239,7 @@ export abstract class HtmlToken extends TagToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint() !== false;
 	}
 

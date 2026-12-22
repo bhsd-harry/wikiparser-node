@@ -12,6 +12,13 @@ import {
 import {
 	BuildMethod,
 } from '../util/constants.js';
+import {
+	setAttribute,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -249,7 +256,7 @@ export abstract class TranscludeToken extends Token {
 				isRaw || isSubst || !modifier
 			)
 		) {
-			this.setAttribute('modifier', modifier);
+			this[setAttribute]('modifier', modifier);
 			this.#raw = isRaw;
 			return Boolean(modifier);
 		}
@@ -442,7 +449,7 @@ export abstract class TranscludeToken extends Token {
 				// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
 				addedToken as ParameterToken,
 			newName = String(i + 1);
-		token.setAttribute('name', newName);
+		token[setAttribute]('name', newName);
 		this.getArgs(newName, false, false).add(token);
 	}
 
@@ -577,7 +584,7 @@ export abstract class TranscludeToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.type === 'magic-word' && this.name === 'invoke'
 		&& (this.length === 2 || !this.#getTitle().valid);
 	}
@@ -586,7 +593,7 @@ export abstract class TranscludeToken extends Token {
 	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length, firstChild, modifier, type} = this;
-			return `<span class="wpb-${type}${this.isInvalid() ? ' wpb-invalid' : ''}">{{${
+			return `<span class="wpb-${type}${this[isInvalid]() ? ' wpb-invalid' : ''}">{{${
 				type === 'magic-word'
 					? escape(modifier)
 					+ firstChild.print(depth + 1)

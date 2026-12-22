@@ -7,6 +7,12 @@ import type {
 	LintError,
 } from '../base.js';
 
+/* PRINT ONLY */
+
+import {isInvalid} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /**
  * invisible token in triple braces
  *
@@ -43,7 +49,7 @@ export class HiddenToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return true;
 	}
 }

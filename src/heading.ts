@@ -17,6 +17,14 @@ import type {
 	AstText,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /**
  * section heading
  *
@@ -214,7 +222,7 @@ export abstract class HeadingToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint() !== false;
 	}
 
