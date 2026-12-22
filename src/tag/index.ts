@@ -1,5 +1,6 @@
 import {cache} from '../../util/lint.js';
 import {Shadow} from '../../util/debug.js';
+import {getPadding} from '../../util/symbols.js';
 import {Token} from '../index.js';
 import type {
 	Config,
@@ -59,7 +60,7 @@ export abstract class TagToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.#tag.length + (this.#closing ? 2 : 1);
 	}
 

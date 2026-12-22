@@ -1,6 +1,7 @@
 export const isInside = Symbol('isInside'),
-	isInvalid = Symbol('isInvalid'),
 	getDimension = Symbol('getDimension'),
+	getGaps = Symbol('getGaps'),
+	getPadding = Symbol('getPadding'),
 	safeAppend = Symbol('safeAppend'),
 	safeReplaceChildren = Symbol('safeReplaceChildren'),
 	setNextSibling = Symbol('setNextSibling'),
@@ -9,3 +10,7 @@ export const isInside = Symbol('isInside'),
 	setAttribute = Symbol('setAttribute'),
 	setDocRoot = Symbol('setDocRoot'),
 	updateTree = Symbol('updateTree');
+
+/* PRINT ONLY */
+
+export const isInvalid = Symbol('isInvalid');

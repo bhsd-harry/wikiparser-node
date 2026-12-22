@@ -1,6 +1,9 @@
 import type {
 	LintError,
 } from '../base';
+import type {
+	getPadding,
+} from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
 declare global {
@@ -10,7 +13,7 @@ declare global {
 		readonly name?: string | undefined;
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
-		getPadding(): number;
+		[getPadding](): number;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;

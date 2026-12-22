@@ -1,3 +1,4 @@
+import {getPadding} from '../util/symbols.js';
 import {hiddenToken} from '../mixin/hidden.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
@@ -60,7 +61,7 @@ export abstract class RedirectToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.#pre.length;
 	}
 

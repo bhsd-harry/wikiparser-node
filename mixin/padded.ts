@@ -1,3 +1,5 @@
+import {getPadding} from '../util/symbols.js';
+
 /* NOT FOR BROWSER ONLY */
 
 import {mixin} from '../util/debug.js';
@@ -11,7 +13,7 @@ import {mixin} from '../util/debug.js';
  */
 export const padded = ({length}: string) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class PaddedToken extends constructor {
-		override getPadding(): number {
+		override [getPadding](): number {
 			return length;
 		}
 	}

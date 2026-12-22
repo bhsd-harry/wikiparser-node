@@ -13,6 +13,13 @@ import {
 	extensions,
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {
+	getPadding,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -22,14 +29,6 @@ import type {
 	AtomToken,
 	FileToken,
 } from '../internal.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 export type GalleryImageTypes = 'gallery-image' | 'imagemap-image';
 
@@ -288,7 +287,7 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return Math.max(0, this.#syntax.indexOf('$1'));
 	}
 

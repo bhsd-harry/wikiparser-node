@@ -9,6 +9,9 @@ import {
 import {
 	text,
 } from '../../util/string.js';
+import {
+	getGaps,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
 import {noEscape} from '../../mixin/noEscape.js';
@@ -163,7 +166,7 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			i === 0
 				? this.#delimiter.length :

@@ -20,6 +20,13 @@ import {
 	htmlAttrs,
 	obsoleteAttrs,
 } from '../util/sharable.js';
+import {
+	getGaps,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -31,14 +38,6 @@ import type {
 	AST,
 } from '../base.js';
 import type {AttributesToken} from '../internal.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 /* NOT FOR BROWSER ONLY */
 
@@ -209,7 +208,7 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.#equal
 			? this.#equal.length
 			+ (this.#quotes[0]?.length ?? 0)
