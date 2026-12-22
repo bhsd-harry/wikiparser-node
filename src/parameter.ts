@@ -116,7 +116,6 @@ export abstract class ParameterToken extends Token {
 	 * @param value parameter value / 参数值
 	 */
 	setValue(value: string): void {
-		this.lastChild
-			.replaceChildren(value);
+		this.lastChild.replaceChildren(value);
 	}
 }

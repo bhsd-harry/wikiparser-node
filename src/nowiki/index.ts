@@ -5,6 +5,8 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
+import {safeReplaceChildren} from '../../util/symbols.js';
+
 /**
  * text-only token inside an extension tag
  *
@@ -20,11 +22,11 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
+	override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.setText('');
 		} else {
-			super.safeReplaceChildren(elements);
+			super[safeReplaceChildren](elements);
 		}
 	}
 }
