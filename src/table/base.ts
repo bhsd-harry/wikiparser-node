@@ -1,6 +1,6 @@
 import {Shadow} from '../../util/debug.js';
 import {
-	safeReplaceChildren,
+	replaceChildren,
 } from '../../util/symbols.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import Parser from '../../index.js';
@@ -26,7 +26,7 @@ export const escapeTable = (syntax: SyntaxToken): void => {
 		).join(''),
 		{childNodes} = Parser.parseWithRef(wikitext, syntax, 2);
 	Shadow.run(() => {
-		syntax[safeReplaceChildren](childNodes);
+		syntax[replaceChildren](childNodes);
 	});
 };
 

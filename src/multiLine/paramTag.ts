@@ -1,4 +1,4 @@
-import {safeAppend} from '../../util/symbols.js';
+import {append} from '../../util/symbols.js';
 import {paramLineParent} from '../../mixin/paramLineParent.js';
 import {MultiLineToken} from './index.js';
 import {ParamLineToken} from '../paramLine.js';
@@ -33,7 +33,7 @@ export abstract class ParamTagToken extends MultiLineToken {
 			accum,
 		);
 		if (wikitext) {
-			this[safeAppend](
+			this[append](
 				// @ts-expect-error abstract class
 				wikitext.split('\n').map((line): ParamLineToken => new ParamLineToken(
 					name,

@@ -1,4 +1,4 @@
-import {getPadding} from '../util/symbols.js';
+import {getPadding, setAbsoluteIndex} from '../util/symbols.js';
 import {hiddenToken} from '../mixin/hidden.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
@@ -74,7 +74,7 @@ export abstract class RedirectToken extends Token {
 	override lint(start = this.getAbsoluteIndex(), depth = 0): LintError[] {
 		LINT: {
 			const index = start + this.#pre.length + this.firstChild.toString().length;
-			this.lastChild.setAbsoluteIndex(index, true);
+			this.lastChild[setAbsoluteIndex](index, true);
 			return this.lastChild.lint(index, depth + 1);
 		}
 	}

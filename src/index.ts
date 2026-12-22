@@ -20,6 +20,7 @@ import {
 
 	setNextSibling,
 	setPreviousSibling,
+	updatePrev,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -838,7 +839,7 @@ export class Token extends AstElement {
 			for (const element of elements) {
 				element[setParentNode](this);
 			}
-			first.updatePrev(lastChild);
+			first[updatePrev](lastChild);
 			last[setNextSibling]();
 			this.setChildNodes([...childNodes, ...elements]);
 		}
