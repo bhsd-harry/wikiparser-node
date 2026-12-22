@@ -12,6 +12,14 @@ import type {
 	TranscludeToken,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 declare type ExtLinkTypes = 'free-ext-link' | 'ext-link-url' | 'magic-link';
 declare type Child = CommentToken | IncludeToken | NoincludeToken | TranscludeToken;
 
@@ -193,7 +201,7 @@ export abstract class MagicLinkToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 }

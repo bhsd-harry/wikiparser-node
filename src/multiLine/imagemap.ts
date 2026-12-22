@@ -12,6 +12,12 @@ import type {
 	Token,
 } from '../../internal.js';
 
+/* PRINT ONLY */
+
+import {isInvalid} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 declare type Child = GalleryImageToken | CommentLineToken | ImagemapLinkToken;
 
 /**
@@ -163,7 +169,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return !this.image;
 	}
 }

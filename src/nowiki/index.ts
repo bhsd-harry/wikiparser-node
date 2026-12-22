@@ -17,6 +17,14 @@ import type {
 	ExtToken,
 } from '../../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER ONLY */
 
 import {loadTexvcjs} from '../../lib/document.js';
@@ -157,7 +165,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 

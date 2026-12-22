@@ -7,7 +7,15 @@ import {setChildNodes} from '../util/debug.js';
 import {
 	MAX_DEPTH,
 } from '../util/constants.js';
-import {isInside, safeAppend, safeReplaceChildren} from '../util/symbols.js';
+import {
+	isInside,
+	safeAppend,
+	safeReplaceChildren,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {
@@ -228,7 +236,7 @@ export abstract class AstElement extends AstNode {
 	/* PRINT ONLY */
 
 	/** @internal */
-	isInvalid(): boolean {
+	[isInvalid](): boolean {
 		LSP: return this.type === 'table-inter' && isFostered(this as AstElement as Token) === 2;
 	}
 
@@ -246,7 +254,7 @@ export abstract class AstElement extends AstNode {
 			return (
 				cl === ''
 					? ''
-					: `<span class="wpb-${cl ?? this.type}${this.isInvalid() ? ' wpb-invalid' : ''}">`
+					: `<span class="wpb-${cl ?? this.type}${this[isInvalid]() ? ' wpb-invalid' : ''}">`
 			)
 			+ inner
 			+ (cl === '' ? '' : '</span>');

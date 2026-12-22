@@ -32,6 +32,14 @@ import type {
 } from '../base.js';
 import type {AttributesToken} from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER ONLY */
 
 import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document.js';
@@ -425,7 +433,7 @@ export abstract class AttributeToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint() !== false;
 	}
 

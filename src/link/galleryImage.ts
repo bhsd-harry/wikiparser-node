@@ -12,6 +12,14 @@ import type {
 	LintError,
 } from '../../base.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 declare type GalleryTypes = 'gallery'
 	| 'imagemap';
 
@@ -97,7 +105,7 @@ export abstract class GalleryImageToken extends FileToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 }

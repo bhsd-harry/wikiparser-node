@@ -7,6 +7,12 @@ import {ExtLinkToken} from '../extLink.js';
 import type {Config, LintError} from '../../base.js';
 import type {AstText, ImagemapToken, GalleryImageToken, Token} from '../../internal.js';
 
+/* PRINT ONLY */
+
+import {isInvalid} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 const shapes = new Set(['default', 'rect', 'circle', 'poly']);
 
 /** @ignore */
@@ -121,7 +127,7 @@ export abstract class ImagemapLinkToken extends SingleLineToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return !this.#getShape();
 	}
 }
