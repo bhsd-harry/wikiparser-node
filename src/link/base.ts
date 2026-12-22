@@ -20,7 +20,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 } from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
@@ -191,7 +191,7 @@ export abstract class LinkBaseToken extends Token {
 			const C = this.constructor as new (...args: any[]) => this,
 				token = new C('', undefined, this.getConfig());
 			token.firstChild.safeReplaceWith(link);
-			token[safeAppend](linkText);
+			token[append](linkText);
 			return token;
 		});
 	}

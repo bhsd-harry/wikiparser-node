@@ -3,7 +3,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 } from '../../util/symbols.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import {Token} from '../index.js';
@@ -75,7 +75,7 @@ export abstract class TableBaseToken extends Token {
 			if (token.is('td')) { // TdToken
 				token.childNodes[2].safeReplaceWith(cloned[0]!);
 			} else {
-				token[safeAppend](cloned);
+				token[append](cloned);
 			}
 			return token;
 		});

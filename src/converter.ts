@@ -2,7 +2,7 @@ import {
 	text,
 	removeComment,
 } from '../util/string.js';
-import {safeAppend, getGaps} from '../util/symbols.js';
+import {append, getGaps} from '../util/symbols.js';
 import {Token} from './index.js';
 import {ConverterFlagsToken} from './converterFlags.js';
 import {ConverterRuleToken} from './converterRule.js';
@@ -56,7 +56,7 @@ export abstract class ConverterToken extends Token {
 				new ConverterRuleToken(rules.join(';'), false, config, accum) as ConverterRuleToken,
 			);
 		} else {
-			this[safeAppend]([
+			this[append]([
 				firstRuleToken,
 				...rules.slice(1)
 					// @ts-expect-error abstract class
@@ -96,7 +96,7 @@ export abstract class ConverterToken extends Token {
 			const token: this = new ConverterToken([], [''], this.getConfig());
 			token.firstChild.safeReplaceWith(flags);
 			token.removeAt(1);
-			token[safeAppend](rules);
+			token[append](rules);
 			return token;
 		});
 	}

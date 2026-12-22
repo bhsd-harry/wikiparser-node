@@ -25,7 +25,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeReplaceChildren,
+	replaceChildren,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -342,7 +342,7 @@ export abstract class ImageParameterToken extends Token {
 				this.parentNode?.type,
 				this.getConfig(),
 			);
-			token[safeReplaceChildren](cloned);
+			token[replaceChildren](cloned);
 			return token;
 		});
 	}

@@ -18,7 +18,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 } from '../util/symbols.js';
 import {gapped} from '../mixin/gapped.js';
 import {Token} from './index.js';
@@ -422,7 +422,7 @@ export abstract class TranscludeToken extends Token {
 			if (token.length > 1) {
 				token.removeAt(1);
 			}
-			token[safeAppend](cloned);
+			token[append](cloned);
 			return token;
 		});
 	}

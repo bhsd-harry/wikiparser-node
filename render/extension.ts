@@ -3,7 +3,7 @@ import {
 } from '../util/constants';
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
-import {safeAppend} from '../util/symbols';
+import {append, remove} from '../util/symbols';
 import Parser from '../index';
 import type {
 	ExtToken,
@@ -226,7 +226,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 				} else if (/<ref\b(?:(?!<ref\b)[^>])*>/iu.test(text)) {
 					const inner = lastChild.cloneNode();
 					for (const ref of inner.querySelectorAll<ExtToken>('ext#ref')) {
-						ref.removeInternal();
+						ref[remove]();
 					}
 					if (/<ref\b(?:(?!<ref\b)[^>])*>/iu.test(inner.toString())) {
 						return '';
@@ -245,7 +245,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 				const ref = map?.get(follow);
 				if (ref) {
 					if (ref.content) {
-						ref.content[safeAppend]([' ', ...lastChild.childNodes]);
+						ref.content[append]([' ', ...lastChild.childNodes]);
 					} else {
 						ref.content = lastChild;
 					}

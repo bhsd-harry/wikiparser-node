@@ -18,7 +18,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 	setAttribute,
 } from '../../util/symbols.js';
 
@@ -110,7 +110,7 @@ export abstract class GalleryImageToken extends FileToken {
 				this.getConfig(),
 			);
 			token.firstChild.safeReplaceWith(link);
-			token[safeAppend](linkText);
+			token[append](linkText);
 			return token;
 		});
 	}

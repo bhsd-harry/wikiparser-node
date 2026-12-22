@@ -18,12 +18,13 @@ import {
 
 	setNextSibling,
 	setPreviousSibling,
+	updatePrev,
 
 	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 
-	safeAppend,
+	append,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -697,7 +698,7 @@ export class Token extends AstElement {
 			for (const element of elements) {
 				element[setParentNode](this);
 			}
-			first.updatePrev(lastChild);
+			first[updatePrev](lastChild);
 			last[setNextSibling]();
 			this.setChildNodes([...childNodes, ...elements]);
 		}
@@ -774,7 +775,7 @@ export class Token extends AstElement {
 			token.setStage(this.#stage);
 			// @ts-expect-error not reaonly yet
 			token.name = this.name;
-			token[safeAppend](cloned);
+			token[append](cloned);
 			return token;
 		});
 	}

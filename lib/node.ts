@@ -7,6 +7,11 @@ import {
 	updateTree,
 	setDocRoot,
 	getGaps,
+
+	/* PRINT ONLY */
+
+	updatePrev,
+	remove,
 } from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -169,7 +174,7 @@ export abstract class AstNode implements AstNodeBase {
 	/* PRINT ONLY */
 
 	/** @internal */
-	updatePrev(prev: AstNodes | undefined): void {
+	[updatePrev](prev: AstNodes | undefined): void {
 		LSP: {
 			this.#previousSibling = prev;
 			if (prev) {
@@ -179,7 +184,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	removeInternal(): number | undefined {
+	[remove](): number | undefined {
 		LSP: {
 			const {parentNode} = this,
 				i = parentNode?.childNodes.indexOf(this as AstNode as AstNodes);
