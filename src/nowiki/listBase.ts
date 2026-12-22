@@ -5,6 +5,7 @@ import {NowikiBaseToken} from './base.js';
 import {
 	Shadow,
 } from '../../util/debug.js';
+import {updatePrev, remove} from '../../util/symbols.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {AST} from '../../base.js';
@@ -73,19 +74,19 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 				if (type === 'list') {
 					while (this.previousSibling?.is('list')) { // 在`Token.#buildLists()`中不可能发生
 						this.setText(this.previousSibling.innerText + this.innerText);
-						this.previousSibling.removeInternal();
+						this.previousSibling[remove]();
 						start--;
 						end--;
 					}
 					for (let i = 0; i < nDt; i++) {
 						const token = this.nextSibling as ListToken;
 						this.setText(this.innerText + token.innerText);
-						token.removeInternal();
+						token[remove]();
 						end--;
 					}
 					if (parentNode!.is('list-range')) {
 						parentNode.previousSibling.setText(parentNode.previousSibling.innerText + this.innerText);
-						this.removeInternal();
+						this[remove]();
 						return [parentNode];
 					}
 				}
@@ -96,7 +97,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 						text = new AstText(data.slice(0, offset));
 					contents = childNodes.slice(start, end);
 					if (end !== start) {
-						text.updatePrev(previousSibling);
+						text[updatePrev](previousSibling);
 					}
 					contents.push(text);
 					nextSibling.writeData(data.slice(offset));
