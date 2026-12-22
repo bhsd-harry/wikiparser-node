@@ -5,7 +5,7 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 import {
-	safeReplaceChildren,
+	replaceChildren,
 } from '../../util/symbols.js';
 
 /**
@@ -23,11 +23,11 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
+	override [replaceChildren](elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.setText('');
 		} else {
-			super[safeReplaceChildren](elements);
+			super[replaceChildren](elements);
 		}
 	}
 }
