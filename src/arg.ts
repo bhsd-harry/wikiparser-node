@@ -9,6 +9,9 @@ import type {
 
 import {Shadow} from '../util/debug.js';
 import {newlineToSpace} from '../util/string.js';
+import {
+	safeAppend,
+} from '../util/symbols.js';
 
 /* NOT FOR BROWSER END */
 
@@ -95,7 +98,7 @@ export abstract class ArgToken extends Token {
 			// @ts-expect-error abstract class
 			const token: this = new ArgToken([''], this.getConfig());
 			token.firstChild.safeReplaceWith(name);
-			token.safeAppend(cloned);
+			token[safeAppend](cloned);
 			return token;
 		});
 	}

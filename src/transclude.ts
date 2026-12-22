@@ -25,6 +25,7 @@ import type {Title} from '../lib/title.js';
 
 /* NOT FOR BROWSER */
 
+import {safeAppend} from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -415,7 +416,7 @@ export abstract class TranscludeToken extends Token {
 			if (token.length > 1) {
 				token.removeAt(1);
 			}
-			token.safeAppend(cloned);
+			token[safeAppend](cloned);
 			return token;
 		});
 	}

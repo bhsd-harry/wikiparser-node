@@ -1,3 +1,6 @@
+import {
+	safeAppend,
+} from '../../util/symbols.js';
 import {LinkBaseToken} from './base.js';
 import {ImageParameterToken} from '../imageParameter.js';
 import type {
@@ -143,7 +146,7 @@ export abstract class FileToken extends LinkBaseToken {
 	) {
 		super(link, undefined, config, accum, delimiter);
 		const {extension} = this.getTitle(true, true);
-		this.safeAppend(explode(text).map(
+		this[safeAppend](explode(text).map(
 			(part): ImageParameterToken =>
 				// @ts-expect-error abstract class
 				new ImageParameterToken(

@@ -21,6 +21,8 @@ import type {
 
 export type GalleryImageTypes = 'gallery-image';
 
+import {safeReplaceChildren} from '../util/symbols.js';
+
 const getUrlLikeRegex = getRegex(protocol => new RegExp(String.raw`^(?:${protocol}|//|\0\d+m\x7F)`, 'iu'));
 const getUrlRegex = getRegex(
 	protocol => new RegExp(String.raw`^(?:(?:${protocol}|//)${extUrlCharFirst}|\0\d+m\x7F)${extUrlChar}$`, 'iu'),
@@ -331,7 +333,7 @@ export abstract class ImageParameterToken extends Token {
 				this.parentNode?.type,
 				this.getConfig(),
 			);
-			token.safeReplaceChildren(cloned);
+			token[safeReplaceChildren](cloned);
 			return token;
 		});
 	}

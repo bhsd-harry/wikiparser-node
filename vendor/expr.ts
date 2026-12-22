@@ -65,6 +65,11 @@ const PRECEDENCE = {
 
 declare type Op = keyof typeof PRECEDENCE;
 
+const enum Expecting {
+	Expression,
+	Operator,
+}
+
 const WORD_OPERATORS = new Set<Op>([
 	'mod',
 	'fmod',
@@ -129,9 +134,6 @@ const PHP_INT_MAX = 2 ** 63,
 const isNumberChar = (ch: string): boolean => ch === '.' || ch >= '0' && ch <= '9',
 	isAlpha = (ch: string): boolean => ch >= 'a' && ch <= 'z' || ch >= 'A' && ch <= 'Z';
 
-const expression = Symbol('expression'),
-	operator = Symbol('operator');
-
 const throwUnclosed = (): never => {
 		throw 'Expression error: Unclosed bracket.';
 	},
@@ -146,12 +148,12 @@ const throwUnclosed = (): never => {
 	throwMissing = (op: Op): never => {
 		throw `Expression error: Missing operand for ${op === '+u' || op === '-u' ? op[0] : op}.`;
 	},
-	throwNumber = (expecting: symbol): void => {
-		if (expecting === operator) {
+	throwNumber = (expecting: Expecting): void => {
+		if (expecting === Expecting.Operator) {
 			throw 'Expression error: Unexpected number.';
 		}
 	},
-	throwOperator = (expecting: symbol, op: string, unexpected: symbol): void => {
+	throwOperator = (expecting: Expecting, op: string, unexpected: Expecting): void => {
 		if (expecting === unexpected) {
 			throw `Expression error: Unexpected ${op} operator.`;
 		}
@@ -165,11 +167,11 @@ const tokenize = (exp: string): Token[] => {
 			.replaceAll(/&minus;|−/gu, '-');
 	let i = 0,
 		parens = 0,
-		expecting = expression;
+		expecting = Expecting.Expression;
 	while (i < input.length) {
 		const ch = input[i]!;
 		if (ch === '(') {
-			throwOperator(expecting, ch, operator);
+			throwOperator(expecting, ch, Expecting.Operator);
 			tokens.push({type: 'paren', value: ch});
 			i++;
 			parens++;
@@ -180,7 +182,7 @@ const tokenize = (exp: string): Token[] => {
 			}
 			tokens.push({type: 'paren', value: ch});
 			i++;
-			expecting = operator;
+			expecting = Expecting.Operator;
 			continue;
 		} else if (WHITE.has(ch)) {
 			i++;
@@ -192,7 +194,7 @@ const tokenize = (exp: string): Token[] => {
 				//
 			}
 			tokens.push({type: 'number', value: input.slice(from, i)});
-			expecting = operator;
+			expecting = Expecting.Operator;
 			continue;
 		} else if (isAlpha(ch)) {
 			const from = i;
@@ -203,14 +205,14 @@ const tokenize = (exp: string): Token[] => {
 				value = word.toLowerCase();
 			if (value === 'pi') {
 				throwNumber(expecting);
-				expecting = operator;
+				expecting = Expecting.Operator;
 			} else if (value === 'e') {
-				expecting = expecting === operator ? expression : operator;
+				expecting = expecting === Expecting.Operator ? Expecting.Expression : Expecting.Operator;
 			} else if (PREFIX_OPERATORS.has(value as Op)) {
-				throwOperator(expecting, value, operator);
+				throwOperator(expecting, value, Expecting.Operator);
 			} else if (WORD_OPERATORS.has(value as Op)) {
-				throwOperator(expecting, value, expression);
-				expecting = expression;
+				throwOperator(expecting, value, Expecting.Expression);
+				expecting = Expecting.Expression;
 			} else {
 				throw `Expression error: Unrecognized word "${word}".`;
 			}
@@ -219,18 +221,18 @@ const tokenize = (exp: string): Token[] => {
 		}
 		const value = input.slice(i, i + 2);
 		if (COMPARE_OPERATORS.has(value as Op)) {
-			throwOperator(expecting, value, expression);
+			throwOperator(expecting, value, Expecting.Expression);
 			tokens.push({type: 'op', value});
 			i += 2;
-			expecting = expression;
+			expecting = Expecting.Expression;
 			continue;
 		} else if (ARITHMETIC_OPERATORS.has(ch as Op)) {
 			if (ch !== '+' && ch !== '-') {
-				throwOperator(expecting, ch, expression);
+				throwOperator(expecting, ch, Expecting.Expression);
 			}
 			tokens.push({type: 'op', value: ch});
 			i++;
-			expecting = expression;
+			expecting = Expecting.Expression;
 			continue;
 		}
 		throw `Expression error: Unrecognized punctuation character "${String.fromCodePoint(input.codePointAt(i)!)}".`;

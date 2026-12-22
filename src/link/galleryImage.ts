@@ -15,6 +15,7 @@ import type {
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
+import {safeAppend} from '../../util/symbols.js';
 import type {AtomToken, ImageParameterToken} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
@@ -98,7 +99,7 @@ export abstract class GalleryImageToken extends FileToken {
 				this.getConfig(),
 			);
 			token.firstChild.safeReplaceWith(link);
-			token.safeAppend(linkText);
+			token[safeAppend](linkText);
 			return token;
 		});
 	}

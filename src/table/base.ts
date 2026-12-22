@@ -1,4 +1,10 @@
 import {Shadow} from '../../util/debug.js';
+import {
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+} from '../../util/symbols.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import {Token} from '../index.js';
 import {SyntaxToken} from '../syntax.js';
@@ -69,7 +75,7 @@ export abstract class TableBaseToken extends Token {
 			if (token.is('td')) { // TdToken
 				token.childNodes[2].safeReplaceWith(cloned[0]!);
 			} else {
-				token.safeAppend(cloned);
+				token[safeAppend](cloned);
 			}
 			return token;
 		});

@@ -22,6 +22,7 @@ import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER */
 
+import {safeAppend} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -184,7 +185,7 @@ export abstract class LinkBaseToken extends Token {
 			const C = this.constructor as new (...args: any[]) => this,
 				token = new C('', undefined, this.getConfig());
 			token.firstChild.safeReplaceWith(link);
-			token.safeAppend(linkText);
+			token[safeAppend](linkText);
 			return token;
 		});
 	}

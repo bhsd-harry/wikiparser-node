@@ -3,6 +3,7 @@ import {
 } from '../util/constants';
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
+import {safeAppend} from '../util/symbols';
 import Parser from '../index';
 import type {
 	ExtToken,
@@ -244,7 +245,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 				const ref = map?.get(follow);
 				if (ref) {
 					if (ref.content) {
-						ref.content.safeAppend([' ', ...lastChild.childNodes]);
+						ref.content[safeAppend]([' ', ...lastChild.childNodes]);
 					} else {
 						ref.content = lastChild;
 					}

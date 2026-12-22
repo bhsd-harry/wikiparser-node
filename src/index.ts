@@ -10,6 +10,12 @@ import {
 	isIsolated,
 	Shadow,
 } from '../util/debug.js';
+import {
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
 import {AstText} from '../lib/text.js';
@@ -759,7 +765,7 @@ export class Token extends AstElement {
 			token.setStage(this.#stage);
 			// @ts-expect-error not reaonly yet
 			token.name = this.name;
-			token.safeAppend(cloned);
+			token[safeAppend](cloned);
 			return token;
 		});
 	}
