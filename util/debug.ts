@@ -1,6 +1,7 @@
 import {
 	setNextSibling,
 	setPreviousSibling,
+	updateTree,
 } from './symbols';
 import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
@@ -145,7 +146,7 @@ export const setChildNodes = (
 		nodes.splice(position, deleteCount, ...inserted); // 不会发生stack overflow
 	}
 	for (let i = 0; i < inserted.length; i++) {
-		inserted[i]!.update(parent, nodes[position + i + 1], nodes[position + i - 1]);
+		inserted[i]![updateTree](parent, nodes[position + i + 1], nodes[position + i - 1]);
 	}
 	parent.setChildNodes(nodes);
 	if (nodes === inserted) {
