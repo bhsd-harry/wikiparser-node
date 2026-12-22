@@ -32,6 +32,7 @@ import {
 	newlineToSpace,
 	trimLc,
 } from '../../util/string.js';
+import {safeReplaceChildren} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
 
@@ -134,7 +135,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	set innerText(text) {
-		this.lastChild.safeReplaceChildren(
+		this.lastChild[safeReplaceChildren](
 			Parser.parseWithRef(text, this, undefined, true).childNodes,
 		);
 	}

@@ -3,6 +3,7 @@
 import {classes, MAX_STAGE} from '../util/constants';
 import {Shadow, isLink} from '../util/debug';
 import {encode} from '../util/string';
+import {safeReplaceChildren} from '../util/symbols';
 import {stage2Accepted} from '../lib/ranges';
 import Parser from '../index';
 import {Token} from '../src/index';
@@ -53,7 +54,7 @@ LinkBaseToken.prototype.setLinkText =
 				return inner;
 			}));
 		}
-		this.lastChild.safeReplaceChildren(Parser.parseWithRef(linkStr, this.lastChild, MAX_STAGE).childNodes);
+		this.lastChild[safeReplaceChildren](Parser.parseWithRef(linkStr, this.lastChild, MAX_STAGE).childNodes);
 	};
 
 LinkToken.prototype.setLangLink =

@@ -40,6 +40,7 @@ import type {AstText, AstNodes} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
+import {safeAppend} from '../util/symbols.js';
 import {Ranges, stage1Accepted, stage2Accepted, getAcceptable} from '../lib/ranges.js';
 import {cached} from '../mixin/cached.js';
 
@@ -799,7 +800,7 @@ export abstract class TranscludeToken extends Token {
 			if (token.length > 1) {
 				token.removeAt(1);
 			}
-			token.safeAppend(cloned);
+			token[safeAppend](cloned);
 			return token;
 		});
 	}

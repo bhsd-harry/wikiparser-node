@@ -357,8 +357,14 @@ export interface LanguageService {
 	/** @since v1.17.1 */
 	include: boolean;
 
-	/** @internal */
-	config?: Config;
+	/**
+	 * Update the parser configuration
+	 *
+	 * 更新解析设置
+	 * @param config parser configuration / 解析设置
+	 * @since v2.5.0
+	 */
+	setConfig(config: Config): void;
 
 	/**
 	 * Destroy the instance

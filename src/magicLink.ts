@@ -21,6 +21,7 @@ import type {
 import {getRegex} from '@bhsd/common';
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {safeReplaceChildren} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 import {syntax} from '../mixin/syntax.js';
@@ -309,7 +310,7 @@ export abstract class MagicLinkToken extends Token {
 	 * @param url URL containing the protocol / 含协议的网址
 	 */
 	setTarget(url: string): void {
-		this.safeReplaceChildren(Parser.parseWithRef(url, this, 2).childNodes);
+		this[safeReplaceChildren](Parser.parseWithRef(url, this, 2).childNodes);
 	}
 
 	/**

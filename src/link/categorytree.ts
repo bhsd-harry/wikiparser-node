@@ -18,6 +18,7 @@ import type {
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
+import {safeReplaceChildren} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
 
@@ -112,11 +113,11 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	}
 
 	/** @internal */
-	override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
+	override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.firstChild.replaceChildren();
 		} else {
-			super.safeReplaceChildren(elements);
+			super[safeReplaceChildren](elements);
 		}
 	}
 

@@ -1,4 +1,11 @@
 import {Shadow} from '../../util/debug.js';
+import {
+	safeReplaceChildren,
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+} from '../../util/symbols.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
@@ -30,7 +37,7 @@ export const escapeTable = (syntax: SyntaxToken): void => {
 		).join(''),
 		{childNodes} = Parser.parseWithRef(wikitext, syntax, 2);
 	Shadow.run(() => {
-		syntax.safeReplaceChildren(childNodes);
+		syntax[safeReplaceChildren](childNodes);
 	});
 };
 
@@ -120,7 +127,7 @@ export abstract class TableBaseToken extends Token {
 			if (token.is('td')) { // TdToken
 				token.childNodes[2].safeReplaceWith(cloned[0]!);
 			} else {
-				token.safeAppend(cloned);
+				token[safeAppend](cloned);
 			}
 			return token;
 		});

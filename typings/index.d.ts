@@ -10,6 +10,7 @@ import type {AstNodes, Token} from '../internal';
 
 /* NOT FOR BROWSER */
 
+import type {safeReplaceChildren} from '../util/symbols';
 import type {Ranges} from '../lib/ranges';
 
 /* NOT FOR BROWSER END */
@@ -34,7 +35,7 @@ declare global {
 		insertAt(token: unknown, i?: number): unknown;
 		addEventListener(events: string | string[], listener: (...args: any[]) => void): void;
 		dispatchEvent(e: Event, data: unknown): void;
-		safeReplaceChildren(elements: readonly (AstNodes | string)[]): void;
+		[safeReplaceChildren](elements: readonly (AstNodes | string)[]): void;
 		constructorError(msg: string): never;
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		getConfig(): Config;

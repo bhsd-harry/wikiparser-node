@@ -31,6 +31,7 @@ import {
 import {sanitizeId} from '../util/string.js';
 import {getId, getTocData} from '../util/html.js';
 import {phpLower} from '../util/replace.js';
+import {safeReplaceChildren} from '../util/symbols.js';
 import {stage1Accepted} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 import {sol} from '../mixin/sol.js';
@@ -90,7 +91,7 @@ export abstract class HeadingToken extends Token {
 		if (text.length > 1 && text.startsWith('=') && text.endsWith('=')) {
 			throw new Error('Please use HeadingToken.setLevel method to change the level of the heading!');
 		}
-		this.firstChild.safeReplaceChildren(Parser.parseWithRef(text, this, MAX_STAGE).childNodes);
+		this.firstChild[safeReplaceChildren](Parser.parseWithRef(text, this, MAX_STAGE).childNodes);
 	}
 
 	/**

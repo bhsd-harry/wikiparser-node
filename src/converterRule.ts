@@ -22,6 +22,7 @@ import {
 	Shadow,
 	undo,
 } from '../util/debug.js';
+import {safeReplaceChildren} from '../util/symbols.js';
 import {Ranges, getAcceptable} from '../lib/ranges.js';
 
 const accepted = getAcceptable({Token: '0:3', AtomToken: '0:2'}),
@@ -290,7 +291,7 @@ export abstract class ConverterRuleToken extends Token {
 	 * @param to target of language conversion / 转换目标
 	 */
 	setTo(to: string): void {
-		this.lastChild.safeReplaceChildren(Parser.parseWithRef(to, this).childNodes);
+		this.lastChild[safeReplaceChildren](Parser.parseWithRef(to, this).childNodes);
 	}
 
 	/**
@@ -329,7 +330,7 @@ export abstract class ConverterRuleToken extends Token {
 				0,
 			);
 		}
-		this.firstChild.safeReplaceChildren(Parser.parseWithRef(from, this).childNodes);
+		this.firstChild[safeReplaceChildren](Parser.parseWithRef(from, this).childNodes);
 	}
 
 	/**

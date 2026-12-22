@@ -1,6 +1,18 @@
 import {getRegex} from '@bhsd/common';
 import {lintJSON, lintJSONC} from 'jsonc-linter';
-import {jsonTags} from '../../util/constants.js';
+import {
+	jsonTags,
+
+	/* NOT FOR BROWSER ONLY */
+
+	mathTags,
+
+	/* NOT FOR BROWSER ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	classes,
+} from '../../util/constants.js';
 import {generateForSelf, fixByRemove} from '../../util/lint.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -15,15 +27,14 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
+/* NOT FOR BROWSER */
+
+import {safeReplaceChildren} from '../../util/symbols.js';
+
+/* NOT FOR BROWSER END */
+
 /* NOT FOR BROWSER ONLY */
 
-import {
-	mathTags,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../../util/constants.js';
 import {loadTexvcjs} from '../../lib/document.js';
 import type {TexvcLocation, TexvcReport} from '../../lib/document.js';
 
@@ -220,11 +231,11 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override safeReplaceChildren(elements: readonly (AstNodes | string)[]): void {
+	override [safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
 		if (elements.length === 0) {
 			this.setText('');
 		} else {
-			super.safeReplaceChildren(elements);
+			super[safeReplaceChildren](elements);
 		}
 	}
 }

@@ -21,6 +21,7 @@ import type {
 
 import {Shadow} from '../util/debug.js';
 import {classes, events} from '../util/constants.js';
+import {safeReplaceChildren} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 
@@ -300,8 +301,7 @@ export abstract class ParameterToken extends Token {
 	 * @param value parameter value / 参数值
 	 */
 	setValue(value: string): void {
-		this.lastChild
-			.safeReplaceChildren(Parser.parseWithRef(value, this).childNodes);
+		this.lastChild[safeReplaceChildren](Parser.parseWithRef(value, this).childNodes);
 	}
 
 	/**
@@ -332,7 +332,7 @@ export abstract class ParameterToken extends Token {
 				throw new RangeError(`Parameter renaming causes duplicated parameters: ${name}`);
 			}
 		}
-		this.firstChild.safeReplaceChildren(root.childNodes);
+		this.firstChild[safeReplaceChildren](root.childNodes);
 	}
 }
 

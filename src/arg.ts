@@ -18,6 +18,10 @@ import type {
 import {classes, events} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {newlineToSpace} from '../util/string.js';
+import {
+	safeAppend,
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
 const accepted = getAcceptable({AtomToken: 0, Token: 1, HiddenToken: '2:'}),
@@ -185,7 +189,7 @@ export abstract class ArgToken extends Token {
 			// @ts-expect-error abstract class
 			const token: this = new ArgToken([''], this.getConfig());
 			token.firstChild.safeReplaceWith(name);
-			token.safeAppend(cloned);
+			token[safeAppend](cloned);
 			return token;
 		});
 	}
@@ -242,7 +246,7 @@ export abstract class ArgToken extends Token {
 	 * @param name new argument name / 新参数名
 	 */
 	setName(name: string): void {
-		this.firstChild.safeReplaceChildren(Parser.parseWithRef(name, this, 2).childNodes);
+		this.firstChild[safeReplaceChildren](Parser.parseWithRef(name, this, 2).childNodes);
 	}
 
 	/**
@@ -259,7 +263,7 @@ export abstract class ArgToken extends Token {
 		const [, oldDefault] = this.childNodes,
 			root = Parser.parseWithRef(value, this);
 		if (oldDefault) {
-			oldDefault.safeReplaceChildren(root.childNodes);
+			oldDefault[safeReplaceChildren](root.childNodes);
 		} else {
 			root.type = 'arg-default';
 			this.insertAt(root);
