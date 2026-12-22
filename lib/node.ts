@@ -1,4 +1,10 @@
-import {setNextSibling, setPreviousSibling, setParentNode, setAttribute} from '../util/symbols.js';
+import {
+	setNextSibling,
+	setPreviousSibling,
+	setParentNode,
+	setAttribute,
+	updateTree,
+} from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
 	AstNode as AstNodeBase,
@@ -71,7 +77,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	update(parent: Token, next?: AstNodes, previous?: AstNodes): void {
+	[updateTree](parent: Token, next?: AstNodes, previous?: AstNodes): void {
 		this.#parentNode = parent;
 		this.#nextSibling = next;
 		this.#previousSibling = previous;
