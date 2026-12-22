@@ -16,6 +16,7 @@ import type {
 
 import {execSync} from 'child_process';
 import {numLeadingSpaces} from '@bhsd/common';
+import {getPadding} from '../util/symbols';
 import Parser from '../index';
 import type {
 	Token,
@@ -96,7 +97,7 @@ const isSimpleToken = <T extends Token>(token: T | false | undefined): token is 
 		return false;
 	}
 	const {firstChild} = token;
-	return token.getPadding() > 0 || firstChild?.type === 'text' && firstChild.data.length > 1;
+	return token[getPadding]() > 0 || firstChild?.type === 'text' && firstChild.data.length > 1;
 };
 
 /* NOT FOR BROWSER ONLY END */

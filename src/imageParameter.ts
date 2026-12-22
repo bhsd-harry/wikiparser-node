@@ -17,6 +17,19 @@ import {
 	classes,
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {
+	getPadding,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -31,18 +44,6 @@ import type {
 	AstNodes,
 	AstText,
 } from '../internal.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-
-	/* NOT FOR BROWSER */
-
-	safeReplaceChildren,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 /* NOT FOR BROWSER */
 
@@ -414,7 +415,7 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return Math.max(0, this.#syntax.indexOf('$1'));
 	}
 

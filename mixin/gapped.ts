@@ -1,3 +1,5 @@
+import {getGaps} from '../util/symbols.js';
+
 /* NOT FOR BROWSER ONLY */
 
 import {mixin} from '../util/debug.js';
@@ -16,7 +18,7 @@ import {mixins} from '../util/constants.js';
  */
 export const gapped = (gap = 1) => <S extends AstConstructor>(constructor: S): S => {
 	abstract class GappedToken extends constructor {
-		getGaps(): number {
+		[getGaps](): number { // eslint-disable-line @typescript-eslint/class-methods-use-this
 			return gap;
 		}
 	}

@@ -23,6 +23,14 @@ import {
 
 	sanitize,
 } from '../../util/string.js';
+import {
+	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+	setAttribute,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
 import {noEscape} from '../../mixin/noEscape.js';
@@ -48,10 +56,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {
-	safeAppend,
-	setAttribute,
-} from '../../util/symbols.js';
 import {Ranges, getAcceptable, stage2Accepted} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -291,7 +295,7 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			i === 0
 				? this.#delimiter.length :

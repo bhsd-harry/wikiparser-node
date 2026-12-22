@@ -6,6 +6,13 @@ import {
 	classes,
 	events,
 } from '../util/constants.js';
+import {
+	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -22,7 +29,6 @@ import {
 	Shadow,
 	undo,
 } from '../util/debug.js';
-import {safeReplaceChildren} from '../util/symbols.js';
 import {Ranges, getAcceptable} from '../lib/ranges.js';
 
 const accepted = getAcceptable({Token: '0:3', AtomToken: '0:2'}),
@@ -198,7 +204,7 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			i === 0 && this.length === 3
 				? 2 :

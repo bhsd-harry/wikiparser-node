@@ -6,11 +6,17 @@ import type {
 	Config,
 	RenderOpt,
 } from '../base';
+import type {
+	getPadding,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
 /* NOT FOR BROWSER */
 
-import type {safeReplaceChildren} from '../util/symbols';
 import type {Ranges} from '../lib/ranges';
 
 /* NOT FOR BROWSER END */
@@ -22,7 +28,7 @@ declare global {
 		readonly name?: string | undefined;
 		readonly childNodes: readonly AstNodes[];
 		readonly firstChild: AstNodes | undefined;
-		getPadding(): number;
+		[getPadding](): number;
 		text(separator?: string): string;
 		lint(start?: number, depth?: number): LintError[];
 		getAbsoluteIndex(): number;

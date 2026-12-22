@@ -7,6 +7,20 @@ import {
 
 	Shadow,
 } from '../util/debug.js';
+import {
+	getPadding,
+	getGaps,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -20,18 +34,6 @@ import type {
 import type {
 	AstText,
 } from '../internal.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-
-	/* NOT FOR BROWSER */
-
-	safeReplaceChildren,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 /* NOT FOR BROWSER */
 
@@ -167,12 +169,12 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.level;
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.level;
 	}
 

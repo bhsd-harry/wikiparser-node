@@ -6,6 +6,7 @@ import {
 import {generateForChild, fixByEscape} from '../util/lint.js';
 import {
 	setAttribute,
+	getGaps,
 
 	/* NOT FOR BROWSER */
 
@@ -206,7 +207,7 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.anon ? 0 : 1;
 	}
 

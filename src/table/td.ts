@@ -6,6 +6,13 @@ import {
 
 	classes,
 } from '../../util/constants.js';
+import {
+	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {cached} from '../../mixin/cached.js';
 import Parser from '../../index.js';
@@ -32,7 +39,6 @@ import {
 	newlineToSpace,
 	trimLc,
 } from '../../util/string.js';
-import {safeReplaceChildren} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
 
@@ -246,7 +252,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		if (i === 1) {
 			/* NOT FOR BROWSER */
 

@@ -152,8 +152,6 @@ const config = extend(
 						'createRange',
 						'fixed',
 						'escape',
-						'getGaps',
-						'getPadding',
 						'provideColorPresentations',
 						'provideCodeAction',
 					],

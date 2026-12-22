@@ -1,5 +1,6 @@
 import {mixin, isIsolated} from '../util/debug.js';
 import {mixins} from '../util/constants.js';
+import {getPadding} from '../util/symbols.js';
 
 const needNewLine = (s: string): string => s.endsWith('\n') ? '' : '\n';
 
@@ -42,8 +43,8 @@ export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T
 			return frame;
 		}
 
-		override getPadding(): number {
-			return this.#prependNewLine().length + super.getPadding();
+		override [getPadding](): number {
+			return this.#prependNewLine().length + super[getPadding]();
 		}
 
 		override text(): string {

@@ -11,6 +11,8 @@ import {
 	updateTree,
 	setDocRoot,
 	getDimension,
+	getPadding,
+	getGaps,
 } from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
@@ -188,7 +190,7 @@ export abstract class AstNode implements AstNodeBase {
 		return {
 			...this.#getPosition(),
 			...this[getDimension](),
-			padding: this.getPadding(),
+			padding: this[getPadding](),
 		};
 	}
 
@@ -372,12 +374,12 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	getPadding(): number {
+	[getPadding](): number { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return 0;
 	}
 
 	/** @internal */
-	getGaps(_: number): number {
+	[getGaps](_: number): number { // eslint-disable-line @typescript-eslint/class-methods-use-this
 		return 0;
 	}
 
@@ -412,7 +414,7 @@ export abstract class AstNode implements AstNodeBase {
 					aIndex = this.#aIndex,
 					parentAIndex = aIndex?.[0] === rev && aIndex[1],
 					n = j + (j < 0 ? childNodes.length : 0);
-				let acc = this.getPadding();
+				let acc = this[getPadding]();
 				for (let i = 0; i < n; i++) {
 					if (Parser.viewOnly) {
 						rIndex[i] = [rev, acc];
@@ -420,7 +422,7 @@ export abstract class AstNode implements AstNodeBase {
 							childNodes[i]!.#aIndex = [rev, parentAIndex + acc];
 						}
 					}
-					acc += childNodes[i]!.toString().length + this.getGaps(i);
+					acc += childNodes[i]!.toString().length + this[getGaps](i);
 				}
 				return acc;
 			},
@@ -631,7 +633,7 @@ export abstract class AstNode implements AstNodeBase {
 			const isSol = i === 0
 				? parentNode!.type === 'root'
 				: previousSibling!.type === 'text'
-					&& parentNode!.getGaps(i - 1) === 0
+					&& parentNode![getGaps](i - 1) === 0
 					&& previousSibling!.data.endsWith('\n');
 			if (isSol) {
 				nextSibling.deleteData(0, 1);

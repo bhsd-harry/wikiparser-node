@@ -1,3 +1,4 @@
+import {getPadding} from '../../util/symbols.js';
 import {gapped} from '../../mixin/gapped.js';
 import {noEscape} from '../../mixin/noEscape.js';
 import {Token} from '../index.js';
@@ -141,7 +142,7 @@ export abstract class TagPairToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.#tags[0].length + 1;
 	}
 

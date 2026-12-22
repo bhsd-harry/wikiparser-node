@@ -8,6 +8,7 @@ import {
 import {generateForSelf} from '../util/lint.js';
 import {
 	isInside,
+	getGaps,
 
 	/* NOT FOR BROWSER */
 
@@ -161,7 +162,7 @@ export abstract class ExtLinkToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		/* NOT FOR BROWSER */
 
 		this.#correct();

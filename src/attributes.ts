@@ -43,6 +43,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	isInside,
+	getPadding,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -510,7 +511,7 @@ export abstract class AttributesToken extends Token {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		// eslint-disable-next-line @typescript-eslint/unbound-method
 		return this.#leadingSpace(this.toStringWith(super.pushToString)).length;
 	}
