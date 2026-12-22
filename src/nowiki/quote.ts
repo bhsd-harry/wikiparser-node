@@ -1,4 +1,5 @@
 import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint.js';
+import {isInside} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {NowikiBaseToken} from './base.js';
@@ -97,7 +98,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 					errors.push(eNew);
 				}
 			}
-			if (s && bold && this.isInside('heading-title')) {
+			if (s && bold && this[isInside]('heading-title')) {
 				const e = generateForSelf(this, rect, rules[1], 'bold-in-header', s);
 				if (computeEditInfo) {
 					e.suggestions = [fixByRemove(e)];

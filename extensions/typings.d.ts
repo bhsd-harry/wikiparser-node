@@ -131,6 +131,7 @@ export interface LanguageServiceBase extends Omit<
 	| 'resolveCodeAction'
 	| 'resolveCompletionItem'
 	| 'provideColorPresentations'
+	| 'setConfig'
 > {
 	data?: SignatureData;
 	provideDocumentColors(text: string): Promise<ColorInformation[]>;

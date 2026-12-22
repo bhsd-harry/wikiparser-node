@@ -80,7 +80,7 @@ const workerJS = (): void => {
 			case 'setConfig':
 				Parser.config = qid;
 				for (const lsp of lsps.values()) {
-					lsp.config = Parser.getConfig();
+					lsp.setConfig(Parser.getConfig());
 				}
 				delete last.wikitext;
 				break;

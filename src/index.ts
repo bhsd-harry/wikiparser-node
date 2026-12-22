@@ -11,6 +11,9 @@ import {
 	isIsolated,
 	Shadow,
 } from '../util/debug.js';
+import {
+	isInside,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
 import {AstText} from '../lib/text.js';
@@ -526,13 +529,13 @@ export class Token extends AstElement {
 
 	/** @internal */
 	inTableAttrs(): 1 | 2 | false {
-		LINT: return this.isInside('table-attrs')
+		LINT: return this[isInside]('table-attrs')
 		&& (this.closest('table-attrs,arg,parameter')?.is('table-attrs') ? 2 : 1);
 	}
 
 	/** @internal */
 	inHtmlAttrs(): 1 | 2 | false {
-		LINT: return this.isInside('html-attrs') ? 2 : this.inTableAttrs();
+		LINT: return this[isInside]('html-attrs') ? 2 : this.inTableAttrs();
 	}
 
 	/** @internal */

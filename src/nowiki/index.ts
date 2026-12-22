@@ -1,6 +1,8 @@
 import {getRegex} from '@bhsd/common';
 import {lintJSON, lintJSONC} from 'jsonc-linter';
-import {jsonTags} from '../../util/constants.js';
+import {
+	jsonTags,
+} from '../../util/constants.js';
 import {generateForSelf, fixByRemove} from '../../util/lint.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';

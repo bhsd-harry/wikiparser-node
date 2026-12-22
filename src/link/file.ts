@@ -2,6 +2,10 @@ import {generateForChild, generateForSelf, fixByRemove, fixByInsert} from '../..
 import {
 	extensions,
 } from '../../util/constants.js';
+import {
+	isInside,
+	safeAppend,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {LinkBaseToken} from './base.js';
@@ -105,7 +109,7 @@ export abstract class FileToken extends LinkBaseToken {
 	) {
 		super(link, undefined, config, accum, delimiter);
 		const {extension} = this.getTitle(true, true);
-		this.safeAppend(explode(text).map(
+		this[safeAppend](explode(text).map(
 			(part): ImageParameterToken =>
 				// @ts-expect-error abstract class
 				new ImageParameterToken(
@@ -142,7 +146,7 @@ export abstract class FileToken extends LinkBaseToken {
 			if (
 				s
 				&& extensions.has(extension!)
-				&& this.isInside('ext-link-text')
+				&& this[isInside]('ext-link-text')
 				&& this.getValue('link') !== ''
 			) {
 				const e = generateForSelf(this, rect, rule, 'link-in-extlink', s);
