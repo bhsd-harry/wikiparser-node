@@ -3,6 +3,10 @@ import {generateForChild, generateForSelf, fixBy, fixByRemove, fixByClose} from 
 import {
 	isToken,
 } from '../util/debug.js';
+import {
+	getPadding,
+	getGaps,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -77,12 +81,12 @@ export abstract class HeadingToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.level;
 	}
 
 	/** @internal */
-	override getGaps(): number {
+	override [getGaps](): number {
 		return this.level;
 	}
 

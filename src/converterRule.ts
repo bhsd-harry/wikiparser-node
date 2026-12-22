@@ -1,6 +1,9 @@
 import {
 	MAX_STAGE,
 } from '../util/constants.js';
+import {
+	getGaps,
+} from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -83,7 +86,7 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		const gap =
 			i === 0 && this.length === 3
 				? 2 :

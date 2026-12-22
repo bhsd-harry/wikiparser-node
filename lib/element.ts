@@ -9,6 +9,8 @@ import {
 	isInside,
 	safeAppend,
 	safeReplaceChildren,
+	getPadding,
+	getGaps,
 } from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
@@ -143,7 +145,7 @@ export abstract class AstElement extends AstNode {
 				start = 0;
 			while (self.type !== 'text') {
 				const {childNodes, length: len} = self;
-				acc += self.getPadding();
+				acc += self[getPadding]();
 				for (let i = 0; acc <= index && i < len; i++) {
 					const cur: AstNodes = childNodes[i]!,
 						{nextSibling} = cur,
@@ -165,7 +167,7 @@ export abstract class AstElement extends AstNode {
 						start = acc;
 						break;
 					}
-					acc += self.getGaps(i);
+					acc += self[getGaps](i);
 				}
 				if (self.childNodes === childNodes) {
 					return {offsetNode: self as Token, offset: index - start};
@@ -207,14 +209,14 @@ export abstract class AstElement extends AstNode {
 			}
 			let errors: LintError[] = [];
 			const {length, childNodes} = this;
-			for (let i = 0, cur = start + this.getPadding(); i < length; i++) {
+			for (let i = 0, cur = start + this[getPadding](); i < length; i++) {
 				const child = childNodes[i]!;
 				child.setAbsoluteIndex(cur, true);
 				const childErrors = child.lint(cur, depth + 1, re);
 				if (childErrors.length > 0) {
 					errors = [...errors, ...childErrors];
 				}
-				cur += child.toString().length + this.getGaps(i);
+				cur += child.toString().length + this[getGaps](i);
 			}
 			return errors;
 		}

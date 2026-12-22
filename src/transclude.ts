@@ -12,6 +12,7 @@ import {
 } from '../util/constants.js';
 import {
 	setAttribute,
+	getPadding,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
@@ -337,7 +338,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return this.modifier.length + 2;
 	}
 

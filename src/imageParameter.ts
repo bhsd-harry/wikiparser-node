@@ -12,6 +12,9 @@ import {
 	extensions,
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {
+	getPadding,
+} from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -279,7 +282,7 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override getPadding(): number {
+	override [getPadding](): number {
 		return Math.max(0, this.#syntax.indexOf('$1'));
 	}
 

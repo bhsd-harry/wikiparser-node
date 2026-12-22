@@ -2,7 +2,7 @@ import {
 	text,
 	removeComment,
 } from '../util/string.js';
-import {safeAppend} from '../util/symbols.js';
+import {safeAppend, getGaps} from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
@@ -74,7 +74,7 @@ export abstract class ConverterToken extends Token {
 	}
 
 	/** @internal */
-	override getGaps(i: number): number {
+	override [getGaps](i: number): number {
 		return i || this.firstChild.length > 0 ? 1 : 0;
 	}
 }
