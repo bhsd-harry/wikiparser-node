@@ -97,7 +97,7 @@ repos:
         # You can add any CLI options as needed
         entry: wikilint
         language: node
-        additional_dependencies: ["wikilint@3.3.1"]
+        additional_dependencies: ["wikilint@3.4.0"]
         files: \.(mediawiki|wiki|wikitext)$
 ```
 
