@@ -41,7 +41,6 @@ declare global {
 		getConfig(): Config;
 		getPreviousVisibleSibling(): AstNodes | undefined;
 		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
-		plainTextInternal(opt?: Readonly<PlainOpt>): string;
 	};
 
 	type Cached<T> = [number, T];

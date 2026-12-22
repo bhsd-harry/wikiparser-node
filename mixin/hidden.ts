@@ -40,7 +40,7 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 			return html ? '' : super.toHtmlInternal(opt);
 		}
 
-		override plainTextInternal(): string {
+		plainTextInternal(): string { // eslint-disable-line @typescript-eslint/class-methods-use-this
 			return '';
 		}
 	}

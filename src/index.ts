@@ -23,6 +23,7 @@ import {
 import {
 	isInside,
 	setParentNode,
+	setDocRoot,
 
 	/* PRINT ONLY */
 
@@ -356,7 +357,7 @@ export class Token extends AstElement {
 					const accum = this.#accum;
 					for (const token of accum) {
 						(token as Token | undefined)?.build();
-						(token as Token | undefined)?.setDocRoot(this);
+						(token as Token | undefined)?.[setDocRoot](this);
 					}
 				}
 			}

@@ -1,5 +1,6 @@
 import {Destroyed} from '@bhsd/common';
 import {classes} from '../util/constants.js';
+import {getDimension} from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {NodeLike} from '../mixin/nodeLike.js';
@@ -709,7 +710,7 @@ export class AstRange {
 	}
 
 	/** @internal */
-	getDimension(): Dimension {
+	[getDimension](): Dimension {
 		const lines = this.toString().split('\n');
 		return {height: lines.length, width: lines.at(-1)!.length};
 	}

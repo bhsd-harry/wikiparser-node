@@ -1,6 +1,7 @@
 import {
 	setNextSibling,
 	setPreviousSibling,
+	updateTree,
 
 	/* NOT FOR BROWSER */
 
@@ -168,7 +169,7 @@ export const setChildNodes = (
 	/* NOT FOR BROWSER END */
 
 	for (let i = 0; i < inserted.length; i++) {
-		inserted[i]!.update(parent, nodes[position + i + 1], nodes[position + i - 1]);
+		inserted[i]![updateTree](parent, nodes[position + i + 1], nodes[position + i - 1]);
 	}
 	parent.setChildNodes(nodes);
 	if (nodes === inserted) {
