@@ -21,6 +21,7 @@ import {newlineToSpace} from '../util/string.js';
 import {
 	safeAppend,
 	safeReplaceChildren,
+	setAttribute,
 } from '../util/symbols.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
@@ -133,7 +134,7 @@ export abstract class ArgToken extends Token {
 
 		const /** @implements */ argListener: AstListener = ({prevTarget}) => {
 			if (prevTarget === this.firstChild) {
-				this.setAttribute('name', this.#getName());
+				this[setAttribute]('name', this.#getName());
 			}
 		};
 		this.addEventListener(events, argListener);

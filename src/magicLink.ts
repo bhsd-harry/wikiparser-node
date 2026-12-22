@@ -16,12 +16,23 @@ import type {
 	AstNodes,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
-import {safeReplaceChildren} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 import {syntax} from '../mixin/syntax.js';
@@ -271,7 +282,7 @@ export abstract class MagicLinkToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 

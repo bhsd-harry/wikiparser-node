@@ -17,10 +17,22 @@ import type {
 	LintError,
 } from '../../base.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+	setAttribute,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {safeAppend} from '../../util/symbols.js';
 import {singleLine} from '../../mixin/singleLine.js';
 import type {AtomToken, ImageParameterToken} from '../../internal.js';
 
@@ -128,7 +140,7 @@ export abstract class GalleryImageToken extends FileToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 
@@ -147,7 +159,7 @@ export abstract class GalleryImageToken extends FileToken {
 			&& this.type === 'gallery-image'
 			&& !galleryParams.has(child.name)
 		) {
-			child.setAttribute('name', 'invalid');
+			child[setAttribute]('name', 'invalid');
 		}
 		return super.insertAt(child, i);
 	}

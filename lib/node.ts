@@ -3,6 +3,7 @@ import {splitLines} from 'jsonc-linter/util';
 import findIndex from '../vendor/search.js';
 import {cache} from '../util/lint.js';
 import {Shadow} from '../util/debug.js';
+import {setNextSibling, setPreviousSibling, setParentNode, setAttribute} from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -221,17 +222,17 @@ export abstract class AstNode implements AstNodeBase {
 	/* NOT FOR BROWSER END */
 
 	/** @internal */
-	setNextSibling(node?: AstNodes): void {
+	[setNextSibling](node?: AstNodes): void {
 		this.#nextSibling = node;
 	}
 
 	/** @internal */
-	setPreviousSibling(node?: AstNodes): void {
+	[setPreviousSibling](node?: AstNodes): void {
 		this.#previousSibling = node;
 	}
 
 	/** @internal */
-	setParentNode(node?: Token): void {
+	[setParentNode](node?: Token): void {
 		this.#parentNode = node;
 
 		/* NOT FOR BROWSER */
@@ -243,7 +244,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	setAttribute(key: string, value: string): void {
+	[setAttribute](key: string, value: string): void {
 		/* NOT FOR BROWSER */
 
 		const oldValue = this[key as keyof this];
@@ -807,7 +808,7 @@ export abstract class AstNode implements AstNodeBase {
 		this.parentNode?.destroy();
 		if (this.type !== 'text') {
 			for (const child of this.childNodes) {
-				child.setParentNode();
+				child[setParentNode]();
 			}
 			(this as AstNode as Token).setChildNodes([]); // eslint-disable-line unicorn/no-undeclared-class-members
 		}

@@ -11,6 +11,12 @@ import type {
 	Config,
 } from '../base.js';
 
+/* PRINT ONLY */
+
+import {isInvalid} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {classes} from '../util/constants.js';
@@ -55,7 +61,7 @@ export class HiddenToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return true;
 	}
 

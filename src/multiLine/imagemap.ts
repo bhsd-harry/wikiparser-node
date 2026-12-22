@@ -16,6 +16,12 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
+/* PRINT ONLY */
+
+import {isInvalid} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
@@ -190,7 +196,7 @@ export abstract class ImagemapToken extends MultiLineToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return !this.image;
 	}
 

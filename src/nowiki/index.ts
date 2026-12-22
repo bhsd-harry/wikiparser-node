@@ -27,11 +27,17 @@ import type {
 	AstNodes,
 } from '../../internal.js';
 
-/* NOT FOR BROWSER */
+/* PRINT ONLY */
 
-import {safeReplaceChildren} from '../../util/symbols.js';
+import {
+	isInvalid,
 
-/* NOT FOR BROWSER END */
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
 
 /* NOT FOR BROWSER ONLY */
 
@@ -182,7 +188,7 @@ export abstract class NowikiToken extends NowikiBaseToken {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 

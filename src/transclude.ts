@@ -23,6 +23,19 @@ import {
 	classes,
 	events,
 } from '../util/constants.js';
+import {
+	setAttribute,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	safeAppend,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -40,7 +53,6 @@ import type {AstText, AstNodes} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {safeAppend} from '../util/symbols.js';
 import {Ranges, stage1Accepted, stage2Accepted, getAcceptable} from '../lib/ranges.js';
 import {cached} from '../mixin/cached.js';
 
@@ -327,7 +339,7 @@ export abstract class TranscludeToken extends Token {
 				isRaw || isSubst || !modifier
 			)
 		) {
-			this.setAttribute('modifier', modifier);
+			this[setAttribute]('modifier', modifier);
 			this.#raw = isRaw;
 			return Boolean(modifier);
 		}
@@ -405,7 +417,7 @@ export abstract class TranscludeToken extends Token {
 				}
 				if (isTemplate && prevTarget === this.firstChild) {
 					this.#title = this.#getTitle();
-					this.setAttribute('name', this.#title.getTitle());
+					this[setAttribute]('name', this.#title.getTitle());
 				} else if (oldKey !== newKey && prevTarget instanceof ParameterToken) {
 					const oldArgs = this.getArgs(oldKey!, false, false);
 					oldArgs.delete(prevTarget);
@@ -588,7 +600,7 @@ export abstract class TranscludeToken extends Token {
 			if (name === newName && token !== addedToken) {
 				continue;
 			}
-			token.setAttribute('name', newName);
+			token[setAttribute]('name', newName);
 			this.getArgs(newName, false, false).add(token);
 
 			/* NOT FOR BROWSER */
@@ -750,7 +762,7 @@ export abstract class TranscludeToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.type === 'magic-word' && this.name === 'invoke'
 		&& (this.length === 2 || !this.#getTitle().valid);
 	}
@@ -759,7 +771,7 @@ export abstract class TranscludeToken extends Token {
 	override print(depth = 0): string {
 		LSP: {
 			const {childNodes, length, firstChild, modifier, type} = this;
-			return `<span class="wpb-${type}${this.isInvalid() ? ' wpb-invalid' : ''}">{{${
+			return `<span class="wpb-${type}${this[isInvalid]() ? ' wpb-invalid' : ''}">{{${
 				type === 'magic-word'
 					? escape(modifier)
 					+ firstChild.print(depth + 1)

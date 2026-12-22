@@ -48,7 +48,10 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {safeAppend} from '../../util/symbols.js';
+import {
+	safeAppend,
+	setAttribute,
+} from '../../util/symbols.js';
 import {Ranges, getAcceptable, stage2Accepted} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -230,7 +233,7 @@ export abstract class LinkBaseToken extends Token {
 				}
 				this.#title = titleObj;
 				if (this.type !== 'ext-inner') {
-					this.setAttribute('name', this.#title.getTitle());
+					this[setAttribute]('name', this.#title.getTitle());
 				}
 			}
 		};

@@ -9,6 +9,7 @@ import type {Token} from '../../internal.js';
 
 import {classes, events} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
+import {setAttribute} from '../../util/symbols.js';
 import {textOnlyAccepted} from '../../lib/ranges.js';
 
 const legacyPattern = /^\|([^>]+)$/u,
@@ -104,7 +105,7 @@ export abstract class TvarToken extends TagToken {
 			const mt = newPattern.exec(attr)!;
 			name = mt[2] ?? mt[3];
 		}
-		this.setAttribute('name', name!);
+		this[setAttribute]('name', name!);
 	}
 
 	/** @internal */

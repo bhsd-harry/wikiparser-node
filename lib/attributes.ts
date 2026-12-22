@@ -1,4 +1,5 @@
 import {classes} from '../util/constants.js';
+import {isInvalid} from '../util/symbols.js';
 import type {TokenTypes} from '../base.js';
 import type {Title} from '../lib/title.js';
 import type {Token} from '../internal.js';
@@ -26,7 +27,7 @@ export class Attributes {
 	}
 
 	get invalid(): boolean {
-		this.#invalid ??= this.token.isInvalid();
+		this.#invalid ??= this.token[isInvalid]();
 		return this.#invalid;
 	}
 

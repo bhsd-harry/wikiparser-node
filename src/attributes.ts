@@ -35,12 +35,23 @@ import type {
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	isInside,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {html} from '../util/html.js';
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
-import {isInside} from '../util/symbols.js';
 import {ClassList} from '../lib/classList.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
@@ -478,7 +489,7 @@ export abstract class AttributesToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint();
 	}
 

@@ -41,6 +41,18 @@ import type {
 } from '../base.js';
 import type {AttributesToken} from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	setAttribute,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER ONLY */
 
 import {loadCssLSP, EmbeddedCSSDocument} from '../lib/document.js';
@@ -257,7 +269,7 @@ export abstract class AttributeToken extends Token {
 
 		const /** @implements */ attributeListener: AstListener = ({prevTarget}) => {
 			if (prevTarget === this.firstChild) {
-				this.setAttribute('name', this.#getName());
+				this[setAttribute]('name', this.#getName());
 			}
 		};
 		this.addEventListener(events, attributeListener);
@@ -505,7 +517,7 @@ export abstract class AttributeToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint() !== false;
 	}
 

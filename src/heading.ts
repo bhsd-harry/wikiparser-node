@@ -21,6 +21,18 @@ import type {
 	AstText,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {
@@ -31,7 +43,6 @@ import {
 import {sanitizeId} from '../util/string.js';
 import {getId, getTocData} from '../util/html.js';
 import {phpLower} from '../util/replace.js';
-import {safeReplaceChildren} from '../util/symbols.js';
 import {stage1Accepted} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 import {sol} from '../mixin/sol.js';
@@ -292,7 +303,7 @@ export abstract class HeadingToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.#lint() !== false;
 	}
 

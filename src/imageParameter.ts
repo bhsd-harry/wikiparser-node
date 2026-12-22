@@ -32,9 +32,20 @@ import type {
 	AstText,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+	isInvalid,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
-import {safeReplaceChildren} from '../util/symbols.js';
 import {noHeadingAccepted} from '../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
@@ -526,11 +537,9 @@ export abstract class ImageParameterToken extends Token {
 	/* PRINT ONLY */
 
 	/** @internal */
-	override isInvalid(): boolean {
+	override [isInvalid](): boolean {
 		LSP: return this.name === 'invalid';
 	}
-
-	/** PRINT ONLY END */
 
 	/** @internal */
 	override print(depth?: number): string {
@@ -545,6 +554,8 @@ export abstract class ImageParameterToken extends Token {
 				: super.print(depth, {class: 'image-caption'});
 		}
 	}
+
+	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
 

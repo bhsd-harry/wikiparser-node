@@ -4,6 +4,13 @@ import {
 	removeCommentLine,
 } from '../util/string.js';
 import {generateForChild, fixByEscape} from '../util/lint.js';
+import {
+	setAttribute,
+
+	/* NOT FOR BROWSER */
+
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import type {
@@ -21,7 +28,6 @@ import type {
 
 import {Shadow} from '../util/debug.js';
 import {classes, events} from '../util/constants.js';
-import {safeReplaceChildren} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 
@@ -166,7 +172,7 @@ export abstract class ParameterToken extends Token {
 			)
 				.replace(/^[ \t\n\0\v]+|([^ \t\n\0\v])[ \t\n\0\v]+$/gu, '$1');
 		if (set) {
-			this.setAttribute('name', trimmed);
+			this[setAttribute]('name', trimmed);
 		}
 		return trimmed;
 	}
