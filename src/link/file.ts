@@ -4,7 +4,7 @@ import {
 } from '../../util/constants.js';
 import {
 	isInside,
-	safeAppend,
+	append,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -108,7 +108,7 @@ export abstract class FileToken extends LinkBaseToken {
 	) {
 		super(link, undefined, config, accum, delimiter);
 		const {extension} = this.getTitle(true, true);
-		this[safeAppend](explode(text).map(
+		this[append](explode(text).map(
 			(part): ImageParameterToken =>
 				// @ts-expect-error abstract class
 				new ImageParameterToken(

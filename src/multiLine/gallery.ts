@@ -1,6 +1,7 @@
 import {fixByRemove, fixByComment} from '../../util/lint.js';
 import {removeComment} from '../../util/string.js';
 import {safeStringReplace} from '../../util/replace.js';
+import {setAbsoluteIndex} from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {MultiLineToken} from './index.js';
 import {GalleryImageToken} from '../link/galleryImage.js';
@@ -119,7 +120,7 @@ export abstract class GalleryToken extends MultiLineToken {
 					{type} = child,
 					startLine = top + i,
 					startCol = i ? 0 : left;
-				child.setAbsoluteIndex(start, true);
+				child[setAbsoluteIndex](start, true);
 				if (type === 'noinclude' && trimmed && !/^<!--.*-->$/u.test(trimmed)) {
 					let [severity] = s;
 					if (trimmed.startsWith('|')) {

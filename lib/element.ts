@@ -7,10 +7,11 @@ import {
 } from '../util/constants.js';
 import {
 	isInside,
-	safeAppend,
-	safeReplaceChildren,
+	append,
+	replaceChildren,
 	getPadding,
 	getGaps,
+	setAbsoluteIndex,
 } from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
@@ -90,23 +91,23 @@ export abstract class AstElement extends AstNode {
 	 * @param elements nodes to be inserted / 插入节点
 	 */
 	append(...elements: (AstNodes | string)[]): void {
-		this[safeAppend](elements);
+		this[append](elements);
 	}
 
 	/** @internal */
-	[safeAppend](elements: readonly (AstNodes | string)[]): void {
+	[append](elements: readonly (AstNodes | string)[]): void {
 		for (const element of elements) {
 			this.insertAt(element as AstNodes);
 		}
 	}
 
 	/** @internal */
-	[safeReplaceChildren](elements: readonly (AstNodes | string)[]): void {
+	[replaceChildren](elements: readonly (AstNodes | string)[]): void {
 		LSP: {
 			for (let i = this.length - 1; i >= 0; i--) {
 				this.removeAt(i);
 			}
-			this[safeAppend]([...elements]);
+			this[append]([...elements]);
 		}
 	}
 
@@ -151,7 +152,7 @@ export abstract class AstElement extends AstNode {
 						{nextSibling} = cur,
 						str = cur.toString(),
 						l = str.length;
-					cur.setAbsoluteIndex(acc);
+					cur[setAbsoluteIndex](acc);
 					acc += l;
 					// 优先选择靠前的非文本兄弟节点，但永不进入假节点
 					if (
@@ -211,7 +212,7 @@ export abstract class AstElement extends AstNode {
 			const {length, childNodes} = this;
 			for (let i = 0, cur = start + this[getPadding](); i < length; i++) {
 				const child = childNodes[i]!;
-				child.setAbsoluteIndex(cur, true);
+				child[setAbsoluteIndex](cur, true);
 				const childErrors = child.lint(cur, depth + 1, re);
 				if (childErrors.length > 0) {
 					errors = [...errors, ...childErrors];

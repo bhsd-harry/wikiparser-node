@@ -331,13 +331,13 @@ export abstract class AttributesToken extends Token {
 								severity,
 							);
 						if (computeEditInfo || fix) {
-							const remove = fixByRemove(e);
+							const removing = fixByRemove(e);
 							if (!value || values.has(value)) {
-								e.fix = remove;
+								e.fix = removing;
 							} else {
 								values.add(value);
 								if (computeEditInfo) {
-									e.suggestions = [remove];
+									e.suggestions = [removing];
 								}
 							}
 						}
