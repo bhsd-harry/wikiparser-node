@@ -1,8 +1,11 @@
 export const isInside = Symbol('isInside'),
 	isInvalid = Symbol('isInvalid'),
+	getDimension = Symbol('getDimension'),
 	safeAppend = Symbol('safeAppend'),
 	safeReplaceChildren = Symbol('safeReplaceChildren'),
 	setNextSibling = Symbol('setNextSibling'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),
-	setAttribute = Symbol('setAttribute');
+	setAttribute = Symbol('setAttribute'),
+	setDocRoot = Symbol('setDocRoot'),
+	updateTree = Symbol('updateTree');
