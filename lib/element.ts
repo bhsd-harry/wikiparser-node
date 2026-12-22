@@ -5,7 +5,11 @@ import {setChildNodes} from '../util/debug.js';
 import {
 	MAX_DEPTH,
 } from '../util/constants.js';
-import {isInside, safeAppend, safeReplaceChildren} from '../util/symbols.js';
+import {
+	isInside,
+	safeAppend,
+	safeReplaceChildren,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
 import type {

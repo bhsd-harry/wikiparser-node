@@ -13,6 +13,7 @@ import {
 } from '../util/debug.js';
 import {
 	isInside,
+	setParentNode,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -120,7 +121,7 @@ export class Token extends AstElement {
 			const t = new AstText(wikitext);
 			// @ts-expect-error not readonly yet
 			this.childNodes = [t];
-			t.setParentNode(this);
+			t[setParentNode](this);
 		} else {
 			// @ts-expect-error not readonly yet
 			this.childNodes = [];

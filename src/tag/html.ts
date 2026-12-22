@@ -1,5 +1,7 @@
 import {generateForSelf, fixByRemove, fixByClose, fixByOpen} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import Parser from '../../index.js';

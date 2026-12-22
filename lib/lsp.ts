@@ -592,7 +592,7 @@ export class LanguageService implements LanguageServiceBase {
 
 	/* NOT FOR BROWSER ONLY */
 
-	/** @internal */
+	/** path to LilyPond executable / LilyPond可执行文件路径 */
 	// @ts-expect-error lazy initialization
 	lilypond: string;
 
