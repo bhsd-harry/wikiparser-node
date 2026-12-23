@@ -1,11 +1,12 @@
 <!-- markdownlint-disable first-line-h1 line-length -->
-## v2.4.1
+## v2.5.0
 
 *2026-12-24*
 
 **Added**
 
 - New method [`LanguageService#setConfig`](https://github.com/bhsd-harry/wikiparser-node/wiki/LanguageService-%28EN%29#setconfig)
+- New category of linting errors specifically for the legacy parser: [comment in gallery image](https://github.com/bhsd-harry/wikiparser-node/wiki/invalid-gallery#comment)
 
 ## v2.4.0
 

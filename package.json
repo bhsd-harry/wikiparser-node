@@ -162,7 +162,7 @@
 		"monaco-editor": "^0.58.0",
 		"prism-wiki": "^2.5.3",
 		"prismjs": "^1.30.0",
-		"stylelint": "^18.2.0",
+		"stylelint": "^18.3.0",
 		"stylelint-config-recommended": "^19.1.0",
 		"tsx": "^4.23.16",
 		"types-mediawiki-api": "^2.2.0",
