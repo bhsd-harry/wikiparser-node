@@ -12,7 +12,6 @@ import {
 } from '../util/debug.js';
 import {
 	setParentNode,
-	setDocRoot,
 
 	/* PRINT ONLY */
 
@@ -108,6 +107,7 @@ export class Token extends AstElement {
 	#built = false;
 	#string: Cached<string> | undefined;
 	#skipString: Cached<string> | undefined;
+	#root: Token | undefined;
 	#pageName: string | undefined;
 
 	override get type(): TokenTypes {
@@ -258,8 +258,10 @@ export class Token extends AstElement {
 				if (type === 'root') {
 					const accum = this.#accum;
 					for (const token of accum) {
-						(token as Token | undefined)?.build();
-						(token as Token | undefined)?.[setDocRoot](this);
+						if (token as Token | undefined) {
+							token.build();
+							token.#root = this;
+						}
 					}
 				}
 			}
@@ -477,6 +479,11 @@ export class Token extends AstElement {
 	/** @internal */
 	isBuilt(): boolean {
 		return this.#built;
+	}
+
+	override getRootNode(): Token {
+		const root = this.#root;
+		return root && !root.#built ? root : super.getRootNode();
 	}
 
 	/**

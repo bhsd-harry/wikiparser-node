@@ -6,11 +6,16 @@ export const append = Symbol('append'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
-	setDocRoot = Symbol('setDocRoot'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
 
-export const isInvalid = Symbol('isInvalid'),
-	remove = Symbol('remove'),
+export const remove = Symbol('remove'),
 	updatePrev = Symbol('updatePrev');
+
+/* PRINT ONLY END */
+
+/* NOT FOR BROWSER */
+
+export const fixed = Symbol('fixed'),
+	insertAdjacent = Symbol('insertAdjacent');

@@ -3,6 +3,10 @@ import {
 } from '../util/constants.js';
 import {
 	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	insertAdjacent,
 } from '../util/symbols.js';
 import {Token} from './index.js';
 import {MagicLinkToken} from './magicLink.js';
@@ -131,7 +135,7 @@ export abstract class ExtLinkToken extends Token {
 			);
 		if (i !== -1) {
 			const after = childNodes.slice(i);
-			this.insertAdjacent(after, 1);
+			this[insertAdjacent](after, 1);
 		}
 		return lastChild[method](opt);
 	}

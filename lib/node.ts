@@ -5,13 +5,18 @@ import {
 	setParentNode,
 	setAttribute,
 	updateTree,
-	setDocRoot,
 	getGaps,
 
 	/* PRINT ONLY */
 
 	updatePrev,
 	remove,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	insertAdjacent,
 } from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -48,7 +53,6 @@ export abstract class AstNode implements AstNodeBase {
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;
-	#docRoot: Token | undefined;
 	#root: Cached<Token | this> | undefined;
 
 	abstract get type(): TokenTypes | 'text';
@@ -110,20 +114,12 @@ export abstract class AstNode implements AstNodeBase {
 		this.#previousSibling = previous;
 	}
 
-	/** @internal */
-	[setDocRoot](root: Token): void {
-		this.#docRoot = root;
-	}
-
 	/**
 	 * Get the root node
 	 *
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		if (this.#docRoot?.isBuilt() === false) {
-			return this.#docRoot;
-		}
 		const path: (Token | this)[] = [],
 			{viewOnly} = Parser,
 			{rev} = Shadow;
@@ -198,7 +194,7 @@ export abstract class AstNode implements AstNodeBase {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	insertAdjacent(nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
+	[insertAdjacent](nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
 		const {parentNode} = this;
 		if (!parentNode) {
 			return;

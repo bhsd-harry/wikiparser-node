@@ -10,6 +10,12 @@ import {
 	galleryParams,
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
+import {
+
+	/* NOT FOR BROWSER */
+
+	replaceChildren,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
 import type {Config, TokenTypes} from '../base.js';
@@ -18,17 +24,6 @@ import type {
 	AtomToken,
 	FileToken,
 } from '../internal.js';
-
-/* PRINT ONLY */
-
-import {
-
-	/* NOT FOR BROWSER */
-
-	replaceChildren,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 export type GalleryImageTypes = 'gallery-image';
 
