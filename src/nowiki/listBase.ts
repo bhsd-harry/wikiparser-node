@@ -5,7 +5,11 @@ import {NowikiBaseToken} from './base.js';
 import {
 	Shadow,
 } from '../../util/debug.js';
-import {updatePrev, remove, writeData} from '../../util/symbols.js';
+import {
+	updatePrev,
+	remove,
+	writeData,
+} from '../../util/symbols.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {AST} from '../../base.js';

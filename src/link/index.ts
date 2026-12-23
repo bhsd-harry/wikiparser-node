@@ -1,6 +1,8 @@
 import {rawurldecode} from '@bhsd/common';
 import {generateForSelf, fixBy} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+} from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {LinkBaseToken} from './base.js';
 import type {LintError} from '../../base.js';

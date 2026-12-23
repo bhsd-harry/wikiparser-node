@@ -25,7 +25,9 @@ import type * as Charinsert from '../multiLine/charinsert.js';
 
 /* PRINT ONLY */
 
-import {seal} from '../../util/symbols.js';
+import {
+	seal,
+} from '../../util/symbols.js';
 
 /* PRINT ONLY END */
 
