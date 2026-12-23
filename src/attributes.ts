@@ -3,6 +3,13 @@ import {
 	removeComment,
 	trimLc,
 } from '../util/string.js';
+import {
+	afterBuild,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -21,14 +28,6 @@ import type {
 } from '../internal.js';
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 declare type AttributesTypes = `${AttributeTypes}s`;
 declare type AttributeDirty = `${AttributeTypes}-dirty`;
@@ -153,13 +152,13 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
 			// @ts-expect-error not reaonly yet
 			this.name = parentNode.subtype;
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/**

@@ -7,6 +7,7 @@ import {generateForChild, fixByEscape} from '../util/lint.js';
 import {
 	setAttribute,
 	getGaps,
+	afterBuild,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -105,7 +106,7 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (!this.anon) {
 			const {parentNode, firstChild} = this,
 				name = this.trimName(firstChild);
@@ -113,7 +114,7 @@ export abstract class ParameterToken extends Token {
 				parentNode.getArgs(name, false, false).add(this);
 			}
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

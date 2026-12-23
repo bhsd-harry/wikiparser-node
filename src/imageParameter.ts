@@ -15,6 +15,7 @@ import {
 import {Shadow} from '../util/debug.js';
 import {
 	getPadding,
+	afterBuild,
 
 	/* PRINT ONLY */
 
@@ -251,12 +252,12 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (this.parentNode?.is('gallery-image') && !galleryParams.has(this.name)) {
 			// @ts-expect-error not reaonly yet
 			this.name = 'invalid';
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */
