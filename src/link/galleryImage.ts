@@ -1,4 +1,4 @@
-import {generateForSelf, fixByInsert} from '../../util/lint.js';
+import {generateForSelf, fixByInsert, fixByRemove} from '../../util/lint.js';
 import {
 	MAX_STAGE,
 } from '../../util/constants.js';
@@ -90,13 +90,26 @@ export abstract class GalleryImageToken extends FileToken {
 			const errors = super.lint(start, depth, re),
 				rule = 'invalid-gallery',
 				{lintConfig} = Parser,
-				s = lintConfig.getSeverity(rule, 'image');
+				{computeEditInfo} = lintConfig;
+			let s = lintConfig.getSeverity(rule, 'image');
 			if (s && this.#lint()) {
 				const e = generateForSelf(this, {start}, rule, 'invalid-gallery', s);
-				if (lintConfig.computeEditInfo) {
+				if (computeEditInfo) {
 					e.suggestions = [fixByInsert(start, 'prefix', 'File:')];
 				}
 				errors.push(e);
+			}
+			s = lintConfig.getSeverity(rule, 'comment');
+			const {type, firstChild} = this;
+			if (s && type === 'gallery-image') {
+				const comment = firstChild.querySelector('comment');
+				if (comment) {
+					const e = generateForSelf(firstChild, {start}, rule, 'invalid-gallery', s);
+					if (computeEditInfo) {
+						e.fix = fixByRemove(e.startIndex + comment.getRelativeIndex(), comment.toString().length);
+					}
+					errors.push(e);
+				}
 			}
 			return errors;
 		}
