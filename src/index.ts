@@ -25,6 +25,7 @@ import {
 
 	append,
 	removeBlankLines,
+	toHtml as toHtmlInternal,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -815,7 +816,7 @@ export class Token extends AstElement {
 	 */
 	toHtml(opt?: RenderOpt): string {
 		toHtml ??= (require('../render/html') as typeof RenderHtml).toHtml;
-		return this.#toHtmlOrPlain(toHtml, 'toHtmlInternal', opt);
+		return this.#toHtmlOrPlain(toHtml, toHtmlInternal, opt);
 	}
 
 	/** @internal */
@@ -832,7 +833,7 @@ export class Token extends AstElement {
 
 	/** @internal */
 	@cached()
-	toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
-		return this.toHtmlOrPlain(html, 'toHtmlInternal', opt);
+	[toHtmlInternal](opt?: Readonly<HtmlOpt>): string {
+		return this.toHtmlOrPlain(html, toHtmlInternal, opt);
 	}
 }

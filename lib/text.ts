@@ -12,6 +12,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	removeBlankLines,
+	toHtml,
+	plainText,
 } from '../util/symbols.js';
 import {AstNode} from './node.js';
 
@@ -185,13 +187,13 @@ export class AstText extends AstNode {
 
 	/** @internal */
 	@cached()
-	toHtmlInternal(opt?: Readonly<PlainOpt>): string {
-		return sanitize(this.plainTextInternal(opt));
+	[toHtml](opt?: Readonly<PlainOpt>): string {
+		return sanitize(this[plainText](opt));
 	}
 
 	/** @internal */
 	@cached()
-	plainTextInternal(opt?: Readonly<PlainOpt>): string {
+	[plainText](opt?: Readonly<PlainOpt>): string {
 		this[removeBlankLines]();
 		return this.plainText(opt?.nowrap);
 	}

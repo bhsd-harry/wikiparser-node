@@ -3,6 +3,10 @@ import {
 } from '../../util/constants.js';
 import {
 	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
 } from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 import {Token} from '../index.js';
@@ -179,10 +183,10 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {subtype, childNodes: [, attr]} = this,
-			[lf, html, lfAfter] = this.#toHtmlOrPlain('toHtmlInternal', opt);
-		return `${lf}<${subtype}${attr.toHtmlInternal({render: opt?.render})}>${
+			[lf, html, lfAfter] = this.#toHtmlOrPlain(toHtml, opt);
+		return `${lf}<${subtype}${attr[toHtml]({render: opt?.render})}>${
 			subtype === 'caption' ? newline(html) : html
 		}${lfAfter}</${subtype}>`;
 	}

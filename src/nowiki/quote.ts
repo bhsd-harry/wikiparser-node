@@ -1,3 +1,9 @@
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../../util/symbols.js';
 import {NowikiBaseToken} from './base.js';
 import type {
 	Config,
@@ -84,7 +90,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const {bold, italic} = this.closing;
 		return (bold ? '</b>' : '') + (italic ? '</i>' : '')
 			+ (italic === false ? '<i>' : '') + (bold === false ? '<b>' : '');

@@ -19,4 +19,6 @@ export const remove = Symbol('remove'),
 /* NOT FOR BROWSER */
 
 export const removeBlankLines = Symbol('removeBlankLines'),
+	toHtml = Symbol('toHtml'),
+	plainText = Symbol('plainText'),
 	insertAdjacent = Symbol('insertAdjacent');

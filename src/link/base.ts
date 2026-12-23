@@ -21,6 +21,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	append,
+	toHtml,
 } from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
@@ -198,7 +199,7 @@ export abstract class LinkBaseToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		if (
 			this.is('link')
 			|| this.is('redirect-target')
@@ -216,7 +217,7 @@ export abstract class LinkBaseToken extends Token {
 			}
 			return `<a ${attr}>${
 				type === 'link' && length > 1
-					? lastChild.toHtmlInternal(opt?.nowrap ? opt : {...opt, nowrap: true})
+					? lastChild[toHtml](opt?.nowrap ? opt : {...opt, nowrap: true})
 					: sanitize(this.innerText)
 			}</a>`;
 		}

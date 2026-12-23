@@ -12,6 +12,17 @@ import type * as Gallery from '../multiLine/gallery.js';
 import type * as Nowiki from '../nowiki/index.js';
 import type * as Pre from '../pre.js';
 
+/* PRINT ONLY */
+
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
@@ -203,7 +214,7 @@ export abstract class ExtToken extends TagPairToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;
 		const {renderExt} = renderExtension;
 		return this.#toHtmlOrPlain(renderExt, opt);

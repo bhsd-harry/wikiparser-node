@@ -2,7 +2,10 @@ import {
 	text,
 	removeComment,
 } from '../util/string.js';
-import {append, getGaps} from '../util/symbols.js';
+import {
+	append,
+	getGaps,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {ConverterFlagsToken} from './converterFlags.js';
 import {ConverterRuleToken} from './converterRule.js';

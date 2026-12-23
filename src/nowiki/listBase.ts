@@ -5,7 +5,15 @@ import {NowikiBaseToken} from './base.js';
 import {
 	Shadow,
 } from '../../util/debug.js';
-import {updatePrev, remove, writeData} from '../../util/symbols.js';
+import {
+	updatePrev,
+	remove,
+	writeData,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../../util/symbols.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {DdToken, ListToken, AstNodes} from '../../internal.js';
@@ -119,7 +127,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		return '';
 	}
 }

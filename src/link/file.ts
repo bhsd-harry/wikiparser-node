@@ -1,5 +1,9 @@
 import {
 	append,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
 } from '../../util/symbols.js';
 import {LinkBaseToken} from './base.js';
 import {ImageParameterToken} from '../imageParameter.js';
@@ -284,7 +288,7 @@ export abstract class FileToken extends LinkBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
 			file = this.getTitleInternal(),
 			fr = this.getFrame(),
@@ -294,12 +298,12 @@ export abstract class FileToken extends LinkBaseToken {
 			isGallery = type === 'gallery-image',
 			visibleCaption = isThumb || framed || isGallery,
 			newOpt: Readonly<HtmlOpt> = opt?.nowrap ? opt : {...opt, nowrap: true},
-			caption = this.getArg('caption')?.toHtmlInternal(newOpt) ?? '',
+			caption = this.getArg('caption')?.[toHtml](newOpt) ?? '',
 			titleFromCaption = visibleCaption && !isGallery ? '' : sanitizeAlt(caption)!,
 			hasLink = manual || link !== file,
 			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link.getTitleAttr() : ''),
 			titleAttr = title && ` title="${title}"`,
-			alt = sanitizeAlt(this.getArg('alt')?.toHtmlInternal(newOpt)) ?? titleFromCaption,
+			alt = sanitizeAlt(this.getArg('alt')?.[toHtml](newOpt)) ?? titleFromCaption,
 			horiz = this.getHorizAlign() ?? '',
 			vert = this.getVertAlign() ?? '',
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined,

@@ -1,3 +1,9 @@
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols.js';
 import {hiddenToken} from '../mixin/hidden.js';
 import {Token} from './index.js';
 import {SyntaxToken} from './syntax.js';
@@ -71,9 +77,9 @@ export abstract class RedirectToken extends Token {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		return opt?.render?.redirect ?? true
-			? `<ul class="redirectText"><li>${this.lastChild.toHtmlInternal()}</li></ul>`
+			? `<ul class="redirectText"><li>${this.lastChild[toHtml]()}</li></ul>`
 			: '';
 	}
 }

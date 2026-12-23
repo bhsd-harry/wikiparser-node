@@ -2,6 +2,9 @@ import {
 	states,
 } from '../util/constants';
 import {formalize} from '../util/html';
+import {
+	toHtml as toHtmlInternal,
+} from '../util/symbols';
 import type {RenderOpt} from '../base';
 import type {
 	Token,
@@ -74,7 +77,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 					tocData.push([
 						heading.level,
 						heading.getRenderedId(),
-						heading.firstChild.toHtmlInternal(opt).trim(),
+						heading.firstChild[toHtmlInternal](opt).trim(),
 					]);
 					firstHeading ??= heading;
 				} else {
@@ -126,7 +129,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 	}
 
 	// 后处理引用
-	const lines = token.toHtmlInternal(opt).split('\n');
+	const lines = token[toHtmlInternal](opt).split('\n');
 	if (hasCite && lines.at(-1) === '') {
 		lines.pop();
 	}

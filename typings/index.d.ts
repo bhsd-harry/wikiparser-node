@@ -4,6 +4,12 @@ import type {
 
 	RenderOpt,
 } from '../base';
+import type {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
 declare global {
@@ -15,7 +21,7 @@ declare global {
 
 		/* NOT FOR BROWSER */
 
-		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
+		[toHtml](opt?: Readonly<HtmlOpt>): string;
 	};
 
 	type Cached<T> = [number, T];
@@ -56,7 +62,7 @@ declare global {
 
 	type PlainOpt = Pick<HtmlOpt, 'nowrap'>;
 
-	type Method = 'toHtmlInternal'
+	type Method = typeof toHtml
 	;
 
 	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: Readonly<HtmlOpt>) => string;

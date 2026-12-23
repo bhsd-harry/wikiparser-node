@@ -17,6 +17,9 @@ import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
 import {
 	html,
 } from '../../util/html.js';
+import {
+	toHtml,
+} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /**
@@ -108,11 +111,11 @@ export abstract class TableToken extends TrBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {childNodes} = this,
-			[[inter, newline, firstRow, rows], hasTr] = this.#toHtmlOrPlain(html, 'toHtmlInternal', opt);
+			[[inter, newline, firstRow, rows], hasTr] = this.#toHtmlOrPlain(html, toHtml, opt);
 		return `${inter}<table${
-			childNodes[1].toHtmlInternal({render: opt?.render})
+			childNodes[1][toHtml]({render: opt?.render})
 		}>${newline}<tbody>${firstRow}${rows}${hasTr || firstRow ? '' : '<tr><td></td></tr>'}</tbody></table>`;
 	}
 }

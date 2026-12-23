@@ -1,3 +1,9 @@
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../../util/symbols.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
 import {TagToken} from './index.js';
 import type {
@@ -117,7 +123,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {closing, name, selfClosing} = this;
 		if (!closing && /^h\d$/u.test(name)) {
 			if (!this.id) {
@@ -130,7 +136,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 		const [, selfClosingTags, voidTags] = this.getConfig().html,
 			render = opt?.render,
-			tag = name + (closing ? '' : super.toHtmlInternal({render}));
+			tag = name + (closing ? '' : super[toHtml]({render}));
 		if (voidTags.includes(name)) {
 			return closing && name !== 'br' ? '' : `<${tag}>`;
 		}

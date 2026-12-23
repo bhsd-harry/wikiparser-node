@@ -7,6 +7,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	insertAdjacent,
+	toHtml,
 } from '../util/symbols.js';
 import {Token} from './index.js';
 import {MagicLinkToken} from './magicLink.js';
@@ -142,14 +143,14 @@ export abstract class ExtLinkToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		let href = '';
 		try {
 			href = ` href="${this.getUrl().href}"`;
 		} catch {}
 		return `<a rel="nofollow" class="external ${
 			this.length > 1 ? 'text' : 'autonumber'
-		}"${href}>${super.toHtmlInternal(opt)}</a>`;
+		}"${href}>${super[toHtml](opt)}</a>`;
 	}
 
 	/**

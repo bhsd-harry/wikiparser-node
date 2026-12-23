@@ -9,6 +9,17 @@ import type {
 	TranscludeToken,
 } from '../internal.js';
 
+/* PRINT ONLY */
+
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
@@ -169,7 +180,7 @@ export abstract class MagicLinkToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const {type, innerText, protocol} = this;
 		let url: URL | string | undefined;
 		try {

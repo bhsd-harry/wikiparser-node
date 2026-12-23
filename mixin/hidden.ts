@@ -1,5 +1,8 @@
 /* NOT FOR BROWSER */
 
+import {
+	toHtml,
+} from '../util/symbols.js';
 import {cached} from './cached.js';
 
 /* NOT FOR BROWSER END */
@@ -18,8 +21,8 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 		/* NOT FOR BROWSER */
 
 		@cached()
-		override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
-			return html ? '' : super.toHtmlInternal(opt);
+		override [toHtml](opt?: Readonly<HtmlOpt>): string {
+			return html ? '' : super[toHtml](opt);
 		}
 	}
 	return AnyHiddenToken;

@@ -26,6 +26,17 @@ import type {
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
 
+/* PRINT ONLY */
+
+import {
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {html} from '../util/html.js';
@@ -66,7 +77,7 @@ const reAttr =
 const renderRefs = (token: Token, render?: RenderOpt): void => {
 	const opt: Readonly<HtmlOpt> = {render};
 	for (const ref of token.querySelectorAll<ExtToken>('ext#ref')) {
-		ref.toHtmlInternal(opt);
+		ref[toHtml](opt);
 	}
 };
 
@@ -378,7 +389,7 @@ export abstract class AttributesToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const map = new Map<string, AttributeToken>();
 		for (const child of this.childNodes) {
 			if (child instanceof AttributeToken) {

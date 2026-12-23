@@ -19,6 +19,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	append,
+	toHtml,
 } from '../util/symbols.js';
 import {gapped} from '../mixin/gapped.js';
 import {Token} from './index.js';
@@ -494,7 +495,7 @@ export abstract class TranscludeToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const [title, missing] = this.#toHtmlOrPlain(opt);
 		return missing
 			? `<a href="${this.#title!.getUrl()}?action=edit&redlink=1" class="new" title="${

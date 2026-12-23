@@ -5,6 +5,9 @@ import {TableBaseToken} from './base.js';
 import {
 	isToken,
 } from '../../util/debug.js';
+import {
+	toHtml,
+} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -26,11 +29,11 @@ export abstract class TrBaseToken extends TableBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {childNodes, type} = this,
-			result = super.toHtmlInternal(opt);
+			result = super[toHtml](opt);
 		return childNodes.some(node => node.is('td') && node.subtype !== 'caption')
-			? `<tr${type === 'tr' ? childNodes[1].toHtmlInternal({render: opt?.render}) : ''}>${result}</tr>`
+			? `<tr${type === 'tr' ? childNodes[1][toHtml]({render: opt?.render}) : ''}>${result}</tr>`
 			: result;
 	}
 }

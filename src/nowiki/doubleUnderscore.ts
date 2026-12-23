@@ -7,6 +7,9 @@ import type {Token} from '../../internal.js';
 
 import {Shadow} from '../../util/debug.js';
 import {getTocData} from '../../util/html.js';
+import {
+	toHtml,
+} from '../../util/symbols.js';
 
 /* NOT FOR BROWSER END */
 
@@ -66,7 +69,7 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		return getTocData(this, opt?.render?.toc);
 	}
 }
