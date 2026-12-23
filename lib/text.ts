@@ -1,3 +1,6 @@
+import {
+	writeData,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 
 /**
@@ -36,7 +39,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	writeData(text: string): void {
+	[writeData](text: string): void {
 		// @ts-expect-error not readonly
 		this.data = text;
 	}
@@ -46,7 +49,7 @@ export class AstText extends AstNode {
 	 * @param text 新内容
 	 */
 	#setData(text: string): void {
-		this.writeData(text);
+		this[writeData](text);
 	}
 
 	/**

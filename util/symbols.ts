@@ -4,10 +4,11 @@ export const append = Symbol('append'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
+	writeData = Symbol('writeData'),
 	updateTree = Symbol('updateTree');
 
 export const remove = Symbol('remove'),
 	updatePrev = Symbol('updatePrev');
 
-export const fixed = Symbol('fixed'),
+export const removeBlankLines = Symbol('removeBlankLines'),
 	insertAdjacent = Symbol('insertAdjacent');
