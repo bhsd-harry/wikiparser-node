@@ -1,5 +1,6 @@
 export const append = Symbol('append'),
 	replaceChildren = Symbol('replaceChildren'),
+	afterBuild = Symbol('afterBuild'),
 	setNextSibling = Symbol('setNextSibling'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),

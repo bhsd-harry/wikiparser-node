@@ -3,6 +3,7 @@ import {
 } from '../util/string.js';
 import {
 	setAttribute,
+	afterBuild,
 } from '../util/symbols.js';
 import {Token} from './index.js';
 import type {
@@ -73,7 +74,7 @@ export abstract class ParameterToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (!this.anon) {
 			const {parentNode, firstChild} = this,
 				name = this.trimName(firstChild);
@@ -81,7 +82,7 @@ export abstract class ParameterToken extends Token {
 				parentNode.getArgs(name, false, false).add(this);
 			}
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */
