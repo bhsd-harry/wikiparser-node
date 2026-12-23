@@ -175,6 +175,7 @@ export default async ({title, content}: SimplePage, summary?: boolean, silent?: 
 			case 'provideCodeAction':
 			case 'resolveCompletionItem':
 			case 'setTargetWikipedia':
+			case 'setConfig':
 				break;
 			case 'provideCompletionItems': {
 				const positions = [

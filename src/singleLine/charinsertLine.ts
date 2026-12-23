@@ -11,6 +11,7 @@ import type {Token, CharinsertToken, AstText} from '../../internal.js';
 
 import {classes} from '../../util/constants.js';
 import {decodeHtml} from '../../util/string.js';
+import {toHtml} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -156,7 +157,7 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const label = this.parentNode?.parentNode?.getAttr('label');
 		return this.getItems().map(([start, end = '']) => {
 			const estart = getInsertAttribute(start),

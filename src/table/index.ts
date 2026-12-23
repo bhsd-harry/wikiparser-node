@@ -24,11 +24,16 @@ import type {TableCoords} from './trBase.js';
 
 import {
 	html,
-	plainText,
+	plain,
 } from '../../util/html.js';
 import {classes} from '../../util/constants.js';
 import {noWrap} from '../../util/string.js';
-import {isInside, replaceChildren} from '../../util/symbols.js';
+import {
+	isInside,
+	replaceChildren,
+	toHtml,
+	plainText,
+} from '../../util/symbols.js';
 import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 import type {TdAttrs, TdSubtypes} from './td.js';
@@ -765,18 +770,18 @@ export abstract class TableToken extends TrBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {childNodes} = this,
-			[[inter, newline, firstRow, rows], hasTr] = this.#toHtmlOrPlain(html, 'toHtmlInternal', opt);
+			[[inter, newline, firstRow, rows], hasTr] = this.#toHtmlOrPlain(html, toHtml, opt);
 		return `${inter}<table${
-			childNodes[1].toHtmlInternal({render: opt?.render})
+			childNodes[1][toHtml]({render: opt?.render})
 		}>${newline}<tbody>${firstRow}${rows}${hasTr || firstRow ? '' : '<tr><td></td></tr>'}</tbody></table>`;
 	}
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
-		return this.#toHtmlOrPlain(plainText, 'plainTextInternal', opt)[0].join('');
+	override [plainText](opt?: Readonly<PlainOpt>): string {
+		return this.#toHtmlOrPlain(plain, plainText, opt)[0].join('');
 	}
 }
 

@@ -9,6 +9,10 @@ import {mixin} from '../util/debug.js';
 /* NOT FOR BROWSER */
 
 import {mixins} from '../util/constants.js';
+import {
+	toHtml,
+	plainText,
+} from '../util/symbols.js';
 import {cached} from './cached.js';
 
 /* NOT FOR BROWSER END */
@@ -36,11 +40,11 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 		}
 
 		@cached()
-		override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
-			return html ? '' : super.toHtmlInternal(opt);
+		override [toHtml](opt?: Readonly<HtmlOpt>): string {
+			return html ? '' : super[toHtml](opt);
 		}
 
-		plainTextInternal(): string { // eslint-disable-line @typescript-eslint/class-methods-use-this
+		[plainText](): string { // eslint-disable-line @typescript-eslint/class-methods-use-this
 			return '';
 		}
 	}

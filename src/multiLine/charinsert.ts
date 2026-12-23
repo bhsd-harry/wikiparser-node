@@ -1,6 +1,12 @@
 import {numLeadingSpaces} from '@bhsd/common';
 import {generateForChild, fixByRemove} from '../../util/lint.js';
-import {append} from '../../util/symbols.js';
+import {
+	append,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {MultiLineToken} from './index.js';
@@ -140,7 +146,7 @@ export abstract class CharinsertToken extends MultiLineToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		return html(this.childNodes, '<br>')
 			.replaceAll(/^(?:<br>)+|(?<!<br>)(?:<br>)+$/gu, '');
 	}

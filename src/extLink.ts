@@ -14,6 +14,7 @@ import {
 
 	replaceChildren,
 	insertAdjacent,
+	toHtml,
 } from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import Parser from '../index.js';
@@ -264,14 +265,14 @@ export abstract class ExtLinkToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		let href = '';
 		try {
 			href = ` href="${this.getUrl().href}"`;
 		} catch {}
 		return `<a rel="nofollow" class="external ${
 			this.length > 1 ? 'text' : 'autonumber'
-		}"${href}>${super.toHtmlInternal(opt)}</a>`;
+		}"${href}>${super[toHtml](opt)}</a>`;
 	}
 
 	/**

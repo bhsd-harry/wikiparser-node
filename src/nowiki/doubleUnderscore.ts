@@ -9,6 +9,10 @@ import type {Token} from '../../internal.js';
 import {Shadow} from '../../util/debug.js';
 import {classes} from '../../util/constants.js';
 import {getTocData} from '../../util/html.js';
+import {
+	toHtml,
+	plainText,
+} from '../../util/symbols.js';
 import {syntax} from '../../mixin/syntax.js';
 import type {SyntaxBase} from '../../mixin/syntax.js';
 
@@ -85,12 +89,12 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		return getTocData(this, opt?.render?.toc);
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 }

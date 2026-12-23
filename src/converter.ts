@@ -3,7 +3,14 @@ import {
 	removeComment,
 	print,
 } from '../util/string.js';
-import {append, getGaps} from '../util/symbols.js';
+import {
+	append,
+	getGaps,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
@@ -147,7 +154,7 @@ export abstract class ConverterToken extends Token {
 	override toHtmlOrPlain(func: HtmlOrPlainFunc, method: Method, opt?: Readonly<HtmlOpt>): string {
 		const flags = this.getEffectiveFlags(),
 			nocc =
-				method === 'toHtmlInternal' &&
+				method === toHtml &&
 				opt?.nocc,
 			[, ...rules] = this.childNodes;
 		if (nocc || flags.has('R') || this.getVariantFlags().size > 0) {

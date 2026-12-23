@@ -41,6 +41,8 @@ import {
 	constructorError,
 	insertAdjacent,
 	removeBlankLines,
+	toHtml as toHtmlInternal,
+	plainText,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -84,7 +86,7 @@ import type {
 import assert from 'assert/strict';
 import {
 	html,
-	plainText,
+	plain,
 } from '../util/html.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
@@ -1386,7 +1388,7 @@ export class Token extends AstElement {
 	 */
 	toHtml(opt?: RenderOpt): string {
 		toHtml ??= (require('../render/html') as typeof RenderHtml).toHtml;
-		return this.#toHtmlOrPlain(toHtml, 'toHtmlInternal', opt);
+		return this.#toHtmlOrPlain(toHtml, toHtmlInternal, opt);
 	}
 
 	/**
@@ -1397,7 +1399,7 @@ export class Token extends AstElement {
 	 */
 	plainText(): string {
 		return decodeHtml(
-			this.#toHtmlOrPlain(expanded => expanded.plainTextInternal(), 'plainTextInternal'),
+			this.#toHtmlOrPlain(expanded => expanded[plainText](), plainText),
 		);
 	}
 
@@ -1415,14 +1417,14 @@ export class Token extends AstElement {
 
 	/** @internal */
 	@cached()
-	toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
-		return this.toHtmlOrPlain(html, 'toHtmlInternal', opt);
+	[toHtmlInternal](opt?: Readonly<HtmlOpt>): string {
+		return this.toHtmlOrPlain(html, toHtmlInternal, opt);
 	}
 
 	/** @internal */
 	@cached()
-	plainTextInternal(opt?: Readonly<PlainOpt>): string {
-		return this.toHtmlOrPlain(plainText, 'plainTextInternal', opt);
+	[plainText](opt?: Readonly<PlainOpt>): string {
+		return this.toHtmlOrPlain(plain, plainText, opt);
 	}
 }
 

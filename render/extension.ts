@@ -5,7 +5,12 @@ import {
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
 import {formalize, wrapOpt, nowrapOpt} from '../util/html';
-import {append, remove} from '../util/symbols';
+import {
+	append,
+	remove,
+	toHtml,
+	plainText,
+} from '../util/symbols';
 import Parser from '../index';
 import type * as SyntaxHighlight from './syntaxhighlight';
 import type * as Math from './math';
@@ -69,25 +74,25 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 		nowrap = opt?.nowrap;
 	switch (name) {
 		case 'nowiki': {
-			const html = lastChild.toHtmlInternal();
+			const html = lastChild[toHtml]();
 			return token.closest('ext-inner')?.name === 'poem' ? html : newline(html);
 		}
 		case 'pre': {
-			const html = lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt);
-			return `<pre${firstChild.toHtmlInternal()}>${
+			const html = lastChild[toHtml](nowrap ? {...opt, nowrap: false} : opt);
+			return `<pre${firstChild[toHtml]()}>${
 				token.closest('ext-inner')?.name === 'poem' ? html : newline(html)
 			}</pre>`;
 		}
 		case 'langconvert':
-			return lastChild.toHtmlInternal(nowrap ? opt : {...opt, nowrap: true});
+			return lastChild[toHtml](nowrap ? opt : {...opt, nowrap: true});
 		case 'charinsert':
-			return lastChild.toHtmlInternal();
+			return lastChild[toHtml]();
 		case 'indicator': {
 			const nameAttr = firstChild.getAttr('name');
 			if (nameAttr) {
 				return render?.indicators
 					? `<div id="mw-indicator-${sanitizeAttr(nameAttr, true)}" class="mw-indicator">${
-						formalize(lastChild.toHtmlInternal({render}))
+						formalize(lastChild[toHtml]({render}))
 					}</div>`
 					: '';
 			}
@@ -98,15 +103,15 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 		case 'poem': {
 			const padding = firstChild.hasAttr('compact') ? '' : '\n';
 			firstChild.classList.add('poem');
-			return `<div${firstChild.toHtmlInternal()}>${padding}${
-				lastChild.toHtmlInternal(nowrap ? {...opt, nowrap: false} : opt)
+			return `<div${firstChild[toHtml]()}>${padding}${
+				lastChild[toHtml](nowrap ? {...opt, nowrap: false} : opt)
 					.replaceAll(/(?<!^|<hr>)\n(?!$)/gu, '<br>\n')
 					.replaceAll(/^ +/gmu, p => '&nbsp;'.repeat(p.length))
 					.trim()
 			}${padding}</div>`;
 		}
 		case 'gallery': {
-			const caption = firstChild.getAttrToken('caption')?.lastChild.toHtmlInternal({nowrap: true, render}),
+			const caption = firstChild.getAttrToken('caption')?.lastChild[toHtml]({nowrap: true, render}),
 				perrow = parseInt(firstChild.getAttr('perrow') || ''),
 				{classList} = firstChild,
 				mode = firstChild.getAttr('mode')?.toLowerCase(),
@@ -123,13 +128,13 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 					}px;${firstChild.getAttr('style') || ''}`,
 				);
 			}
-			return `<ul${firstChild.toHtmlInternal()}>\n${
+			return `<ul${firstChild[toHtml]()}>\n${
 				caption === undefined ? '' : `\t<li class="gallerycaption">${caption}</li>\n`
-			}${lastChild.toHtmlInternal({render})}\n</ul>`;
+			}${lastChild[toHtml]({render})}\n</ul>`;
 		}
 		case 'syntaxhighlight':
 		case 'source': {
-			let html = trimNewlines(lastChild.toHtmlInternal({render})),
+			let html = trimNewlines(lastChild[toHtml]({render})),
 				lexer = firstChild.getAttr('lang');
 			const dir = firstChild.getAttr('dir') === 'rtl' ? 'rtl' : 'ltr',
 				isInline = firstChild.getAttr('enclose') === 'none' || firstChild.hasAttr('inline'),
@@ -232,8 +237,8 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 				firstChild.getAttrToken(attr)?.asHtmlAttr();
 			}
 			return isInline
-				? `<code${firstChild.toHtmlInternal()}>${newlineToSpace(html.trim())}</code>`
-				: `<div${firstChild.toHtmlInternal()}>${html && `<pre>${newline(html)}</pre>`}</div>`;
+				? `<code${firstChild[toHtml]()}>${newlineToSpace(html.trim())}</code>`
+				: `<div${firstChild[toHtml]()}>${html && `<pre>${newline(html)}</pre>`}</div>`;
 		}
 		case 'ref': {
 			const refs = states.get(token.getRootNode())?.refs;
@@ -338,7 +343,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 				return '';
 			}
 			const renderOpt: Readonly<HtmlOpt> = {render},
-				html = lastChild.toHtmlInternal(renderOpt),
+				html = lastChild[toHtml](renderOpt),
 				refGroup = refs.get(group);
 			if (!refGroup) { // 嵌套的`<ref>`
 				return html;
@@ -349,7 +354,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 			}
 			let ol = `<ol class="references"${group && ` data-mw-group="${sanitizeId(group)}"`}>`;
 			for (const content of follows) {
-				ol += `\n<p><span class="reference-text">${content.toHtmlInternal(renderOpt)}</span>\n</p>`;
+				ol += `\n<p><span class="reference-text">${content[toHtml](renderOpt)}</span>\n</p>`;
 			}
 			for (let i = 0; i < referencesGroup.length; i++) {
 				const {content, count, dir, name: refName, id} = referencesGroup[i]!;
@@ -366,7 +371,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 								}">${i + 1}.${j}</a></sup>`,
 							).join('')
 						}`
-				}</span> <span class="reference-text">${content?.toHtmlInternal(renderOpt) ?? ''}</span>\n</li>`;
+				}</span> <span class="reference-text">${content?.[toHtml](renderOpt) ?? ''}</span>\n</li>`;
 			}
 			ol += '\n</ol>';
 			refs.delete(group);
@@ -483,28 +488,26 @@ export const renderExtPlain = (token: ExtToken): string => {
 	const {name, firstChild, lastChild} = token;
 	switch (name) {
 		case 'nowiki':
-			return lastChild.plainTextInternal(
-				token.closest('ext-inner')?.name === 'poem' ? wrapOpt : nowrapOpt,
-			);
+			return lastChild[plainText](token.closest('ext-inner')?.name === 'poem' ? wrapOpt : nowrapOpt);
 		case 'pre':
-			return lastChild.plainTextInternal();
+			return lastChild[plainText]();
 		case 'langconvert':
-			return lastChild.plainTextInternal(nowrapOpt);
+			return lastChild[plainText](nowrapOpt);
 		case 'indicator':
 			return firstChild.getAttr('name')
 				? ''
 				: "Error: Page status indicators' name attribute must not be empty.";
 		case 'poem': {
 			const padding = firstChild.hasAttr('compact') ? '' : '\n';
-			return `${padding}${trimNewlines(lastChild.plainTextInternal())}${padding}`;
+			return `${padding}${trimNewlines(lastChild[plainText]())}${padding}`;
 		}
 		case 'gallery': {
-			const caption = firstChild.getAttrToken('caption')?.lastChild.plainTextInternal(nowrapOpt);
-			return `\n${caption === undefined ? '' : `${caption}\n`}${lastChild.plainTextInternal()}\n`;
+			const caption = firstChild.getAttrToken('caption')?.lastChild[plainText](nowrapOpt);
+			return `\n${caption === undefined ? '' : `${caption}\n`}${lastChild[plainText]()}\n`;
 		}
 		case 'syntaxhighlight':
 		case 'source': {
-			const html = trimNewlines(lastChild.plainTextInternal());
+			const html = trimNewlines(lastChild[plainText]());
 			return firstChild.getAttr('enclose') === 'none' || firstChild.hasAttr('inline')
 				? newlineToSpace(html.trim())
 				: html;

@@ -1,6 +1,12 @@
 import {rawurldecode} from '@bhsd/common';
 import {generateForSelf, fixBy} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+
+	/* NOT FOR BROWSER */
+
+	plainText,
+} from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {LinkBaseToken} from './base.js';
 import type {LintError} from '../../base.js';
@@ -86,9 +92,9 @@ export abstract class LinkToken extends LinkBaseToken {
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		const {length, lastChild} = this;
-		return length === 1 ? sanitize(this.innerText) : lastChild.plainTextInternal(nowrapOpt);
+		return length === 1 ? sanitize(this.innerText) : lastChild[plainText](nowrapOpt);
 	}
 
 	/* c8 ignore start */

@@ -20,6 +20,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	toHtml,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -401,12 +402,12 @@ export abstract class HeadingToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {level} = this,
 			render = opt?.render;
 		return `${getTocData(this, render?.toc)}<div class="mw-heading mw-heading${level}"><h${level} id="${
 			this.getRenderedId()
-		}">${super.toHtmlInternal({render})}</h${level}></div>`;
+		}">${super[toHtml]({render})}</h${level}></div>`;
 	}
 
 	/**

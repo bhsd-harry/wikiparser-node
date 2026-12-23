@@ -1,7 +1,11 @@
 /* NOT FOR BROWSER */
 
 import {decodeHtml, sanitizeAlt} from './string';
-import {insertAdjacent} from './symbols';
+import {
+	insertAdjacent,
+	toHtml,
+	plainText,
+} from './symbols';
 import type * as parse5 from 'parse5';
 import type {AstNodes, ListRangeToken, Token} from '../internal';
 
@@ -130,7 +134,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Re
 			skip--;
 			continue;
 		}
-		let result = child.toHtmlInternal(newOpt);
+		let result = child[toHtml](newOpt);
 		if (child.is('list-range')) {
 			const {previousSibling, firstChild, childNodes: chs} = child,
 				{innerText} = previousSibling,
@@ -173,7 +177,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Re
 				let {nextSibling} = child;
 				while (nextSibling?.is('dd')) {
 					const next = nextSibling.nextSibling as ListRangeToken;
-					result += nextItem(':', state) + next.toHtmlInternal(newOpt).trim();
+					result += nextItem(':', state) + next[toHtml](newOpt).trim();
 					({nextSibling} = next);
 					skip += 2;
 				}
@@ -201,12 +205,11 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Re
  * @param separator delimiter between nodes
  * @param opt options
  */
-export const plainText: HtmlOrPlainFunc = (childNodes, separator, opt?: Readonly<PlainOpt>): string => {
+export const plain: HtmlOrPlainFunc = (childNodes, separator, opt?: Readonly<PlainOpt>): string => {
 	const results: string[] = [];
 	for (const child of childNodes) { // eslint-disable-line unicorn/prefer-array-from-map
 		results.push(
-			child.plainTextInternal(opt)
-			+ (child.is('list-range') && child.nextSibling?.is('dd') ? '\n' : ''),
+			child[plainText](opt) + (child.is('list-range') && child.nextSibling?.is('dd') ? '\n' : ''),
 		);
 	}
 	return results.join(separator);
@@ -219,7 +222,7 @@ const noccOpt: Readonly<HtmlOpt> = {nocc: true};
  * @param tokens inner tokens of a section heading
  */
 export const getId = (tokens: Token | string): string => {
-	const content = typeof tokens === 'string' ? tokens : tokens.toHtmlInternal(noccOpt),
+	const content = typeof tokens === 'string' ? tokens : tokens[toHtml](noccOpt),
 		id = decodeHtml(sanitizeAlt(content.replaceAll('_', ' '))!)
 			.replaceAll(/[\s_]+/gu, '_');
 	return id.endsWith('_') ? id.slice(0, -1) : id;

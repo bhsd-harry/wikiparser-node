@@ -15,6 +15,8 @@ import {
 
 	replaceChildren,
 	typeError,
+	toHtml,
+	plainText,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -685,7 +687,7 @@ export abstract class FileToken extends LinkBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {link, width, height, type, parentNode} = this,
 			file = this.getTitleInternal(),
 			fr = this.getFrame(),
@@ -695,12 +697,12 @@ export abstract class FileToken extends LinkBaseToken {
 			isGallery = type === 'gallery-image',
 			visibleCaption = isThumb || framed || isGallery,
 			newOpt: Readonly<HtmlOpt> = opt?.nowrap ? opt : {...opt, nowrap: true},
-			caption = this.getArg('caption')?.toHtmlInternal(newOpt) ?? '',
+			caption = this.getArg('caption')?.[toHtml](newOpt) ?? '',
 			titleFromCaption = visibleCaption && !isGallery ? '' : sanitizeAlt(caption)!,
 			hasLink = manual || link !== file,
 			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link.getTitleAttr() : ''),
 			titleAttr = title && ` title="${title}"`,
-			alt = sanitizeAlt(this.getArg('alt')?.toHtmlInternal(newOpt)) ?? titleFromCaption,
+			alt = sanitizeAlt(this.getArg('alt')?.[toHtml](newOpt)) ?? titleFromCaption,
 			horiz = this.getHorizAlign() ?? '',
 			vert = this.getVertAlign() ?? '',
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined,
@@ -777,14 +779,14 @@ export abstract class FileToken extends LinkBaseToken {
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		const {type, parentNode} = this,
 			fr = this.getFrame(),
 			isGallery = type === 'gallery-image',
 			gallery = isGallery && parentNode?.parentNode as ExtToken | undefined;
 		return (gallery && gallery.hasAttr('showfilename') ? `${this.getTitleInternal().main}\n` : '') + (
 			isGallery || fr === 'thumbnail' || fr === 'framed' || fr instanceof Title || this.getHorizAlign()
-				? this.getArg('caption')?.plainTextInternal(nowrapOpt) ?? ''
+				? this.getArg('caption')?.[plainText](nowrapOpt) ?? ''
 				: ''
 		);
 	}

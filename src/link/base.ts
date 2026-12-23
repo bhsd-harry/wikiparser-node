@@ -30,6 +30,8 @@ import {
 
 	append,
 	setAttribute,
+	toHtml,
+	plainText,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
@@ -445,7 +447,7 @@ export abstract class LinkBaseToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		if (
 			this.is('link')
 			|| this.is('redirect-target')
@@ -466,7 +468,7 @@ export abstract class LinkBaseToken extends Token {
 			}
 			return `<a ${attr}>${
 				type === 'link' && length > 1
-					? lastChild.toHtmlInternal(opt?.nowrap ? opt : {...opt, nowrap: true})
+					? lastChild[toHtml](opt?.nowrap ? opt : {...opt, nowrap: true})
 					: sanitize(this.innerText)
 			}</a>`;
 		}
@@ -475,7 +477,7 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 }

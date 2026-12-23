@@ -27,4 +27,6 @@ export const removeBlankLines = Symbol('removeBlankLines'),
 	fixed = Symbol('fixed'),
 	typeError = Symbol('typeError'),
 	constructorError = Symbol('constructorError'),
+	toHtml = Symbol('toHtml'),
+	plainText = Symbol('plainText'),
 	insertAdjacent = Symbol('insertAdjacent');

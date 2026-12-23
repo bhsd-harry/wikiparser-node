@@ -15,6 +15,7 @@ import {
 	states,
 	classes,
 } from '../../util/constants.js';
+import {toHtml} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
@@ -96,9 +97,9 @@ export abstract class CategoryToken extends LinkBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		if (opt?.render?.cats ?? true) {
-			states.get(this.getRootNode())?.categories.add(super.toHtmlInternal());
+			states.get(this.getRootNode())?.categories.add(super[toHtml]());
 		}
 		return '';
 	}

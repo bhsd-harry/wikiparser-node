@@ -12,6 +12,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	toHtml,
+	plainText,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {cached} from '../../mixin/cached.js';
@@ -141,9 +143,7 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	set innerText(text) {
-		this.lastChild[replaceChildren](
-			Parser.parseWithRef(text, this, undefined, true).childNodes,
-		);
+		this.lastChild[replaceChildren](Parser.parseWithRef(text, this, undefined, true).childNodes);
 	}
 
 	/* NOT FOR BROWSER END */
@@ -485,21 +485,19 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {subtype, childNodes: [, attr]} = this,
-			[lf, html, lfAfter] = this.#toHtmlOrPlain('toHtmlInternal', opt);
-		return `${lf}<${subtype}${attr.toHtmlInternal({render: opt?.render})}>${
+			[lf, html, lfAfter] = this.#toHtmlOrPlain(toHtml, opt);
+		return `${lf}<${subtype}${attr[toHtml]({render: opt?.render})}>${
 			subtype === 'caption' ? newline(html) : html
 		}${lfAfter}</${subtype}>`;
 	}
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
-		const [lf, html, lfAfter] = this.#toHtmlOrPlain('plainTextInternal', opt);
-		return lf
-			+ (this.subtype === 'caption' ? newlineToSpace(html) : html)
-			+ lfAfter;
+	override [plainText](opt?: Readonly<PlainOpt>): string {
+		const [lf, html, lfAfter] = this.#toHtmlOrPlain(plainText, opt);
+		return lf + (this.subtype === 'caption' ? newlineToSpace(html) : html) + lfAfter;
 	}
 }
 

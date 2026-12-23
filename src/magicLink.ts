@@ -25,6 +25,8 @@ import {
 
 	replaceChildren,
 	constructorError,
+	toHtml,
+	plainText,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -336,7 +338,7 @@ export abstract class MagicLinkToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const {type, innerText, protocol} = this;
 		let url: URL | string | undefined;
 		try {
@@ -353,7 +355,7 @@ export abstract class MagicLinkToken extends Token {
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return this.innerText;
 	}
 }

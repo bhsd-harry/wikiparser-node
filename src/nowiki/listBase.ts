@@ -15,7 +15,16 @@ import {
 
 	setChildNodes,
 } from '../../util/debug.js';
-import {updatePrev, remove, writeData} from '../../util/symbols.js';
+import {
+	updatePrev,
+	remove,
+	writeData,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+	plainText,
+} from '../../util/symbols.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {AST} from '../../base.js';
@@ -196,12 +205,12 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 	}
 
 	/** @internal */
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		return '';
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 }

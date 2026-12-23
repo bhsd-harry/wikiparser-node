@@ -25,7 +25,14 @@ import type * as Charinsert from '../multiLine/charinsert.js';
 
 /* PRINT ONLY */
 
-import {seal} from '../../util/symbols.js';
+import {
+	seal,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+	plainText,
+} from '../../util/symbols.js';
 
 /* PRINT ONLY END */
 
@@ -363,7 +370,7 @@ export abstract class ExtToken extends TagPairToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;
 		const {renderExt} = renderExtension;
 		return this.#toHtmlOrPlain(renderExt, opt);
@@ -371,7 +378,7 @@ export abstract class ExtToken extends TagPairToken {
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		renderExtension ??= require('../../render/extension') as typeof Extension;
 		const {renderExtPlain} = renderExtension;
 		return this.#toHtmlOrPlain(renderExtPlain);

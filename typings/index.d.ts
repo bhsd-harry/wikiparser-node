@@ -13,6 +13,8 @@ import type {
 
 	replaceChildren,
 	constructorError,
+	toHtml,
+	plainText,
 } from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
@@ -47,7 +49,7 @@ declare global {
 		pushToString(stack: StringFrame[], skip?: boolean): StringFrame | undefined;
 		getConfig(): Config;
 		getPreviousVisibleSibling(): AstNodes | undefined;
-		toHtmlInternal(opt?: Readonly<HtmlOpt>): string;
+		[toHtml](opt?: Readonly<HtmlOpt>): string;
 	};
 
 	type Cached<T> = [number, T];
@@ -103,8 +105,8 @@ declare global {
 
 	type PlainOpt = Pick<HtmlOpt, 'nowrap'>;
 
-	type Method = 'toHtmlInternal'
-		| 'plainTextInternal';
+	type Method = typeof toHtml
+		| typeof plainText;
 
 	type HtmlOrPlainFunc = (childNodes: readonly AstNodes[], separator: string, opt?: Readonly<HtmlOpt>) => string;
 }

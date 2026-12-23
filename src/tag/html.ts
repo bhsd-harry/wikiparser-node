@@ -11,6 +11,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	setAttribute,
+	toHtml,
+	plainText,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {attributesParent} from '../../mixin/attributesParent.js';
@@ -398,7 +400,7 @@ export abstract class HtmlToken extends TagToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const {closing, name, selfClosing} = this;
 		if (!closing && /^h\d$/u.test(name)) {
 			if (!this.id) {
@@ -411,7 +413,7 @@ export abstract class HtmlToken extends TagToken {
 		}
 		const [, selfClosingTags, voidTags] = this.getConfig().html,
 			render = opt?.render,
-			tag = name + (closing ? '' : super.toHtmlInternal({render}));
+			tag = name + (closing ? '' : super[toHtml]({render}));
 		if (voidTags.includes(name)) {
 			return closing && name !== 'br' ? '' : `<${tag}>`;
 		}
@@ -421,7 +423,7 @@ export abstract class HtmlToken extends TagToken {
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 

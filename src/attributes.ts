@@ -46,6 +46,8 @@ import {
 	getPadding,
 	remove,
 	constructorError,
+	toHtml,
+	plainText,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -106,7 +108,7 @@ const accepted = getAcceptable({AtomToken: ':', AttributeToken: ':'}),
 const renderRefs = (token: Token, render?: RenderOpt): void => {
 	const opt: Readonly<HtmlOpt> = {render};
 	for (const ref of token.querySelectorAll<ExtToken>('ext#ref')) {
-		ref.toHtmlInternal(opt);
+		ref[toHtml](opt);
 	}
 };
 
@@ -696,7 +698,7 @@ export abstract class AttributesToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const map = new Map<string, AttributeToken>();
 		for (const child of this.childNodes) {
 			if (child instanceof AttributeToken) {
@@ -714,7 +716,7 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 

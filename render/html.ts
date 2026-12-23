@@ -4,7 +4,10 @@ import {
 } from '../util/constants';
 import {sanitizeAttr} from '../util/string';
 import {formalize} from '../util/html';
-import {remove} from '../util/symbols';
+import {
+	remove,
+	toHtml as toHtmlInternal,
+} from '../util/symbols';
 import type {RenderOpt} from '../base';
 import type {
 	Token,
@@ -70,7 +73,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 			}
 		}
 		if (indicatorMap.size > 0) {
-			prelim = [...indicatorMap.values()].map(indicator => `${indicator.toHtmlInternal(opt)}\n`)
+			prelim = [...indicatorMap.values()].map(indicator => `${indicator[toHtmlInternal](opt)}\n`)
 				.join('');
 		}
 		for (const indicator of indicatorList) {
@@ -105,7 +108,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 					tocData.push([
 						heading.level,
 						heading.getRenderedId(),
-						heading.firstChild.toHtmlInternal(opt).trim(),
+						heading.firstChild[toHtmlInternal](opt).trim(),
 					]);
 					firstHeading ??= heading;
 				} else {
@@ -157,7 +160,7 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 	}
 
 	// 后处理引用
-	const lines = token.toHtmlInternal(opt).split('\n');
+	const lines = token[toHtmlInternal](opt).split('\n');
 	if (hasCite && lines.at(-1) === '') {
 		lines.pop();
 	}

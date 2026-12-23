@@ -5,6 +5,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	typeError,
+	toHtml,
+	plainText,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -181,14 +183,14 @@ export abstract class QuoteToken extends NowikiBaseToken {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const {bold, italic} = this.closing;
 		return (bold ? '</b>' : '') + (italic ? '</i>' : '')
 			+ (italic === false ? '<i>' : '') + (bold === false ? '<b>' : '');
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 

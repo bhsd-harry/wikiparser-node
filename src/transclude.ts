@@ -37,6 +37,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	append,
+	toHtml,
+	plainText,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
@@ -1134,7 +1136,7 @@ export abstract class TranscludeToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(opt?: Readonly<HtmlOpt>): string {
+	override [toHtml](opt?: Readonly<HtmlOpt>): string {
 		const [title, missing] = this.#toHtmlOrPlain(opt);
 		return missing
 			? `<a href="${this.#title!.getUrl()}?action=edit&redlink=1" class="new" title="${
@@ -1145,7 +1147,7 @@ export abstract class TranscludeToken extends Token {
 
 	/** @internal */
 	@cached()
-	override plainTextInternal(opt?: Readonly<PlainOpt>): string {
+	override [plainText](opt?: Readonly<PlainOpt>): string {
 		return this.#toHtmlOrPlain(opt)[0];
 	}
 }

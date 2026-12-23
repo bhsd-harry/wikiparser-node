@@ -41,6 +41,8 @@ import {
 	/* NOT FOR BROWSER */
 
 	setAttribute,
+	toHtml,
+	plainText,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
@@ -628,7 +630,7 @@ export abstract class AttributeToken extends Token {
 
 	/** @internal */
 	@cached()
-	override toHtmlInternal(): string {
+	override [toHtml](): string {
 		const {type, name, tag, lastChild} = this;
 		if (type === 'ext-attr' && extAttrs[tag]?.has(name)) {
 			return '';
@@ -637,7 +639,7 @@ export abstract class AttributeToken extends Token {
 		if (linted) {
 			return linted === 1 ? 'style="/* insecure input */"' : '';
 		}
-		const value = lastChild.toHtmlInternal().trim();
+		const value = lastChild[toHtml]().trim();
 		if (name === 'id' && !value) {
 			return '';
 		}
@@ -649,7 +651,7 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @internal */
-	override plainTextInternal(): string {
+	override [plainText](): string {
 		return '';
 	}
 
