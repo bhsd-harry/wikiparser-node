@@ -11,6 +11,7 @@ import {
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {
+	afterBuild,
 
 	/* NOT FOR BROWSER */
 
@@ -266,12 +267,12 @@ export abstract class ImageParameterToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (this.parentNode?.is('gallery-image') && !galleryParams.has(this.name)) {
 			// @ts-expect-error not reaonly yet
 			this.name = 'invalid';
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

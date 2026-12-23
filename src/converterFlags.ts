@@ -1,4 +1,7 @@
 import {toLowerCase} from '../util/string.js';
+import {
+	afterBuild,
+} from '../util/symbols.js';
 import {gapped} from '../mixin/gapped.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
@@ -60,10 +63,10 @@ export abstract class ConverterFlagsToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const flags = this.#getFlags();
 		this.#flags = flags;
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

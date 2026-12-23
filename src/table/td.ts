@@ -3,6 +3,7 @@ import {
 } from '../../util/constants.js';
 import {
 	getGaps,
+	afterBuild,
 
 	/* NOT FOR BROWSER */
 
@@ -125,11 +126,11 @@ export abstract class TdToken extends TableBaseToken {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (this.#innerSyntax.includes('\0')) {
 			this.#innerSyntax = this.buildFromStr(this.#innerSyntax, BuildMethod.String);
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

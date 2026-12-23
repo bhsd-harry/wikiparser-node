@@ -6,6 +6,13 @@ import {
 
 	text,
 } from '../util/string.js';
+import {
+	afterBuild,
+
+	/* NOT FOR BROWSER */
+
+	toHtml,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
 import {
@@ -25,17 +32,6 @@ import type {
 } from '../internal.js';
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
-
-/* PRINT ONLY */
-
-import {
-
-	/* NOT FOR BROWSER */
-
-	toHtml,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 /* NOT FOR BROWSER */
 
@@ -217,13 +213,13 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
 			// @ts-expect-error not reaonly yet
 			this.name = parentNode.subtype;
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/**

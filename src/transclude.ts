@@ -15,6 +15,7 @@ import {
 } from '../util/constants.js';
 import {
 	setAttribute,
+	afterBuild,
 
 	/* NOT FOR BROWSER */
 
@@ -287,7 +288,7 @@ export abstract class TranscludeToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (this.modifier.includes('\0')) {
 			// @ts-expect-error not readonly yet
 			this.modifier = this.buildFromStr(this.modifier, BuildMethod.String);
@@ -298,7 +299,7 @@ export abstract class TranscludeToken extends Token {
 			// @ts-expect-error not reaonly yet
 			this.name = this.#title.getTitle();
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

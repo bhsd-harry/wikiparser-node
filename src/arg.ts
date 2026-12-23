@@ -1,3 +1,10 @@
+import {
+	afterBuild,
+
+	/* NOT FOR BROWSER */
+
+	append,
+} from '../util/symbols.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
 import {HiddenToken} from './hidden.js';
@@ -9,9 +16,6 @@ import type {
 
 import {Shadow} from '../util/debug.js';
 import {newlineToSpace} from '../util/string.js';
-import {
-	append,
-} from '../util/symbols.js';
 
 /* NOT FOR BROWSER END */
 
@@ -84,10 +88,10 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		// @ts-expect-error not readonly yet
 		LSP: this.name = this.#getName();
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/* NOT FOR BROWSER */
