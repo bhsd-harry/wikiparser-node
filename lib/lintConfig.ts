@@ -61,6 +61,7 @@ const defaultLintRuleConfig: Required<LintRuleConfig<FullLintConfigValue>> = {
 	'invalid-gallery': [
 		2,
 		{
+			comment: 0,
 			// extension: 2,
 			// image: 2,
 			// link: 2,
