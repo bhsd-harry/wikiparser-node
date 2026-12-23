@@ -33,6 +33,7 @@ import {
 	replaceChildren,
 	toHtml,
 	plainText,
+	afterBuild,
 } from '../../util/symbols.js';
 import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
@@ -205,7 +206,7 @@ export abstract class TableToken extends TrBaseToken {
 				/* NOT FOR BROWSER */
 
 				if (!accum) {
-					token.afterBuild();
+					token[afterBuild]();
 				}
 			});
 		}

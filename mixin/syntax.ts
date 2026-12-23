@@ -1,7 +1,7 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
 import {mixins, events} from '../util/constants.js';
 import {text} from '../util/string.js';
-import {replaceChildren, constructorError} from '../util/symbols.js';
+import {replaceChildren, constructorError, afterBuild} from '../util/symbols.js';
 import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
 
@@ -33,8 +33,8 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 			patternMap.set(this, value);
 		}
 
-		override afterBuild(): void {
-			super.afterBuild();
+		override [afterBuild](): void {
+			super[afterBuild]();
 			if (!Parser.viewOnly && !Shadow.isInternal) {
 				this.addEventListener(events, getListener(this as SyntaxBase as AstNodes & SyntaxBase));
 			}

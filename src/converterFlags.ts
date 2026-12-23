@@ -1,5 +1,12 @@
 import {generateForChild, fixByRemove, fixByUpper} from '../util/lint.js';
 import {toLowerCase} from '../util/string.js';
+import {
+	afterBuild,
+
+	/* NOT FOR BROWSER */
+
+	remove,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -16,7 +23,6 @@ import type {ConverterToken, ConverterRuleToken} from '../internal.js';
 
 import {Shadow} from '../util/debug.js';
 import {classes, events} from '../util/constants.js';
-import {remove} from '../util/symbols.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -93,10 +99,10 @@ export abstract class ConverterFlagsToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const flags = this.#getFlags();
 		this.#flags = flags;
-		super.afterBuild();
+		super[afterBuild]();
 
 		/* NOT FOR BROWSER */
 

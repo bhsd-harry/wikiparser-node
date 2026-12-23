@@ -23,6 +23,7 @@ import {
 import {
 	isInside,
 	setParentNode,
+	afterBuild,
 
 	/* PRINT ONLY */
 
@@ -376,11 +377,11 @@ export class Token extends AstElement {
 	}
 
 	/** @internal */
-	afterBuild(): void {
+	[afterBuild](): void {
 		if (this.type === 'root') {
 			const accum = this.#accum;
 			for (const token of accum) {
-				token?.afterBuild(); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
+				token?.[afterBuild](); // eslint-disable-line @typescript-eslint/no-unnecessary-condition
 			}
 		}
 		this.#built = true;
@@ -404,7 +405,7 @@ export class Token extends AstElement {
 		}
 		if (n) {
 			this.build();
-			this.afterBuild();
+			this[afterBuild]();
 		}
 		return this;
 	}

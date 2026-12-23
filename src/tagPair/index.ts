@@ -1,4 +1,10 @@
-import {getPadding} from '../../util/symbols.js';
+import {
+	getPadding,
+
+	/* NOT FOR BROWSER */
+
+	afterBuild,
+} from '../../util/symbols.js';
 import {gapped} from '../../mixin/gapped.js';
 import {noEscape} from '../../mixin/noEscape.js';
 import {Token} from '../index.js';
@@ -171,8 +177,8 @@ export abstract class TagPairToken extends Token {
 	/* NOT FOR BROWSER */
 
 	/** @internal */
-	override afterBuild(): void {
-		super.afterBuild();
+	override [afterBuild](): void {
+		super[afterBuild]();
 		if (!Parser.viewOnly && !Shadow.isInternal) {
 			this.addEventListener(events, getListener(this));
 		}

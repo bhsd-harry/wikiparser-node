@@ -2,6 +2,7 @@ import {
 	setNextSibling,
 	setPreviousSibling,
 	updateTree,
+	afterBuild,
 
 	/* NOT FOR BROWSER */
 
@@ -59,7 +60,7 @@ export const Shadow = {
 				while (stack.length > 0) {
 					const token = stack.pop()!,
 						{childNodes} = token;
-					token.afterBuild();
+					token[afterBuild]();
 					for (const child of childNodes) {
 						if (child.type !== 'text' && !child.isBuilt()) {
 							stack.push(child);

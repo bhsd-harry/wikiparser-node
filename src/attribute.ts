@@ -31,6 +31,7 @@ import {
 } from '../util/sharable.js';
 import {
 	getGaps,
+	afterBuild,
 
 	/* PRINT ONLY */
 
@@ -257,7 +258,7 @@ export abstract class AttributeToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		if (this.#equal.includes('\0')) {
 			this.#equal = this.buildFromStr(this.#equal, BuildMethod.String);
 		}
@@ -266,7 +267,7 @@ export abstract class AttributeToken extends Token {
 		}
 		// @ts-expect-error not readonly yet
 		this.name = this.#getName();
-		super.afterBuild();
+		super[afterBuild]();
 
 		/* NOT FOR BROWSER */
 

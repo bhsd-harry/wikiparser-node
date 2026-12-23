@@ -11,6 +11,7 @@ import {
 
 	/* NOT FOR BROWSER */
 
+	afterBuild,
 	replaceChildren,
 	constructorError,
 } from '../util/symbols.js';
@@ -257,8 +258,8 @@ export abstract class ConverterRuleToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
-		super.afterBuild();
+	override [afterBuild](): void {
+		super[afterBuild]();
 		if (!Parser.viewOnly && !Shadow.isInternal) {
 			this.addEventListener(events, getListener(this));
 		}

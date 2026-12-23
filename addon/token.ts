@@ -1,5 +1,6 @@
 import {classes} from '../util/constants';
 import {Shadow} from '../util/debug';
+import {afterBuild} from '../util/symbols';
 import {Token} from '../src/index';
 import {CommentToken} from '../src/nowiki/comment';
 import {IncludeToken} from '../src/tagPair/include';
@@ -48,7 +49,7 @@ Token.prototype.createElement = /** @implements */ function(
 		return Shadow.run((): HtmlToken => {
 			// @ts-expect-error abstract class
 			const attr: AttributesToken = new AttributesToken(undefined, 'html-attrs', tagName, config);
-			attr.afterBuild();
+			attr[afterBuild]();
 			// @ts-expect-error abstract class
 			return new HtmlToken(tagName, attr, Boolean(closing), Boolean(selfClosing), config);
 		});

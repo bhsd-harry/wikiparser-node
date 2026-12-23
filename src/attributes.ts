@@ -7,6 +7,24 @@ import {
 
 	text,
 } from '../util/string.js';
+import {
+	afterBuild,
+
+	/* PRINT ONLY */
+
+	isInvalid,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	isInside,
+	getPadding,
+	remove,
+	constructorError,
+	toHtml,
+	plainText,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -34,23 +52,6 @@ import type {
 } from '../internal.js';
 import type {AttributeTypes} from './attribute.js';
 import type {TableTokens} from './table/index.js';
-
-/* PRINT ONLY */
-
-import {
-	isInvalid,
-
-	/* NOT FOR BROWSER */
-
-	isInside,
-	getPadding,
-	remove,
-	constructorError,
-	toHtml,
-	plainText,
-} from '../util/symbols.js';
-
-/* PRINT ONLY END */
 
 /* NOT FOR BROWSER */
 
@@ -279,13 +280,13 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
 			// @ts-expect-error not reaonly yet
 			this.name = parentNode.subtype;
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/**

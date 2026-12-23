@@ -29,7 +29,7 @@ import {
 
 	classes,
 } from '../util/constants.js';
-import {getPadding} from '../util/symbols.js';
+import {getPadding, afterBuild} from '../util/symbols.js';
 import Parser from '../index.js';
 import {Token} from '../src/index.js';
 import type {
@@ -462,7 +462,7 @@ const partialParse = async (
 				},
 				/** @ignore */ parseOnce = (): void => {
 					if (i === MAX_STAGE + 1) {
-						token.afterBuild();
+						token[afterBuild]();
 						resolve();
 					} else {
 						token[i === MAX_STAGE ? 'build' : 'parseOnce'](i, include);

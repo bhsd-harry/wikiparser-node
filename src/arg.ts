@@ -1,4 +1,14 @@
 import {generateForSelf, fixBy} from '../util/lint.js';
+import {
+	afterBuild,
+
+	/* NOT FOR BROWSER */
+
+	append,
+	replaceChildren,
+	setAttribute,
+	constructorError,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {padded} from '../mixin/padded.js';
 import {gapped} from '../mixin/gapped.js';
@@ -18,12 +28,6 @@ import type {
 import {classes, events} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {newlineToSpace} from '../util/string.js';
-import {
-	append,
-	replaceChildren,
-	setAttribute,
-	constructorError,
-} from '../util/symbols.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
 const accepted = getAcceptable({AtomToken: 0, Token: 1, HiddenToken: '2:'}),
@@ -126,10 +130,10 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		// @ts-expect-error not readonly yet
 		LSP: this.name = this.#getName();
-		super.afterBuild();
+		super[afterBuild]();
 
 		/* NOT FOR BROWSER */
 

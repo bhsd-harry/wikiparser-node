@@ -15,6 +15,7 @@ import type {
 	constructorError,
 	toHtml,
 	plainText,
+	afterBuild,
 } from '../util/symbols';
 import type {AstNodes, Token} from '../internal';
 
@@ -40,7 +41,7 @@ declare global {
 
 		readonly type: string;
 		readonly parentNode: Token | undefined;
-		afterBuild(): void;
+		[afterBuild](): void;
 		insertAt(token: unknown, i?: number): unknown;
 		addEventListener(events: string | string[], listener: (...args: any[]) => void): void;
 		dispatchEvent(e: Event, data: unknown): void;

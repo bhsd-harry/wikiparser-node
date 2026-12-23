@@ -9,7 +9,7 @@ import type {Token} from '../../internal.js';
 
 import {classes, events} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
-import {setAttribute} from '../../util/symbols.js';
+import {setAttribute, afterBuild} from '../../util/symbols.js';
 import {textOnlyAccepted} from '../../lib/ranges.js';
 
 const legacyPattern = /^\|([^>]+)$/u,
@@ -109,8 +109,8 @@ export abstract class TvarToken extends TagToken {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
-		super.afterBuild();
+	override [afterBuild](): void {
+		super[afterBuild]();
 		if (!this.closing) {
 			const /** @implements */ tvarListener: AstListener = ({prevTarget}) => {
 				const {firstChild} = this;
