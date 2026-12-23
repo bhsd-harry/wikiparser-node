@@ -9,7 +9,6 @@ import {
 	setParentNode,
 	setAttribute,
 	updateTree,
-	setDocRoot,
 	getDimension,
 	getPadding,
 	getGaps,
@@ -19,6 +18,7 @@ import {
 
 	updatePrev,
 	remove,
+	seal,
 } from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
@@ -68,7 +68,6 @@ export abstract class AstNode implements AstNodeBase {
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;
-	#docRoot: Token | undefined;
 	#root: Cached<Token | this> | undefined;
 	#aIndex: Cached<number> | undefined;
 	#rIndex: Record<number, Cached<number>> | undefined;
@@ -127,20 +126,12 @@ export abstract class AstNode implements AstNodeBase {
 		this.#previousSibling = previous;
 	}
 
-	/** @internal */
-	[setDocRoot](root: Token): void {
-		this.#docRoot = root;
-	}
-
 	/**
 	 * Get the root node
 	 *
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		if (this.#docRoot?.isBuilt() === false) {
-			return this.#docRoot;
-		}
 		const path: (Token | this)[] = [],
 			{rev} = Shadow;
 		let cur: Token | this = this, // eslint-disable-line @typescript-eslint/no-this-alias
@@ -349,7 +340,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	seal(key: string, permanent?: boolean): void {
+	[seal](key: string, permanent?: boolean): void {
 		LSP: {
 			if (Shadow.isInternal) {
 				return;

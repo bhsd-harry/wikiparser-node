@@ -4,6 +4,12 @@ import {SyntaxToken} from '../syntax.js';
 import {TvarToken} from '../tag/tvar.js';
 import type {Config} from '../../base.js';
 
+/* PRINT ONLY */
+
+import {seal} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 const start = /<(tvar)(\s+name\s*=)/giu,
 	end = /<\/(tvar)(\s*)>/giu;
 
@@ -104,7 +110,7 @@ export abstract class TranslateToken extends TagPairToken {
 
 		/* PRINT ONLY */
 
-		this.seal('closed', true);
+		this[seal]('closed', true);
 	}
 
 	/** @internal */
