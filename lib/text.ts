@@ -7,6 +7,9 @@ import {
 	setChildNodes,
 	Shadow,
 } from '../util/debug.js';
+import {
+	writeData,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstNode} from './node.js';
 import type {LintError, TokenTypes, FullLintConfigValue} from '../base.js';
@@ -346,7 +349,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	writeData(text: string): void {
+	[writeData](text: string): void {
 		// @ts-expect-error not readonly
 		this.data = text;
 	}
@@ -356,7 +359,7 @@ export class AstText extends AstNode {
 	 * @param text 新内容
 	 */
 	#setData(text: string): void {
-		this.writeData(text);
+		this[writeData](text);
 	}
 
 	/**
@@ -386,7 +389,7 @@ export class AstText extends AstNode {
 			const newText = new AstText(data.slice(offset)),
 				target = parentNode;
 			setChildNodes(target, target.childNodes.indexOf(this) + 1, 0, [newText]);
-			this.writeData(data.slice(0, offset));
+			this[writeData](data.slice(0, offset));
 			return newText;
 		}
 	}
