@@ -1,5 +1,8 @@
 import {generateForChild, fixByRemove, fixByUpper} from '../util/lint.js';
 import {toLowerCase} from '../util/string.js';
+import {
+	afterBuild,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
 import {noEscape} from '../mixin/noEscape.js';
@@ -53,10 +56,10 @@ export abstract class ConverterFlagsToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const flags = this.#getFlags();
 		this.#flags = flags;
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

@@ -1,5 +1,6 @@
 export const append = Symbol('append'),
 	replaceChildren = Symbol('replaceChildren'),
+	afterBuild = Symbol('afterBuild'),
 	isInside = Symbol('isInside'),
 	getDimension = Symbol('getDimension'),
 	getGaps = Symbol('getGaps'),

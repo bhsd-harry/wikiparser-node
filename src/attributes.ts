@@ -3,6 +3,9 @@ import {
 	removeComment,
 	trimLc,
 } from '../util/string.js';
+import {
+	afterBuild,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
 import {Token} from './index.js';
@@ -145,13 +148,13 @@ export abstract class AttributesToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		const {parentNode} = this;
 		if (parentNode?.is('td')) {
 			// @ts-expect-error not reaonly yet
 			this.name = parentNode.subtype;
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/**

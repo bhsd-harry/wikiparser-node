@@ -11,6 +11,7 @@ import {
 } from '../../util/string.js';
 import {
 	getGaps,
+	afterBuild,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
@@ -93,7 +94,7 @@ export abstract class LinkBaseToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		this.#title = this.getTitle();
 		if (this.#delimiter.includes('\0')) {
 			this.#delimiter = this.buildFromStr(this.#delimiter, BuildMethod.String);
@@ -102,7 +103,7 @@ export abstract class LinkBaseToken extends Token {
 			// @ts-expect-error not reaonly yet
 			this.name = this.#title.getTitle();
 		}
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */

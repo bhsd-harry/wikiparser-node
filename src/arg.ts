@@ -1,4 +1,7 @@
 import {generateForSelf, fixBy} from '../util/lint.js';
+import {
+	afterBuild,
+} from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {padded} from '../mixin/padded.js';
 import {gapped} from '../mixin/gapped.js';
@@ -76,10 +79,10 @@ export abstract class ArgToken extends Token {
 	}
 
 	/** @internal */
-	override afterBuild(): void {
+	override [afterBuild](): void {
 		// @ts-expect-error not readonly yet
 		LSP: this.name = this.#getName();
-		super.afterBuild();
+		super[afterBuild]();
 	}
 
 	/** @internal */
