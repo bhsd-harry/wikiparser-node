@@ -19,6 +19,7 @@ import {
 	/* PRINT ONLY */
 
 	isInvalid,
+	seal,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import {gapped} from '../mixin/gapped.js';
@@ -308,7 +309,7 @@ export abstract class TranscludeToken extends Token {
 
 		/* PRINT ONLY */
 
-		this.seal('modifier');
+		this[seal]('modifier');
 	}
 
 	/** @internal */

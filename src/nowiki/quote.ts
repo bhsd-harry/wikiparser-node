@@ -1,5 +1,7 @@
 import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {NowikiBaseToken} from './base.js';
