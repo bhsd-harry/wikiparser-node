@@ -12,6 +12,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	constructorError,
 } from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -269,13 +270,13 @@ export abstract class ConverterRuleToken extends Token {
 	 */
 	override removeAt(i: number): Token {
 		if (this.length === 1) {
-			this.constructorError('needs at least 1 child node');
+			this[constructorError]('needs at least 1 child node');
 		}
 		return super.removeAt(i) as Token;
 	}
 
 	override insertAt(): never {
-		this.constructorError('has complex syntax. Do not try to insert child nodes manually');
+		return this[constructorError]('has complex syntax. Do not try to insert child nodes manually');
 	}
 
 	/**

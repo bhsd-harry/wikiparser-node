@@ -296,6 +296,7 @@ export abstract class ParameterToken extends Token {
 		});
 	}
 
+	/** @internal */
 	override safeReplaceWith(token: this): void {
 		Parser.warn(`${this.constructor.name}.safeReplaceWith regress to AstNode.replaceWith.`);
 		this.replaceWith(token);

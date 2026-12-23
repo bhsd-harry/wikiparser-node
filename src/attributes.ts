@@ -45,6 +45,7 @@ import {
 	isInside,
 	getPadding,
 	remove,
+	constructorError,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -550,7 +551,7 @@ export abstract class AttributesToken extends Token {
 		if (!(token instanceof AttributeToken)) {
 			/* c8 ignore next 3 */
 			if (!Shadow.running && token.toString().trim()) {
-				this.constructorError('can only insert AttributeToken');
+				this[constructorError]('can only insert AttributeToken');
 			}
 			return super.insertAt(token, i);
 		}

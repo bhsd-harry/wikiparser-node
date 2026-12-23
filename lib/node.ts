@@ -9,7 +9,6 @@ import {
 	setParentNode,
 	setAttribute,
 	updateTree,
-	setDocRoot,
 	getDimension,
 	getPadding,
 	getGaps,
@@ -19,6 +18,16 @@ import {
 
 	updatePrev,
 	remove,
+	seal,
+
+	/* PRINT ONLY END */
+
+	/* NOT FOR BROWSER */
+
+	fixed,
+	typeError,
+	constructorError,
+	insertAdjacent,
 } from '../util/symbols.js';
 import {cached} from '../mixin/cached.js';
 import {nodeLike} from '../mixin/nodeLike.js';
@@ -88,7 +97,6 @@ export abstract class AstNode implements AstNodeBase {
 	#parentNode: Token | undefined;
 	#nextSibling: AstNodes | undefined;
 	#previousSibling: AstNodes | undefined;
-	#docRoot: Token | undefined;
 	#root: Cached<Token | this> | undefined;
 	#aIndex: Cached<number> | undefined;
 	#rIndex: Record<number, Cached<number>> | undefined;
@@ -200,11 +208,6 @@ export abstract class AstNode implements AstNodeBase {
 		};
 	}
 
-	/** @internal */
-	get fixed(): boolean {
-		return false;
-	}
-
 	/**
 	 * font weigth and style
 	 *
@@ -286,20 +289,12 @@ export abstract class AstNode implements AstNodeBase {
 		this.#previousSibling = previous;
 	}
 
-	/** @internal */
-	[setDocRoot](root: Token): void {
-		this.#docRoot = root;
-	}
-
 	/**
 	 * Get the root node
 	 *
 	 * 获取根节点
 	 */
 	getRootNode(): Token | this {
-		if (this.#docRoot?.isBuilt() === false) {
-			return this.#docRoot;
-		}
 		const path: (Token | this)[] = [],
 			{viewOnly} = Parser,
 			{rev} = Shadow;
@@ -403,13 +398,6 @@ export abstract class AstNode implements AstNodeBase {
 				? parentNode.getRelativeIndex(parentNode.childNodes.indexOf(this as AstNode as AstNodes))
 				: 0;
 		}
-
-		/* NOT FOR BROWSER */
-
-		this.verifyChild(j, 1);
-
-		/* NOT FOR BROWSER END */
-
 		this.#rIndex ??= {};
 		const rIndex = this.#rIndex;
 		return cache<number>(
@@ -523,7 +511,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	seal(key: string, permanent?: boolean): void {
+	[seal](key: string, permanent?: boolean): void {
 		LSP: {
 			if (Shadow.isInternal) {
 				return;
@@ -552,7 +540,7 @@ export abstract class AstNode implements AstNodeBase {
 
 	/* c8 ignore start */
 	/** @internal */
-	typeError(method: string, ...types: string[]): never {
+	[typeError](method: string, ...types: string[]): never {
 		throw new TypeError(
 			`${this.constructor.name}.${method} method only accepts ${
 				types.join(', ')
@@ -562,7 +550,7 @@ export abstract class AstNode implements AstNodeBase {
 	/* c8 ignore stop */
 
 	/** @internal */
-	constructorError(msg: string): never {
+	[constructorError](msg: string): never {
 		throw new Error(`${this.constructor.name} ${msg}!`);
 	}
 
@@ -587,7 +575,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	insertAdjacent(nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
+	[insertAdjacent](nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
 		const {parentNode} = this;
 		/* c8 ignore next 3 */
 		if (!parentNode) {
@@ -607,7 +595,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @throws `Error` if the current node has no parent node
 	 */
 	after(...nodes: (AstNodes | string)[]): void {
-		this.insertAdjacent(nodes, 1);
+		this[insertAdjacent](nodes, 1);
 	}
 
 	/**
@@ -618,7 +606,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @throws `Error` if the current node has no parent node
 	 */
 	before(...nodes: (AstNodes | string)[]): void {
-		this.insertAdjacent(nodes, 0);
+		this[insertAdjacent](nodes, 0);
 	}
 
 	/**
@@ -655,7 +643,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @throws `Error` if the current node has no parent node
 	 */
 	replaceWith(...nodes: (AstNodes | string)[]): void {
-		this.insertAdjacent(nodes, 1);
+		this[insertAdjacent](nodes, 1);
 		this[remove]();
 	}
 
@@ -671,15 +659,6 @@ export abstract class AstNode implements AstNodeBase {
 			({parentNode} = parentNode);
 		}
 		return Boolean(parentNode);
-	}
-
-	/** @internal */
-	verifyChild(i: number, addition = 0): void {
-		const {length} = this.childNodes;
-		/* c8 ignore next 3 */
-		if (i < -length || i >= length + addition) {
-			throw new RangeError(`The child node at position ${i} does not exist!`);
-		}
 	}
 
 	/**
@@ -829,7 +808,6 @@ export abstract class AstNode implements AstNodeBase {
 			(this as AstNode as Token).setChildNodes([]); // eslint-disable-line unicorn/no-undeclared-class-members
 		}
 		this.removeAllEventListeners();
-		this.#docRoot = undefined;
 		this.#root = undefined;
 		this.#aIndex = undefined;
 		this.#rIndex = undefined;
@@ -944,6 +922,11 @@ export abstract class AstNode implements AstNodeBase {
 			({previousSibling} = previousSibling);
 		}
 		return previousSibling;
+	}
+
+	/** @internal */
+	[fixed](): boolean { // eslint-disable-line @typescript-eslint/class-methods-use-this
+		return false;
 	}
 }
 

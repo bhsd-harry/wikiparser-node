@@ -22,6 +22,7 @@ import {
 	append,
 	replaceChildren,
 	setAttribute,
+	constructorError,
 } from '../util/symbols.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 
@@ -229,9 +230,9 @@ export abstract class ArgToken extends Token {
 		if (Shadow.running) {
 			//
 		} else if (i > 1) {
-			this.constructorError('cannot insert redundant child nodes');
+			this[constructorError]('cannot insert redundant child nodes');
 		} else if (typeof token === 'string') {
-			this.constructorError('cannot insert text nodes');
+			this[constructorError]('cannot insert text nodes');
 		}
 		super.insertAt(token, i);
 		if (i === 1) {

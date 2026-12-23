@@ -1,6 +1,7 @@
 /* NOT FOR BROWSER */
 
 import {decodeHtml, sanitizeAlt} from './string';
+import {insertAdjacent} from './symbols';
 import type * as parse5 from 'parse5';
 import type {AstNodes, ListRangeToken, Token} from '../internal';
 
@@ -140,7 +141,7 @@ export const html = (childNodes: Iterable<AstNodes>, separator: string, opt?: Re
 						ch.firstChild.insertData(0, prefix);
 					}
 				}
-				child.insertAdjacent([...chs], 1);
+				child[insertAdjacent]([...chs], 1);
 				continue;
 			} else if (
 				(child.length > 0 || /\s$/u.test(innerText))

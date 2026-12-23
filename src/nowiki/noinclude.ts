@@ -14,6 +14,7 @@ import type {
 
 import {classes} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
+import {constructorError} from '../../util/symbols.js';
 import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER END */
@@ -94,7 +95,7 @@ export abstract class NoincludeToken extends NowikiBaseToken {
 
 	/* c8 ignore start */
 	override setText(str: string): string {
-		return this.#fixed ? this.constructorError('cannot change the text content') : super.setText(str);
+		return this.#fixed ? this[constructorError]('cannot change the text content') : super.setText(str);
 	}
 	/* c8 ignore stop */
 }

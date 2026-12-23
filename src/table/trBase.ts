@@ -10,6 +10,7 @@ import {
 	Shadow,
 } from '../../util/debug.js';
 import {classes} from '../../util/constants.js';
+import {typeError} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 import {Token} from '../index.js';
 import {createTd} from './td.js';
@@ -176,10 +177,10 @@ export abstract class TrBaseToken extends TableBaseToken {
 		if (!Shadow.running && !token.is('td')) {
 			/* c8 ignore next 6 */
 			if (this.is('tr')) {
-				this.typeError('insertAt', 'TdToken');
+				this[typeError]('insertAt', 'TdToken');
 			}
 			if (!token.is('tr')) {
-				this.typeError('insertAt', 'TrToken', 'TdToken');
+				this[typeError]('insertAt', 'TrToken', 'TdToken');
 			}
 		}
 		i += i < 0 ? this.length : 0;

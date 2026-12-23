@@ -150,7 +150,6 @@ const config = extend(
 					exceptMethods: [
 						'createTextNode',
 						'createRange',
-						'fixed',
 						'escape',
 						'provideColorPresentations',
 						'provideCodeAction',

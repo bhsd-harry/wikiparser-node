@@ -4,6 +4,12 @@ import {SyntaxToken} from '../syntax.js';
 import {TvarToken} from '../tag/tvar.js';
 import type {Config} from '../../base.js';
 
+/* PRINT ONLY */
+
+import {seal} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
@@ -127,7 +133,7 @@ export abstract class TranslateToken extends TagPairToken implements Omit<
 
 		/* PRINT ONLY */
 
-		this.seal('closed', true);
+		this[seal]('closed', true);
 	}
 
 	/** @internal */

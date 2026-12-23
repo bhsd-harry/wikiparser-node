@@ -30,6 +30,7 @@ import {
 	/* PRINT ONLY */
 
 	isInvalid,
+	seal,
 
 	/* PRINT ONLY END */
 
@@ -398,7 +399,7 @@ export abstract class TranscludeToken extends Token {
 
 		/* PRINT ONLY */
 
-		this.seal('modifier');
+		this[seal]('modifier');
 
 		/* PRINT ONLY END */
 

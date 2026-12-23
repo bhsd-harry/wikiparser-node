@@ -20,6 +20,7 @@ import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeTo
 
 import {Shadow} from '../util/debug.js';
 import {classes} from '../util/constants.js';
+import {constructorError} from '../util/symbols.js';
 import {getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -219,7 +220,7 @@ export abstract class NestedToken extends Token {
 	 */
 	override insertAt<T extends Token>(token: T, i?: number): T {
 		if (!Shadow.running && token.is('ext') && !this.#tags.includes(token.name)) {
-			this.constructorError(`can only have ${this.#tags.join(' or ')} tags as child nodes`);
+			this[constructorError](`can only have ${this.#tags.join(' or ')} tags as child nodes`);
 		}
 		return super.insertAt(token, i);
 	}

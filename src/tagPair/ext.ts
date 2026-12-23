@@ -23,6 +23,12 @@ import type * as Categorytree from '../link/categorytree.js';
 import type * as FuncTag from '../funcTag.js';
 import type * as Charinsert from '../multiLine/charinsert.js';
 
+/* PRINT ONLY */
+
+import {seal} from '../../util/symbols.js';
+
+/* PRINT ONLY END */
+
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
@@ -241,7 +247,7 @@ export abstract class ExtToken extends TagPairToken {
 
 		/* PRINT ONLY */
 
-		this.seal('closed', true);
+		this[seal]('closed', true);
 	}
 
 	/** @internal */

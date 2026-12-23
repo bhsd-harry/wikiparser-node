@@ -179,7 +179,7 @@ export abstract class AstElement extends AstNode {
 	removeAt(i: number): AstNodes {
 		/* NOT FOR BROWSER */
 
-		this.verifyChild(i);
+		this.#verifyChild(i);
 
 		/* NOT FOR BROWSER END */
 
@@ -209,7 +209,7 @@ export abstract class AstElement extends AstNode {
 		if (node.parentNode as this | undefined === this) {
 			throw new RangeError('Cannot insert its own child node!');
 		}
-		this.verifyChild(i, 1);
+		this.#verifyChild(i, 1);
 		node.parentNode?.removeChild(node);
 
 		/* NOT FOR BROWSER END */
@@ -262,7 +262,7 @@ export abstract class AstElement extends AstNode {
 		/* NOT FOR BROWSER */
 
 		i += i < 0 ? this.length : 0;
-		this.verifyChild(i);
+		this.#verifyChild(i);
 
 		/* NOT FOR BROWSER END */
 
@@ -465,6 +465,28 @@ export abstract class AstElement extends AstNode {
 	/* PRINT ONLY END */
 
 	/* NOT FOR BROWSER */
+
+	/**
+	 * 检查子节点位置是否有效
+	 * @param i 子节点位置
+	 * @param addition 允许的额外长度
+	 * @throws `RangeError` 子节点位置无效
+	 */
+	#verifyChild(i: number, addition = 0): void {
+		const {length} = this.childNodes;
+		/* c8 ignore next 3 */
+		if (i < -length || i >= length + addition) {
+			throw new RangeError(`The child node at position ${i} does not exist!`);
+		}
+	}
+
+	/** @internal */
+	override getRelativeIndex(j?: number): number {
+		if (j !== undefined) {
+			this.#verifyChild(j, 1);
+		}
+		return super.getRelativeIndex(j);
+	}
 
 	/**
 	 * Merge adjacent text child nodes

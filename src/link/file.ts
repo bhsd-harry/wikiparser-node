@@ -14,6 +14,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	typeError,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -648,7 +649,7 @@ export abstract class FileToken extends LinkBaseToken {
 		const free = syntax.includes('$1');
 		/* c8 ignore next 3 */
 		if (value === true && free) {
-			this.typeError('setValue', 'String');
+			this[typeError]('setValue', 'String');
 		}
 		const parameter = Shadow.run(
 			(): ImageParameterToken =>

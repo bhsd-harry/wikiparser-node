@@ -1,5 +1,6 @@
 import {parsers} from '../util/constants';
 import {basic, getCondition} from '../util/selector';
+import {fixed} from '../util/symbols';
 import {Ranges} from '../lib/ranges';
 import {Title} from '../lib/title';
 import {Attributes} from '../lib/attributes';
@@ -82,8 +83,8 @@ const isProtected = (token: Token): boolean | undefined => {
 	if (!parentNode) {
 		return undefined;
 	}
-	const {childNodes, fixed, length} = parentNode;
-	return fixed || Boolean(parentNode.getProtectedChildren()?.has(childNodes.indexOf(token), length));
+	const {childNodes, length} = parentNode;
+	return parentNode[fixed]() || Boolean(parentNode.getProtectedChildren()?.has(childNodes.indexOf(token), length));
 };
 
 /**

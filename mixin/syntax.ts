@@ -1,7 +1,7 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
 import {mixins, events} from '../util/constants.js';
 import {text} from '../util/string.js';
-import {replaceChildren} from '../util/symbols.js';
+import {replaceChildren, constructorError} from '../util/symbols.js';
 import Parser from '../index.js';
 import type {AstNodes} from '../internal.js';
 
@@ -15,7 +15,7 @@ const patternMap = new WeakMap<object, RegExp>();
 const getListener = (token: AstNodes & SyntaxBase): AstListener => (e, data) => {
 	if (!Shadow.running && !token.pattern.test(text(token.childNodes))) {
 		undo(e, data);
-		token.constructorError('cannot modify the syntax pattern');
+		token[constructorError]('cannot modify the syntax pattern');
 	}
 };
 

@@ -8,12 +8,21 @@ export const append = Symbol('append'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
-	setDocRoot = Symbol('setDocRoot'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
 
-export const isInvalid = Symbol('isInvalid'),
-	remove = Symbol('remove'),
+export const remove = Symbol('remove'),
+	isInvalid = Symbol('isInvalid'),
+	seal = Symbol('seal'),
 	updatePrev = Symbol('updatePrev');
+
+/* PRINT ONLY END */
+
+/* NOT FOR BROWSER */
+
+export const fixed = Symbol('fixed'),
+	typeError = Symbol('typeError'),
+	constructorError = Symbol('constructorError'),
+	insertAdjacent = Symbol('insertAdjacent');

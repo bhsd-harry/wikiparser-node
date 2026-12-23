@@ -13,6 +13,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	insertAdjacent,
 } from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import Parser from '../index.js';
@@ -256,7 +257,7 @@ export abstract class ExtLinkToken extends Token {
 			);
 		if (i !== -1) {
 			const after = childNodes.slice(i);
-			this.insertAdjacent(after, 1);
+			this[insertAdjacent](after, 1);
 		}
 		return lastChild[method](opt);
 	}

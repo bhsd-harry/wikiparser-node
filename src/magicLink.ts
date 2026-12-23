@@ -24,6 +24,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	replaceChildren,
+	constructorError,
 } from '../util/symbols.js';
 
 /* PRINT ONLY END */
@@ -306,9 +307,9 @@ export abstract class MagicLinkToken extends Token {
 		if (typeof token !== 'string') {
 			const {type, name} = token;
 			if (type === 'template') {
-				this.constructorError('cannot insert a template');
+				this[constructorError]('cannot insert a template');
 			} else if (type === 'magic-word' && name !== '!' && name !== '=' && !Shadow.running) {
-				this.constructorError('cannot insert magic words other than "{{!}}" or "{{=}}"');
+				this[constructorError]('cannot insert magic words other than "{{!}}" or "{{=}}"');
 			}
 		}
 		return super.insertAt(token as string, i);

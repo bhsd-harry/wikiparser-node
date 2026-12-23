@@ -23,7 +23,6 @@ import {
 import {
 	isInside,
 	setParentNode,
-	setDocRoot,
 
 	/* PRINT ONLY */
 
@@ -37,6 +36,10 @@ import {
 
 	append,
 	remove,
+	seal,
+	typeError,
+	constructorError,
+	insertAdjacent,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -146,6 +149,7 @@ export class Token extends AstElement {
 	#built = false;
 	#string: Cached<string> | undefined;
 	#skipString: Cached<string> | undefined;
+	#root: Token | undefined;
 	#pageName: string | undefined;
 
 	/* NOT FOR BROWSER */
@@ -358,8 +362,10 @@ export class Token extends AstElement {
 				if (type === 'root') {
 					const accum = this.#accum;
 					for (const token of accum) {
-						(token as Token | undefined)?.build();
-						(token as Token | undefined)?.[setDocRoot](this);
+						if (token as Token | undefined) {
+							token.build();
+							token.#root = this;
+						}
 					}
 				}
 			}
@@ -379,7 +385,7 @@ export class Token extends AstElement {
 		/* NOT FOR BROWSER */
 
 		if ('name' in this) {
-			this.seal('name');
+			this[seal]('name');
 		}
 		if (!Parser.viewOnly && !Shadow.isInternal) {
 			Object.defineProperty(this, 'childNodes', descriptor);
@@ -610,6 +616,11 @@ export class Token extends AstElement {
 		return this.#built;
 	}
 
+	override getRootNode(): Token {
+		const root = this.#root;
+		return root && !root.#built ? root : super.getRootNode();
+	}
+
 	/**
 	 * @override
 	 * @param child node to be inserted / 待插入的子节点
@@ -628,12 +639,12 @@ export class Token extends AstElement {
 			const {length} = this,
 				insertedName = token.constructor.name;
 			if (!acceptable[insertedName]?.has(i, length + 1)) {
-				this.constructorError(`cannot insert a ${insertedName} at position ${i}`);
+				this[constructorError](`cannot insert a ${insertedName} at position ${i}`);
 			}
 			for (let j = i; j < length; j++) {
 				const {constructor: {name}} = this.childNodes[j]!;
 				if (!acceptable[name]?.has(j + 1, length + 1)) {
-					this.constructorError(
+					this[constructorError](
 						`violates the order of acceptable nodes by inserting a child node at position ${i}`,
 					);
 				}
@@ -1061,6 +1072,7 @@ export class Token extends AstElement {
 		this.#protectedChildren = undefined;
 		this.#string = undefined;
 		this.#skipString = undefined;
+		this.#root = undefined;
 		this.#accum = [];
 		super.destroy();
 	}
@@ -1098,13 +1110,13 @@ export class Token extends AstElement {
 		i += i < 0 ? this.length : 0;
 		if (!Shadow.running) {
 			if (this.#protectedChildren?.has(i, this.length)) {
-				this.constructorError(`cannot remove the child node at position ${i}`);
+				this[constructorError](`cannot remove the child node at position ${i}`);
 			}
 			const acceptable = this.#acceptable;
 			if (acceptable) {
 				const nodesAfter = childNodes.slice(i + 1);
 				if (nodesAfter.some(({constructor: {name}}, j) => !acceptable[name]?.has(i + j, this.length - 1))) {
-					this.constructorError(
+					this[constructorError](
 						`violates the order of acceptable nodes by removing the child node at position ${i}`,
 					);
 				}
@@ -1132,13 +1144,13 @@ export class Token extends AstElement {
 		if (!parentNode) {
 			throw new Error('The node does not have a parent node!');
 		} else if (token.constructor !== this.constructor) {
-			this.typeError('safeReplaceWith', this.constructor.name);
+			this[typeError]('safeReplaceWith', this.constructor.name);
 		}
 		try {
 			assert.deepEqual(token.#acceptable, this.#acceptable);
 		} catch (e) {
 			if (e instanceof assert.AssertionError) {
-				this.constructorError('has a different #acceptable property');
+				this[constructorError]('has a different #acceptable property');
 			}
 			throw e;
 		}
@@ -1233,7 +1245,7 @@ export class Token extends AstElement {
 	cloneNode(): this {
 		/* c8 ignore next 3 */
 		if (this.constructor !== Token) {
-			this.constructorError('does not specify a cloneNode method');
+			this[constructorError]('does not specify a cloneNode method');
 		}
 		const cloned = this.cloneChildNodes();
 		return Shadow.run(() => {
@@ -1330,7 +1342,7 @@ export class Token extends AstElement {
 		if (this.isPlain()) {
 			for (const child of this.childNodes) {
 				if (child.type !== 'text' && child.isPlain()) {
-					child.insertAdjacent([...child.childNodes], 1);
+					child[insertAdjacent]([...child.childNodes], 1);
 					child[remove]();
 				}
 			}

@@ -68,7 +68,11 @@ export class Range {
 		}
 	}
 
-	/** @internal */
+	/**
+	 * 是否包含指定的索引
+	 * @param i 指定的索引
+	 * @param length 序列的长度
+	 */
 	has(i: number, length: number): boolean {
 		let {start, end} = this;
 		start += start < 0 ? length : 0;

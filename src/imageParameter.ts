@@ -30,6 +30,7 @@ import {
 
 	replaceChildren,
 	remove,
+	typeError,
 } from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -604,7 +605,7 @@ export abstract class ImageParameterToken extends Token {
 		}
 		const type = this.#isVoid() ? 'Boolean' : 'String';
 		if (typeof value !== type.toLowerCase()) { // eslint-disable-line valid-typeof
-			this.typeError('setValue', type);
+			this[typeError]('setValue', type);
 		} else if (value !== true) {
 			this[replaceChildren](Parser.parseWithRef(value, this, name === 'caption' ? MAX_STAGE : 5).childNodes);
 		}

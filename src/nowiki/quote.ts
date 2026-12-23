@@ -1,5 +1,11 @@
 import {generateForSelf, fixByRemove, fixByEscape} from '../../util/lint.js';
-import {isInside} from '../../util/symbols.js';
+import {
+	isInside,
+
+	/* NOT FOR BROWSER */
+
+	typeError,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {NowikiBaseToken} from './base.js';
@@ -198,7 +204,7 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		if (type) {
 			// eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
 			if (type !== 'bold' && type !== 'italic') {
-				this.typeError('findMatchingQuote', `'bold'`, `'italic'`);
+				this[typeError]('findMatchingQuote', `'bold'`, `'italic'`);
 			} else if (!this[type]) {
 				throw new RangeError(`Not ${type} apostrophes!`);
 			}
