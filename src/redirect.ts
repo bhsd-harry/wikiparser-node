@@ -1,4 +1,7 @@
-import {getPadding, setAbsoluteIndex} from '../util/symbols.js';
+import {
+	getPadding,
+	setAbsoluteIndex,
+} from '../util/symbols.js';
 import {hiddenToken} from '../mixin/hidden.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';

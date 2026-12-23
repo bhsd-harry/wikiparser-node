@@ -1,6 +1,8 @@
 import {numLeadingSpaces} from '@bhsd/common';
 import {generateForChild, fixByRemove} from '../../util/lint.js';
-import {append} from '../../util/symbols.js';
+import {
+	append,
+} from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
 import {MultiLineToken} from './index.js';
