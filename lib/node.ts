@@ -5,6 +5,7 @@ import {
 	setAttribute,
 	updateTree,
 	remove,
+	insertAdjacent,
 } from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import type {
@@ -106,7 +107,7 @@ export abstract class AstNode implements AstNodeBase {
 	}
 
 	/** @internal */
-	insertAdjacent(nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
+	[insertAdjacent](nodes: readonly (AstNodes | string)[], offset: 0 | 1): void {
 		const {parentNode} = this;
 		/* c8 ignore next 3 */
 		if (!parentNode) {
@@ -126,7 +127,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @throws `Error` if the current node has no parent node
 	 */
 	after(...nodes: (AstNodes | string)[]): void {
-		this.insertAdjacent(nodes, 1);
+		this[insertAdjacent](nodes, 1);
 	}
 
 	/**
@@ -137,7 +138,7 @@ export abstract class AstNode implements AstNodeBase {
 	 * @throws `Error` if the current node has no parent node
 	 */
 	before(...nodes: (AstNodes | string)[]): void {
-		this.insertAdjacent(nodes, 0);
+		this[insertAdjacent](nodes, 0);
 	}
 
 	/**

@@ -163,7 +163,9 @@ export class Token extends AstElement {
 				if (type === 'root') {
 					const accum = this.#accum;
 					for (const token of accum) {
-						(token as Token | undefined)?.build();
+						if (token as Token | undefined) {
+							token.build();
+						}
 					}
 				}
 			}

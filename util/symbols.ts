@@ -6,8 +6,8 @@ export const append = Symbol('append'),
 	setAttribute = Symbol('setAttribute'),
 	updateTree = Symbol('updateTree');
 
-/* PRINT ONLY */
-
-export const isInvalid = Symbol('isInvalid'),
-	remove = Symbol('remove'),
+export const remove = Symbol('remove'),
 	updatePrev = Symbol('updatePrev');
+
+export const fixed = Symbol('fixed'),
+	insertAdjacent = Symbol('insertAdjacent');
