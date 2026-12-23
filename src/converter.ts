@@ -2,7 +2,10 @@ import {
 	text,
 	removeComment,
 } from '../util/string.js';
-import {append, getGaps} from '../util/symbols.js';
+import {
+	append,
+	getGaps,
+} from '../util/symbols.js';
 import {padded} from '../mixin/padded.js';
 import {noEscape} from '../mixin/noEscape.js';
 import {Token} from './index.js';
