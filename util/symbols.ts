@@ -8,6 +8,5 @@ export const append = Symbol('append'),
 	setPreviousSibling = Symbol('setPreviousSibling'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
-	setDocRoot = Symbol('setDocRoot'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
 	updateTree = Symbol('updateTree');
