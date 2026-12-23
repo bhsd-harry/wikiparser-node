@@ -1,4 +1,6 @@
-import {getPadding} from '../../util/symbols.js';
+import {
+	getPadding,
+} from '../../util/symbols.js';
 import {gapped} from '../../mixin/gapped.js';
 import {noEscape} from '../../mixin/noEscape.js';
 import {Token} from '../index.js';
