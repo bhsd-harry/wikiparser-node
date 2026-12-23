@@ -9,6 +9,7 @@ export const append = Symbol('append'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
+	writeData = Symbol('writeData'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
