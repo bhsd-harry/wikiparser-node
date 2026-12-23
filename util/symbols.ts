@@ -9,6 +9,7 @@ export const append = Symbol('append'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
+	writeData = Symbol('writeData'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
@@ -22,7 +23,8 @@ export const remove = Symbol('remove'),
 
 /* NOT FOR BROWSER */
 
-export const fixed = Symbol('fixed'),
+export const removeBlankLines = Symbol('removeBlankLines'),
+	fixed = Symbol('fixed'),
 	typeError = Symbol('typeError'),
 	constructorError = Symbol('constructorError'),
 	insertAdjacent = Symbol('insertAdjacent');

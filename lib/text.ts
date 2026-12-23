@@ -13,6 +13,13 @@ import {
 	setChildNodes,
 	Shadow,
 } from '../util/debug.js';
+import {
+	writeData,
+
+	/* NOT FOR BROWSER */
+
+	removeBlankLines,
+} from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstNode} from './node.js';
 import type {LintError, TokenTypes, FullLintConfigValue} from '../base.js';
@@ -423,7 +430,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	writeData(text: string): void {
+	[writeData](text: string): void {
 		if (this.#writable) {
 			// @ts-expect-error not readonly
 			this.data = text;
@@ -447,7 +454,7 @@ export class AstText extends AstNode {
 
 		/* NOT FOR BROWSER END */
 
-		this.writeData(text);
+		this[writeData](text);
 
 		/* NOT FOR BROWSER */
 
@@ -494,7 +501,7 @@ export class AstText extends AstNode {
 			const newText = new AstText(data.slice(offset)),
 				target = parentNode;
 			setChildNodes(target, target.childNodes.indexOf(this) + 1, 0, [newText]);
-			this.writeData(data.slice(0, offset));
+			this[writeData](data.slice(0, offset));
 			return newText;
 		}
 	}
@@ -637,7 +644,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	removeBlankLines(): void {
+	[removeBlankLines](): void {
 		if (/\s$/u.test(this.data)) {
 			const spaces: AstText[] = [],
 				index = this.data.search(/\n[^\S\n]*$/u);
@@ -695,7 +702,7 @@ export class AstText extends AstNode {
 	/** @internal */
 	@cached()
 	plainTextInternal(opt?: Readonly<PlainOpt>): string {
-		this.removeBlankLines();
+		this[removeBlankLines]();
 		return this.plainText(opt?.nowrap);
 	}
 }

@@ -6,6 +6,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	setParentNode,
+	writeData,
 } from './symbols';
 import type {TokenTypes, Config} from '../base';
 import type * as Src from '../src/index';
@@ -243,7 +244,7 @@ export const undo: AstListener = (e, data): void => {
 			setChildNodes(target.parentNode!, data.position, 1, [data.oldToken]);
 			break;
 		case 'text':
-			(target as AstText).writeData(data.oldText);
+			(target as AstText)[writeData](data.oldText);
 			break;
 		/* c8 ignore next 2 */
 		default:

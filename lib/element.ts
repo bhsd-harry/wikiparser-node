@@ -29,6 +29,7 @@ import {
 
 	setParentNode,
 	updatePrev,
+	writeData,
 } from '../util/symbols.js';
 import {AstNode} from './node.js';
 import {elementLike} from '../mixin/elementLike.js';
@@ -504,7 +505,7 @@ export abstract class AstElement extends AstNode {
 			} else {
 				const prev = childNodes[i - 1];
 				if (prev?.type === 'text') {
-					prev.writeData(prev.data + data);
+					prev[writeData](prev.data + data);
 					remove(i, childNodes);
 				}
 			}
