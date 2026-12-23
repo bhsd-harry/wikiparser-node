@@ -24,6 +24,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	append,
+	removeBlankLines,
 } from '../util/symbols.js';
 import Parser from '../index.js';
 import {AstElement} from '../lib/element.js';
@@ -821,7 +822,7 @@ export class Token extends AstElement {
 	toHtmlOrPlain(func: HtmlOrPlainFunc, _: Method, opt?: Readonly<HtmlOpt>): string {
 		for (const child of this.childNodes) {
 			if (child.type === 'text') {
-				child.removeBlankLines();
+				child[removeBlankLines]();
 			}
 		}
 		this.#buildLists();

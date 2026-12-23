@@ -6,6 +6,13 @@ import {
 	sanitize,
 	newlineToSpace,
 } from '../util/string.js';
+import {
+	writeData,
+
+	/* NOT FOR BROWSER */
+
+	removeBlankLines,
+} from '../util/symbols.js';
 import {AstNode} from './node.js';
 
 /* NOT FOR BROWSER */
@@ -54,7 +61,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	writeData(text: string): void {
+	[writeData](text: string): void {
 		// @ts-expect-error not readonly
 		this.data = text;
 	}
@@ -65,7 +72,7 @@ export class AstText extends AstNode {
 	 */
 	@readOnly()
 	#setData(text: string): void {
-		this.writeData(text);
+		this[writeData](text);
 	}
 
 	/**
@@ -127,7 +134,7 @@ export class AstText extends AstNode {
 	}
 
 	/** @internal */
-	removeBlankLines(): void {
+	[removeBlankLines](): void {
 		if (/\s$/u.test(this.data)) {
 			const spaces: AstText[] = [],
 				index = this.data.search(/\n[^\S\n]*$/u);
@@ -185,7 +192,7 @@ export class AstText extends AstNode {
 	/** @internal */
 	@cached()
 	plainTextInternal(opt?: Readonly<PlainOpt>): string {
-		this.removeBlankLines();
+		this[removeBlankLines]();
 		return this.plainText(opt?.nowrap);
 	}
 }

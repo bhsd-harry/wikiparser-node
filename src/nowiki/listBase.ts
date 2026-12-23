@@ -5,7 +5,7 @@ import {NowikiBaseToken} from './base.js';
 import {
 	Shadow,
 } from '../../util/debug.js';
-import {updatePrev, remove} from '../../util/symbols.js';
+import {updatePrev, remove, writeData} from '../../util/symbols.js';
 import {AstText} from '../../lib/text.js';
 import {Token} from '../index.js';
 import type {DdToken, ListToken, AstNodes} from '../../internal.js';
@@ -99,7 +99,7 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 						text[updatePrev](previousSibling);
 					}
 					contents.push(text);
-					nextSibling.writeData(data.slice(offset));
+					nextSibling[writeData](data.slice(offset));
 				} else {
 					contents = childNodes.slice(start);
 				}
