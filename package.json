@@ -78,7 +78,7 @@
 	},
 	"devDependencies": {
 		"@bhsd/code-standard": "^5.4.0",
-		"@bhsd/codemirror-mediawiki": "^4.9.0",
+		"@bhsd/codemirror-mediawiki": "^4.9.1",
 		"@bhsd/nodejs": "^1.5.0",
 		"@bhsd/test-util": "^3.4.2",
 		"@codemirror/lint": "^6.9.8",
