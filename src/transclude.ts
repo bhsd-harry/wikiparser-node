@@ -14,11 +14,25 @@ import {
 import {Token} from './index.js';
 import {ParameterToken} from './parameter.js';
 import {AtomToken} from './atom.js';
-import {format} from '../addon/transclude.js';
 import type {
 	Config,
 } from '../base.js';
 import type {Title} from '../lib/title.js';
+
+/**
+ * 调整最后一个子节点的换行符
+ * @param token 魔术字或模板节点
+ */
+const format = (token: TranscludeToken): void => {
+	const {lastChild, type} = token,
+		isParameter = lastChild.is('parameter');
+	if (
+		!(type === 'template' ? isParameter && lastChild.anon : lastChild.is('magic-word-name'))
+		&& !lastChild.toString().endsWith('\n')
+	) {
+		(isParameter ? lastChild.lastChild : lastChild).insertAt('\n');
+	}
+};
 
 export const invalidTemplateMsg = 'Invalid template name';
 
