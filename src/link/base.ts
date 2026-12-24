@@ -4,9 +4,6 @@ import {
 	BuildMethod,
 } from '../../util/constants.js';
 import {
-	isLink,
-} from '../../util/debug.js';
-import {
 	text,
 } from '../../util/string.js';
 import {
@@ -28,6 +25,12 @@ import type {Title} from '../../lib/title.js';
 import type {
 	AstText,
 } from '../../internal.js';
+
+/**
+ * 是否为普通内链
+ * @param type 节点类型
+ */
+const isLink = (type: TokenTypes): boolean => type === 'redirect-target' || type === 'link';
 
 /**
  * internal link
