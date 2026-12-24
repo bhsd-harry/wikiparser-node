@@ -39,11 +39,8 @@ import {Token} from '../index.js';
 import {AtomToken} from '../atom.js';
 import type {
 	LintError,
-	AST,
-
-	/* NOT FOR BROWSER */
-
 	TokenTypes,
+	AST,
 } from '../../base.js';
 import type {Title} from '../../lib/title.js';
 import type {
@@ -66,8 +63,8 @@ import {cached} from '../../mixin/cached.js';
 const fileTypes = new Set<TokenTypes>(['file', 'gallery-image', 'imagemap-image']);
 
 const accepted = getAcceptable({AtomToken: 0, Token: 1}),
+	textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'}),
 	ranges = new Ranges(0);
-export const textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'});
 
 /* NOT FOR BROWSER END */
 

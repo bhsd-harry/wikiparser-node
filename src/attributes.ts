@@ -73,7 +73,7 @@ declare type Child = AtomToken | AttributeToken;
  * 将属性类型转换为单属性类型
  * @param type 属性类型
  */
-export const toAttributeType = (type: AttributesTypes): AttributeTypes =>
+const toAttributeType = (type: AttributesTypes): AttributeTypes =>
 	type.slice(0, -1) as AttributeTypes;
 
 /**

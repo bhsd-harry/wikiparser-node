@@ -70,16 +70,14 @@ import type * as ExternalLinksParser from '../parser/externalLinks.js';
 import type * as MagicLinksParser from '../parser/magicLinks.js';
 import type * as ListParser from '../parser/list.js';
 import type * as ConverterParser from '../parser/converter.js';
+import type * as Ext from './tagPair/ext.js';
 import type {
 	AstNodes,
 	AttributeToken,
-	ExtToken,
 
 	/* NOT FOR BROWSER */
 
-	IncludeToken,
-	HtmlToken,
-	CommentToken,
+	HeadingToken,
 } from '../internal.js';
 
 /* NOT FOR BROWSER */
@@ -95,6 +93,10 @@ import type {Ranges} from '../lib/ranges.js';
 import type * as LibRange from '../lib/range.js';
 import type * as Expand from '../render/expand.js';
 import type * as RenderHtml from '../render/html.js';
+import type * as Include from './tagPair/include.js';
+import type * as Attributes from './attributes.js';
+import type * as Html from './tag/html.js';
+import type * as Comment from './nowiki/comment.js';
 
 declare type WikiParserAcceptable = Record<string, Ranges>;
 
@@ -127,6 +129,11 @@ let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
 /* NOT FOR BROWSER */
 
 let AstRange: typeof LibRange.AstRange | undefined,
+	ExtToken: typeof Ext.ExtToken | undefined,
+	IncludeToken: typeof Include.IncludeToken | undefined,
+	AttributesToken: typeof Attributes.AttributesToken | undefined,
+	HtmlToken: typeof Html.HtmlToken | undefined,
+	CommentToken: typeof Comment.CommentToken | undefined,
 	expandToken: typeof Expand.expandToken | undefined,
 	toHtml: typeof RenderHtml.toHtml | undefined;
 
@@ -780,7 +787,7 @@ export class Token extends AstElement {
 						} else if (i === 1) { // id
 							key = (cat as AttributeToken).getValue().replace(/\s+/gu, '_');
 						} else { // indicator
-							key = (cat as ExtToken).getAttr('name')
+							key = (cat as Ext.ExtToken).getAttr('name')
 								?.replace(/\s+/gu, '_');
 						}
 						if (key) {
@@ -1179,9 +1186,14 @@ export class Token extends AstElement {
 	 * 创建HTML注释
 	 * @param data comment content / 注释内容
 	 */
-	createComment(data?: string): CommentToken {
-		require('../addon/token');
-		return this.createComment(data);
+	createComment(data = ''): Comment.CommentToken {
+		CommentToken ??= (require('./nowiki/comment') as typeof Comment).CommentToken;
+		// @ts-expect-error abstract class
+		return Shadow.run((): CommentToken => new CommentToken(
+			data.replaceAll('-->', '--&gt;'),
+			true,
+			this.getConfig(),
+		));
 	}
 	/* c8 ignore stop */
 
@@ -1198,12 +1210,45 @@ export class Token extends AstElement {
 	createElement(
 		tagName: string,
 		options?: {selfClosing?: boolean, closing?: boolean},
-	): IncludeToken | ExtToken | HtmlToken {
-		require('../addon/token');
-		return this.createElement(
-			tagName,
-			options,
-		);
+	): Include.IncludeToken | Ext.ExtToken | Html.HtmlToken {
+		tagName = tagName.toLowerCase();
+		const config = this.getConfig(),
+			include = this.isInclude();
+		const selfClosing = options?.selfClosing;
+		if (tagName === (include ? 'noinclude' : 'includeonly')) {
+			IncludeToken ??= (require('./tagPair/include') as typeof Include).IncludeToken;
+			return Shadow.run(
+				// @ts-expect-error abstract class
+				(): IncludeToken => new IncludeToken(tagName, '', undefined, selfClosing ? undefined : tagName, config),
+			);
+		} else if (config.ext.includes(tagName)) {
+			ExtToken ??= (require('./tagPair/ext') as typeof Ext).ExtToken;
+			return Shadow.run(
+				// @ts-expect-error abstract class
+				(): ExtToken => new ExtToken(
+					tagName,
+					undefined,
+					undefined,
+					!selfClosing // eslint-disable-line unicorn/no-negated-condition
+						? tagName :
+						undefined,
+					config,
+					include,
+				),
+			);
+		} else if (config.html.some(tags => tags.includes(tagName))) {
+			AttributesToken ??= (require('./attributes') as typeof Attributes).AttributesToken;
+			HtmlToken ??= (require('./tag/html') as typeof Html).HtmlToken;
+			return Shadow.run((): Html.HtmlToken => {
+				// @ts-expect-error abstract class
+				const attr: Attributes.AttributesToken = new AttributesToken(undefined, 'html-attrs', tagName, config);
+				attr[afterBuild]();
+				// @ts-expect-error abstract class
+				return new HtmlToken(tagName, attr, Boolean(options?.closing), Boolean(selfClosing), config);
+			});
+		}
+		/* c8 ignore next */
+		throw new RangeError(`Invalid tag name: ${tagName}`);
 	}
 
 	/**
@@ -1278,8 +1323,41 @@ export class Token extends AstElement {
 	 * 获取全部章节
 	 */
 	sections(): LibRange.AstRange[] | undefined {
-		require('../addon/token');
-		return this.sections();
+		/* c8 ignore next 3 */
+		if (this.type !== 'root') {
+			return undefined;
+		}
+		const {childNodes, length} = this,
+			headings: [number, number][] = childNodes.entries()
+				.filter((entry): entry is [number, HeadingToken] => entry[1].is('heading'))
+				.map(([i, {level}]): [number, number] => [i, level])
+				.toArray(),
+			lastHeading = [-1, -1, -1, -1, -1, -1],
+			sections = headings.map(([i]) => {
+				const range = this.createRange();
+				range.setStart(this, i);
+				return range;
+			});
+		for (let i = 0; i < headings.length; i++) {
+			const [index, level] = headings[i]!;
+			for (let j = level; j < 6; j++) {
+				const last = lastHeading[j]!;
+				if (last >= 0) {
+					sections[last]!.setEnd(this, index);
+				}
+				lastHeading[j] = j === level ? i : -1;
+			}
+		}
+		for (const last of lastHeading) {
+			if (last >= 0) {
+				sections[last]!.setEnd(this, length);
+			}
+		}
+		const range = this.createRange();
+		range.setStart(this, 0);
+		range.setEnd(this, headings[0]?.[0] ?? length);
+		sections.unshift(range);
+		return sections;
 	}
 	/* c8 ignore stop */
 
@@ -1302,8 +1380,50 @@ export class Token extends AstElement {
 	 * @throws `RangeError` if the tag name is invalid or is a void tag
 	 */
 	findEnclosingHtml(tag?: string): LibRange.AstRange | undefined {
-		require('../addon/token');
-		return this.findEnclosingHtml(tag);
+		tag &&= tag.toLowerCase();
+		const tags = this.getConfig().html,
+			voidTags = new Set(tags[2]);
+		/* c8 ignore next 3 */
+		if (voidTags.has(tag!)) {
+			throw new RangeError(`Void tag: ${tag}`);
+		}
+		const normalTags = new Set(tags[0]);
+		/* c8 ignore next 3 */
+		if (tag && !normalTags.has(tag) && !tags[1].includes(tag)) {
+			throw new RangeError(`Invalid tag name: ${tag}`);
+		}
+		const {parentNode} = this;
+		if (!parentNode) {
+			return undefined;
+		}
+		const {childNodes} = parentNode,
+			index = childNodes.indexOf(this);
+		let i = index - 1,
+			j;
+		for (; i >= 0; i--) {
+			const open = childNodes[i]!,
+				{name, closing, selfClosing} = open as Html.HtmlToken;
+			if (
+				!closing && open.is('html')
+				&& (tag ? name === tag : !voidTags.has(name))
+				&& (!selfClosing || normalTags.has(name))
+			) {
+				const close = open.findMatchingTag();
+				if (close) {
+					j = childNodes.indexOf(close);
+					if (j > index) {
+						break;
+					}
+				}
+			}
+		}
+		if (i === -1) {
+			return parentNode.findEnclosingHtml(tag);
+		}
+		const range = this.createRange();
+		range.setStart(parentNode, i);
+		range.setEnd(parentNode, j! + 1); // eslint-disable-line @typescript-eslint/no-unnecessary-type-assertion
+		return range;
 	}
 	/* c8 ignore stop */
 
