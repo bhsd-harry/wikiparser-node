@@ -52,9 +52,9 @@ import type * as ExternalLinksParser from '../parser/externalLinks.js';
 import type * as MagicLinksParser from '../parser/magicLinks.js';
 import type * as ListParser from '../parser/list.js';
 import type * as ConverterParser from '../parser/converter.js';
+import type * as Ext from './tagPair/ext.js';
 import type {
 	AstNodes,
-	ExtToken,
 } from '../internal.js';
 
 /* NOT FOR BROWSER */
@@ -86,6 +86,7 @@ let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
 /* NOT FOR BROWSER */
 
 let AstRange: typeof LibRange.AstRange | undefined,
+	ExtToken: typeof Ext.ExtToken | undefined,
 	expandToken: typeof Expand.expandToken | undefined,
 	toHtml: typeof RenderHtml.toHtml | undefined;
 
@@ -745,10 +746,20 @@ export class Token extends AstElement {
 	 */
 	createElement(
 		tagName: string,
-	): ExtToken {
-		require('../addon/token');
-		return this.createElement(
-			tagName,
+	): Ext.ExtToken {
+		const config = this.getConfig(),
+			include = this.isInclude();
+		ExtToken ??= (require('./tagPair/ext') as typeof Ext).ExtToken;
+		return Shadow.run(
+			// @ts-expect-error abstract class
+			(): ExtToken => new ExtToken(
+				tagName,
+				undefined,
+				undefined,
+				undefined,
+				config,
+				include,
+			),
 		);
 	}
 
