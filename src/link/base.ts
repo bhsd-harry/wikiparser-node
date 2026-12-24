@@ -19,6 +19,7 @@ import {Token} from '../index.js';
 import {AtomToken} from '../atom.js';
 import type {
 	LintError,
+	TokenTypes,
 	AST,
 } from '../../base.js';
 import type {Title} from '../../lib/title.js';
