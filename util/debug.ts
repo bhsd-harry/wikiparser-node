@@ -84,12 +84,6 @@ export const isIsolated = (name?: string): boolean => name === 'poem' || name ==
 export const isRowEnd = ({type}: Token): boolean => type === 'tr' || type === 'table-syntax';
 
 /**
- * 是否为普通内链
- * @param type 节点类型
- */
-export const isLink = (type: TokenTypes): boolean => type === 'redirect-target' || type === 'link';
-
-/**
  * 更新chldNodes
  * @param parent 父节点
  * @param position 子节点位置
