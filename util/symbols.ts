@@ -8,6 +8,8 @@ export const append = Symbol('append'),
 	setParentNode = Symbol('setParentNode'),
 	setAttribute = Symbol('setAttribute'),
 	writeData = Symbol('writeData'),
+	encoded = Symbol('encoded'),
+	setFragment = Symbol('setFragment'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
@@ -22,4 +24,7 @@ export const remove = Symbol('remove'),
 export const removeBlankLines = Symbol('removeBlankLines'),
 	toHtml = Symbol('toHtml'),
 	plainText = Symbol('plainText'),
+	conversionTable = Symbol('conversionTable'),
+	redirects = Symbol('redirects'),
+	getTitleAttr = Symbol('getTitleAttr'),
 	insertAdjacent = Symbol('insertAdjacent');

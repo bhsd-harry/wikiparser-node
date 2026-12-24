@@ -23,6 +23,7 @@ import {
 
 	append,
 	toHtml,
+	getTitleAttr,
 } from '../../util/symbols.js';
 import Parser from '../../index.js';
 import {Token} from '../index.js';
@@ -210,7 +211,7 @@ export abstract class LinkBaseToken extends Token {
 			if (type === 'link' && !link.fragment && link.getTitle() === this.getPageName()) {
 				attr = 'class="mw-selflink"';
 			} else {
-				const title = link.getTitleAttr();
+				const title = link[getTitleAttr]();
 				attr =
 					`href="${link.getUrl()}"${
 						link.ns === -2 ? ' class="internal"' : ''

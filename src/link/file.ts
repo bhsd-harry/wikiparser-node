@@ -4,6 +4,7 @@ import {
 	/* NOT FOR BROWSER */
 
 	toHtml,
+	getTitleAttr,
 } from '../../util/symbols.js';
 import {LinkBaseToken} from './base.js';
 import {ImageParameterToken} from '../imageParameter.js';
@@ -301,7 +302,7 @@ export abstract class FileToken extends LinkBaseToken {
 			caption = this.getArg('caption')?.[toHtml](newOpt) ?? '',
 			titleFromCaption = visibleCaption && !isGallery ? '' : sanitizeAlt(caption)!,
 			hasLink = manual || link !== file,
-			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link.getTitleAttr() : ''),
+			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link[getTitleAttr]() : ''),
 			titleAttr = title && ` title="${title}"`,
 			alt = sanitizeAlt(this.getArg('alt')?.[toHtml](newOpt)) ?? titleFromCaption,
 			horiz = this.getHorizAlign() ?? '',
