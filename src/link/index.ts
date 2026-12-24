@@ -16,7 +16,7 @@ import type {Token, AtomToken} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {classes} from '../../util/constants.js';
-import {sanitize} from '../../util/string.js';
+import {sanitize, encode} from '../../util/string.js';
 import {nowrapOpt} from '../../util/html.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -107,8 +107,12 @@ export abstract class LinkToken extends LinkBaseToken {
 	 * @throws `SyntaxError` if the link only contains a fragment identifier
 	 */
 	setLangLink(lang: string, link: string): void {
-		require('../../addon/link');
-		this.setLangLink(lang, link);
+		link = link.trim();
+		/* c8 ignore next 3 */
+		if (link.startsWith('#')) {
+			throw new SyntaxError('An interlanguage link cannot be fragment only!');
+		}
+		this.setTarget(lang + (link.startsWith(':') ? '' : ':') + link);
 	}
 	/* c8 ignore stop */
 
@@ -121,8 +125,12 @@ export abstract class LinkToken extends LinkBaseToken {
 	 * @throws `RangeError` if the link does not contain a fragment identifier
 	 */
 	asSelfLink(fragment?: string): void {
-		require('../../addon/link');
-		this.asSelfLink(fragment);
+		fragment ??= this.fragment;
+		/* c8 ignore next 3 */
+		if (!fragment?.trim()) {
+			throw new RangeError('LinkToken.asSelfLink method must specify a non-empty fragment!');
+		}
+		this.setTarget(`#${encode(fragment)}`);
 	}
 	/* c8 ignore stop */
 
@@ -134,8 +142,24 @@ export abstract class LinkToken extends LinkBaseToken {
 	 * @throws `Error` if the link contains `#` or `%`
 	 */
 	pipeTrick(): void {
-		require('../../addon/link');
-		this.pipeTrick();
+		const linkText = this.firstChild.text();
+		/* c8 ignore next 3 */
+		if (linkText.includes('#') || linkText.includes('%')) {
+			throw new Error('Pipe trick cannot be used with "#" or "%"!');
+		}
+		const m1 = /^:?(?:[ \w\x80-\xFF-]+:)?([^(]+?) ?\(.+\)$/u.exec(linkText) as [string, string] | null;
+		if (m1) {
+			this.setLinkText(m1[1]);
+			return;
+		}
+		const m2 = /^:?(?:[ \w\x80-\xFF-]+:)?([^（]+?) ?（.+）$/u.exec(linkText) as [string, string] | null;
+		if (m2) {
+			this.setLinkText(m2[1]);
+			return;
+		}
+		const m3 = /^:?(?:[ \w\x80-\xFF-]+:)?(.*?)(?: ?(?<!\()\((?:(?!\().)+\))?(?:(?:, |，|، ).|$)/u
+			.exec(linkText) as string[] as [string, string];
+		this.setLinkText(m3[1]);
 	}
 	/* c8 ignore stop */
 }

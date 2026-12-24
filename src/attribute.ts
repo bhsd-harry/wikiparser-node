@@ -44,6 +44,10 @@ import {
 	setAttribute,
 	toHtml,
 	plainText,
+	asHtmlAttr,
+	replaceChildren,
+	remove,
+	isInside,
 } from '../util/symbols.js';
 import {BoundingRect} from '../lib/rect.js';
 import Parser from '../index.js';
@@ -69,6 +73,24 @@ import {Shadow} from '../util/debug.js';
 import {textOnlyAccepted, stage2Accepted, getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 import {cached} from '../mixin/cached.js';
+
+declare interface CSSNode {
+	offset: number;
+	length: number;
+	getText(): string;
+}
+declare interface Declaration extends CSSNode {
+	property: CSSNode;
+	value: CSSNode;
+}
+declare interface RuleSet {
+	declarations: {
+		children?: Declaration[];
+	};
+}
+declare interface StyleSheet extends CSSNode {
+	children: [RuleSet];
+}
 
 export const attributeTypes = ['ext-attr', 'html-attr', 'table-attr'] as const;
 export const stages = {'ext-attr': 0, 'html-attr': 2, 'table-attr': 3};
@@ -549,21 +571,6 @@ export abstract class AttributeToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @internal */
-	getQuote(): string | undefined {
-		return this.#quotes[0];
-	}
-
-	/** @internal */
-	setQuote(quote: string): void {
-		this.#quotes = [quote, quote];
-	}
-
-	/** @internal */
-	setEqual(value: string): void {
-		this.#equal = value && (this.#equal || value);
-	}
-
 	override cloneNode(): this {
 		const [key, value] = this.cloneChildNodes() as [AtomToken, Token],
 			k = key.toString();
@@ -606,8 +613,30 @@ export abstract class AttributeToken extends Token {
 		value: string
 			| boolean,
 	): void {
-		require('../addon/attribute');
-		this.setValue(value);
+		if (value === false) {
+			this[remove]();
+			return;
+		} else if (value === true) {
+			this.#equal = '';
+			return;
+		}
+		const {type, lastChild} = this;
+		/* c8 ignore next 6 */
+		if (type === 'ext-attr' && value.includes('>')) {
+			throw new RangeError('Attributes of an extension tag cannot contain ">"!');
+		}
+		if (value.includes('"') && value.includes(`'`)) {
+			throw new RangeError('Attribute values cannot contain single and double quotes simultaneously!');
+		}
+		lastChild[replaceChildren](Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
+		this.#equal ||= this[isInside]('parameter') ? '{{=}}' : '=';
+		if (value.includes('"')) {
+			this.#quotes = [`'`, `'`];
+		} else if (value.includes(`'`) || !this.#quotes[0]) {
+			this.#quotes = ['"', '"'];
+		} else {
+			this.close();
+		}
 	}
 
 	/* c8 ignore start */
@@ -619,13 +648,17 @@ export abstract class AttributeToken extends Token {
 	 * @throws `Error` if the attribute name is `title` or `alt`
 	 */
 	rename(key: string): void {
-		require('../addon/attribute');
-		this.rename(key);
+		const {type, name, firstChild, lastChild} = this;
+		/* c8 ignore next 3 */
+		if (!(lastChild instanceof AtomToken)) {
+			throw new Error(`${name} attribute cannot be renamed!`);
+		}
+		firstChild[replaceChildren](Parser.parseWithRef(key, this, stages[type] + 1).childNodes);
 	}
 	/* c8 ignore stop */
 
 	/** @internal */
-	asHtmlAttr(): void {
+	[asHtmlAttr](): void {
 		this.#type = 'html-attr';
 	}
 
@@ -667,8 +700,65 @@ export abstract class AttributeToken extends Token {
 	 * @throws `Error` if the attribute is not `style`, the value is too complex, or CSS language service is unavailable
 	 */
 	css(key: string, value?: string | number): string | undefined {
-		require('../addon/attribute');
-		return this.css(key, value);
+		const {name, lastChild} = this;
+		/* c8 ignore next 6 */
+		if (name !== 'style') {
+			throw new Error('Not a style attribute!');
+		}
+		if (lastChild.length > 1 || lastChild.length === 1 && lastChild.firstChild!.type !== 'text') {
+			throw new Error('Complex style attribute!');
+		}
+		const cssLSP = loadCssLSP();
+		/* c8 ignore next 3 */
+		if (!cssLSP) {
+			throw new Error('CSS language service is not available!');
+		}
+		const doc = new EmbeddedCSSDocument(this.getRootNode(), lastChild),
+			styleSheet = doc.styleSheet as StyleSheet,
+			[{declarations: {children}}] = styleSheet.children,
+			declaration = children?.filter(({property}) => property.getText() === key) ?? [];
+		if (value === undefined) {
+			return declaration.at(-1)?.value.getText();
+		} else if (typeof value === 'number') {
+			value = String(value);
+		}
+		const style = styleSheet.getText().slice(0, -1);
+		if (!value) {
+			if (declaration.length === children?.length) {
+				this.setValue('');
+			} else if (declaration.length > 0) {
+				let output = '',
+					start = doc.pre.length;
+				for (const {offset, length} of declaration) {
+					output += style.slice(start, offset);
+					start = offset + length;
+				}
+				output += style.slice(start);
+				this.setValue(output.replaceAll(/^\s*;\s*|;\s*(?=;)/gu, ''));
+			}
+			return undefined;
+		}
+		const hasQuote = value.includes('"'),
+			[quot] = this.#quotes;
+		/* c8 ignore start */
+		if (quot && value.includes(quot) || hasQuote && value.includes(`'`)) {
+			const quote = quot || '"';
+			throw new RangeError(
+				`Please consider replacing \`${quote}\` with \`${quote === '"' ? `'` : '"'}\`!`,
+			);
+		}
+		/* c8 ignore stop */
+		if (declaration.length > 0) {
+			const {offset, length} = declaration.at(-1)!.value;
+			this.setValue(style.slice(doc.pre.length, offset) + value + style.slice(offset + length));
+		} else {
+			this.setValue(
+				`${style.slice(doc.pre.length)}${
+					!children?.length || /;\s*$/u.test(style) ? '' : '; '
+				}${key}: ${value}`,
+			);
+		}
+		return undefined;
 	}
 	/* c8 ignore stop */
 }

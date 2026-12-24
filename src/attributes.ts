@@ -533,8 +533,22 @@ export abstract class AttributesToken extends Token {
 	 * 清理无效属性
 	 */
 	sanitize(): void {
-		require('../addon/attribute');
-		this.sanitize();
+		const type = toAttributeType(this.type);
+		let dirty = false;
+		for (let i = this.length - 1; i >= 0; i--) {
+			const child = this.childNodes[i]!;
+			if (child instanceof AtomToken && child.text().trim()) {
+				dirty = true;
+				if (child.previousSibling?.is(type) && child.nextSibling?.is(type)) {
+					child.replaceChildren(' ');
+				} else {
+					this.removeAt(i);
+				}
+			}
+		}
+		if (dirty && !Shadow.running) {
+			Parser.warn('AttributesToken.sanitize will remove invalid attributes!');
+		}
 	}
 	/* c8 ignore stop */
 
@@ -626,9 +640,44 @@ export abstract class AttributesToken extends Token {
 			| boolean,
 	): void;
 	setAttr(prop: Record<string, string | boolean>): void;
-	setAttr(key: string | Record<string, string | boolean>, value?: string | boolean): void {
-		require('../addon/attribute');
-		this.setAttr(key as string, value!);
+	setAttr(
+		keyOrProp: string | Record<string, string | boolean>,
+		value?: string | boolean,
+	): void {
+		if (typeof keyOrProp === 'object') {
+			for (const key in keyOrProp) {
+				this.setAttr(key, keyOrProp[key]!);
+			}
+			return;
+		}
+		const {type, name} = this;
+		/* c8 ignore next 3 */
+		if (type === 'ext-attrs' && typeof value === 'string' && value.includes('>')) {
+			throw new RangeError('Attributes of an extension tag cannot contain ">"!');
+		}
+		const key = trimLc(keyOrProp);
+		const attr = this.getAttrToken(key);
+		if (attr) {
+			attr.setValue(value!);
+			return;
+		} else if (value === false) {
+			return;
+		}
+		// @ts-expect-error abstract class
+		const token = Shadow.run((): AttributeToken => new AttributeToken(
+			toAttributeType(type),
+			name,
+			key,
+			['"', '"'],
+			this.getConfig(),
+			value === true
+				? '' :
+				'=',
+			value === true
+				? '' :
+				value,
+		));
+		this.insertAt(token);
 	}
 
 	/**
@@ -671,8 +720,17 @@ export abstract class AttributesToken extends Token {
 	 * @throws `RangeError` if the attribute is not a boolean attribute
 	 */
 	toggleAttr(key: string, force?: boolean): void {
-		require('../addon/attribute');
-		this.toggleAttr(key, force);
+		key = trimLc(key);
+		const attr = this.getAttrToken(key);
+		/* c8 ignore next 3 */
+		if (attr && attr.getValue() !== '') {
+			throw new RangeError(`${key} attribute is not Boolean!`);
+		}
+		if (attr) {
+			attr.setValue(force === true);
+		} else if (force !== false) {
+			this.setAttr(key, true);
+		}
 	}
 	/* c8 ignore stop */
 
@@ -731,8 +789,19 @@ export abstract class AttributesToken extends Token {
 	 * @since v1.17.1
 	 */
 	css(key: string, value?: string | number): string | undefined {
-		require('../addon/attribute');
-		return this.css(key, value);
+		let attr = this.getAttrToken('style');
+		if (!attr) {
+			// @ts-expect-error abstract class
+			const token = Shadow.run((): AttributeToken => new AttributeToken(
+				toAttributeType(this.type),
+				this.name,
+				'style',
+				[],
+				this.getConfig(),
+			));
+			attr = this.insertAt(token);
+		}
+		return attr.css(key, value);
 	}
 	/* c8 ignore stop */
 }

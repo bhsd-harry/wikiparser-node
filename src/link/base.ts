@@ -9,19 +9,12 @@ import {
 	events,
 } from '../../util/constants.js';
 import {
-	isLink,
-
-	/* NOT FOR BROWSER */
-
-	undo,
-	Shadow,
-} from '../../util/debug.js';
-import {
 	text,
 
 	/* NOT FOR BROWSER */
 
 	sanitize,
+	encode,
 } from '../../util/string.js';
 import {
 	getGaps,
@@ -35,6 +28,8 @@ import {
 	toHtml,
 	plainText,
 	getTitleAttr,
+	remove,
+	replaceChildren,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
@@ -61,6 +56,10 @@ import type {
 
 /* NOT FOR BROWSER */
 
+import {
+	undo,
+	Shadow,
+} from '../../util/debug.js';
 import {Ranges, getAcceptable, stage2Accepted} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -71,6 +70,12 @@ const accepted = getAcceptable({AtomToken: 0, Token: 1}),
 export const textAccepted = getAcceptable({'Stage-5': ':', QuoteToken: ':', ConverterToken: ':'});
 
 /* NOT FOR BROWSER END */
+
+/**
+ * 是否为普通内链
+ * @param type 节点类型
+ */
+const isLink = (type: TokenTypes): boolean => type === 'redirect-target' || type === 'link';
 
 /**
  * internal link
@@ -419,8 +424,15 @@ export abstract class LinkBaseToken extends Token {
 	 * @param link link target / 链接目标
 	 */
 	setTarget(link: string): void {
-		require('../../addon/link');
-		this.setTarget(link);
+		const token = Shadow.run(() => new AtomToken(
+			undefined,
+			'link-target',
+			this.getConfig(),
+			[],
+			stage2Accepted,
+		));
+		token.concatenate(Parser.parseWithRef(link, this, 2).childNodes);
+		this.firstChild.safeReplaceWith(token);
 	}
 	/* c8 ignore stop */
 
@@ -432,8 +444,11 @@ export abstract class LinkBaseToken extends Token {
 	 * @param fragment URI fragment / 片段标识符
 	 */
 	setFragment(fragment?: string): void {
-		require('../../addon/link');
-		this.setFragment(fragment);
+		const {type, name} = this;
+		if (fragment === undefined || isLink(type)) {
+			fragment &&= encode(fragment);
+			this.setTarget(name + (fragment === undefined ? '' : `#${fragment}`));
+		}
 	}
 	/* c8 ignore stop */
 
@@ -444,8 +459,23 @@ export abstract class LinkBaseToken extends Token {
 	 * @param linkStr link text / 链接显示文字
 	 */
 	setLinkText(linkStr?: string): void {
-		require('../../addon/link');
-		this.setLinkText(linkStr);
+		if (linkStr === undefined) {
+			this.childNodes[1]?.[remove]();
+			return;
+		} else if (this.length === 1) {
+			const config = this.getConfig();
+			this.insertAt(Shadow.run(() => {
+				const inner = new Token(
+					undefined,
+					{...config, excludes: [...config.excludes, 'list']},
+					[],
+					textAccepted,
+				);
+				inner.type = 'link-text';
+				return inner;
+			}));
+		}
+		this.lastChild[replaceChildren](Parser.parseWithRef(linkStr, this.lastChild, MAX_STAGE).childNodes);
 	}
 
 	/** @internal */

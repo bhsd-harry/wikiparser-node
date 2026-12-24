@@ -35,4 +35,5 @@ export const removeBlankLines = Symbol('removeBlankLines'),
 	conversionTable = Symbol('conversionTable'),
 	redirects = Symbol('redirects'),
 	getTitleAttr = Symbol('getTitleAttr'),
+	asHtmlAttr = Symbol('asHtmlAttr'),
 	insertAdjacent = Symbol('insertAdjacent');
