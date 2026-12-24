@@ -7,6 +7,7 @@ import {
 	append,
 	remove,
 	toHtml,
+	asHtmlAttr,
 } from '../util/symbols';
 import Parser from '../index';
 import type {
@@ -191,7 +192,7 @@ export const renderExt = (token: ExtToken, opt?: Readonly<HtmlOpt>): string => {
 			}
 			firstChild.setAttr('dir', dir);
 			for (const attr of ['style', 'class', 'id', 'dir']) {
-				firstChild.getAttrToken(attr)?.asHtmlAttr();
+				firstChild.getAttrToken(attr)?.[asHtmlAttr]();
 			}
 			return isInline
 				? `<code${firstChild[toHtml]()}>${newlineToSpace(html.trim())}</code>`

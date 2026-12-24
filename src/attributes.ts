@@ -357,9 +357,24 @@ export abstract class AttributesToken extends Token {
 		value: string
 		,
 	): void {
-		require('../addon/attribute');
-		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-		this.setAttr(key as string, value!);
+		const {type, name} = this;
+		const attr = this.getAttrToken(key);
+		if (attr) {
+			// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
+			attr.setValue(value!);
+			return;
+		}
+		// @ts-expect-error abstract class
+		const token = Shadow.run((): AttributeToken => new AttributeToken(
+			toAttributeType(type),
+			name,
+			key,
+			['"', '"'],
+			this.getConfig(),
+			'=',
+			value,
+		));
+		this.insertAt(token);
 	}
 
 	/**

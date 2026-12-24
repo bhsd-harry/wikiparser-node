@@ -25,7 +25,11 @@ import {
 	/* NOT FOR BROWSER */
 
 	toHtml,
+	asHtmlAttr,
+	replaceChildren,
+	isInside,
 } from '../util/symbols.js';
+import Parser from '../index.js';
 import {Token} from './index.js';
 import {AtomToken} from './atom.js';
 import type {
@@ -292,21 +296,6 @@ export abstract class AttributeToken extends Token {
 
 	/* NOT FOR BROWSER */
 
-	/** @internal */
-	getQuote(): string | undefined {
-		return this.#quotes[0];
-	}
-
-	/** @internal */
-	setQuote(quote: string): void {
-		this.#quotes = [quote, quote];
-	}
-
-	/** @internal */
-	setEqual(value: string): void {
-		this.#equal = value && (this.#equal || value);
-	}
-
 	override cloneNode(): this {
 		const [key, value] = this.cloneChildNodes() as [AtomToken, Token],
 			k = key.toString();
@@ -349,12 +338,20 @@ export abstract class AttributeToken extends Token {
 		value: string
 		,
 	): void {
-		require('../addon/attribute');
-		this.setValue(value);
+		const {type, lastChild} = this;
+		lastChild[replaceChildren](Parser.parseWithRef(value, lastChild, stages[type] + 1).childNodes);
+		this.#equal ||= this[isInside]('parameter') ? '{{=}}' : '=';
+		if (value.includes('"')) {
+			this.#quotes = [`'`, `'`];
+		} else if (value.includes(`'`) || !this.#quotes[0]) {
+			this.#quotes = ['"', '"'];
+		} else {
+			this.close();
+		}
 	}
 
 	/** @internal */
-	asHtmlAttr(): void {
+	[asHtmlAttr](): void {
 		this.#type = 'html-attr';
 	}
 

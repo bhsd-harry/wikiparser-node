@@ -3,12 +3,6 @@ import {
 	BuildMethod,
 } from '../../util/constants.js';
 import {
-
-	/* NOT FOR BROWSER */
-
-	Shadow,
-} from '../../util/debug.js';
-import {
 	text,
 
 	/* NOT FOR BROWSER */
@@ -32,6 +26,9 @@ import type {Title} from '../../lib/title.js';
 
 /* NOT FOR BROWSER */
 
+import {
+	Shadow,
+} from '../../util/debug.js';
 import {cached} from '../../mixin/cached.js';
 
 /* NOT FOR BROWSER END */
