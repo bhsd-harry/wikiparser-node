@@ -17,6 +17,7 @@ import {
 	typeError,
 	toHtml,
 	plainText,
+	getTitleAttr,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
@@ -700,7 +701,7 @@ export abstract class FileToken extends LinkBaseToken {
 			caption = this.getArg('caption')?.[toHtml](newOpt) ?? '',
 			titleFromCaption = visibleCaption && !isGallery ? '' : sanitizeAlt(caption)!,
 			hasLink = manual || link !== file,
-			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link.getTitleAttr() : ''),
+			title = titleFromCaption || (hasLink && typeof link !== 'string' ? link[getTitleAttr]() : ''),
 			titleAttr = title && ` title="${title}"`,
 			alt = sanitizeAlt(this.getArg('alt')?.[toHtml](newOpt)) ?? titleFromCaption,
 			horiz = this.getHorizAlign() ?? '',

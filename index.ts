@@ -26,6 +26,14 @@ import {
 
 	isInterwiki,
 } from './util/string.js';
+import {
+	setFragment,
+
+	/* NOT FOR BROWSER */
+
+	conversionTable as conversionTableSymbol,
+	redirects as redirectsSymbol,
+} from './util/symbols.js';
 import {LintConfiguration} from './lib/lintConfig.js';
 import type {
 	MaxStage,
@@ -551,7 +559,7 @@ const Parser = {
 						if (key === 'main') {
 							t.main = s;
 						} else {
-							t.setFragment(s);
+							t[setFragment](s);
 						}
 					}
 				}
@@ -561,8 +569,8 @@ const Parser = {
 
 		/* NOT FOR BROWSER */
 
-		titleObj.conversionTable = this.conversionTable;
-		titleObj.redirects = this.redirects;
+		titleObj[conversionTableSymbol] = this.conversionTable;
+		titleObj[redirectsSymbol] = this.redirects;
 
 		/* NOT FOR BROWSER END */
 

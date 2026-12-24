@@ -11,6 +11,8 @@ export const append = Symbol('append'),
 	setAttribute = Symbol('setAttribute'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
 	writeData = Symbol('writeData'),
+	encoded = Symbol('encoded'),
+	setFragment = Symbol('setFragment'),
 	updateTree = Symbol('updateTree');
 
 /* PRINT ONLY */
@@ -30,4 +32,7 @@ export const removeBlankLines = Symbol('removeBlankLines'),
 	constructorError = Symbol('constructorError'),
 	toHtml = Symbol('toHtml'),
 	plainText = Symbol('plainText'),
+	conversionTable = Symbol('conversionTable'),
+	redirects = Symbol('redirects'),
+	getTitleAttr = Symbol('getTitleAttr'),
 	insertAdjacent = Symbol('insertAdjacent');

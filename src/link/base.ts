@@ -26,6 +26,7 @@ import {
 import {
 	getGaps,
 	afterBuild,
+	encoded,
 
 	/* NOT FOR BROWSER */
 
@@ -33,6 +34,7 @@ import {
 	setAttribute,
 	toHtml,
 	plainText,
+	getTitleAttr,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
@@ -311,7 +313,7 @@ export abstract class LinkBaseToken extends Token {
 		LINT: {
 			const errors = super.lint(start, depth, re),
 				{childNodes: [target, linkText], type} = this,
-				{encoded, fragment} = this.#title!,
+				{[encoded]: isEncoded, fragment} = this.#title!,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				rect = new BoundingRect(this, start);
@@ -322,7 +324,7 @@ export abstract class LinkBaseToken extends Token {
 			}
 			rule = 'url-encoding';
 			s = lintConfig.getSeverity(rule);
-			if (s && encoded) {
+			if (s && isEncoded) {
 				const e = generateForChild(target, rect, rule, 'unnecessary-encoding', s);
 				if (computeEditInfo || fix) {
 					e.fix = fixByDecode(e, target);
@@ -459,7 +461,7 @@ export abstract class LinkBaseToken extends Token {
 			if (type === 'link' && !link.fragment && link.getTitle() === this.getPageName()) {
 				attr = 'class="mw-selflink"';
 			} else {
-				const title = link.getTitleAttr();
+				const title = link[getTitleAttr]();
 				attr =
 					// eslint-disable-next-line prefer-template
 					(link.interwiki && 'class="extiw" ') +

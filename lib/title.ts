@@ -8,6 +8,16 @@ import {
 	escapeRegExp,
 	isInterwiki,
 } from '../util/string.js';
+import {
+	encoded,
+	setFragment,
+
+	/* NOT FOR BROWSER */
+
+	conversionTable,
+	redirects,
+	getTitleAttr,
+} from '../util/symbols.js';
 import type {Config} from '../base.js';
 import type {
 	Token,
@@ -70,20 +80,19 @@ export class Title {
 	#fragment;
 	#readonly;
 	#redirection: [boolean, string] | undefined;
-	/** @internal */
-	page;
+	#page;
 	readonly valid;
 	/** @internal */
-	readonly encoded: boolean = false;
+	readonly [encoded]: boolean = false;
 
 	/* NOT FOR BROWSER */
 
 	#redirectFragment: string | undefined;
 	interwiki = '';
 	/** @internal */
-	conversionTable = new Map<string, string>();
+	[conversionTable]?: Map<string, string>;
 	/** @internal */
-	redirects = new Map<string, string>();
+	[redirects]?: Map<string, string>;
 
 	/* NOT FOR BROWSER END */
 
@@ -203,7 +212,7 @@ export class Title {
 		{temporary, readonly, decode, selfLink, page, nowiki}: TitleOptions = {},
 		accum: Token[] = [],
 	) {
-		this.page = page;
+		this.#page = page;
 		if (nowiki && title.includes('e\x7F')) {
 			title = title.replace(
 				/\0(\d+)e\x7F/gu,
@@ -214,9 +223,9 @@ export class Title {
 			subpage = trimmed.startsWith('../');
 		if (decode && title.includes('%')) {
 			try {
-				const encoded = /%(?!21|3[ce]|5[bd]|7[b-d])[\da-f]{2}/iu.test(title);
+				const isEncoded = /%(?!21|3[ce]|5[bd]|7[b-d])[\da-f]{2}/iu.test(title);
 				title = rawurldecode(title);
-				this.encoded = encoded;
+				this[encoded] = isEncoded;
 			} catch /* c8 ignore next */ {}
 		}
 		title = decodeHtml(title).replace(/[_ ]+/gu, ' ').trim();
@@ -298,11 +307,11 @@ export class Title {
 		let title = (prefix + this.main).replace(/ /gu, '_');
 		if (title.startsWith('/')) {
 			title =
-				(this.page ?? '') +
+				(this.#page ?? '') +
 				title.replace(/(.)\/$/u, '$1');
-		} else if (title.startsWith('../') && this.page?.includes('/')) {
+		} else if (title.startsWith('../') && this.#page?.includes('/')) {
 			const [level, sub] = resolve(title),
-				dirs = this.page.split('/');
+				dirs = this.#page.split('/');
 			if (dirs.length > level) {
 				title = dirs.slice(0, -level).join('/') + (sub && '/') + sub;
 			}
@@ -312,7 +321,7 @@ export class Title {
 
 		if (redirect) {
 			const media = title.startsWith('Media:');
-			let redirected = this.redirects.get(media ? `File:${title.slice(6)}` : title);
+			let redirected = this[redirects]?.get(media ? `File:${title.slice(6)}` : title);
 			if (redirected) {
 				const hash = redirected.indexOf('#');
 				this.#redirectFragment = hash === -1 ? undefined : redirected.slice(hash + 1);
@@ -378,7 +387,7 @@ export class Title {
 	}
 
 	/** @internal */
-	setFragment(fragment: string): void {
+	[setFragment](fragment: string): void {
 		this.#fragment = fragment;
 	}
 
@@ -489,14 +498,14 @@ export class Title {
 	 * 执行单向转换
 	 */
 	autoConvert(): void {
-		const {conversionTable} = this;
-		if (conversionTable.size > 0) {
+		const map = this[conversionTable];
+		if (map && map.size > 0) {
 			const regex = new RegExp(
-				[...conversionTable.keys()].sort((a, b) => b.localeCompare(a)).map(escapeRegExp)
+				[...map.keys()].sort((a, b) => b.localeCompare(a)).map(escapeRegExp)
 					.join('|'),
 				'gu',
 			);
-			this.main = this.main.replace(regex, p => conversionTable.get(p)!);
+			this.main = this.main.replace(regex, p => map.get(p)!);
 		}
 	}
 
@@ -559,7 +568,7 @@ export class Title {
 	}
 
 	/** @internal */
-	getTitleAttr(): string {
+	[getTitleAttr](): string {
 		return this.getTitle().replace(/^Media:/u, '')
 			.replaceAll(/["_]/gu, p => p === '"' ? '&quot;' : ' ');
 	}
