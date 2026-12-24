@@ -15,6 +15,7 @@ import {Shadow} from '../util/debug.js';
 import {
 	getPadding,
 	afterBuild,
+	encoded,
 } from '../util/symbols.js';
 import {noEscape} from '../mixin/noEscape.js';
 import Parser from '../index.js';
@@ -343,7 +344,7 @@ export abstract class ImageParameterToken extends Token {
 							errors.push(generateForSelf(this, {start}, rule, 'invalid-url', s));
 						}
 					}
-				} else if (link.encoded) {
+				} else if (link[encoded]) {
 					const rule = 'url-encoding',
 						s = lintConfig.getSeverity(rule, 'file');
 					if (s) {

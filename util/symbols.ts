@@ -11,4 +11,6 @@ export const append = Symbol('append'),
 	setAttribute = Symbol('setAttribute'),
 	setAbsoluteIndex = Symbol('setAbsoluteIndex'),
 	writeData = Symbol('writeData'),
+	encoded = Symbol('encoded'),
+	setFragment = Symbol('setFragment'),
 	updateTree = Symbol('updateTree');

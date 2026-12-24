@@ -12,6 +12,7 @@ import {
 import {
 	getGaps,
 	afterBuild,
+	encoded,
 } from '../../util/symbols.js';
 import {BoundingRect} from '../../lib/rect.js';
 import {padded} from '../../mixin/padded.js';
@@ -170,7 +171,7 @@ export abstract class LinkBaseToken extends Token {
 		LINT: {
 			const errors = super.lint(start, depth, re),
 				{childNodes: [target, linkText], type} = this,
-				{encoded, fragment} = this.#title!,
+				{[encoded]: isEncoded, fragment} = this.#title!,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				rect = new BoundingRect(this, start);
@@ -181,7 +182,7 @@ export abstract class LinkBaseToken extends Token {
 			}
 			rule = 'url-encoding';
 			s = lintConfig.getSeverity(rule);
-			if (s && encoded) {
+			if (s && isEncoded) {
 				const e = generateForChild(target, rect, rule, 'unnecessary-encoding', s);
 				if (computeEditInfo || fix) {
 					e.fix = fixByDecode(e, target);

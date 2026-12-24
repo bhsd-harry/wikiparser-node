@@ -12,6 +12,9 @@ import {
 import {
 	tidy,
 } from './util/string.js';
+import {
+	setFragment,
+} from './util/symbols.js';
 import {LintConfiguration} from './lib/lintConfig.js';
 import type {
 	MaxStage,
@@ -331,7 +334,7 @@ const Parser = {
 						if (key === 'main') {
 							t.main = s;
 						} else {
-							t.setFragment(s);
+							t[setFragment](s);
 						}
 					}
 				}
