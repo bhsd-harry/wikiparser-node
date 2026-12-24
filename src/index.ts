@@ -37,10 +37,10 @@ import type * as ExternalLinksParser from '../parser/externalLinks.js';
 import type * as MagicLinksParser from '../parser/magicLinks.js';
 import type * as ListParser from '../parser/list.js';
 import type * as ConverterParser from '../parser/converter.js';
+import type * as Ext from './tagPair/ext.js';
 import type {
 	AstNodes,
 	AttributeToken,
-	ExtToken,
 } from '../internal.js';
 
 declare interface LintIgnore {
@@ -573,7 +573,7 @@ export class Token extends AstElement {
 						} else if (i === 1) { // id
 							key = (cat as AttributeToken).getValue().replace(/\s+/gu, '_');
 						} else { // indicator
-							key = (cat as ExtToken).getAttr('name')
+							key = (cat as Ext.ExtToken).getAttr('name')
 								?.replace(/\s+/gu, '_');
 						}
 						if (key) {
