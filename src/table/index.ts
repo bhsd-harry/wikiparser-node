@@ -10,18 +10,21 @@ import {
 } from '../../util/debug.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
+import {Token} from '../index.js';
 import {TrBaseToken} from './trBase.js';
+import {TrToken} from './tr.js';
 import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
 	LintError,
 	AST,
 } from '../../base.js';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
+import type {AttributesToken, TdToken} from '../../internal.js';
 import type {TableCoords} from './trBase.js';
 
 /* NOT FOR BROWSER */
 
+import assert from 'assert/strict';
 import {
 	html,
 	plain,
@@ -34,10 +37,12 @@ import {
 	toHtml,
 	plainText,
 	afterBuild,
+	remove,
 } from '../../util/symbols.js';
 import {transcludeAccepted, getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
-import type {TdAttrs, TdSubtypes} from './td.js';
+import {createTd} from './td.js';
+import type {TdAttrs, TdSubtypes, TdSpanAttrs} from './td.js';
 
 export interface TableRenderedCoords {
 	readonly row?: undefined;
@@ -50,11 +55,246 @@ const closingPattern = /^\n[^\S\n]*(?:\|\}|\{\{\s*!\s*\}\}\}|\{\{\s*!\)\s*\}\})$
 
 const accepted = getAcceptable({Token: 2, SyntaxToken: [0, -1], AttributesToken: 1, TdToken: '2:', TrToken: '2:'});
 
+const msg = 'The specified coordinates are not the starting point of any cell: ';
+
 /**
  * 过滤需要移出表格的节点
  * @param token 表格或表格行
  */
 const filter = (token: TrBaseToken): Token[] => token.childNodes.filter(isToken('table-inter'));
+
+/**
+ * 比较两个数
+ * @param a
+ * @param b
+ */
+const compare = (a: number, b: number): number => a - b;
+
+/**
+ * 检查坐标形式
+ * @param coords 坐标
+ */
+const isTableCoords = (coords: TableCoords | TableRenderedCoords): coords is TableCoords => coords.x === undefined;
+
+/**
+ * 比较两个表格坐标
+ * @param coords1 坐标1
+ * @param coords2 坐标2
+ */
+const cmpCoords = (coords1: TableCoords, coords2: TableCoords): number => {
+	const diff = coords1.row - coords2.row;
+	return diff === 0 ? coords1.column - coords2.column : diff;
+};
+
+/**
+ * 是否是合并单元格的第一列
+ * @param rowLayout 行布局
+ * @param i 单元格序号
+ * @param oneCol 是否仅有一列
+ */
+const isStartCol = (rowLayout: readonly TableCoords[], i: number, oneCol?: boolean): boolean => {
+	const coords = rowLayout[i];
+	return rowLayout[i - 1] !== coords && (!oneCol || rowLayout[i + 1] !== coords);
+};
+
+/**
+ * 起点位于第`i`行的单元格序号
+ * @param layout 表格布局
+ * @param i 行号
+ * @param oneRow 是否要求单元格跨行数为1
+ * @param cells 改行全部单元格
+ * @throws `RangeError` 表格布局不包含第`i`行
+ */
+const occupied = (layout: Layout, i: number, oneRow?: true, cells?: readonly TdToken[]): number[] => {
+	const rowLayout = layout[i];
+	if (rowLayout) {
+		return rowLayout.map(
+			({row, column}, j) => row === i && (!oneRow || cells![column]?.rowspan === 1) ? j : undefined,
+		).filter((j): j is number => j !== undefined);
+	}
+	throw new RangeError(`The table layout does not contain row ${i}!`);
+};
+
+/**
+ * 设置表格格式
+ * @param cells 单元格
+ * @param attr 属性
+ * @param multi 是否对所有单元格设置，或是仅对行首单元格设置
+ */
+const format = (cells: Map<TdToken, boolean>, attr: TdAttrs | TdSubtypes = {}, multi?: boolean): void => {
+	for (const [token, start] of cells) {
+		if (multi || start) {
+			if (typeof attr === 'string') {
+				token.setSyntax(attr);
+			} else {
+				token.setAttr(attr);
+			}
+		}
+	}
+};
+
+/**
+ * 填补缺失单元格
+ * @param y 行号
+ * @param rowToken 表格行
+ * @param layout 表格布局
+ * @param maxCol 最大列数
+ * @param token 待填充的单元格
+ */
+const fill = (y: number, rowToken: TrBaseToken, layout: Layout, maxCol: number, token: Token): void => {
+	const rowLayout = layout[y]!,
+		index = rowToken.childNodes.findLastIndex(child => child.is('td') && child.subtype !== 'caption'),
+		pos = index > 0 ? index + 1 : undefined;
+	Shadow.run(() => {
+		for (let i = 0; i < maxCol; i++) {
+			if (!rowLayout[i]) {
+				rowToken.insertAt(token.cloneNode(), pos);
+			}
+		}
+	});
+};
+
+/**
+ * 计算最大列数
+ * @param layout 表格布局
+ */
+const getMaxCol = (layout: Layout): number => {
+	let maxCol = 0;
+	for (const {length} of layout) {
+		if (maxCol < length) {
+			maxCol = length;
+		}
+	}
+	return maxCol;
+};
+
+/**
+ * 在表格开头插入一行
+ * @param table 表格
+ */
+const prependTableRow = (table: TableToken): TrToken => {
+	// @ts-expect-error abstract class
+	const row = Shadow.run((): TrToken => new TrToken('\n|-', undefined, table.getConfig())),
+		{childNodes} = table,
+		[,, inter] = childNodes,
+		start = inter?.constructor === Token ? 3 : 2,
+		tdChildren = childNodes.slice(start) as [...TdToken[], SyntaxToken] | TdToken[],
+		index = tdChildren.findIndex(({type}) => type !== 'td');
+	table.insertAt(row, index === -1 ? -1 : index + start);
+	Shadow.run(() => {
+		for (const cell of tdChildren.slice(0, index === -1 ? undefined : index) as TdToken[]) {
+			if (cell.subtype !== 'caption') {
+				row.insertAt(cell);
+			}
+		}
+	});
+	return row;
+};
+
+// eslint-disable-next-line jsdoc/require-throws
+/**
+ * 分裂单元格
+ * @param table 表格
+ * @param coords 单元格坐标
+ * @param dirs 分裂方向
+ */
+const split = (table: TableToken, coords: TableCoords | TableRenderedCoords, dirs: Set<keyof TdSpanAttrs>): void => {
+	const cell = table.getNthCell(coords)!,
+		attr = cell.getAttrs(),
+		{subtype} = cell;
+	attr.rowspan ||= 1;
+	attr.colspan ||= 1;
+	for (const dir of dirs) {
+		if (attr[dir] === 1) {
+			dirs.delete(dir);
+		}
+	}
+	if (dirs.size === 0) {
+		return;
+	}
+	let {x, y} = coords;
+	const rawCoords = isTableCoords(coords) ? coords : table.toRawCoords(coords)!;
+	if (x === undefined || rawCoords.start === false) {
+		({x, y} = table.toRenderedCoords(rawCoords)!);
+	}
+	const splitting = {rowspan: 1, colspan: 1};
+	for (const dir of dirs) {
+		cell.setAttr(dir, 1);
+		splitting[dir] = attr[dir]!;
+		delete attr[dir];
+	}
+	for (let j = y!; j < y! + splitting.rowspan; j++) {
+		for (let i = x; i < x + splitting.colspan; i++) {
+			if (i > x || j > y!) {
+				try {
+					table.insertTableCell('', {x: i, y: j}, subtype, attr);
+				} catch (e) {
+					if (e instanceof RangeError && e.message.startsWith(msg)) {
+						break;
+					}
+					throw e;
+				}
+			}
+		}
+	}
+};
+
+/**
+ * 移动表格列
+ * @param table 表格
+ * @param x 列号
+ * @param reference 参考列号
+ * @param after 是否插入到参考列之后
+ * @throws `RangeError` 两列结构不一致，无法移动
+ */
+const moveCol = (table: TableToken, x: number, reference: number, after?: boolean): void => {
+	const layout = table.getLayout();
+	if (layout.some(rowLayout => isStartCol(rowLayout, x) !== isStartCol(rowLayout, reference, after))) {
+		throw new RangeError(
+			`The structure of column ${x} is different from that of column ${
+				reference
+			}, so it cannot be moved!`,
+		);
+	}
+	const setX = new WeakSet<TableCoords>(),
+		setRef = new WeakSet<TableCoords>(),
+		rows = table.getAllRows();
+	for (let i = 0; i < layout.length; i++) {
+		const rowLayout = layout[i]!,
+			coords = rowLayout[x],
+			refCoords = rowLayout[reference],
+			start = isStartCol(rowLayout, x);
+		if (refCoords && !start && !setRef.has(refCoords)) {
+			setRef.add(refCoords);
+			rows[refCoords.row]!.getNthCol(refCoords.column).colspan++;
+		}
+		if (!coords || setX.has(coords)) {
+			continue;
+		}
+		setX.add(coords);
+		const rowToken = rows[i]!;
+		let token = rowToken.getNthCol(coords.column);
+		const {colspan} = token;
+		if (colspan > 1) {
+			token.colspan = colspan - 1;
+			if (start) {
+				const original = token;
+				token = token.cloneNode();
+				original.lastChild.replaceChildren();
+				token.colspan = 1;
+			}
+		}
+		if (start) {
+			const col = rowLayout.slice(reference + Number(after)).find(({row}) => row === i)?.column;
+			rowToken.insertBefore(
+				token,
+				col === undefined
+					? rowToken.childNodes.slice(2).find(isRowEnd)
+					: rowToken.getNthCol(col),
+			);
+		}
+	}
+};
 
 /* NOT FOR BROWSER END */
 
@@ -72,8 +312,29 @@ export class Layout extends Array<TableCoords[]> {
 	 * 打印表格布局
 	 */
 	print(): void {
-		require('../../addon/table');
-		this.print();
+		const hBorders = emptyArray(this.length + 1, i => {
+				const prev = this[i - 1] ?? [],
+					next = this[i] ?? [];
+				return emptyArray(Math.max(prev.length, next.length), j => prev[j] !== next[j]);
+			}),
+			vBorders = this.map(cur => emptyArray(cur.length + 1, j => cur[j - 1] !== cur[j]));
+		let out = '';
+		for (let i = 0; i <= this.length; i++) {
+			const hBorder = hBorders[i]!.map(Number),
+				vBorderTop = (vBorders[i - 1] ?? []).map(Number),
+				vBorderBottom = (vBorders[i] ?? []).map(Number),
+				// eslint-disable-next-line no-sparse-arrays
+				border = [' ',,, '┌',, '┐', '─', '┬',, '│', '└', '├', '┘', '┤', '┴', '┼'];
+			for (let j = 0; j <= hBorder.length; j++) {
+				/* eslint-disable no-bitwise */
+				const bit = (vBorderTop[j]! << 3) + (vBorderBottom[j]! << 0)
+					+ (hBorder[j - 1]! << 2) + (hBorder[j]! << 1);
+				/* eslint-enable no-bitwise */
+				out += border[bit]! + (hBorder[j] ? '─' : ' ');
+			}
+			out += '\n';
+		}
+		console.log(out.slice(0, -1));
 	}
 }
 
@@ -433,8 +694,8 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param coords table coordinates / 表格坐标
 	 */
 	getNthCell(coords: TableCoords | TableRenderedCoords): TdToken | undefined {
-		require('../../addon/table');
-		return this.getNthCell(coords);
+		const rawCoords: TableCoords | undefined = coords.row === undefined ? this.toRawCoords(coords) : coords;
+		return rawCoords && this.getNthRow(rawCoords.row).getNthCol(rawCoords.column);
 	}
 
 	/**
@@ -443,8 +704,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * 打印表格布局
 	 */
 	printLayout(): void {
-		require('../../addon/table');
-		this.printLayout();
+		this.getLayout().print();
 	}
 
 	/**
@@ -454,8 +714,10 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param {TableCoords} coord table coordinates in wikitext / wikitext中的表格坐标
 	 */
 	toRenderedCoords(coord: TableCoords): TableRenderedCoords | undefined {
-		require('../../addon/table');
-		return this.toRenderedCoords(coord);
+		const {row, column} = coord,
+			rowLayout = this.getLayout({row, column})[row],
+			x = rowLayout?.findIndex(coords => cmpCoords(coords, {row, column}) === 0);
+		return rowLayout && (x === -1 ? undefined : {y: row, x: x!});
 	}
 
 	/**
@@ -465,8 +727,20 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param {TableRenderedCoords} coord table coordinates after rendering / 渲染后的表格坐标
 	 */
 	toRawCoords(coord: TableRenderedCoords): TableCoords | undefined {
-		require('../../addon/table');
-		return this.toRawCoords(coord);
+		const {x, y} = coord,
+			rowLayout = this.getLayout({x, y})[y],
+			coords = rowLayout?.[x];
+		if (coords) {
+			return {
+				...coords,
+				start: coords.row === y && rowLayout[x - 1] !== coords,
+			};
+		} else if (rowLayout || y > 0) {
+			return x === rowLayout?.length
+				? {row: y, column: (rowLayout.findLast(({row}) => row === y)?.column ?? -1) + 1, start: true}
+				: undefined;
+		}
+		return {row: 0, column: 0, start: true};
 	}
 
 	/**
@@ -476,8 +750,8 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param y row number / 行号
 	 */
 	getFullRow(y: number): Map<TdToken, boolean> {
-		require('../../addon/table');
-		return this.getFullRow(y);
+		const rows = this.getAllRows();
+		return new Map(this.getLayout({y})[y]?.map(({row, column}) => [rows[row]!.getNthCol(column), row === y]));
 	}
 
 	/**
@@ -487,8 +761,11 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param x column number / 列号
 	 */
 	getFullCol(x: number): Map<TdToken, boolean> {
-		require('../../addon/table');
-		return this.getFullCol(x);
+		const layout = this.getLayout(),
+			rows = this.getAllRows();
+		return new Map(layout.map(row => row[x]).filter(coords => coords !== undefined).map(
+			coords => [rows[coords.row]!.getNthCol(coords.column), layout[coords.row]![x - 1] !== coords],
+		));
 	}
 
 	/**
@@ -498,8 +775,9 @@ export abstract class TableToken extends TrBaseToken {
 	 * @since v2.0.0
 	 */
 	getEntries(): TdToken[][] {
-		require('../../addon/table');
-		return this.getEntries();
+		const rows = this.getAllRows();
+		return this.getLayout()
+			.map(rowLayout => rowLayout.map(({row, column}) => rows[row]!.getNthCol(column)));
 	}
 
 	/**
@@ -511,8 +789,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param multiRow whether to format multi-row cells / 是否对所有单元格设置，或是仅对行首单元格设置
 	 */
 	formatTableRow(y: number, attr?: TdAttrs | TdSubtypes, multiRow?: boolean): void {
-		require('../../addon/table');
-		this.formatTableRow(y, attr, multiRow);
+		format(this.getFullRow(y), attr, multiRow);
 	}
 
 	/**
@@ -524,8 +801,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param multiCol whether to format multi-column cells / 是否对所有单元格设置，或是仅对行首单元格设置
 	 */
 	formatTableCol(x: number, attr?: TdAttrs | TdSubtypes, multiCol?: boolean): void {
-		require('../../addon/table');
-		this.formatTableCol(x, attr, multiCol);
+		format(this.getFullCol(x), attr, multiCol);
 	}
 
 	/**
@@ -538,8 +814,8 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param attr table attribute / 表格属性
 	 */
 	fillTableRow(y: number, inner: string | Token, subtype?: TdSubtypes, attr?: TdAttrs): void {
-		require('../../addon/table');
-		this.fillTableRow(y, inner, subtype, attr);
+		const layout = this.getLayout({y});
+		fill(y, this.getNthRow(y), layout, getMaxCol(layout), createTd(inner, this, subtype, attr));
 	}
 
 	/**
@@ -551,8 +827,13 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param attr table attribute / 表格属性
 	 */
 	fillTable(inner: string | Token, subtype?: TdSubtypes, attr?: TdAttrs): void {
-		require('../../addon/table');
-		this.fillTable(inner, subtype, attr);
+		const rowTokens = this.getAllRows(),
+			layout = this.getLayout(),
+			maxCol = getMaxCol(layout),
+			token = createTd(inner, this, subtype, attr);
+		for (let y = 0; y < rowTokens.length; y++) {
+			fill(y, rowTokens[y]!, layout, maxCol, token);
+		}
 	}
 
 	override insertTableCell(
@@ -561,8 +842,20 @@ export abstract class TableToken extends TrBaseToken {
 		subtype?: TdSubtypes,
 		attr?: TdAttrs,
 	): TdToken {
-		require('../../addon/table');
-		return this.insertTableCell(inner, coords, subtype, attr);
+		let rawCoords: TableCoords | undefined;
+		if (coords.column === undefined) {
+			const {x, y} = coords;
+			rawCoords = this.toRawCoords(coords);
+			if (!rawCoords?.start) {
+				throw new RangeError(`${msg}(${x}, ${y})`);
+			}
+		} else {
+			rawCoords = coords;
+		}
+		const rowToken = this.getNthRow(rawCoords.row, true);
+		return rowToken === this
+			? TrBaseToken.prototype.insertTableCell.call(this, inner, rawCoords, subtype, attr)
+			: rowToken.insertTableCell(inner, rawCoords, subtype, attr);
 	}
 
 	/**
@@ -577,13 +870,40 @@ export abstract class TableToken extends TrBaseToken {
 	 */
 	insertTableRow(
 		y: number,
-		attr?: Record<string, string | true>,
+		attr: Record<string, string | true> = {},
 		inner?: string | Token,
-		subtype?: TdSubtypes,
-		innerAttr?: TdAttrs,
+		subtype: TdSubtypes = 'td',
+		innerAttr: TdAttrs = {},
 	): TrToken {
-		require('../../addon/table');
-		return this.insertTableRow(y, attr, inner, subtype, innerAttr);
+		let reference = this.getNthRow(y, false, true);
+		// @ts-expect-error abstract class
+		const token = Shadow.run((): TrToken => new TrToken('\n|-', undefined, this.getConfig()));
+		token.setAttr(attr);
+		if (reference?.is('table')) { // `row === 0`且表格自身是有效行
+			reference = prependTableRow(this);
+		}
+		this.insertBefore(token, reference);
+		if (inner !== undefined) {
+			const td = token.insertTableCell(inner, {row: 0, column: 0}, subtype, innerAttr),
+				set = new WeakSet<TableCoords>(),
+				layout = this.getLayout({y}),
+				maxCol = getMaxCol(layout),
+				rowLayout = layout[y]!;
+			Shadow.run(() => {
+				for (let i = 0; i < maxCol; i++) {
+					const coords = rowLayout[i];
+					if (!coords) {
+						token.insertAt(td.cloneNode());
+					} else if (!set.has(coords)) {
+						set.add(coords);
+						if (coords.row < y) {
+							this.getNthCell(coords)!.rowspan++;
+						}
+					}
+				}
+			});
+		}
+		return token;
 	}
 
 	/**
@@ -597,8 +917,36 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if the row does not have `x` columns
 	 */
 	insertTableCol(x: number, inner: string | Token, subtype?: TdSubtypes, attr?: TdAttrs): void {
-		require('../../addon/table');
-		this.insertTableCol(x, inner, subtype, attr);
+		const layout = this.getLayout(),
+			rowLength = layout.map(({length}) => length);
+		let minCol = Infinity;
+		for (const length of rowLength) {
+			if (minCol > length) {
+				minCol = length;
+			}
+		}
+		if (x > minCol) {
+			throw new RangeError(`Row ${rowLength.indexOf(minCol)} has only ${minCol} column(s)!`);
+		}
+		const token = createTd(inner, this, subtype, attr);
+		for (let i = 0; i < layout.length; i++) {
+			const rowLayout = layout[i]!,
+				coords = rowLayout[x],
+				prevCoords = x === 0 || rowLayout[x - 1];
+			if (!prevCoords) {
+				//
+			} else if (prevCoords !== coords) {
+				const rowToken = this.getNthRow(i);
+				rowToken.insertBefore(
+					token.cloneNode(),
+					coords
+						? rowToken.getNthCol(coords.column, true)
+						: rowToken.childNodes.slice(2).find(isRowEnd),
+				);
+			} else if (coords.row === i) {
+				this.getNthCell(coords)!.colspan++;
+			}
+		}
 	}
 
 	/**
@@ -608,8 +956,38 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param y row number / 行号
 	 */
 	removeTableRow(y: number): TrToken {
-		require('../../addon/table');
-		return this.removeTableRow(y);
+		const rows = this.getAllRows(),
+			layout = this.getLayout(),
+			rowLayout = layout[y]!,
+			set = new WeakSet<TableCoords>();
+		for (let x = rowLayout.length - 1; x >= 0; x--) {
+			const coords = rowLayout[x]!;
+			if (set.has(coords)) {
+				continue;
+			}
+			set.add(coords);
+			const token = rows[coords.row]!.getNthCol(coords.column);
+			let {rowspan} = token;
+			if (rowspan > 1) {
+				token.rowspan = --rowspan;
+				if (coords.row === y) {
+					const {colspan, subtype} = token,
+						attr = token.getAttrs();
+					for (let i = y + 1; rowspan && i < rows.length; i++, rowspan--) {
+						const {column} = layout[i]!.slice(x + colspan).find(({row}) => row === i) ?? {};
+						if (column !== undefined) {
+							rows[i]!
+								.insertTableCell('', {row: 0, column}, subtype, {...attr, rowspan} as TdAttrs);
+							break;
+						}
+					}
+				}
+			}
+		}
+		const row = rows[y]!,
+			rowToken = row.is('tr') ? row : prependTableRow(this);
+		rowToken[remove]();
+		return rowToken;
 	}
 
 	/**
@@ -619,8 +997,17 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param x column number / 列号
 	 */
 	removeTableCol(x: number): void {
-		require('../../addon/table');
-		this.removeTableCol(x);
+		for (const [token, start] of this.getFullCol(x)) {
+			const {colspan, lastChild} = token;
+			if (colspan > 1) {
+				token.colspan = colspan - 1;
+				if (start) {
+					lastChild[remove]();
+				}
+			} else {
+				token[remove]();
+			}
+		}
 	}
 
 	/**
@@ -632,8 +1019,27 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if the specified area is invalid
 	 */
 	mergeCells(xlim: readonly [number, number], ylim: readonly [number, number]): TdToken {
-		require('../../addon/table');
-		return this.mergeCells(xlim, ylim);
+		const layout = this.getLayout(),
+			maxCol = getMaxCol(layout),
+			[xmin, xmax] = xlim.map(x => x < 0 ? x + maxCol : x).toSorted(compare) as [number, number],
+			[ymin, ymax] = ylim.map(y => y < 0 ? y + layout.length : y).toSorted(compare) as [number, number],
+			set = new Set(layout.slice(ymin, ymax).flatMap(rowLayout => rowLayout.slice(xmin, xmax)));
+		if (
+			[layout[ymin - 1], layout[ymax]].some(rowLayout => rowLayout?.some(coords => set.has(coords)))
+			|| layout.some(rowLayout => set.has(rowLayout[xmin - 1]!) || set.has(rowLayout[xmax]!))
+		) {
+			throw new RangeError('The area to be merged overlaps with the outer area!');
+		}
+		const corner = layout[ymin]![xmin]!,
+			rows = this.getAllRows(),
+			cornerCell = rows[corner.row]!.getNthCol(corner.column);
+		cornerCell.rowspan = ymax - ymin;
+		cornerCell.colspan = xmax - xmin;
+		set.delete(corner);
+		for (const {row, column} of set) {
+			rows[row]!.getNthCol(column)[remove]();
+		}
+		return cornerCell;
 	}
 
 	/**
@@ -643,8 +1049,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param coords coordinates of the cell / 单元格坐标
 	 */
 	splitIntoRows(coords: TableCoords | TableRenderedCoords): void {
-		require('../../addon/table');
-		this.splitIntoRows(coords);
+		split(this, coords, new Set(['rowspan']));
 	}
 
 	/**
@@ -654,8 +1059,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param coords coordinates of the cell / 单元格坐标
 	 */
 	splitIntoCols(coords: TableCoords | TableRenderedCoords): void {
-		require('../../addon/table');
-		this.splitIntoCols(coords);
+		split(this, coords, new Set(['colspan']));
 	}
 
 	/**
@@ -665,8 +1069,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param coords coordinates of the cell / 单元格坐标
 	 */
 	splitIntoCells(coords: TableCoords | TableRenderedCoords): void {
-		require('../../addon/table');
-		this.splitIntoCells(coords);
+		split(this, coords, new Set(['rowspan', 'colspan']));
 	}
 
 	/**
@@ -676,8 +1079,19 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param row row number / 行号
 	 */
 	replicateTableRow(row: number): TrToken {
-		require('../../addon/table');
-		return this.replicateTableRow(row);
+		let rowToken = this.getNthRow(row);
+		if (rowToken.is('table')) {
+			rowToken = prependTableRow(this);
+		}
+		const replicated = this.insertBefore(rowToken.cloneNode(), rowToken);
+		for (const [token, start] of this.getFullRow(row)) {
+			if (start) {
+				token.rowspan = 1;
+			} else {
+				token.rowspan++;
+			}
+		}
+		return replicated;
 	}
 
 	/**
@@ -687,8 +1101,18 @@ export abstract class TableToken extends TrBaseToken {
 	 * @param x column number / 列号
 	 */
 	replicateTableCol(x: number): TdToken[] {
-		require('../../addon/table');
-		return this.replicateTableCol(x);
+		const replicated: TdToken[] = [];
+		for (const [token, start] of this.getFullCol(x)) {
+			if (start) {
+				const newToken = token.cloneNode();
+				newToken.colspan = 1;
+				token.before(newToken);
+				replicated.push(newToken);
+			} else {
+				token.colspan++;
+			}
+		}
+		return replicated;
 	}
 
 	/**
@@ -700,8 +1124,32 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if failed to move the row
 	 */
 	moveTableRowBefore(y: number, before: number): TrToken {
-		require('../../addon/table');
-		return this.moveTableRowBefore(y, before);
+		const layout = this.getLayout();
+		try {
+			assert.deepEqual(occupied(layout, y), occupied(layout, before));
+		} catch (e) {
+			if (e instanceof assert.AssertionError) {
+				throw new RangeError(
+					`The structure of row ${y} is different from that of row ${
+						before
+					}, so it cannot be moved!`,
+					{cause: e},
+				);
+			}
+			throw e;
+		}
+		const rowToken = this.removeTableRow(y);
+		for (const coords of layout[before]!) {
+			if (coords.row < before) {
+				this.getNthCell(coords)!.rowspan++;
+			}
+		}
+		let beforeToken = this.getNthRow(before);
+		if (beforeToken.is('table')) {
+			beforeToken = prependTableRow(this);
+		}
+		this.insertBefore(rowToken, beforeToken);
+		return rowToken;
 	}
 
 	/**
@@ -713,8 +1161,43 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if failed to move the row
 	 */
 	moveTableRowAfter(y: number, after: number): TrToken {
-		require('../../addon/table');
-		return this.moveTableRowAfter(y, after);
+		const layout = this.getLayout(),
+			afterToken = this.getNthRow(after),
+			cells = afterToken.childNodes.filter(
+				child => child.is('td') && child.subtype !== 'caption',
+			) as TdToken[];
+		try {
+			assert.deepEqual(occupied(layout, y), occupied(layout, after, true, cells));
+		} catch (e) {
+			if (e instanceof assert.AssertionError) {
+				throw new RangeError(
+					`The structure of row ${y} is different from that of row ${
+						after
+					}, so it cannot be moved!`,
+					{cause: e},
+				);
+			}
+			throw e;
+		}
+		const rowToken = this.removeTableRow(y);
+		for (const coords of layout[after]!) {
+			if (coords.row < after) {
+				this.getNthCell(coords)!.rowspan++;
+			} else {
+				const cell = cells[coords.column]!,
+					{rowspan} = cell;
+				if (rowspan > 1) {
+					cell.rowspan = rowspan + 1;
+				}
+			}
+		}
+		if (afterToken === this) {
+			const index = this.childNodes.slice(2).findIndex(isRowEnd);
+			this.insertAt(rowToken, index + 2);
+		} else {
+			this.insertBefore(rowToken, afterToken);
+		}
+		return rowToken;
 	}
 
 	/**
@@ -726,8 +1209,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if failed to move the column
 	 */
 	moveTableColBefore(x: number, before: number): void {
-		require('../../addon/table');
-		this.moveTableColBefore(x, before);
+		moveCol(this, x, before);
 	}
 
 	/**
@@ -739,8 +1221,7 @@ export abstract class TableToken extends TrBaseToken {
 	 * @throws `RangeError` if failed to move the column
 	 */
 	moveTableColAfter(x: number, after: number): void {
-		require('../../addon/table');
-		this.moveTableColAfter(x, after);
+		moveCol(this, x, after, true);
 	}
 
 	/** @ignore */
