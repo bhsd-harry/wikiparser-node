@@ -4,7 +4,6 @@ then
 	git diff -w --color-moved --minimal "$@"
 else
 	git diff -w --color-moved --minimal --diff-filter=ad "$@" -- *.ts \
-	addon/ \
 	config/ lib/ mixin/ parser/ src/ test/ typings/ util/ \
 	| diff2html -i stdin -F diff.html
 fi
