@@ -5,12 +5,16 @@ import {
 
 	isToken,
 } from '../../util/debug.js';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import {Token} from '../index.js';
 import {TrBaseToken} from './trBase.js';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import {TrToken} from './tr.js';
 import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
 } from '../../base.js';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
+import type {AttributesToken, TdToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 

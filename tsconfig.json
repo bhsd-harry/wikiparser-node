@@ -1,6 +1,5 @@
 {
 	"include": [
-		"addon/**/*",
 		"render/**/*",
 		"script/**/*",
 		"lib/**/*",
