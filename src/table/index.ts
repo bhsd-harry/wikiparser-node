@@ -6,13 +6,17 @@ import {
 } from '../../util/debug.js';
 import {BoundingRect} from '../../lib/rect.js';
 import Parser from '../../index.js';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import {Token} from '../index.js';
 import {TrBaseToken} from './trBase.js';
+// eslint-disable-next-line @typescript-eslint/consistent-type-imports
+import {TrToken} from './tr.js';
 import {SyntaxToken} from '../syntax.js';
 import type {
 	Config,
 	LintError,
 } from '../../base.js';
-import type {AttributesToken, TdToken, TrToken, Token} from '../../internal.js';
+import type {AttributesToken, TdToken} from '../../internal.js';
 import type {TableCoords} from './trBase.js';
 
 export type TableTokens = TableToken | TrToken | TdToken;
