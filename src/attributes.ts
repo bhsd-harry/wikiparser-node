@@ -47,14 +47,15 @@ const toAttributeType = (type: AttributesTypes): AttributeTypes =>
 const toDirty = (type: AttributesTypes): AttributeDirty => `${toAttributeType(type)}-dirty`;
 
 const required = new Map([
-	['indicator', ['name']],
-	['langconvert', ['from', 'to']],
-	['mapframe', ['width', 'height']],
-	['maplink', ['width', 'height']],
-	['phonos', [['ipa', 'file', 'wikibase']]],
-	['section', [['begin', 'end']]],
-	['templatestyles', ['src']],
-]);
+		['indicator', ['name']],
+		['langconvert', ['from', 'to']],
+		['mapframe', ['width', 'height']],
+		['maplink', ['width', 'height']],
+		['phonos', [['ipa', 'file', 'wikibase']]],
+		['section', [['begin', 'end']]],
+		['templatestyles', ['src']],
+	]),
+	rules = ['no-ignored', 'required-attr', 'invalid-ref', 'no-duplicate'] as const;
 const reAttr =
 	/([^\s/](?:(?!\0\d+~\x7F)[^\s/=])*)(?:((?:\s(?:\s|\0\d+[cn]\x7F)*)?(?:=|\0\d+~\x7F)(?:\s|\0\d+[cn]\x7F)*)(?:(["'])(.*?)(\3|$)|(\S*)))?/gsu;
 
@@ -253,7 +254,6 @@ export abstract class AttributesToken extends Token {
 				attrs = new Map<string, AttributeToken[]>(),
 				duplicated = new Set<string>(),
 				rect = new BoundingRect(this, start),
-				rules = ['no-ignored', 'required-attr', 'invalid-ref', 'no-duplicate'] as const,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				s = ['closingTag', 'invalidAttributes', 'nonWordAttributes']

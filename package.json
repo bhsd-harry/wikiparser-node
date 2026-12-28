@@ -106,11 +106,11 @@
 		"@bhsd/stylelint-util": "^2.0.0",
 		"culori": "^4.0.2",
 		"entities": "^9.0.0",
-		"jsonc-linter": "^0.2.0",
+		"jsonc-linter": "^0.3.0",
 		"vscode-languageserver-types": "^3.18.6"
 	},
 	"devDependencies": {
-		"@bhsd/code-standard": "^5.4.0",
+		"@bhsd/code-standard": "^5.5.0",
 		"@bhsd/nodejs": "^1.5.0",
 		"@bhsd/test-util": "^3.4.2",
 		"@codemirror/lint": "^6.9.8",
