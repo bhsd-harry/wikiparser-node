@@ -23,6 +23,7 @@
 		"module": "NodeNext",
 		"declaration": false,
 		"outDir": "dist",
+		"experimentalDecorators": true,
 		"exactOptionalPropertyTypes": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,

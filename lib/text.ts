@@ -356,21 +356,13 @@ export class AstText extends AstNode {
 	}
 
 	/**
-	 * 修改内容
-	 * @param text 新内容
-	 */
-	#setData(text: string): void {
-		this[writeData](text);
-	}
-
-	/**
 	 * Replace the text
 	 *
 	 * 替换字符串
 	 * @param text new text / 替换的字符串
 	 */
 	replaceData(text: string): void {
-		this.#setData(text);
+		this[writeData](text);
 	}
 
 	/**
@@ -430,7 +422,7 @@ export class AstText extends AstNode {
 					this.splitText(i + 1);
 				}
 				parentNode.insertAt(Shadow.run(callback), index);
-				this.#setData(this.data.slice(0, i));
+				this.replaceData(this.data.slice(0, i));
 			}
 		}
 	}
