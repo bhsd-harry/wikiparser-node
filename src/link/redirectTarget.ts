@@ -11,7 +11,6 @@ import type {Token, AtomToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {remove} from '../../util/symbols.js';
 import {textOnlyAccepted, getAcceptable} from '../../lib/ranges.js';
 
@@ -117,5 +116,3 @@ export abstract class RedirectTargetToken extends LinkBaseToken {
 		}
 	}
 }
-
-classes['RedirectTargetToken'] = __filename;

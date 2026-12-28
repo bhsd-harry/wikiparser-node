@@ -15,7 +15,6 @@ import {isInvalid} from '../../util/symbols.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
 import {fixedToken} from '../../mixin/fixed.js';
 import type {Title} from '../../lib/title.js';
@@ -184,5 +183,3 @@ export abstract class ImagemapLinkToken extends SingleLineToken {
 		});
 	}
 }
-
-classes['ImagemapLinkToken'] = __filename;

@@ -24,7 +24,6 @@ import {isInvalid} from '../../util/symbols.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {getAcceptable} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
@@ -226,5 +225,3 @@ export abstract class ImagemapToken extends MultiLineToken {
 		return super.removeAt(i);
 	}
 }
-
-classes['ImagemapToken'] = __filename;

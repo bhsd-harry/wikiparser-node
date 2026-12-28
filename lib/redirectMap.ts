@@ -1,4 +1,3 @@
-import {classes} from '../util/constants.js';
 import type ParserBase from '../index.js';
 
 let Parser: typeof ParserBase | undefined;
@@ -45,5 +44,3 @@ export class RedirectMap extends Map<string, string> {
 		return super.set(normalizeTitle(key), this.#redirect ? normalizeTitle(value) : value);
 	}
 }
-
-classes['RedirectMap'] = __filename;

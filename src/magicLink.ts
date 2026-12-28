@@ -35,7 +35,6 @@ import {
 
 import {getRegex} from '@bhsd/common';
 import {Shadow} from '../util/debug.js';
-import {classes} from '../util/constants.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 import {syntax} from '../mixin/syntax.js';
@@ -359,5 +358,3 @@ export abstract class MagicLinkToken extends Token {
 		return this.innerText;
 	}
 }
-
-classes['MagicLinkToken'] = __filename;

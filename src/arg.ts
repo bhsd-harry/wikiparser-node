@@ -25,7 +25,7 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes, events} from '../util/constants.js';
+import {events} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {newlineToSpace} from '../util/string.js';
 import {Ranges, getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
@@ -285,5 +285,3 @@ export abstract class ArgToken extends Token {
 		return this.childNodes[1]![method](opt);
 	}
 }
-
-classes['ArgToken'] = __filename;

@@ -4,7 +4,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	galleryParams,
 } from '../../util/constants.js';
 import {padded} from '../../mixin/padded.js';
@@ -193,5 +192,3 @@ export abstract class GalleryImageToken extends FileToken {
 		});
 	}
 }
-
-classes['GalleryImageToken'] = __filename;

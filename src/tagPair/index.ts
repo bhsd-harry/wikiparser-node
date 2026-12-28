@@ -16,7 +16,6 @@ import type {AstNodes} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {undo, Shadow} from '../../util/debug.js';
 import {fixedToken} from '../../mixin/fixed.js';
 import Parser from '../../index.js';
@@ -189,5 +188,3 @@ export abstract class TagPairToken extends Token {
 		return this.#tags;
 	}
 }
-
-classes['TagPairToken'] = __filename;

@@ -39,7 +39,7 @@ import {
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes, tagHooks} from '../../util/constants.js';
+import {tagHooks} from '../../util/constants.js';
 import {cached} from '../../mixin/cached.js';
 import type * as Extension from '../../render/extension.js';
 
@@ -384,5 +384,3 @@ export abstract class ExtToken extends TagPairToken {
 		return this.#toHtmlOrPlain(renderExtPlain);
 	}
 }
-
-classes['ExtToken'] = __filename;

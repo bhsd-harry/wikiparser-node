@@ -2,7 +2,6 @@
 import {posix} from 'path';
 import {expr, phpString} from '../vendor/expr';
 import {escape, replaceEntities, sanitizeId, decodeHtml} from '../util/string';
-import {parsers} from '../util/constants';
 import {getId} from '../util/html';
 import {Shadow} from '../util/debug';
 import Parser from '../index';
@@ -768,5 +767,3 @@ export const expandMagicWord = (
 			throw new RangeError(`Unsupported magic word: ${name}`);
 	}
 };
-
-parsers['expandMagicWord'] = __filename;

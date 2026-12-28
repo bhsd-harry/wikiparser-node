@@ -4,12 +4,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
-/* NOT FOR BROWSER */
-
-import {mixins} from '../util/constants.js';
-
-/* NOT FOR BROWSER END */
-
 /**
  * 不需要转义的类
  * @ignore
@@ -31,5 +25,3 @@ export const noEscape = <T extends AstConstructor>(constructor: T): T => {
 		return NoEscapeToken;
 	}
 };
-
-mixins['noEscape'] = __filename;

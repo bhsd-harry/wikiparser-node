@@ -4,7 +4,6 @@ import type {Token, TdToken, TableToken, SyntaxToken, AttributesToken} from '../
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {getAcceptable} from '../../lib/ranges.js';
 
 const accepted = getAcceptable({Token: 2, SyntaxToken: 0, AttributesToken: 1, TdToken: '2:'});
@@ -99,5 +98,3 @@ export abstract class TrToken extends TrBaseToken {
 		return this.#getSiblingRow((childNodes, index) => childNodes.slice(0, index).toReversed());
 	}
 }
-
-classes['TrToken'] = __filename;

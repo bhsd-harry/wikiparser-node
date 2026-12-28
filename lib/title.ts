@@ -26,7 +26,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import type * as MagicWords from '../render/magicWords.js';
 
 /* NOT FOR BROWSER END */
@@ -583,5 +582,3 @@ export class Title {
 		return this.getTitle().replaceAll('_', ' ');
 	}
 }
-
-classes['Title'] = __filename;

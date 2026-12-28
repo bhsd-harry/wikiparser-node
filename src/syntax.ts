@@ -6,7 +6,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {clone} from '../mixin/clone.js';
 import {syntax} from '../mixin/syntax.js';
 import type {SyntaxBase} from '../mixin/syntax.js';
@@ -74,5 +73,3 @@ export class SyntaxToken extends Token {
 		) as this;
 	}
 }
-
-classes['SyntaxToken'] = __filename;

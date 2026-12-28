@@ -27,7 +27,6 @@ import {
 	isToken,
 	Shadow,
 } from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {getAcceptable} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
@@ -285,5 +284,3 @@ export abstract class GalleryToken extends MultiLineToken {
 		return func(this.childNodes.filter(isToken('gallery-image')), '\n');
 	}
 }
-
-classes['GalleryToken'] = __filename;

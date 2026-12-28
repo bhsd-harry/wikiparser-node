@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import {parsers, functionHooks} from '../util/constants';
+import {functionHooks} from '../util/constants';
 import {Shadow} from '../util/debug';
 import {
 	removeComment,
@@ -315,5 +315,3 @@ export const expandToken = (
 		context,
 	);
 };
-
-parsers['expandToken'] = __filename;

@@ -1,7 +1,4 @@
-import {
-	states,
-	parsers,
-} from '../util/constants';
+import {states} from '../util/constants';
 import {sanitizeAttr} from '../util/string';
 import {formalize} from '../util/html';
 import {
@@ -244,5 +241,3 @@ export const toHtml = (token: Token, render: RenderOpt = {}): string => {
 	states.delete(token);
 	return prelim + html;
 };
-
-parsers['toHtml'] = __filename;

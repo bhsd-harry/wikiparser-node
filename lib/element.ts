@@ -4,13 +4,7 @@ import {
 	escape,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
-import {
-	MAX_DEPTH,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../util/constants.js';
+import {MAX_DEPTH} from '../util/constants.js';
 import {
 	isInside,
 	append,
@@ -622,5 +616,3 @@ export abstract class AstElement extends AstNode {
 		return this.elementsFromIndex(this.indexFromPos(y, x));
 	}
 }
-
-classes['AstElement'] = __filename;

@@ -1,7 +1,4 @@
-import {
-	states,
-	parsers,
-} from '../util/constants';
+import {states} from '../util/constants';
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
 import {formalize, wrapOpt, nowrapOpt} from '../util/html';
@@ -517,5 +514,3 @@ export const renderExtPlain = (token: ExtToken): string => {
 			return '';
 	}
 };
-
-parsers['renderExt'] = __filename;

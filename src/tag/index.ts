@@ -14,7 +14,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {cannotSetRange} from '../../lib/range.js';
 import {fixedToken} from '../../mixin/fixed.js';
 import type {AstRange} from '../../lib/range.js';
@@ -286,5 +285,3 @@ export abstract class TagToken extends Token {
 		return range;
 	}
 }
-
-classes['TagToken'] = __filename;

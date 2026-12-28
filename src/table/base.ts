@@ -16,7 +16,6 @@ import type {AttributesParentBase} from '../../mixin/attributesParent.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {Ranges, transcludeAccepted} from '../../lib/ranges.js';
 
 /* NOT FOR BROWSER END */
@@ -133,5 +132,3 @@ export abstract class TableBaseToken extends Token {
 		});
 	}
 }
-
-classes['TableBaseToken'] = __filename;

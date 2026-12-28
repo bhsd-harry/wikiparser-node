@@ -7,7 +7,7 @@ import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes, events} from '../../util/constants.js';
+import {events} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
 import {setAttribute, afterBuild} from '../../util/symbols.js';
 import {textOnlyAccepted} from '../../lib/ranges.js';
@@ -162,5 +162,3 @@ export abstract class TvarToken extends TagToken {
 		}
 	}
 }
-
-classes['TvarToken'] = __filename;

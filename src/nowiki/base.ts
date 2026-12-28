@@ -6,7 +6,6 @@ import type {AstText} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {fixedToken} from '../../mixin/fixed.js';
 
 /* NOT FOR BROWSER END */
@@ -66,5 +65,3 @@ export abstract class NowikiBaseToken extends Token {
 		});
 	}
 }
-
-classes['NowikiBaseToken'] = __filename;

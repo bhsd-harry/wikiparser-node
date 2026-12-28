@@ -5,7 +5,6 @@ import type {LintError, TokenTypes} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {sol} from '../../mixin/sol.js';
 import {syntax} from '../../mixin/syntax.js';
 import type {SyntaxBase} from '../../mixin/syntax.js';
@@ -67,5 +66,3 @@ export abstract class ListToken extends ListBaseToken {
 		}
 	}
 }
-
-classes['ListToken'] = __filename;

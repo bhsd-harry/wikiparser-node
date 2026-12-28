@@ -19,7 +19,6 @@ import type {CommentToken, AttributesToken, IncludeToken, ArgToken, TranscludeTo
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
-import {classes} from '../util/constants.js';
 import {constructorError} from '../util/symbols.js';
 import {getAcceptable, noHeadingAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
@@ -231,5 +230,3 @@ export abstract class NestedToken extends Token {
 		return new NestedToken(undefined, this.#regex, this.#tags, this.getConfig());
 	}
 }
-
-classes['NestedToken'] = __filename;

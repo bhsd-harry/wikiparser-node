@@ -4,7 +4,6 @@ import {Token} from './index.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {replaceChildren} from '../util/symbols.js';
 import {clone} from '../mixin/clone.js';
 import Parser from '../index.js';
@@ -66,5 +65,3 @@ export class OnlyincludeToken extends Token {
 		return new OnlyincludeToken(undefined, this.getConfig()) as this;
 	}
 }
-
-classes['OnlyincludeToken'] = __filename;

@@ -3,7 +3,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	events,
 } from '../util/constants.js';
 import {
@@ -372,5 +371,3 @@ export abstract class ConverterRuleToken extends Token {
 			: func(childNodes, ':', opt);
 	}
 }
-
-classes['ConverterRuleToken'] = __filename;

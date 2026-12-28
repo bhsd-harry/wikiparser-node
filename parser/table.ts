@@ -8,12 +8,6 @@ import type {Config} from '../base';
 import type {AstText} from '../internal';
 import type {TableTokens} from '../src/table/index';
 
-/* NOT FOR BROWSER */
-
-import {parsers} from '../util/constants';
-
-/* NOT FOR BROWSER END */
-
 const reLeadingSpaces = /^(?:\s|\0\d+[cno]\x7F)*/u,
 	reTableStart = /^(:*)((?:\s|\0\d+[cn]\x7F)*)(\{\||\{(?:\0\d+[cn]\x7F)*\0\d+!\x7F|\0\d+\{\x7F)(.*)$/u,
 	reTableLine = /^(?:(\|\}|\0\d+!\x7F\}|\0\d+\}\x7F)|(\|-+|\0\d+!\x7F-+|\0\d+-\x7F-*)(?!-)|(!|(?:\||\0\d+!\x7F)\+?))(.*)$/u,
@@ -166,5 +160,3 @@ export const parseTable = (
 	}
 	return out.slice(1);
 };
-
-parsers['parseTable'] = __filename;

@@ -12,7 +12,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
 import {constructorError} from '../../util/symbols.js';
 import type {Token} from '../../internal.js';
@@ -99,5 +98,3 @@ export abstract class NoincludeToken extends NowikiBaseToken {
 	}
 	/* c8 ignore stop */
 }
-
-classes['NoincludeToken'] = __filename;

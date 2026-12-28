@@ -29,7 +29,7 @@ import type {
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../util/debug.js';
-import {classes, events} from '../util/constants.js';
+import {events} from '../util/constants.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
 
@@ -344,5 +344,3 @@ export abstract class ParameterToken extends Token {
 		this.firstChild[replaceChildren](root.childNodes);
 	}
 }
-
-classes['ParameterToken'] = __filename;

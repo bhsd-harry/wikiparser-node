@@ -12,7 +12,6 @@ import type {Token} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 
@@ -110,5 +109,3 @@ export abstract class CommentToken extends NowikiBaseToken {
 		return super.setText(text);
 	}
 }
-
-classes['CommentToken'] = __filename;

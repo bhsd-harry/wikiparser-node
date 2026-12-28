@@ -3,7 +3,6 @@ import type {Config} from '../base.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {clone} from '../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
@@ -76,5 +75,3 @@ export class AtomToken extends Token {
 		) as this;
 	}
 }
-
-classes['AtomToken'] = __filename;

@@ -29,7 +29,6 @@ import {
 	html,
 	plain,
 } from '../../util/html.js';
-import {classes} from '../../util/constants.js';
 import {noWrap} from '../../util/string.js';
 import {
 	isInside,
@@ -1266,5 +1265,3 @@ export abstract class TableToken extends TrBaseToken {
 		return this.#toHtmlOrPlain(plain, plainText, opt)[0].join('');
 	}
 }
-
-classes['TableToken'] = __filename;

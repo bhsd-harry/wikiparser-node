@@ -22,12 +22,6 @@ import {
 
 	mathTags,
 	jsonTags,
-
-	/* NOT FOR BROWSER ONLY END */
-
-	/* NOT FOR BROWSER */
-
-	classes,
 } from '../util/constants.js';
 import {getPadding, afterBuild} from '../util/symbols.js';
 import Parser from '../index.js';
@@ -2161,5 +2155,3 @@ export class LanguageService implements LanguageServiceBase {
 		void this.destroy();
 	}
 }
-
-classes['LanguageService'] = __filename;

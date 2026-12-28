@@ -1,4 +1,3 @@
-import {parsers} from '../util/constants';
 import Parser from '../index';
 import type * as PrismJS from 'prismjs';
 import type * as PrismWiki from 'prism-wiki';
@@ -417,5 +416,3 @@ export const loadLanguage = (lang: string): string => {
 	require(`prismjs/components/prism-${lang}.js`);
 	return lang;
 };
-
-parsers['loadLanguage'] = __filename;

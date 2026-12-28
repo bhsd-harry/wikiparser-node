@@ -6,7 +6,6 @@ import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {getAcceptable} from '../../lib/ranges.js';
 
 const accepted = getAcceptable({'Stage-1': ':', ArgToken: ':', TranscludeToken: ':'});
@@ -41,5 +40,3 @@ export abstract class InputboxToken extends ParamTagToken {
 		);
 	}
 }
-
-classes['InputboxToken'] = __filename;

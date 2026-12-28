@@ -15,7 +15,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	functionHooks,
 	tagHooks,
 } from './util/constants.js';
@@ -863,8 +862,7 @@ const Parser = {
 
 	/** @implements */
 	require(name: string): unknown {
-		// eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-		return Object.hasOwn(classes, name) ? require(classes[name]!)[name] : require(path.join(__dirname, name));
+		return require(path.join(__dirname, name));
 	},
 
 	/** @implements */

@@ -1,4 +1,4 @@
-import {aliases, classes} from '../util/constants.js';
+import {aliases} from '../util/constants.js';
 import {error} from '../util/diff.js';
 
 /** 模拟Python的Range对象。除`step`至少为`1`外，允许负数、小数或`end < start`的情形。 */
@@ -152,5 +152,3 @@ export const textOnlyAccepted = getAcceptable({AstText: ''}),
 	transcludeAccepted = getAcceptable({...stage1Obj, TranscludeToken: ''}),
 	noHeadingAccepted = getAcceptable(noHeadingObj),
 	stage2Accepted = getAcceptable({...noHeadingObj, '!ExtToken': ''});
-
-classes['Ranges'] = __filename;

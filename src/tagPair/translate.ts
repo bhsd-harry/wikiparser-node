@@ -13,7 +13,6 @@ import {seal} from '../../util/symbols.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {trimLc} from '../../util/string.js';
 import {textOnlyAccepted} from '../../lib/ranges.js';
 import type {AttributesParentBase} from '../../mixin/attributesParent.js';
@@ -245,5 +244,3 @@ export abstract class TranslateToken extends TagPairToken implements Omit<
 		return inner[method](opt);
 	}
 }
-
-classes['TranslateToken'] = __filename;

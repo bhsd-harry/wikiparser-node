@@ -1,4 +1,3 @@
-import {classes} from '../util/constants.js';
 import {isInvalid} from '../util/symbols.js';
 import type {TokenTypes} from '../base.js';
 import type {Title} from '../lib/title.js';
@@ -76,5 +75,3 @@ export class Attributes {
 		this.type = token.type;
 	}
 }
-
-classes['Attributes'] = __filename;

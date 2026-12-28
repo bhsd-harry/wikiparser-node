@@ -6,14 +6,7 @@ import {
 	isInterwiki,
 	decodeHtml,
 } from '../util/string.js';
-import {
-	MAX_STAGE,
-	BuildMethod,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../util/constants.js';
+import {MAX_STAGE, BuildMethod} from '../util/constants.js';
 import {generateForSelf, fixByRemove} from '../util/lint.js';
 import {
 	setChildNodes,
@@ -1548,5 +1541,3 @@ export class Token extends AstElement {
 		return this.toHtmlOrPlain(plain, plainText, opt);
 	}
 }
-
-classes['Token'] = __filename;

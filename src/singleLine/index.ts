@@ -3,7 +3,6 @@ import type {MultiLineToken} from '../multiLine/index.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {singleLine} from '../../mixin/singleLine.js';
 import {clone} from '../../mixin/clone.js';
 
@@ -37,5 +36,3 @@ export abstract class SingleLineToken extends Token {
 		return new C(undefined, this.getConfig());
 	}
 }
-
-classes['SingleLineToken'] = __filename;

@@ -5,7 +5,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	events,
 } from '../../util/constants.js';
 import {
@@ -511,5 +510,3 @@ export abstract class LinkBaseToken extends Token {
 		return '';
 	}
 }
-
-classes['LinkBaseToken'] = __filename;

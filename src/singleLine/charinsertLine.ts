@@ -9,7 +9,6 @@ import type {Token, CharinsertToken, AstText} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {decodeHtml} from '../../util/string.js';
 import {toHtml} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
@@ -168,5 +167,3 @@ export abstract class CharinsertLineToken extends SingleLineToken {
 		}).join('\n');
 	}
 }
-
-classes['CharinsertLineToken'] = __filename;

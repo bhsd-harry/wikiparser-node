@@ -11,12 +11,6 @@ import type {
 	LintConfiguration as LintConfigurationBase,
 } from '../base.js';
 
-/* NOT FOR BROWSER */
-
-import {classes} from '../util/constants.js';
-
-/* NOT FOR BROWSER END */
-
 const dict = new Map<SeverityLevel | undefined, LintError.Severity | false>([
 	[0, false],
 	[1, 'warning'],
@@ -414,5 +408,3 @@ export class LintConfiguration implements LintConfigurationBase {
 		return this.#rules.getSeverity(rule, key);
 	}
 }
-
-classes['LintConfiguration'] = __filename;

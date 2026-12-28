@@ -22,7 +22,6 @@ import {text} from '../../util/string.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {html} from '../../util/html.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {cached} from '../../mixin/cached.js';
@@ -151,5 +150,3 @@ export abstract class CharinsertToken extends MultiLineToken {
 			.replaceAll(/^(?:<br>)+|(?<!<br>)(?:<br>)+$/gu, '');
 	}
 }
-
-classes['CharinsertToken'] = __filename;

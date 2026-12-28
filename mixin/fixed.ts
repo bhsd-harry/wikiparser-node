@@ -1,5 +1,4 @@
 import {Shadow, mixin} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
 import {fixed, constructorError} from '../util/symbols.js';
 import type {AstNodes, AstText} from '../internal.js';
 
@@ -28,5 +27,3 @@ export const fixedToken = <S extends AstConstructor>(constructor: S): S => {
 	mixin(FixedToken, constructor);
 	return FixedToken;
 };
-
-mixins['fixedToken'] = __filename;

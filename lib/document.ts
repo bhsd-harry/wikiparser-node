@@ -1,12 +1,6 @@
 import path from 'path';
 import {sanitizeInlineStyle} from '@bhsd/common';
-import {
-	jsonTags,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../util/constants.js';
+import {jsonTags} from '../util/constants.js';
 import type {Position} from 'vscode-languageserver-types';
 import type {TextDocument, Range} from 'vscode-languageserver-textdocument';
 import type * as JsonLanguageService from 'vscode-json-languageservice';
@@ -233,5 +227,3 @@ export class EmbeddedCSSDocument extends EmbeddedDocument {
 		return sanitizeInlineStyle(super.getContent());
 	}
 }
-
-classes['EmbeddedDocument'] = __filename;

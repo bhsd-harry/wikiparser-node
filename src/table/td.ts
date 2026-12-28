@@ -1,11 +1,5 @@
 import {generateForChild, fixBy, fixByPipe} from '../../util/lint.js';
-import {
-	BuildMethod,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../../util/constants.js';
+import {BuildMethod} from '../../util/constants.js';
 import {
 	getGaps,
 	afterBuild,
@@ -524,5 +518,3 @@ export const createTd = (
 	token.setAttr(attr);
 	return token;
 };
-
-classes['TdToken'] = __filename;

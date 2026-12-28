@@ -1,5 +1,4 @@
 import {mixin} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
 import {newlineToSpace} from '../util/string.js';
 
 /**
@@ -23,5 +22,3 @@ export const singleLine = <T extends AstConstructor>(constructor: T): T => {
 	mixin(SingleLineToken, constructor);
 	return SingleLineToken;
 };
-
-mixins['singleLine'] = __filename;

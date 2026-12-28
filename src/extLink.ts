@@ -1,10 +1,4 @@
-import {
-	MAX_STAGE,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../util/constants.js';
+import {MAX_STAGE} from '../util/constants.js';
 import {generateForSelf} from '../util/lint.js';
 import {
 	isInside,
@@ -294,5 +288,3 @@ export abstract class ExtLinkToken extends Token {
 		this.firstChild.setTarget(url);
 	}
 }
-
-classes['ExtLinkToken'] = __filename;

@@ -39,10 +39,6 @@ export const mathTags = new Set(['math', 'chem', 'ce']);
 
 /* NOT FOR BROWSER */
 
-export const classes: Record<string, string> = {},
-	mixins = classes,
-	parsers = classes;
-
 export const aliases = [
 	['AstText'],
 	['CommentToken', 'ExtToken', 'IncludeToken', 'NoincludeToken', 'TranslateToken'],

@@ -19,7 +19,6 @@ import {isInvalid} from '../util/symbols.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {noHeadingAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -79,5 +78,3 @@ export class HiddenToken extends Token {
 		return new HiddenToken(undefined, this.getConfig()) as this;
 	}
 }
-
-classes['HiddenToken'] = __filename;

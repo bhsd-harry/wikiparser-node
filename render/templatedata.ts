@@ -1,6 +1,5 @@
 import path from 'path';
 import {sanitize} from '../util/string';
-import {parsers} from '../util/constants';
 import getValidator from '../util/ajv';
 
 declare type InterfaceText = string | Record<string, string>;
@@ -94,5 +93,3 @@ export const validateTemplateData = (s: string): string | TemplateData => {
 	}
 	return data;
 };
-
-parsers['validateTemplateData'] = __filename;

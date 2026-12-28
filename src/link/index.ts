@@ -15,7 +15,6 @@ import type {Token, AtomToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {sanitize, encode} from '../../util/string.js';
 import {nowrapOpt} from '../../util/html.js';
 import {cached} from '../../mixin/cached.js';
@@ -163,5 +162,3 @@ export abstract class LinkToken extends LinkBaseToken {
 	}
 	/* c8 ignore stop */
 }
-
-classes['LinkToken'] = __filename;

@@ -21,7 +21,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	events,
 } from '../util/constants.js';
 import {
@@ -1325,5 +1324,3 @@ export abstract class TranscludeToken extends Token {
 		return this.#toHtmlOrPlain(opt)[0];
 	}
 }
-
-classes['TranscludeToken'] = __filename;

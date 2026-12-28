@@ -6,12 +6,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
-/* NOT FOR BROWSER */
-
-import {mixins} from '../util/constants.js';
-
-/* NOT FOR BROWSER END */
-
 /**
  * 给定 gap 的类
  * @param gap
@@ -31,5 +25,3 @@ export const gapped = (gap = 1) => <S extends AstConstructor>(constructor: S): S
 
 	return GappedToken;
 };
-
-mixins['gapped'] = __filename;

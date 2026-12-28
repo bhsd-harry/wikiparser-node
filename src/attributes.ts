@@ -57,7 +57,6 @@ import type {TableTokens} from './table/index.js';
 
 import {html} from '../util/html.js';
 import {Shadow} from '../util/debug.js';
-import {classes} from '../util/constants.js';
 import {ClassList} from '../lib/classList.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
@@ -805,5 +804,3 @@ export abstract class AttributesToken extends Token {
 	}
 	/* c8 ignore stop */
 }
-
-classes['AttributesToken'] = __filename;

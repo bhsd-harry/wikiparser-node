@@ -1,5 +1,5 @@
 import {undo, Shadow, mixin} from '../util/debug.js';
-import {mixins, events} from '../util/constants.js';
+import {events} from '../util/constants.js';
 import {text} from '../util/string.js';
 import {replaceChildren, constructorError, afterBuild} from '../util/symbols.js';
 import Parser from '../index.js';
@@ -51,5 +51,3 @@ export const syntax = (pattern?: RegExp) => <S extends AstConstructor>(construct
 	mixin(SyntaxToken, constructor);
 	return SyntaxToken;
 };
-
-mixins['syntax'] = __filename;

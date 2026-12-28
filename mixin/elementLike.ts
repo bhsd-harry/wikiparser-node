@@ -15,7 +15,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants.js';
 import type {ClassList} from '../lib/classList.js';
 import type {AstElement} from '../lib/element.js';
 
@@ -255,5 +254,3 @@ export const elementLike = <S extends ElementConstructor>(constructor: S): S => 
 		return ElementLike;
 	}
 };
-
-mixins['elementLike'] = __filename;

@@ -4,12 +4,6 @@ import {DdToken} from '../src/nowiki/dd';
 import type {Config} from '../base';
 import type {Token, HtmlToken, QuoteToken} from '../internal';
 
-/* NOT FOR BROWSER */
-
-import {parsers} from '../util/constants';
-
-/* NOT FOR BROWSER END */
-
 const firstChars = new Set<string | undefined>([';', ':', '*', '#', '\0']),
 	fullRegex = /:+|-\{|\0\d+[xq]\x7F/gu,
 	converterRegex = /-\{|\}-/gu;
@@ -151,5 +145,3 @@ export const parseList = (wikitext: string, state: {lastPrefix: string}, config:
 	}
 	return text;
 };
-
-parsers['parseList'] = __filename;

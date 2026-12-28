@@ -29,7 +29,6 @@ import type {Token, AttributesToken} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {getId, html, getTocData} from '../../util/html.js';
 import {cached} from '../../mixin/cached.js';
 import type {AstRange} from '../../lib/range.js';
@@ -434,5 +433,3 @@ export abstract class HtmlToken extends TagToken {
 		return voidTags.includes(name) || selfClosing && selfClosingTags.includes(name) ? undefined : super.getRange();
 	}
 }
-
-classes['HtmlToken'] = __filename;

@@ -9,7 +9,6 @@ import type {ParamTagToken, FuncTagToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {getAcceptable, textOnlyAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
@@ -270,5 +269,3 @@ export abstract class ParamLineToken extends Token {
 		}
 	}
 }
-
-classes['ParamLineToken'] = __filename;

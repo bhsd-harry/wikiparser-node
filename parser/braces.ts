@@ -6,12 +6,6 @@ import {ArgToken} from '../src/arg';
 import type {Config} from '../base';
 import type {Token} from '../internal';
 
-/* NOT FOR BROWSER */
-
-import {parsers} from '../util/constants';
-
-/* NOT FOR BROWSER END */
-
 /* NOT FOR BROWSER ONLY */
 
 import {getHeapStatistics} from 'v8';
@@ -279,5 +273,3 @@ export const parseBraces = (wikitext: string, config: Config, accum: Token[]): s
 	}
 	return restore(wikitext, linkStack);
 };
-
-parsers['parseBraces'] = __filename;

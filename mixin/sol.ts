@@ -1,5 +1,4 @@
 import {mixin, isIsolated} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
 import {getPadding} from '../util/symbols.js';
 
 const needNewLine = (s: string): string => s.endsWith('\n') ? '' : '\n';
@@ -54,5 +53,3 @@ export const sol = (self?: boolean) => <T extends AstConstructor>(constructor: T
 	mixin(SolToken, constructor);
 	return SolToken;
 };
-
-mixins['sol'] = __filename;

@@ -17,7 +17,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {replaceChildren, toHtml} from '../../util/symbols.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {fixedToken} from '../../mixin/fixed.js';
@@ -136,5 +135,3 @@ export abstract class CategorytreeToken extends LinkBaseToken {
 	}
 	/* c8 ignore stop */
 }
-
-classes['CategorytreeToken'] = __filename;

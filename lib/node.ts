@@ -45,7 +45,6 @@ import type {TokenTypeMap, SelectedTokenTypes} from '../map.js';
 import assert from 'assert/strict';
 import {EventEmitter} from 'events';
 import {Destroyed} from '@bhsd/common';
-import {classes} from '../util/constants.js';
 import Parser from '../index.js';
 
 /* NOT FOR BROWSER END */
@@ -929,5 +928,3 @@ export abstract class AstNode implements AstNodeBase {
 		return false;
 	}
 }
-
-classes['AstNode'] = __filename;

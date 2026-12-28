@@ -4,7 +4,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	MAX_STAGE,
 } from '../../util/constants.js';
 import {
@@ -792,5 +791,3 @@ export abstract class FileToken extends LinkBaseToken {
 		);
 	}
 }
-
-classes['FileToken'] = __filename;

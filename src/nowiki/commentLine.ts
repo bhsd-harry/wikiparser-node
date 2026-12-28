@@ -6,7 +6,6 @@ import type {
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {singleLine} from '../../mixin/singleLine.js';
 
 /* NOT FOR BROWSER END */
@@ -26,5 +25,3 @@ export abstract class CommentLineToken extends NoincludeToken {
 
 	abstract override get parentElement(): GalleryToken | ImagemapToken | undefined;
 }
-
-classes['CommentLineToken'] = __filename;

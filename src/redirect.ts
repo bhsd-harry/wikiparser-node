@@ -19,7 +19,6 @@ import type {
 /* NOT FOR BROWSER */
 
 import {getRegex} from '@bhsd/common';
-import {classes} from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {textOnlyAccepted} from '../lib/ranges.js';
 import {fixedToken} from '../mixin/fixed.js';
@@ -145,5 +144,3 @@ export abstract class RedirectToken extends Token {
 			: '';
 	}
 }
-
-classes['RedirectToken'] = __filename;

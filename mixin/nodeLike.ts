@@ -8,12 +8,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER ONLY END */
 
-/* NOT FOR BROWSER */
-
-import {mixins} from '../util/constants.js';
-
-/* NOT FOR BROWSER END */
-
 declare type NodeConstructor = abstract new (...args: any[]) => {
 	readonly childNodes: readonly AstNodes[];
 	[getDimension](): Dimension;
@@ -62,5 +56,3 @@ export const nodeLike = <S extends NodeConstructor>(constructor: S): S => {
 
 	return NodeLike;
 };
-
-mixins['nodeLike'] = __filename;

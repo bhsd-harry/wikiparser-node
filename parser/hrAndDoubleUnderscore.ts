@@ -6,12 +6,6 @@ import {HeadingToken} from '../src/heading';
 import type {Config} from '../base';
 import type {AstText, Token} from '../internal';
 
-/* NOT FOR BROWSER */
-
-import {parsers} from '../util/constants';
-
-/* NOT FOR BROWSER END */
-
 const reHeading = /^((?:\0\d+[cn]\x7F)*)(={1,6})(.+)\2((?:\s|\0\d+[cn]\x7F)*)$/gmu;
 
 /**
@@ -84,5 +78,3 @@ export const parseHrAndDoubleUnderscore = (
 	}
 	return isolated ? data : data.slice(1);
 };
-
-parsers['parseHrAndDoubleUnderscore'] = __filename;

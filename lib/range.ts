@@ -1,5 +1,4 @@
 import {Destroyed} from '@bhsd/common';
-import {classes} from '../util/constants.js';
 import {getDimension} from '../util/symbols.js';
 import {nodeLike} from '../mixin/nodeLike.js';
 import {elementLike} from '../mixin/elementLike.js';
@@ -783,5 +782,3 @@ export class AstRange {
 		return node;
 	}
 }
-
-classes['AstRange'] = __filename;

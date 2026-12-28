@@ -11,10 +11,6 @@ import {
 	MAX_STAGE,
 	galleryParams,
 	extensions,
-
-	/* NOT FOR BROWSER */
-
-	classes,
 } from '../util/constants.js';
 import {Shadow} from '../util/debug.js';
 import {
@@ -628,5 +624,3 @@ export abstract class ImageParameterToken extends Token {
 		return typeof link === 'string' ? getUrl(link) : link.getUrl(articlePath);
 	}
 }
-
-classes['ImageParameterToken'] = __filename;

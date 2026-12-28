@@ -1,4 +1,3 @@
-import {classes} from '../util/constants.js';
 import type {
 	AttributesToken,
 	FileToken,
@@ -122,5 +121,3 @@ export class ClassList extends Set<string> {
 		return adding;
 	}
 }
-
-classes['ClassList'] = __filename;

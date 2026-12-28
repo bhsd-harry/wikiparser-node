@@ -8,7 +8,6 @@ import type {ParamLineParentBase} from '../../mixin/paramLineParent.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {getAcceptable} from '../../lib/ranges.js';
 import {clone} from '../../mixin/clone.js';
 
@@ -78,5 +77,3 @@ export abstract class ParamTagToken extends MultiLineToken {
 		return new C(this.name, this.isInclude(), undefined, this.getConfig());
 	}
 }
-
-classes['ParamTagToken'] = __filename;

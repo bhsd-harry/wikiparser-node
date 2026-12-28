@@ -9,7 +9,6 @@ import {
 	isToken,
 	Shadow,
 } from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {
 	typeError,
 	toHtml,
@@ -245,5 +244,3 @@ export abstract class TrBaseToken extends TableBaseToken {
 			: result;
 	}
 }
-
-classes['TrBaseToken'] = __filename;

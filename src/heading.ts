@@ -40,7 +40,6 @@ import type {
 
 import {
 	states,
-	classes,
 	MAX_STAGE,
 } from '../util/constants.js';
 import {sanitizeId} from '../util/string.js';
@@ -435,5 +434,3 @@ export abstract class HeadingToken extends Token {
 		return range;
 	}
 }
-
-classes['HeadingToken'] = __filename;

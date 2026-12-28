@@ -1,10 +1,4 @@
-import {
-	MAX_STAGE,
-
-	/* NOT FOR BROWSER */
-
-	classes,
-} from '../util/constants.js';
+import {MAX_STAGE} from '../util/constants.js';
 import {safeStringReplace} from '../util/replace.js';
 import {Token} from './index.js';
 import {NoincludeToken} from './nowiki/noinclude.js';
@@ -100,5 +94,3 @@ export abstract class PreToken extends Token {
 		return new PreToken(undefined, this.getConfig());
 	}
 }
-
-classes['PreToken'] = __filename;

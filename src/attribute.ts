@@ -20,7 +20,6 @@ import {
 
 	/* NOT FOR BROWSER */
 
-	classes,
 	events,
 } from '../util/constants.js';
 import {
@@ -762,5 +761,3 @@ export abstract class AttributeToken extends Token {
 	}
 	/* c8 ignore stop */
 }
-
-classes['AttributeToken'] = __filename;

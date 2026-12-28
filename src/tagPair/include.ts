@@ -12,7 +12,6 @@ import type {AstText, Token} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 
 /* NOT FOR BROWSER END */
 
@@ -132,5 +131,3 @@ export abstract class IncludeToken extends TagPairToken {
 		super.setText('');
 	}
 }
-
-classes['IncludeToken'] = __filename;

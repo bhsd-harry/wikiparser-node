@@ -6,7 +6,6 @@ import type {AstText, AttributesToken, ExtToken} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {getAcceptable} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -83,5 +82,3 @@ export abstract class CommentedToken extends Token {
 		return new CommentedToken(undefined, this.getConfig());
 	}
 }
-
-classes['CommentedToken'] = __filename;

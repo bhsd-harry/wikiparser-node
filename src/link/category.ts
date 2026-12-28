@@ -11,10 +11,7 @@ import type {AST} from '../../base.js';
 
 /* NOT FOR BROWSER */
 
-import {
-	states,
-	classes,
-} from '../../util/constants.js';
+import {states} from '../../util/constants.js';
 import {toHtml} from '../../util/symbols.js';
 import {cached} from '../../mixin/cached.js';
 
@@ -104,5 +101,3 @@ export abstract class CategoryToken extends LinkBaseToken {
 		return '';
 	}
 }
-
-classes['CategoryToken'] = __filename;

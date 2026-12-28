@@ -7,7 +7,6 @@ import type {Token} from '../../internal.js';
 /* NOT FOR BROWSER */
 
 import {Shadow} from '../../util/debug.js';
-import {classes} from '../../util/constants.js';
 import {getTocData} from '../../util/html.js';
 import {
 	toHtml,
@@ -98,5 +97,3 @@ export abstract class DoubleUnderscoreToken extends NowikiBaseToken {
 		return '';
 	}
 }
-
-classes['DoubleUnderscoreToken'] = __filename;

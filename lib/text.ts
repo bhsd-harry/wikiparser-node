@@ -30,7 +30,6 @@ import type {AttributeToken, TranscludeToken, Token} from '../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
@@ -708,5 +707,3 @@ export class AstText extends AstNode {
 		return this.plainText(opt?.nowrap);
 	}
 }
-
-classes['AstText'] = __filename;

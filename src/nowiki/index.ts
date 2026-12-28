@@ -6,12 +6,6 @@ import {
 	/* NOT FOR BROWSER ONLY */
 
 	mathTags,
-
-	/* NOT FOR BROWSER ONLY END */
-
-	/* NOT FOR BROWSER */
-
-	classes,
 } from '../../util/constants.js';
 import {generateForSelf, fixByRemove} from '../../util/lint.js';
 import {BoundingRect} from '../../lib/rect.js';
@@ -245,5 +239,3 @@ export abstract class NowikiToken extends NowikiBaseToken {
 		}
 	}
 }
-
-classes['NowikiToken'] = __filename;

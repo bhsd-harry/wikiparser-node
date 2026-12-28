@@ -8,7 +8,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants.js';
 import type {ClassList} from '../lib/classList.js';
 
 /* NOT FOR BROWSER END */
@@ -201,5 +200,3 @@ export const attributesParent = (i = 0) => <T extends AstConstructor>(constructo
 		return AttributesParent;
 	}
 };
-
-mixins['attributesParent'] = __filename;

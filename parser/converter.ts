@@ -2,12 +2,6 @@ import {ConverterToken} from '../src/converter';
 import type {Config} from '../base';
 import type {Token} from '../internal';
 
-/* NOT FOR BROWSER */
-
-import {parsers} from '../util/constants';
-
-/* NOT FOR BROWSER END */
-
 const regex1 = /-\{/gu,
 	regex2 = /-\{|\}-/gu;
 
@@ -63,5 +57,3 @@ export const parseConverter = (wikitext: string, config: Config, accum: Token[])
 	}
 	return wikitext;
 };
-
-parsers['parseConverter'] = __filename;

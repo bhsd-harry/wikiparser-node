@@ -1,5 +1,4 @@
 import {Shadow} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
 import {append} from '../util/symbols.js';
 import type {Token} from '../internal.js';
 
@@ -21,5 +20,3 @@ export const clone = (method: (this: Token) => Token) => function(this: Token): 
 		return newToken;
 	});
 };
-
-mixins['clone'] = __filename;

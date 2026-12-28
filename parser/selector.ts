@@ -1,4 +1,3 @@
-import {parsers} from '../util/constants';
 import {basic, getCondition} from '../util/selector';
 import {fixed} from '../util/symbols';
 import {Ranges} from '../lib/ranges';
@@ -463,5 +462,3 @@ export const checkToken = (
 		`Unclosed '${regex === attributeRegex ? '[' : '('}' in the selector!\n${desanitize(sanitized)}`,
 	);
 };
-
-parsers['checkToken'] = __filename;

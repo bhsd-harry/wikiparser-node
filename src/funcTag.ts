@@ -8,7 +8,6 @@ import type {ParamLineParentBase} from '../mixin/paramLineParent.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../util/constants.js';
 import {textOnlyAccepted} from '../lib/ranges.js';
 import {clone} from '../mixin/clone.js';
 
@@ -84,5 +83,3 @@ export abstract class FuncTagToken extends Token {
 		return new FuncTagToken(undefined, this.getConfig());
 	}
 }
-
-classes['FuncTagToken'] = __filename;

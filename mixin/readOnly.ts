@@ -1,5 +1,4 @@
 import {Shadow} from '../util/debug.js';
-import {mixins} from '../util/constants.js';
 import Parser from '../index.js';
 
 /**
@@ -21,5 +20,3 @@ export const readOnly = (readonly = false) =>
 			}
 		}
 	};
-
-mixins['readOnly'] = __filename;

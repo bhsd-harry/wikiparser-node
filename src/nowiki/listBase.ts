@@ -1,11 +1,5 @@
 import {NowikiBaseToken} from './base.js';
 
-/* NOT FOR BROWSER */
-
-import {classes} from '../../util/constants.js';
-
-/* NOT FOR BROWSER END */
-
 /* PRINT ONLY */
 
 import {
@@ -214,5 +208,3 @@ export abstract class ListBaseToken extends NowikiBaseToken {
 		return '';
 	}
 }
-
-classes['ListBaseToken'] = __filename;

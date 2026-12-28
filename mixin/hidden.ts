@@ -8,7 +8,6 @@ import {mixin} from '../util/debug.js';
 
 /* NOT FOR BROWSER */
 
-import {mixins} from '../util/constants.js';
 import {
 	toHtml,
 	plainText,
@@ -57,5 +56,3 @@ export const hiddenToken = (linter = true, html = true) => <T extends AstConstru
 
 	return AnyHiddenToken;
 };
-
-mixins['hiddenToken'] = __filename;

@@ -21,7 +21,6 @@ import type {Token} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {Shadow} from '../../util/debug.js';
 import {syntax} from '../../mixin/syntax.js';
 import {cached} from '../../mixin/cached.js';
@@ -246,5 +245,3 @@ export abstract class QuoteToken extends NowikiBaseToken {
 		return {bold: this.bold, italic: this.italic};
 	}
 }
-
-classes['QuoteToken'] = __filename;

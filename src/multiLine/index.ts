@@ -7,7 +7,6 @@ import type {AttributesToken, ExtToken} from '../../internal.js';
 
 /* NOT FOR BROWSER */
 
-import {classes} from '../../util/constants.js';
 import {clone} from '../../mixin/clone.js';
 
 /* NOT FOR BROWSER END */
@@ -78,5 +77,3 @@ export abstract class MultiLineToken extends Token {
 		return new C(undefined, this.getConfig());
 	}
 }
-
-classes['MultiLineToken'] = __filename;
