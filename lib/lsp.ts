@@ -120,6 +120,25 @@ const refTags = new Set(['ref']),
 	plainTypes = new Set<TokenTypes | 'text'>(['text', 'comment', 'noinclude', 'include']),
 	cssSelector = ['ext', 'html', 'table'].map(s => `${s}-attr#style`).join();
 const getLinkRegex = getRegex(protocol => new RegExp(`^(?:${protocol}|//)`, 'iu'));
+const getCompletionRegex = getRegex(fileNs => new RegExp(
+	'(?:' // eslint-disable-line prefer-template
+	+ String.raw`<(/?\w*)` // tag ($1)
+	+ '|'
+	+ String.raw`(\{{2,4}|\[\[)\s*([^|{}<>[\]\s][^|{}<>[\]#]*)?` // braces and brackets ($2, $3)
+	+ '|'
+	+ String.raw`(_(?:_(?:(?!__|＿{2})[\p{L}\p{N}_])*)?)` // behavior switch ($4)
+	+ '|'
+	+ String.raw`(＿(?:＿(?:(?!__|＿{2})[\p{L}\p{N}＿])*)?)` // Japanese behavior switch ($5)
+	+ '|'
+	+ String.raw`(?<!\[)\[([a-z:/]*)` // protocol ($6)
+	+ '|'
+	+ String.raw`\[\[\s*(?:${fileNs})\s*:[^[\]{}<>]+\|([^[\]{}<>|=]*)` // image parameter ($7)
+	+ '|'
+	// attribute key ($8, $10)
+	+ String.raw`<(\w+)(?:\s(?:[^<>{}|=\s]+(?:\s*=\s*(?:[^\s"']\S*|(["']).*?\9))?(?=\s))*)?\s(\w*)`
+	+ ')$',
+	'iu',
+));
 
 /**
  * Check if a token is a plain attribute.
@@ -659,26 +678,8 @@ export class LanguageService implements LanguageServiceBase {
 					img,
 				} = this.#publicConfig,
 				tags = new Set([ext, html].flat(2));
-			const re = new RegExp(
-					'(?:' // eslint-disable-line prefer-template
-					+ String.raw`<(/?\w*)` // tag ($1)
-					+ '|'
-					+ String.raw`(\{{2,4}|\[\[)\s*([^|{}<>[\]\s][^|{}<>[\]#]*)?` // braces and brackets ($2, $3)
-					+ '|'
-					+ String.raw`(_(?:_(?:(?!__|＿{2})[\p{L}\p{N}_])*)?)` // behavior switch ($4)
-					+ '|'
-					+ String.raw`(＿(?:＿(?:(?!__|＿{2})[\p{L}\p{N}＿])*)?)` // Japanese behavior switch ($5)
-					+ '|'
-					+ String.raw`(?<!\[)\[([a-z:/]*)` // protocol ($6)
-					+ '|'
-					+ String.raw`\[\[\s*(?:${
-						Object.entries(nsid).filter(([, v]) => v === 6).map(([k]) => k).join('|')
-					})\s*:[^[\]{}<>]+\|([^[\]{}<>|=]*)` // image parameter ($7)
-					+ '|'
-					// attribute key ($8, $10)
-					+ String.raw`<(\w+)(?:\s(?:[^<>{}|=\s]+(?:\s*=\s*(?:[^\s"']\S*|(["']).*?\9))?(?=\s))*)?\s(\w*)`
-					+ ')$',
-					'iu',
+			const re = getCompletionRegex(
+					Object.entries(nsid).filter(([, v]) => v === 6).map(([k]) => k).join('|'),
 				),
 				allSwitches = (doubleUnderscore.slice(0, 2) as string[][]).flat().map(s => s.toUpperCase());
 			this.#completionConfig = [
