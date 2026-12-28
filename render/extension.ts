@@ -1,6 +1,4 @@
-import {
-	states,
-} from '../util/constants';
+import {states} from '../util/constants';
 import {newline, sanitizeId, sanitizeAttr, sanitize, newlineToSpace} from '../util/string';
 import {extAttrs} from '../util/sharable';
 import {

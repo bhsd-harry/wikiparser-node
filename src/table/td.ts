@@ -1,6 +1,4 @@
-import {
-	BuildMethod,
-} from '../../util/constants.js';
+import {BuildMethod} from '../../util/constants.js';
 import {
 	getGaps,
 	afterBuild,

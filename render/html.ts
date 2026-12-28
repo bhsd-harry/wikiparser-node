@@ -1,6 +1,4 @@
-import {
-	states,
-} from '../util/constants';
+import {states} from '../util/constants';
 import {formalize} from '../util/html';
 import {
 	toHtml as toHtmlInternal,
