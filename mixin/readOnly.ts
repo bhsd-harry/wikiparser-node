@@ -12,15 +12,14 @@ export const readOnly = (readonly = false) =>
 		// eslint-disable-next-line @typescript-eslint/no-explicit-any
 		descriptor.value = function(this: unknown, ...args: unknown[]): any {
 			const {viewOnly} = Parser;
-			if (!Shadow.running) {
-				Parser.viewOnly = readonly;
+			if (viewOnly === readonly || Shadow.running) {
+				return method.apply(this, args);
 			}
+			Parser.viewOnly = readonly;
 			try {
 				return method.apply(this, args);
 			} finally {
-				if (!Shadow.running) {
-					Parser.viewOnly = viewOnly;
-				}
+				Parser.viewOnly = viewOnly;
 			}
 		};
 	};

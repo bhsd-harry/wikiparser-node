@@ -69,7 +69,7 @@
 	"devDependencies": {
 		"@bhsd/browser": "^2.4.1",
 		"@bhsd/cm-util": "^2.4.3",
-		"@bhsd/code-standard": "^5.4.0",
+		"@bhsd/code-standard": "^5.5.0",
 		"@bhsd/common": "^5.0.0",
 		"@bhsd/nodejs": "^1.5.0",
 		"@bhsd/test-util": "^3.4.2",
