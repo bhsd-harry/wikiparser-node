@@ -60,10 +60,28 @@ export const parseTable = (
 		return data;
 	}
 	const stack: TableTokens[] = [],
-		lines = data.split('\n'),
-		{length} = lines,
 		includeFirst = type === 'root' || type === 'parameter-value' || type === 'ext-inner' && isIsolated(name);
-	let out = includeFirst ? '' : `\n${lines[0]!}`,
+	let start = 0,
+		nl = data.indexOf('\n');
+	if (!includeFirst) {
+		if (nl === -1) {
+			return data;
+		}
+		start = nl + 1;
+		nl = data.indexOf('\n', start);
+	}
+
+	/** 总是以虚拟前导`\n`开头，返回时通过`.slice(1)`剥离 */
+	let out = '',
+
+		/**
+		 * 跟踪已写入`out`的位置：
+		 * - `-1`：尚未进入过任何最外层表格
+		 * - `data.length`：当前处于未闭合的最外层表格内（若直到文档末尾都未闭合，则无需追加任何内容）
+		 * - 其他：上一个最外层表格闭合行的行尾`\n`位置
+		 */
+		lastFlush = -1,
+		nextBrace = -1,
 		top: TableTokens | undefined;
 
 	/**
@@ -87,17 +105,38 @@ export const parseTable = (
 			lastChild.setText(lastChild.toString() + str);
 		}
 	};
-	for (let i = includeFirst ? 0 : 1; i < length; i++) {
-		const outLine = lines[i]!;
+	for (; start !== -1; start = nl === -1 ? -1 : nl + 1, nl = data.indexOf('\n', start)) {
+		const end = nl === -1 ? data.length : nl;
 		top = stack.pop();
-		if (!top && !outLine.includes('{')) {
-			out += `\n${outLine}`;
-			continue;
+		if (!top) {
+			if (nextBrace < start) {
+				nextBrace = data.indexOf('{', start);
+				if (nextBrace === -1) {
+					break;
+				}
+			}
+			if (nextBrace >= end) {
+				continue;
+			}
 		}
-		const [spaces] = reLeadingSpaces.exec(outLine)!,
+		const outLine = data.slice(start, end),
+			[spaces] = reLeadingSpaces.exec(outLine)!,
 			line = outLine.slice(spaces.length),
 			matchesStart = reTableStart.exec(line) as [string, string, string, string, string] | null;
 		if (matchesStart) {
+			// 进入最外层表格前，批量写入此前未处理的原文（不包含当前行前的`\n`）
+			if (!top) {
+				const flush = start - 1;
+				if (lastFlush === -1) {
+					// 首次进入表格且不在第一行时，补上虚拟前导`\n`
+					if (start > 0) {
+						out += `\n${data.slice(0, flush)}`;
+					}
+				} else if (flush > lastFlush) {
+					out += data.slice(lastFlush, flush);
+				}
+				lastFlush = data.length;
+			}
 			while (top && !top.is('td')) {
 				top = stack.pop();
 			}
@@ -114,7 +153,6 @@ export const parseTable = (
 			stack.push(new TableToken(tableSyntax, attr, config, accum) as TableToken);
 			continue;
 		} else if (!top) {
-			out += `\n${outLine}`;
 			continue;
 		}
 		const matches = reTableLine
@@ -134,6 +172,10 @@ export const parseTable = (
 				accum,
 			);
 			push(attr, stack[stack.length - 1]);
+			// 最外层表格闭合，恢复`lastFlush`为当前行尾`\n`位置
+			if (stack.length === 0) {
+				lastFlush = end;
+			}
 		} else if (row) {
 			top = pop(top, stack);
 			if (top.is('tr')) {
@@ -158,5 +200,5 @@ export const parseTable = (
 			stack.push(top, newTd(top, lastSyntax, attr.slice(lastIndex), config, accum));
 		}
 	}
-	return out.slice(1);
+	return lastFlush === -1 ? data : out.slice(1) + data.slice(lastFlush);
 };
