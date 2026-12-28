@@ -135,8 +135,6 @@ let AstRange: typeof LibRange.AstRange | undefined,
 	expandToken: typeof Expand.expandToken | undefined,
 	toHtml: typeof RenderHtml.toHtml | undefined;
 
-const descriptor: PropertyDescriptor = {writable: false};
-
 /* NOT FOR BROWSER END */
 
 /**
@@ -397,7 +395,6 @@ export class Token extends AstElement {
 			this[seal]('name');
 		}
 		if (!Parser.viewOnly && !Shadow.isInternal) {
-			Object.defineProperty(this, 'childNodes', descriptor);
 			Object.freeze(this.childNodes);
 		}
 	}
@@ -603,16 +600,15 @@ export class Token extends AstElement {
 
 		const {childNodes} = this;
 		if (nodes === childNodes) {
-			//
+			return;
 		} else if (this.#isFrozen(childNodes)) {
 			Object.freeze(nodes);
-			Object.defineProperty(this, 'childNodes', {value: nodes});
-
-			/* NOT FOR BROWSER END */
-		} else {
-			// @ts-expect-error not readonly yet
-			this.childNodes = nodes;
 		}
+
+		/* NOT FOR BROWSER END */
+
+		// @ts-expect-error not readonly yet
+		this.childNodes = nodes;
 	}
 
 	/** @internal */

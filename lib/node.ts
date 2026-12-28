@@ -67,22 +67,17 @@ export interface AstNode extends NodeLike {}
 
 /* PRINT ONLY */
 
-const sealedDescriptor: PropertyDescriptor = {
-	enumerable: false,
-	configurable: true,
+const optionalDescriptor: PropertyDescriptor = {enumerable: false, configurable: true},
+	permanentDescriptor: PropertyDescriptor = {
+		enumerable: false,
+		configurable: true,
 
-	/* NOT FOR BROWSER */
+		/* NOT FOR BROWSER */
 
-	writable: false,
-};
+		writable: false,
+	};
 
 /* PRINT ONLY END */
-
-/* NOT FOR BROWSER */
-
-const unwritableDescriptor: PropertyDescriptor = {enumerable: true, configurable: true, writable: false};
-
-/* NOT FOR BROWSER END */
 
 /**
  * Node-like
@@ -515,15 +510,11 @@ export abstract class AstNode implements AstNodeBase {
 			if (Shadow.isInternal) {
 				return;
 			} else if (permanent) {
-				Object.defineProperty(this, key, sealedDescriptor);
+				Object.defineProperty(this, key, permanentDescriptor);
 				return;
 			}
 			if (!this[key as keyof this]) {
-				Object.defineProperty(this, key, sealedDescriptor);
-
-				/* NOT FOR BROWSER */
-			} else if (!Parser.viewOnly) {
-				Object.defineProperty(this, key, unwritableDescriptor);
+				Object.defineProperty(this, key, optionalDescriptor);
 			}
 
 			/* NOT FOR BROWSER */

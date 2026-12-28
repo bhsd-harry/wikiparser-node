@@ -33,8 +33,6 @@ import type {AttributeToken, TranscludeToken, Token} from '../internal.js';
 import {readOnly} from '../mixin/readOnly.js';
 import {cached} from '../mixin/cached.js';
 
-const dataDescriptor: PropertyDescriptor = {writable: false, enumerable: true, configurable: true};
-
 /* NOT FOR BROWSER END */
 
 const sp = /* #__PURE__ */ (() => String.raw`[${zs}\t]*`)(),
@@ -124,12 +122,6 @@ export class AstText extends AstNode {
 	declare readonly name: undefined;
 	declare readonly data: string;
 
-	/* NOT FOR BROWSER */
-
-	#writable = true;
-
-	/* NOT FOR BROWSER END */
-
 	override get type(): 'text' {
 		return 'text';
 	}
@@ -158,15 +150,7 @@ export class AstText extends AstNode {
 	/** @param text 包含文本 */
 	constructor(text: string) {
 		super();
-		if (Parser.viewOnly || Shadow.isInternal) {
-			this.data = text;
-
-			/* NOT FOR BROWSER */
-		} else {
-			this.#writable = false;
-			dataDescriptor.value = text;
-			Object.defineProperty(this, 'data', dataDescriptor);
-		}
+		this.data = text;
 	}
 
 	/** @internal */
@@ -432,15 +416,8 @@ export class AstText extends AstNode {
 
 	/** @internal */
 	[writeData](text: string): void {
-		if (this.#writable) {
-			// @ts-expect-error not readonly
-			this.data = text;
-
-			/* NOT FOR BROWSER */
-		} else {
-			dataDescriptor.value = text;
-			Object.defineProperty(this, 'data', dataDescriptor);
-		}
+		// @ts-expect-error not readonly
+		this.data = text;
 	}
 
 	/**
