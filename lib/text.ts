@@ -45,21 +45,13 @@ export class AstText extends AstNode {
 	}
 
 	/**
-	 * 修改内容
-	 * @param text 新内容
-	 */
-	#setData(text: string): void {
-		this[writeData](text);
-	}
-
-	/**
 	 * Replace the text
 	 *
 	 * 替换字符串
 	 * @param text new text / 替换的字符串
 	 */
 	replaceData(text: string): void {
-		this.#setData(text);
+		this[writeData](text);
 	}
 
 	/**
@@ -70,7 +62,7 @@ export class AstText extends AstNode {
 	 * @param count number of characters to be deleted / 删减字符数
 	 */
 	deleteData(offset: number, count = Infinity): void {
-		this.#setData(
+		this.replaceData(
 			this.data.slice(0, offset)
 			+ (offset < 0 && offset + count >= 0 ? '' : this.data.slice(offset + count)),
 		);
