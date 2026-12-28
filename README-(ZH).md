@@ -24,6 +24,17 @@ WikiParser-Node 是一款由 [Bhsd](https://github.com/bhsd-harry) 开发的基�
 
 WikiParser-Node 已使用包含约 3,000 个测试用例的官方 [MediaWiki PHP 解析器测试集](https://gerrit.wikimedia.org/r/plugins/gitiles/mediawiki/core/+/refs/heads/master/tests/parser/)进行了广泛的测试，这些测试用例涵盖了维基文本的各种边缘情况和特殊情况。测试结果可在[这里](https://bhsd-harry.github.io/wikiparser-node/tests.html)查看。
 
+## 使用者
+
+<div align="center">
+<a href="https://helix-editor.com/" title="Helix（维基文本 LSP）"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
+<a href="https://www.qbittorrent.org/" title="qBittorrent (CI)"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
+<a href="https://www.mediawiki.org/" title="MediaWiki（CodeMirror 扩展）"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
+<a href="https://euporie.readthedocs.io/en/latest/" title="euporie（维基文本 LSP）"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a>
+<a href="https://flow-control.dev/" title="Flow Control（维基文本 LSP）"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a>
+<a href="https://lsp.sublimetext.io/" title="LSP for Sublime Text（维基文本）"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
+</div>
+
 ## 为什么选择 WikiParser-Node
 
 - **维基文本与语法树的双向转换**：将维基文本解析为语法树，查询并修改节点后可以安全地写回有效的维基文本，适用于需要程序化编辑的机器人和自动化脚本。
@@ -31,17 +42,6 @@ WikiParser-Node 已使用包含约 3,000 个测试用例的官方 [MediaWiki PHP
 - **浏览器与编辑器集成**：可与 [CodeMirror](https://www.npmjs.com/package/@bhsd/codemirror-mediawiki)、[Monaco](https://www.npmjs.com/package/monaco-wiki) 等编辑器配合使用，并已集成到 MediaWiki 官方的 [CodeMirror 扩展](https://www.mediawiki.org/wiki/Extension:CodeMirror)中。
 - **大规模适用性**：在消费级硬件上对英文维基百科数据库转储文件进行解析与校验的[实际案例](https://lint-wiki-dumps.toolforge.org/)表明，处理百万级规模工作负载是可行的。
 - **透明的质量信号**：本仓库包含[持续集成](https://github.com/bhsd-harry/wikiparser-node/actions/workflows/node.js.yml)与 [CodeQL](https://github.com/bhsd-harry/wikiparser-node/actions/workflows/codeql.yml) 检查、公开的[解析器测试报告](https://bhsd-harry.github.io/wikiparser-node/tests.html)以及覆盖率报告。
-
-## 使用者
-
-<div align="center">
-<a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
-<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
-<a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
-<a href="https://euporie.readthedocs.io/en/latest/"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a
-<a href="https://flow-control.dev/"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a>
-<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
-</div>
 
 ## 其他版本
 

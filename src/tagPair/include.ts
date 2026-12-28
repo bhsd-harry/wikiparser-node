@@ -15,6 +15,8 @@ import {Shadow} from '../../util/debug.js';
 
 /* NOT FOR BROWSER END */
 
+const rules = ['no-ignored', 'unclosed-comment'] as const;
+
 /**
  * `<includeonly>`, `<noinclude>` or `<onlyinclude>`
  *
@@ -77,7 +79,6 @@ export abstract class IncludeToken extends TagPairToken {
 			const errors: LintError[] = [],
 				{firstChild, closed, name} = this,
 				rect = new BoundingRect(this, start),
-				rules = ['no-ignored', 'unclosed-comment'] as const,
 				{lintConfig} = Parser,
 				{computeEditInfo} = lintConfig,
 				s = rules.map(rule => lintConfig.getSeverity(rule, 'include'));

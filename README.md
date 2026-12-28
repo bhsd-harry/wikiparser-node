@@ -34,6 +34,18 @@ WikiParser-Node has been extensively tested against the official
 with ~3,000 test cases, covering various edge cases and peculiarities of
 Wikitext. These tests are available [here](https://bhsd-harry.github.io/wikiparser-node/tests.html).
 
+## Used by
+<!-- markdownlint-disable line-length -->
+<div align="center">
+<a href="https://helix-editor.com/" title="Helix (Wikitext LSP)"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
+<a href="https://www.qbittorrent.org/" title="qBittorrent (CI)"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
+<a href="https://www.mediawiki.org/" title="MediaWiki (CodeMirror extension)"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
+<a href="https://euporie.readthedocs.io/en/latest/" title="euporie (Wikitext LSP)"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a>
+<a href="https://flow-control.dev/" title="Flow Control (Wikitext LSP)"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a>
+<a href="https://lsp.sublimetext.io/" title="LSP for Sublime Text (Wikitext)"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
+</div>
+<!-- markdownlint-enable line-length -->
+
 ## Why WikiParser-Node
 
 - **Round-trip editing for bots and automation**: parse Wikitext into an AST,
@@ -50,18 +62,6 @@ Wikitext. These tests are available [here](https://bhsd-harry.github.io/wikipars
   [CodeQL](https://github.com/bhsd-harry/wikiparser-node/actions/workflows/codeql.yml),
   public [parser-test results](https://bhsd-harry.github.io/wikiparser-node/tests.html),
   and coverage are all visible in this repository.
-
-## Used by
-<!-- markdownlint-disable line-length -->
-<div align="center">
-<a href="https://helix-editor.com/"><img src="https://helix-editor.com/logo.svg" width="50" height="50" alt="Helix"></a>
-<a href="http://www.qbittorrent.org/"><img src="https://raw.githubusercontent.com/qbittorrent/qBittorrent/master/src/icons/qbittorrent-tray.svg" width="50" height="50" alt="qBittorrent"></a>
-<a href="https://www.mediawiki.org/"><img src="https://www.mediawiki.org/static/images/icons/mediawikiwiki.svg" width="50" height="50" alt="MediaWiki"></a>
-<a href="https://euporie.readthedocs.io/en/latest/"><img src="https://raw.githubusercontent.com/joouha/euporie/dev/docs/_static/favicon.svg" width="50" height="50" alt="euporie"></a>
-<a href="https://flow-control.dev/"><img src="https://github.com/neurocyte/flow-website/blob/master/assets/img/flow-control.png?raw=true" width="50" height="50" alt="Flow Control"></a>
-<a href="https://lsp.sublimetext.io/"><img src="https://raw.githubusercontent.com/sublimelsp/LSP/main/icons/lsp_logo.svg" width="50" height="50" alt="LSP for Sublime Text"></a>
-</div>
-<!-- markdownlint-enable line-length -->
 
 ## Other Versions
 

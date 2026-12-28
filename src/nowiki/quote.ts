@@ -31,6 +31,8 @@ export interface QuoteToken extends SyntaxBase {}
 
 /* NOT FOR BROWSER END */
 
+const rules = ['lonely-apos', 'bold-header'] as const;
+
 /**
  * `''` and `'''`
  *
@@ -96,7 +98,6 @@ export abstract class QuoteToken extends NowikiBaseToken {
 				previousData = previousSibling?.type === 'text' ? previousSibling.data : undefined,
 				errors: LintError[] = [],
 				rect = new BoundingRect(this, start),
-				rules = ['lonely-apos', 'bold-header'] as const,
 				{lintConfig} = Parser,
 				{computeEditInfo} = lintConfig,
 				severities = [undefined, 'word'].map(key => lintConfig.getSeverity(rules[0], key)),

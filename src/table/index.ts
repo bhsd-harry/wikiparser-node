@@ -297,6 +297,8 @@ const moveCol = (table: TableToken, x: number, reference: number, after?: boolea
 
 /* NOT FOR BROWSER END */
 
+const rules = ['unclosed-table', 'table-layout'] as const;
+
 export type TableTokens = TableToken | TrToken | TdToken;
 
 /** @extends {Array<TableCoords[]>} */
@@ -398,7 +400,6 @@ export abstract class TableToken extends TrBaseToken {
 		LINT: {
 			const errors = super.lint(start, depth, re),
 				rect = new BoundingRect(this, start),
-				rules = ['unclosed-table', 'table-layout'] as const,
 				s = rules.map(rule => Parser.lintConfig.getSeverity(rule));
 			if (s[0] && !this.closed) {
 				errors.push(generateForChild(this.firstChild, rect, rules[0], 'unclosed-table', s[0]));
