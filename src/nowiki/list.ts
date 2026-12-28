@@ -1,9 +1,13 @@
+import {getRegex} from '@bhsd/common';
 import {generateForSelf} from '../../util/lint.js';
 import Parser from '../../index.js';
 import {ListBaseToken} from './listBase.js';
 import type {LintError, TokenTypes} from '../../base.js';
 
 const linkTypes = new Set<TokenTypes | 'text' | undefined>(['link', 'category', 'file']);
+const getLintRegex = getRegex<string[]>(
+	redirection => new RegExp(String.raw`^(?:${redirection.join('|')})[^\S\n]*(?::[^\S\n]*)?$`, 'iu'),
+);
 
 /**
  * `;:*#` at the start of a line
@@ -33,14 +37,7 @@ export abstract class ListToken extends ListBaseToken {
 				/* PRINT ONLY END */
 
 				if (nextSibling?.type === 'text' && linkTypes.has(nextSibling.nextSibling?.type)) {
-					// eslint-disable-next-line @typescript-eslint/no-unused-expressions
-					/^redirect[^\S\n]*(?::[^\S\n]*)?$/iu;
-					const re = new RegExp(
-						String.raw`^(?:${
-							this.getConfig().redirection.join('|')
-						})[^\S\n]*(?::[^\S\n]*)?$`,
-						'iu',
-					);
+					const re = getLintRegex(this.getConfig().redirection);
 					if (re.test(`#${nextSibling.data}`)) {
 						const e = generateForSelf(nextSibling, {start: start + 1}, rule, 'redirect-like', s);
 						e.startIndex--;

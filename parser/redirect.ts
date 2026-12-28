@@ -1,7 +1,13 @@
+import {getRegex} from '@bhsd/common';
 import Parser from '../index';
 import {RedirectToken} from '../src/redirect';
 import type {Config} from '../base';
 import type {Token} from '../internal';
+
+const getRedirectRegex = getRegex<string[]>(redirection => new RegExp(
+	String.raw`^(\s*)((?:${redirection.join('|')})\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)`,
+	'iu',
+));
 
 /**
  * 解析重定向
@@ -10,9 +16,7 @@ import type {Token} from '../internal';
  * @param accum
  */
 export const parseRedirect = (wikitext: string, config: Config, accum: Token[]): string | false => {
-	config.regexRedirect ??= new RegExp(String.raw`^(\s*)((?:${
-		config.redirection.join('|')
-	})\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)`, 'iu');
+	config.regexRedirect ??= getRedirectRegex(config.redirection);
 	const mt = config.regexRedirect.exec(wikitext);
 	if (
 		mt

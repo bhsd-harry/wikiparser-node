@@ -1,9 +1,14 @@
+import {getRegex} from '@bhsd/common';
 import {ConverterToken} from '../src/converter';
 import type {Config} from '../base';
 import type {Token} from '../internal';
 
 const regex1 = /-\{/gu,
 	regex2 = /-\{|\}-/gu;
+const getConverterRegex = getRegex<string[]>(variants => new RegExp(
+	String.raw`;(?=(?:[^;]*?=>)?\s*(?:${variants.join('|')})\s*:|(?:\s|\0\d+[cn]\x7F)*$)`,
+	'u',
+));
 
 /**
  * 解析语言变体转换
@@ -16,10 +21,7 @@ export const parseConverter = (wikitext: string, config: Config, accum: Token[])
 	if (firstLbrace === -1 || !wikitext.includes('}-', firstLbrace + 2)) {
 		return wikitext;
 	}
-	config.regexConverter ??= new RegExp(
-		String.raw`;(?=(?:[^;]*?=>)?\s*(?:${config.variants.join('|')})\s*:|(?:\s|\0\d+[cn]\x7F)*$)`,
-		'u',
-	);
+	config.regexConverter ??= getConverterRegex(config.variants);
 	const stack: RegExpExecArray[] = [];
 	let regex = regex1;
 	regex.lastIndex = 0;

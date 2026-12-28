@@ -1,3 +1,4 @@
+import {getRegex} from '@bhsd/common';
 import {
 	provideValues,
 	generateForChild,
@@ -67,6 +68,7 @@ const insecureStyle =
 		'itemscope',
 		'itemtype',
 	]);
+const getLintRegex = getRegex(protocol => new RegExp(String.raw`^(?:${protocol}|//)\S+$`, 'iu'));
 
 /**
  * attribute of extension and HTML tags
@@ -318,8 +320,7 @@ export abstract class AttributeToken extends Token {
 						name === 'href'
 						|| type === 'ext-attr' && tag === 'img' && name === 'src'
 					)
-					&& !new RegExp(String.raw`^(?:${this.getConfig().protocol}|//)\S+$`, 'iu')
-						.test(value);
+					&& !getLintRegex(this.getConfig().protocol).test(value);
 				if (simple && !valueIssue && type !== 'ext-attr') {
 					const data = provideValues(tag, name),
 						v = value.toLowerCase();
