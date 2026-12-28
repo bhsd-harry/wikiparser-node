@@ -1,9 +1,19 @@
+import {getRegex} from '@bhsd/common';
 import {zs, extUrlChar, extUrlCharFirst} from '../util/string';
 import {safePatternReplace} from '../util/replace';
 import {ExtLinkToken} from '../src/extLink';
 import {MagicLinkToken} from '../src/magicLink';
 import type {Config} from '../base';
 import type {Token} from '../internal';
+
+// eslint-disable-next-line @typescript-eslint/no-unused-expressions
+/\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:ftp:\/\/|\/\/)(?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])|\0\d+m\x7F)[^[\]<>"\t\n\p{Zs}]*(?=[[\]<>"\t\p{Zs}]|\0\d)))(\p{Zs}*(?!\p{Zs}))/giu;
+const getExtlinkRegex = getRegex(protocol => new RegExp(
+	String.raw`\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:${protocol}|//)${extUrlCharFirst}|\0\d+m\x7F)${
+		extUrlChar
+	}(?=[[\]<>"\t${zs}]|\0\d)))([${zs}]*(?![${zs}]))`,
+	'giu',
+));
 
 /**
  * 解析外部链接
@@ -17,14 +27,7 @@ export const parseExternalLinks = (wikitext: string, config: Config, accum: Toke
 	if (firstLbrack === -1 || !wikitext.includes(']', firstLbrack + 1)) {
 		return wikitext;
 	}
-	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
-	/\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:ftp:\/\/|\/\/)(?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])|\0\d+m\x7F)[^[\]<>"\t\n\p{Zs}]*(?=[[\]<>"\t\p{Zs}]|\0\d)))(\p{Zs}*(?!\p{Zs}))/giu;
-	config.regexExternalLinks ??= new RegExp(
-		String.raw`\[((?:\0\d+[cn]\x7F)*(?:\0\d+f\x7F|(?:(?:${config.protocol}|//)${extUrlCharFirst}|\0\d+m\x7F)${
-			extUrlChar
-		}(?=[[\]<>"\t${zs}]|\0\d)))([${zs}]*(?![${zs}]))`,
-		'giu',
-	);
+	config.regexExternalLinks ??= getExtlinkRegex(config.protocol);
 	const re = config.regexExternalLinks;
 	return safePatternReplace(wikitext, re, ']', (text, [, url, space]) => {
 		if (/[\x01-\x08\x0A-\x1F\uFFFD]/u.test(text)) {

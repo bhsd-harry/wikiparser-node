@@ -1,7 +1,15 @@
+import {getRegex} from '@bhsd/common';
 import Parser from '../index';
 import {RedirectToken} from '../src/redirect';
 import type {Config} from '../base';
 import type {Token} from '../internal';
+
+// eslint-disable-next-line @typescript-eslint/no-unused-expressions
+/^(\s*)((?:#redirect|#重定向)\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)/iu;
+const getRedirectRegex = getRegex<string[]>(redirection => new RegExp(
+	String.raw`^(\s*)((?:${redirection.join('|')})\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)`,
+	'iu',
+));
 
 /**
  * 解析重定向
@@ -10,11 +18,7 @@ import type {Token} from '../internal';
  * @param accum
  */
 export const parseRedirect = (wikitext: string, config: Config, accum: Token[]): string | false => {
-	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
-	/^(\s*)((?:#redirect|#重定向)\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)/iu;
-	config.regexRedirect ??= new RegExp(String.raw`^(\s*)((?:${
-		config.redirection.join('|')
-	})\s*(?::\s*)?)\[\[([^\n|\]]+)(\|.*?)?\]\](\s*)`, 'iu');
+	config.regexRedirect ??= getRedirectRegex(config.redirection);
 	const mt = config.regexRedirect.exec(wikitext);
 	if (
 		mt

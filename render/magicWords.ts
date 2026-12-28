@@ -1,5 +1,6 @@
 /* eslint-disable jsdoc/require-jsdoc */
 import {posix} from 'path';
+import {getRegex} from '@bhsd/common';
 import {expr, phpString} from '../vendor/expr';
 import {escape, replaceEntities, sanitizeId, decodeHtml} from '../util/string';
 import {getId} from '../util/html';
@@ -163,6 +164,15 @@ const parseUrl = ({server = '', articlePath = ''}: Config): [URL, number] => {
 	},
 	dictHtml2 = {'+': '&#43;', '-': '&#45;', _: '&#95;', '~': '&#126;'},
 	dictHtml3 = {_: '&#95;', '~': '&#126;'},
+	getEscapeRegex = getRegex(protocol => new RegExp(
+		String.raw`\b(${
+			protocol.split('|')
+				.filter(p => p.endsWith(':'))
+				.map(p => p.slice(0, -1))
+				.join('|')
+		}):`,
+		'giu',
+	)),
 	wfEscapeWikiText = (text: string, config: Config): string => {
 		if (!text) {
 			return '';
@@ -175,15 +185,7 @@ const parseUrl = ({server = '', articlePath = ''}: Config): [URL, number] => {
 			+ output.slice(1);
 		output = output.slice(0, -1)
 			+ output.at(-1)!.replace(/[_~]/u, m => dictHtml3[m as keyof typeof dictHtml3]);
-		const re = new RegExp(
-			String.raw`\b(${
-				config.protocol.split('|')
-					.filter(p => p.endsWith(':'))
-					.map(p => p.slice(0, -1))
-					.join('|')
-			}):`,
-			'giu',
-		);
+		const re = getEscapeRegex(config.protocol);
 		return output.replace(re, '$1&#58;');
 	},
 	pagenamee = (page: string): string => encodeURI(page.replaceAll(' ', '_')),

@@ -1,3 +1,4 @@
+import {getRegex} from '@bhsd/common';
 import {zs, extUrlChar, extUrlCharFirst} from '../util/string';
 import {MagicLinkToken} from '../src/magicLink';
 import type {Config} from '../base';
@@ -7,6 +8,12 @@ const space = String.raw`[${zs}\t]|&nbsp;|&#0*160;|&#x0*a0;`,
 	sp = `(?:${space})+`,
 	spdash = `(?:${space}|-)`,
 	magicLinkPattern = String.raw`(?:RFC|PMID)${sp}\d+\b|ISBN${sp}(?:97[89]${spdash}?)?(?:\d${spdash}?){9}[\dx]\b`;
+// eslint-disable-next-line @typescript-eslint/no-unused-expressions
+/(^|[^\p{L}\p{N}_])(?:(?:ftp:\/\/|http:\/\/)((?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])[^[\]<>"\0\t\n\p{Zs}]*)|(?:rfc|pmid)[\p{Zs}\t]+\d+\b|isbn[\p{Zs}\t]+(?:97[89][\p{Zs}\t-]?)?(?:\d[\p{Zs}\t-]?){9}[\dx]\b)/giu;
+const getMagicLinkRegex = getRegex(protocol => new RegExp(
+	String.raw`(^|[^\p{L}\p{N}_])(?:(?:${protocol})(${extUrlCharFirst}${extUrlChar})|${magicLinkPattern})`,
+	'giu',
+));
 
 /**
  * 解析自由外链
@@ -18,14 +25,7 @@ export const parseMagicLinks = (wikitext: string, config: Config, accum: Token[]
 	if (!/:|ISBN|RFC|PMID/u.test(wikitext)) {
 		return wikitext;
 	}
-	// eslint-disable-next-line @typescript-eslint/no-unused-expressions
-	/(^|[^\p{L}\p{N}_])(?:(?:ftp:\/\/|http:\/\/)((?:\[[\da-f:.]+\]|[^[\]<>"\t\n\p{Zs}])[^[\]<>"\0\t\n\p{Zs}]*)|(?:rfc|pmid)[\p{Zs}\t]+\d+\b|isbn[\p{Zs}\t]+(?:97[89][\p{Zs}\t-]?)?(?:\d[\p{Zs}\t-]?){9}[\dx]\b)/giu;
-	config.regexMagicLinks ??= new RegExp(
-		String.raw`(^|[^\p{L}\p{N}_])(?:(?:${
-			config.protocol
-		})(${extUrlCharFirst}${extUrlChar})|${magicLinkPattern})`,
-		'giu',
-	);
+	config.regexMagicLinks ??= getMagicLinkRegex(config.protocol);
 	return wikitext.replace(config.regexMagicLinks, (m, lead: string, p1: string | undefined) => {
 		let url = lead ? m.slice(lead.length) : m;
 		if (p1) {

@@ -1,3 +1,4 @@
+import {getRegex} from '@bhsd/common';
 import {removeComment} from '../util/string';
 import Parser from '../index';
 import {parseQuotes} from './quotes';
@@ -12,6 +13,8 @@ const regexImg = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(\||\0\d+!\x7F)(.*)$/su,
 	regexInExt = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])+)(?:(\||\0\d+!\x7F)(.*?[^\]]))?\]\](.*)$/su,
 	regexNormal = /^((?:(?!\0\d+!\x7F)[^\n[\]{}|])*)(?:(\||\0\d+!\x7F)(.*?[^\]])?)?\]\](.*)$/su,
 	regexInvalid = /\0\d+[exhbru]\x7F/u;
+/^\s*(?:ftp:\/\/|mailto:)/iu; // eslint-disable-line @typescript-eslint/no-unused-expressions
+const getLinkRegex = getRegex(protocol => new RegExp(String.raw`^\s*(?:${protocol})`, 'iu'));
 
 /**
  * 解析内部链接
@@ -26,8 +29,7 @@ export const parseLinks = (wikitext: string, config: Config, accum: Token[], pag
 	if (firstLbrack === -1 || !wikitext.includes(']]', firstLbrack + 2)) {
 		return wikitext;
 	}
-	/^\s*(?:ftp:\/\/|mailto:)/iu; // eslint-disable-line @typescript-eslint/no-unused-expressions
-	config.regexLinks ??= new RegExp(String.raw`^\s*(?:${config.protocol})`, 'iu');
+	config.regexLinks ??= getLinkRegex(config.protocol);
 	const regex = config.inExt ? regexInExt : regexNormal,
 		bits = wikitext.split('[['),
 		{length} = bits;
