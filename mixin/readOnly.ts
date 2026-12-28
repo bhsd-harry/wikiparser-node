@@ -7,16 +7,20 @@ import Parser from '../index.js';
  */
 export const readOnly = (readonly = false) =>
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	(method: Function) => function(this: unknown, ...args: unknown[]): any {
-		const {viewOnly} = Parser;
-		if (!Shadow.running) {
-			Parser.viewOnly = readonly;
-		}
-		try {
-			return method.apply(this, args);
-		} finally {
+	(_: unknown, __: unknown, descriptor: TypedPropertyDescriptor<any>): void => {
+		const method: Function = descriptor.value;
+		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		descriptor.value = function(this: unknown, ...args: unknown[]): any {
+			const {viewOnly} = Parser;
 			if (!Shadow.running) {
-				Parser.viewOnly = viewOnly;
+				Parser.viewOnly = readonly;
 			}
-		}
+			try {
+				return method.apply(this, args);
+			} finally {
+				if (!Shadow.running) {
+					Parser.viewOnly = viewOnly;
+				}
+			}
+		};
 	};

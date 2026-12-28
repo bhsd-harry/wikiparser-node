@@ -64,6 +64,8 @@ const accepted = getAcceptable({SyntaxToken: 0, AttributesToken: 1, Token: 2});
 
 /* NOT FOR BROWSER END */
 
+const getSyntax = Symbol('getSyntax');
+
 /**
  * 根据单元格语法最后一个字符判断单元格类型
  * @param syntax 单元格语法
@@ -115,7 +117,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** cell type / 单元格类型 */
 	get subtype(): TdSubtypes {
-		return this.#getSyntax().subtype;
+		return this[getSyntax]().subtype;
 	}
 
 	/* NOT FOR BROWSER */
@@ -178,7 +180,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** 表格语法信息 */
 	@cached(false)
-	#getSyntax(): TdSyntax {
+	[getSyntax](): TdSyntax {
 		const {previousSibling} = this,
 			syntax = this.firstChild.text(),
 
@@ -202,7 +204,7 @@ export abstract class TdToken extends TableBaseToken {
 			};
 		}
 		// eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion
-		const result = (previousSibling as TdToken).#getSyntax();
+		const result = (previousSibling as TdToken)[getSyntax]();
 		return {
 			subtype:
 				subtype === 'th'
@@ -409,7 +411,7 @@ export abstract class TdToken extends TableBaseToken {
 				return;
 			}
 		}
-		const {subtype, escape} = this.#getSyntax();
+		const {subtype, escape} = this[getSyntax]();
 		this.setSyntax(subtype, escape);
 	}
 
@@ -420,7 +422,7 @@ export abstract class TdToken extends TableBaseToken {
 	 */
 	independence(): void {
 		if (!this.isIndependent()) {
-			const {subtype, escape} = this.#getSyntax();
+			const {subtype, escape} = this[getSyntax]();
 			this.setSyntax(subtype, escape);
 		}
 	}

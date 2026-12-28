@@ -421,11 +421,13 @@ export class AstText extends AstNode {
 	}
 
 	/**
-	 * 修改内容
-	 * @param text 新内容
+	 * Replace the text
+	 *
+	 * 替换字符串
+	 * @param text new text / 替换的字符串
 	 */
 	@readOnly()
-	#setData(text: string): void {
+	replaceData(text: string): void {
 		/* NOT FOR BROWSER */
 
 		const {data} = this;
@@ -440,16 +442,6 @@ export class AstText extends AstNode {
 			const e = new Event('text', {bubbles: true});
 			this.dispatchEvent(e, {type: 'text', oldText: data});
 		}
-	}
-
-	/**
-	 * Replace the text
-	 *
-	 * 替换字符串
-	 * @param text new text / 替换的字符串
-	 */
-	replaceData(text: string): void {
-		this.#setData(text);
 	}
 
 	/**
@@ -519,7 +511,7 @@ export class AstText extends AstNode {
 					this.splitText(i + 1);
 				}
 				parentNode.insertAt(Shadow.run(callback), index);
-				this.#setData(this.data.slice(0, i));
+				this.replaceData(this.data.slice(0, i));
 			}
 		}
 	}
@@ -547,7 +539,7 @@ export class AstText extends AstNode {
 	 * @param text text to be inserted / 添加的字符串
 	 */
 	appendData(text: string): void {
-		this.#setData(this.data + text);
+		this.replaceData(this.data + text);
 	}
 
 	/**
@@ -558,7 +550,7 @@ export class AstText extends AstNode {
 	 * @param count number of characters to be deleted / 删减字符数
 	 */
 	deleteData(offset: number, count = Infinity): void {
-		this.#setData(
+		this.replaceData(
 			this.data.slice(0, offset)
 			+ (offset < 0 && offset + count >= 0 ? '' : this.data.slice(offset + count)),
 		);
@@ -572,7 +564,7 @@ export class AstText extends AstNode {
 	 * @param text text to be inserted / 待插入的字符串
 	 */
 	insertData(offset: number, text: string): void {
-		this.#setData(this.data.slice(0, offset) + text + this.data.slice(offset));
+		this.replaceData(this.data.slice(0, offset) + text + this.data.slice(offset));
 	}
 
 	/**
@@ -649,7 +641,7 @@ export class AstText extends AstNode {
 						this.deleteData(length + this.data.slice(length).indexOf('\n'));
 					}
 					for (const space of spaces) {
-						space.#setData('');
+						space.replaceData('');
 					}
 					spaces.length = 0;
 				}
@@ -657,7 +649,7 @@ export class AstText extends AstNode {
 			}
 			if (hasCommentOrCat && mt2 || nextSibling?.is('table')) {
 				if (index === -1) {
-					this.#setData(this.data.trimEnd());
+					this.replaceData(this.data.trimEnd());
 				} else {
 					this.deleteData(index + (mt2 ? 0 : 1));
 					if (mt2) {
@@ -665,7 +657,7 @@ export class AstText extends AstNode {
 					}
 				}
 				for (const space of spaces) {
-					space.#setData('');
+					space.replaceData('');
 				}
 			}
 		}
