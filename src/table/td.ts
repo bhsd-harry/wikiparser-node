@@ -30,6 +30,8 @@ declare interface TdSyntax {
 	subtype: TdSubtypes;
 }
 
+const getSyntax = Symbol('getSyntax');
+
 /**
  * 根据单元格语法最后一个字符判断单元格类型
  * @param syntax 单元格语法
@@ -68,7 +70,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** cell type / 单元格类型 */
 	get subtype(): TdSubtypes {
-		return this.#getSyntax().subtype;
+		return this[getSyntax]().subtype;
 	}
 
 	/**
@@ -104,7 +106,7 @@ export abstract class TdToken extends TableBaseToken {
 
 	/** 表格语法信息 */
 	@cached(false)
-	#getSyntax(): TdSyntax {
+	[getSyntax](): TdSyntax {
 		const {previousSibling} = this,
 			syntax = this.firstChild.text(),
 			subtype = parseSubtype(syntax);
@@ -116,7 +118,7 @@ export abstract class TdToken extends TableBaseToken {
 				subtype,
 			};
 		}
-		const result = (previousSibling as TdToken).#getSyntax();
+		const result = (previousSibling as TdToken)[getSyntax]();
 		return {
 			subtype:
 				result.subtype,
