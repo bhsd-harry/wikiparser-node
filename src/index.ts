@@ -1,10 +1,7 @@
 import {
 	text,
 } from '../util/string.js';
-import {
-	MAX_STAGE,
-	BuildMethod,
-} from '../util/constants.js';
+import {MAX_STAGE, BuildMethod} from '../util/constants.js';
 import {
 	setChildNodes,
 } from '../util/debug.js';
