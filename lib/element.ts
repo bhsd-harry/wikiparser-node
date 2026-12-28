@@ -2,9 +2,7 @@ import {
 	text,
 } from '../util/string.js';
 import {setChildNodes} from '../util/debug.js';
-import {
-	MAX_DEPTH,
-} from '../util/constants.js';
+import {MAX_DEPTH} from '../util/constants.js';
 import {
 	isInside,
 	append,

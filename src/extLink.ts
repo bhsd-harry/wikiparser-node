@@ -1,6 +1,4 @@
-import {
-	MAX_STAGE,
-} from '../util/constants.js';
+import {MAX_STAGE} from '../util/constants.js';
 import {generateForSelf} from '../util/lint.js';
 import {
 	isInside,

@@ -1,7 +1,5 @@
 import {generateForChild, fixBy, fixByPipe} from '../../util/lint.js';
-import {
-	BuildMethod,
-} from '../../util/constants.js';
+import {BuildMethod} from '../../util/constants.js';
 import {
 	getGaps,
 	afterBuild,
