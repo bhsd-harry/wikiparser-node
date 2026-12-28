@@ -18,7 +18,11 @@ import type {
 } from '../base.js';
 import type {
 	AstText,
+	QuoteToken,
 } from '../internal.js';
+
+const rules = ['h1', 'unbalanced-header', 'format-leakage'] as const,
+	isQuote = isToken('quote');
 
 /**
  * section heading
@@ -108,7 +112,6 @@ export abstract class HeadingToken extends Token {
 				unbalanced = this.#lint(),
 				rect = new BoundingRect(this, start),
 				s = this.inHtmlAttrs(),
-				rules = ['h1', 'unbalanced-header', 'format-leakage'] as const,
 				{lintConfig} = Parser,
 				{computeEditInfo, fix} = lintConfig,
 				severities = rules.map(rule => lintConfig.getSeverity(rule, 'apostrophe'));
@@ -153,10 +156,20 @@ export abstract class HeadingToken extends Token {
 				}
 			}
 			if (severities[2]) {
-				const rootStr = this.getRootNode().toString(),
-					quotes = firstChild.childNodes.filter(isToken('quote')),
-					boldQuotes = quotes.filter(({bold}) => bold),
-					italicQuotes = quotes.filter(({italic}) => italic);
+				const boldQuotes: QuoteToken[] = [],
+					italicQuotes: QuoteToken[] = [];
+				for (const child of firstChild.childNodes) {
+					if (isQuote(child)) {
+						if (child.bold) {
+							boldQuotes.push(child);
+						}
+						if (child.italic) {
+							italicQuotes.push(child);
+						}
+					}
+				}
+				const innerStart = start + level,
+					end = innerStart + innerStr.length;
 				if (boldQuotes.length % 2) {
 					const e = generateForChild(
 						boldQuotes[boldQuotes.length - 1]!,
@@ -170,9 +183,8 @@ export abstract class HeadingToken extends Token {
 						severities[2],
 					);
 					if (computeEditInfo || fix) {
-						const end = start + level + innerStr.length,
-							remove = fixByRemove(e);
-						if (rootStr.slice(e.endIndex, end).trim()) {
+						const remove = fixByRemove(e);
+						if (innerStr.slice(e.endIndex - innerStart).trim()) {
 							if (computeEditInfo) {
 								e.suggestions = [
 									remove,
@@ -196,8 +208,7 @@ export abstract class HeadingToken extends Token {
 						severities[2],
 					);
 					if (computeEditInfo || fix) {
-						const end = start + level + innerStr.length;
-						if (rootStr.slice(e.endIndex, end).trim()) {
+						if (innerStr.slice(e.endIndex - innerStart).trim()) {
 							if (computeEditInfo) {
 								e.suggestions = [fixByClose(end, `''`)];
 							}
