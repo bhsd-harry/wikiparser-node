@@ -48,6 +48,7 @@ export type AttributeTypes = 'ext-attr'
 const insecureStyle =
 		/expression|(?:accelerator|-o-link(?:-source)?|-o-replace)\s*:|(?:url|src|image(?:-set)?)\s*\(|attr\s*\((?:(?!attr\s*\()[^)])+[\s,]url/u,
 	evil = /(?:^|\s|\*\/)(?:java|vb)script(?:\W|$)/iu,
+	rules = ['unclosed-quote', 'obsolete-attr'] as const,
 	complexTypes = new Set<TokenTypes | 'text'>(['ext', 'arg', 'magic-word', 'template']),
 	itemAttrs = new Set(['itemtype', 'itemid', 'itemref']),
 	urlAttrs = new Set([
@@ -346,7 +347,6 @@ export abstract class AttributeToken extends Token {
 			let errors = super.lint(start, depth, re);
 			const {balanced, firstChild, lastChild, name, tag} = this,
 				rect = new BoundingRect(this, start),
-				rules = ['unclosed-quote', 'obsolete-attr'] as const,
 				{lintConfig} = Parser,
 				s = rules.map(rule => lintConfig.getSeverity(rule, name));
 			if (!balanced && s[0]) {
