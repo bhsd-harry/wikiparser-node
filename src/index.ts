@@ -1,3 +1,4 @@
+import {getRegex} from '@bhsd/common';
 import {
 	text,
 } from '../util/string.js';
@@ -51,6 +52,10 @@ declare type ExtendedLintError = LintError[] & {
 };
 
 const lintSelectors = ['category', 'html-attr#id,ext-attr#id,table-attr#id', 'ext#indicator'];
+const getIgnoreRegex = getRegex(comment => new RegExp(
+	String.raw`<!--\s*${comment}-(disable(?:(?:-next)?-line)?|enable)(\s[\sa-z,-]*)?-->`,
+	'gu',
+));
 let parseCommentAndExt: typeof CommentAndExtParser.parseCommentAndExt | undefined,
 	parseBraces: typeof BracesParser.parseBraces | undefined;
 let parseRedirect: typeof RedirectParser.parseRedirect | undefined,
@@ -549,7 +554,7 @@ export class Token extends AstElement {
 	override lint(start = this.getAbsoluteIndex(), depth?: number, re?: RegExp | false): ExtendedLintError {
 		LINT: {
 			const {lintConfig} = Parser,
-				{computeEditInfo, fix: needFix, ignoreDisables, configurationComment} = lintConfig;
+				{computeEditInfo, fix: needFix, ignoreDisables, configurationComment = 'lint'} = lintConfig;
 			let errors: ExtendedLintError = super.lint(start, depth, re);
 			if (this.type === 'root') {
 				const r = 'no-duplicate',
@@ -604,12 +609,7 @@ export class Token extends AstElement {
 					}
 				}
 				if (!ignoreDisables) {
-					const regex = new RegExp(
-							String.raw`<!--\s*${
-								configurationComment
-							}-(disable(?:(?:-next)?-line)?|enable)(\s[\sa-z,-]*)?-->`,
-							'gu',
-						),
+					const regex = getIgnoreRegex(configurationComment),
 						ignores: LintIgnore[] = [];
 					for (let mt = regex.exec(wikitext); mt; mt = regex.exec(wikitext)) {
 						const {1: type, index} = mt,

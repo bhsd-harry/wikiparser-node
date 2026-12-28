@@ -1,8 +1,11 @@
+import {getRegex} from '@bhsd/common';
 import {safeStringReplace} from '../util/replace.js';
 import {Token} from './index.js';
 import {CommentToken} from './nowiki/comment.js';
 import type {Config, LintError} from '../base.js';
 import type {AstText, AttributesToken, ExtToken} from '../internal.js';
+
+const getLintRegex = getRegex(name => new RegExp(String.raw`<\s*(?:/\s*)?(${name})\b`, 'giu'));
 
 /**
  * `<hiero>`
@@ -50,6 +53,6 @@ export abstract class CommentedToken extends Token {
 
 	/** @internal */
 	override lint(start = this.getAbsoluteIndex(), depth?: number): LintError[] {
-		LINT: return super.lint(start, depth, new RegExp(String.raw`<\s*(?:/\s*)?(${this.name})\b`, 'giu'));
+		LINT: return super.lint(start, depth, getLintRegex(this.name));
 	}
 }
