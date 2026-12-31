@@ -58,7 +58,7 @@ const Parser = {
 	getConfig(config?: ConfigData) {
 		const parserConfig = config ?? this.config as ConfigData;
 		if ('excludes' in parserConfig) {
-			return {...parserConfig, excludes: []};
+			return parserConfig;
 		}
 		return {
 			...minConfig,
