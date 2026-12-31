@@ -3,7 +3,8 @@ if [[ $2 == 'npm' ]]
 then
 	npm publish --tag "${3-latest}"
 else
-	npm run build && npm run lint && npm test && npm run test:perf && npm run test:real
+	node --run build && node --run lint \
+	&& node --run test && node --run test:perf && node --run test:real
 	if [[ $? -eq 0 ]]
 	then
 		IFS='.' read major minor <<< "$1"
