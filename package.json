@@ -164,7 +164,6 @@
 		"prismjs": "^1.30.0",
 		"stylelint": "^18.3.0",
 		"stylelint-config-recommended": "^19.1.0",
-		"tsx": "^4.23.16",
 		"types-mediawiki-api": "^2.2.0",
 		"typescript": "^6.0.3",
 		"vscode-css-languageservice": "^6.3.10",

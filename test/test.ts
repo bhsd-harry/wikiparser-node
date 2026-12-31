@@ -98,13 +98,12 @@ describe('API tests', () => {
 						} else {
 							it(first.slice(3), () => {
 								const {stderr} = spawnSync(
-									'tsx',
+									process.execPath,
 									[
-										'--tsconfig',
-										'./tsconfig.json',
+										'--input-type=module-typescript',
 										'-e',
 										`import * as assert from 'assert';
-										import Parser from './dist';
+										import Parser from './dist/index.js';
 										Parser.warning = false;
 										${code}`,
 									],
