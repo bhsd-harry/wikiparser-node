@@ -24,7 +24,6 @@
 		"declaration": true,
 		"stripInternal": true,
 		"outDir": "dist",
-		"experimentalDecorators": true,
 		"exactOptionalPropertyTypes": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,
