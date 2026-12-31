@@ -21,7 +21,8 @@ then
 	gh release create "v$1" -F release-notes.md -t "v$1" --verify-tag --latest="${3-true}"
 	rm release-notes.md
 else
-	npm run build && npm run lint && npm test && npm run test:perf && npm run test:math && npm run test:real
+	node --run build && node --run lint \
+	&& node --run test && node --run test:perf && node --run test:math && node --run test:real
 	if [[ $? -eq 0 ]]
 	then
 		# Update the wiki first, so that the GitHub Node.js workflow can pass
