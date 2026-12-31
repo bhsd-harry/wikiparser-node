@@ -4,7 +4,8 @@ then
 	echo 'npm publish should be run in the main branch!'
 	exit 1
 else
-	npm run build && npm run lint && npm test && npm run test:real
+	node --run build && node --run lint \
+	&& node --run test && node --run test:real
 	if [[ $? -eq 0 ]]
 	then
 		gsed -i -E "s/\"version\": \".+\"/\"version\": \"$1\"/" package.json
