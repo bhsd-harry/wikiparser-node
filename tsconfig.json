@@ -22,7 +22,6 @@
 		"stripInternal": true,
 		"emitDeclarationOnly": true,
 		"outDir": "dist",
-		"experimentalDecorators": true,
 		"exactOptionalPropertyTypes": true,
 		"noImplicitAny": true,
 		"noImplicitOverride": true,
