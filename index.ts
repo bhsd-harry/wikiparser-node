@@ -280,7 +280,7 @@ const Parser = {
 
 		const parserConfig = config ?? this.config as ConfigData;
 		if ('excludes' in parserConfig) {
-			return {...parserConfig, excludes: []};
+			return parserConfig;
 		}
 		const {
 			doubleUnderscore,
